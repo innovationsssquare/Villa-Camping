@@ -13,6 +13,8 @@ import { getCleanPropertyType } from "@/lib/categoryUtils";
 import { VillaContext } from "@/lib/context/VillaContext";
 import { addToast } from "@heroui/react";
 
+const EMPTY_WISHLIST_IDS = [];
+
 /**
  * Reusable Wishlist Hook for Property View and Card components.
  * Supports optimistic updates, Redux sync, Socket.IO sync, and Auth modal trigger.
@@ -46,15 +48,16 @@ export function useWishlist({
   const propertyType = String(resolvedType).toLowerCase();
   const propertyName = property?.name || "Property";
 
-  const wishlistIds = useSelector((state) => state.wishlist?.ids || []);
+  const wishlistIds = useSelector((state) => state.wishlist?.ids ?? EMPTY_WISHLIST_IDS);
+  const wishlistLoaded = useSelector((state) => Boolean(state.wishlist?.idsLoaded));
 
-  // Fetch user's wishlist IDs on mount if logged in and not yet cached
+  // Fetch user's wishlist IDs on mount if logged in and not yet loaded
   useEffect(() => {
     const currentUser = getStoredUser();
-    if (currentUser?._id && currentUser?.token && (!wishlistIds || wishlistIds.length === 0)) {
+    if (currentUser?._id && currentUser?.token && !wishlistLoaded) {
       dispatch(fetchWishlistIds(currentUser._id));
     }
-  }, [dispatch, wishlistIds]);
+  }, [dispatch, wishlistLoaded]);
 
   // Determine if this property is in user's wishlist
   const isLiked = useMemo(() => {

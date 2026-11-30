@@ -77,6 +77,8 @@ import { useAuthModal } from "@/context/AuthModalContext";
 import { getStoredUser } from "@/lib/auth";
 import { getPropertyRating } from "@/lib/ratingUtils";
 
+const EMPTY_WISHLIST_IDS = [];
+
 export default function PropertyCardnew({ property }) {
   const dispatch = useDispatch();
   const router = useRouter();
@@ -124,16 +126,17 @@ export default function PropertyCardnew({ property }) {
   }, [mobileApi]);
 
   // Wishlist Redux integration
-  const wishlistIds = useSelector((state) => state.wishlist?.ids || []);
+  const wishlistIds = useSelector((state) => state.wishlist?.ids ?? EMPTY_WISHLIST_IDS);
+  const wishlistLoaded = useSelector((state) => Boolean(state.wishlist?.idsLoaded));
   const propertyId = property?.id || property?._id;
   const propertyType = getCategoryRouteName(property, categories, selectedCategoryName);
 
   useEffect(() => {
     const currentUser = getStoredUser();
-    if (currentUser?._id && (!wishlistIds || wishlistIds.length === 0)) {
+    if (currentUser?._id && !wishlistLoaded) {
       dispatch(fetchWishlistIds(currentUser._id));
     }
-  }, [dispatch, wishlistIds]);
+  }, [dispatch, wishlistLoaded]);
 
   const isLiked = useMemo(() => {
     if (!wishlistIds || !Array.isArray(wishlistIds) || !propertyId) return false;

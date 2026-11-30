@@ -21,6 +21,8 @@ import { toggleWishlist, optimisticToggle } from "@/Redux/Slices/wishlistSlice";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { getStoredUser } from "@/lib/auth";
 
+const EMPTY_WISHLIST_IDS = [];
+
 export function Offbeatcard({ property }) {
   const dispatch = useDispatch();
   const { openAuthModal } = useAuthModal();
@@ -35,16 +37,17 @@ export function Offbeatcard({ property }) {
   );
   const categories = useSelector((state) => state.category?.categories || []);
 
-  const wishlistIds = useSelector((state) => state.wishlist?.ids || []);
+  const wishlistIds = useSelector((state) => state.wishlist?.ids ?? EMPTY_WISHLIST_IDS);
+  const wishlistLoaded = useSelector((state) => Boolean(state.wishlist?.idsLoaded));
   const propertyId = property?.id || property?._id;
   const propertyType = getCleanPropertyType(property, categories, selectedCategoryName);
 
   useEffect(() => {
     const currentUser = getStoredUser();
-    if (currentUser?._id && (!wishlistIds || wishlistIds.length === 0)) {
+    if (currentUser?._id && !wishlistLoaded) {
       dispatch(fetchWishlistIds(currentUser._id));
     }
-  }, [dispatch, wishlistIds]);
+  }, [dispatch, wishlistLoaded]);
 
   const isLiked = Array.isArray(wishlistIds) && propertyId
     ? wishlistIds.includes(String(propertyId)) ||

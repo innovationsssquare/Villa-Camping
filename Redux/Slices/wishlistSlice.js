@@ -68,7 +68,8 @@ export const toggleWishlist = createAsyncThunk(
 /** 🆔 Fetch wishlist IDs */
 export const fetchWishlistIds = createAsyncThunk(
   "wishlist/ids",
-  async (userId, { rejectWithValue }) => {
+  async (arg, { rejectWithValue }) => {
+    const userId = typeof arg === "object" ? arg?.userId : arg;
     try {
       if (!userId) return [];
 
@@ -88,6 +89,27 @@ export const fetchWishlistIds = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.message);
     }
+  },
+  {
+    condition: (arg, { getState }) => {
+      const userId = typeof arg === "object" ? arg?.userId : arg;
+      const force = typeof arg === "object" ? Boolean(arg?.force) : false;
+      if (!userId) return false;
+      if (force) return true;
+
+      const wishlist = getState()?.wishlist;
+      if (!wishlist) return true;
+      if (wishlist.loading) return false;
+      if (wishlist.idsLoaded && wishlist.idsUserId === String(userId)) return false;
+      if (
+        wishlist.idsLastAttemptAt &&
+        wishlist.idsUserId === String(userId) &&
+        Date.now() - wishlist.idsLastAttemptAt < 30000
+      ) {
+        return false;
+      }
+      return true;
+    },
   }
 );
 
@@ -111,6 +133,9 @@ const wishlistSlice = createSlice({
   name: "wishlist",
   initialState: {
     ids: [], // Array of keys ["villa:123", "123"]
+    idsLoaded: false,
+    idsUserId: null,
+    idsLastAttemptAt: 0,
     loading: false,
     error: null,
 
@@ -176,6 +201,9 @@ const wishlistSlice = createSlice({
     /** Clear wishlist on logout */
     clearWishlist(state) {
       state.ids = [];
+      state.idsLoaded = false;
+      state.idsUserId = null;
+      state.idsLastAttemptAt = 0;
       state.wishlists = [];
       state.error = null;
     },
@@ -183,12 +211,17 @@ const wishlistSlice = createSlice({
 
   extraReducers: (builder) => {
     builder
-      .addCase(fetchWishlistIds.pending, (state) => {
+      .addCase(fetchWishlistIds.pending, (state, action) => {
+        const arg = action.meta.arg;
+        const userId = typeof arg === "object" ? arg?.userId : arg;
         state.loading = true;
+        state.idsUserId = userId ? String(userId) : null;
+        state.idsLastAttemptAt = Date.now();
       })
       .addCase(fetchWishlistIds.fulfilled, (state, action) => {
         state.loading = false;
         state.ids = Array.isArray(action.payload) ? action.payload : [];
+        state.idsLoaded = true;
       })
       .addCase(fetchWishlistIds.rejected, (state, action) => {
         state.loading = false;
