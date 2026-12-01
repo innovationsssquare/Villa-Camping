@@ -3,6 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import { IoMdPin } from "react-icons/io";
 
+const LOCATION_CACHE_KEY = "thevilla_user_location";
+const MAX_RETRIES = 2;
+const RETRY_DELAY_MS = 5000;
+
 export default function UserLocationDisplay() {
   const [location, setLocation] = useState({
     city: null,
@@ -11,89 +15,125 @@ export default function UserLocationDisplay() {
   });
   const [isLoading, setIsLoading] = useState(true);
   const retryCount = useRef(0);
-  const maxRetries = 3;
-  const retryDelay = 5000; // milliseconds
+  const retryTimerRef = useRef(null);
+  const abortRef = useRef(null);
+  const mountedRef = useRef(true);
 
-  const fetchLocation = () => {
-    setIsLoading(true);
-    setLocation({ city: null, country: null, error: null });
+  useEffect(() => {
+    mountedRef.current = true;
 
-    if (navigator.geolocation) {
+    try {
+      const cached = sessionStorage.getItem(LOCATION_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed?.city || parsed?.country) {
+          setLocation({
+            city: parsed.city || null,
+            country: parsed.country || null,
+            error: null,
+          });
+          setIsLoading(false);
+          return () => {
+            mountedRef.current = false;
+          };
+        }
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+
+    const scheduleRetry = (message, allowRetry = true) => {
+      if (!mountedRef.current) return;
+      if (allowRetry && retryCount.current < MAX_RETRIES) {
+        retryCount.current += 1;
+        if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = setTimeout(() => {
+          fetchLocation();
+        }, RETRY_DELAY_MS);
+      } else {
+        setLocation({ city: null, country: null, error: message });
+        setIsLoading(false);
+      }
+    };
+
+    const fetchLocation = () => {
+      if (!mountedRef.current) return;
+      if (typeof navigator === "undefined" || !navigator.geolocation) {
+        scheduleRetry("Geolocation is not supported by this browser.", false);
+        return;
+      }
+
+      setIsLoading(true);
       navigator.geolocation.getCurrentPosition(
         async (position) => {
+          if (!mountedRef.current) return;
           const { latitude, longitude } = position.coords;
+          abortRef.current?.abort();
+          const controller = new AbortController();
+          abortRef.current = controller;
+
           try {
             const response = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+              `/api/geocode/reverse?lat=${encodeURIComponent(
+                latitude
+              )}&lon=${encodeURIComponent(longitude)}`,
+              { signal: controller.signal }
             );
+            if (!response.ok) {
+              scheduleRetry("Failed to get location details.");
+              return;
+            }
             const data = await response.json();
+            if (!mountedRef.current) return;
 
-            if (data && data.address) {
-              setLocation({
-                city:
-                  data.address.city ||
-                  data.address.town ||
-                  data.address.village ||
-                  null,
-                country: data.address.country || null,
-                error: null,
-              });
-              retryCount.current = 0; // Reset retries on success
+            if (data?.success && (data.city || data.country)) {
+              const resolved = {
+                city: data.city || null,
+                country: data.country || null,
+              };
+              setLocation({ ...resolved, error: null });
+              try {
+                sessionStorage.setItem(
+                  LOCATION_CACHE_KEY,
+                  JSON.stringify(resolved)
+                );
+              } catch {
+                // Ignore storage write errors
+              }
+              retryCount.current = 0;
+              setIsLoading(false);
             } else {
-              handleRetry("Could not determine city/country.");
+              scheduleRetry("Could not determine city/country.");
             }
           } catch (err) {
-            console.error("Error fetching location details:", err);
-            handleRetry("Failed to get location details.");
-          } finally {
-            setIsLoading(false);
+            if (err?.name === "AbortError") return;
+            scheduleRetry("Failed to get location details.");
           }
         },
         (error) => {
-          let errorMessage = "Geolocation error: ";
-          switch (error.code) {
-            case error.PERMISSION_DENIED:
-              errorMessage += "User denied the request for Geolocation.";
-              break;
-            case error.POSITION_UNAVAILABLE:
-              errorMessage += "Location information is unavailable.";
-              break;
-            case error.TIMEOUT:
-              errorMessage += "The request to get user location timed out.";
-              break;
-            case error.UNKNOWN_ERROR:
-              errorMessage += "An unknown error occurred.";
-              break;
-          }
-          handleRetry(errorMessage);
-          setIsLoading(false);
+          const isPermissionDenied = error?.code === error?.PERMISSION_DENIED;
+          scheduleRetry(
+            isPermissionDenied
+              ? "Location permission denied."
+              : "Location information is unavailable.",
+            !isPermissionDenied
+          );
         },
         {
-          enableHighAccuracy: true,
+          enableHighAccuracy: false,
           timeout: 5000,
-          maximumAge: 0,
+          maximumAge: 300000,
         }
       );
-    } else {
-      handleRetry("Geolocation is not supported by this browser.");
-      setIsLoading(false);
-    }
-  };
+    };
 
-  const handleRetry = (message) => {
-    if (retryCount.current < maxRetries) {
-      retryCount.current += 1;
-      console.warn(`Retrying... attempt ${retryCount.current}`);
-      setTimeout(() => {
-        fetchLocation();
-      }, retryDelay);
-    } else {
-      setLocation({ city: null, country: null, error: message });
-    }
-  };
-
-  useEffect(() => {
     fetchLocation();
+
+    return () => {
+      mountedRef.current = false;
+      if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
+      abortRef.current?.abort();
+    };
   }, []);
 
   if (isLoading) {
@@ -107,8 +147,10 @@ export default function UserLocationDisplay() {
 
   if (location.error) {
     return (
-      <div className="flex items-center gap-2 text-xs font-semibold text-red-500">
-        {/* <span>{location.error}</span> */}
+      <div
+        className="flex items-center gap-1 text-xs font-semibold text-neutral-500"
+        title={location.error}
+      >
         <IoMdPin size={15} />
       </div>
     );
