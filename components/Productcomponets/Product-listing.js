@@ -89,6 +89,7 @@ export default function PropertyFilterListing({
   headingTitle,
   headingSubtitle,
   seoBadge,
+  hideHeaderBanner = false,
   resetFiltersOnPreset = true,
 }) {
   const [showFilterSidebar, setShowFilterSidebar] = useState(true);
@@ -589,33 +590,35 @@ export default function PropertyFilterListing({
         </div>
 
         {/* Category Header Banner */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-bold tracking-wider uppercase text-[#ff6900] bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full">
-                {seoBadge || "Handpicked Getaways"}
-              </span>
-              {checkin && checkout && (
-                <span className="text-[10px] font-semibold text-neutral-500 bg-white border border-neutral-200 px-2 py-0.5 rounded-full">
-                  Dates Selected
+        {!hideHeaderBanner && (
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-[10px] font-bold tracking-wider uppercase text-[#ff6900] bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full">
+                  {seoBadge || "Handpicked Getaways"}
                 </span>
-              )}
+                {checkin && checkout && (
+                  <span className="text-[10px] font-semibold text-neutral-500 bg-white border border-neutral-200 px-2 py-0.5 rounded-full">
+                    Dates Selected
+                  </span>
+                )}
+              </div>
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-neutral-900 tracking-tight">
+                {headingTitle || selectedCategoryName || "Stays"}
+              </h1>
+              <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
+                {headingSubtitle ||
+                  "Verified premium stays with private pools, mountain views & instant confirmation"}
+              </p>
             </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-neutral-900 tracking-tight">
-              {headingTitle || selectedCategoryName || "Stays"}
-            </h1>
-            <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
-              {headingSubtitle ||
-                "Verified premium stays with private pools, mountain views & instant confirmation"}
-            </p>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-neutral-700 bg-white border border-neutral-200/90 shadow-2xs px-3 py-1.5 rounded-full">
-              ✨ {totalItems} {totalItems === 1 ? "Stay" : "Stays"} Available
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-neutral-700 bg-white border border-neutral-200/90 shadow-2xs px-3 py-1.5 rounded-full">
+                ✨ {totalItems} {totalItems === 1 ? "Stay" : "Stays"} Available
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Main Layout: Desktop Sidebar + Property Cards */}
         <div className="flex flex-col md:flex-row items-start gap-6 lg:gap-8">

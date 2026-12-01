@@ -142,7 +142,7 @@ export function LonavalaBudgetNav({ activeSlug = "" }) {
   );
 }
 
-export function LonavalaSeoSection({ config }) {
+export function LonavalaSeoSection({ config, useMainH1 = false }) {
   if (!config) return null;
 
   const siteUrl = getSiteUrl();
@@ -226,9 +226,15 @@ export function LonavalaSeoSection({ config }) {
               <Sparkles className="w-3.5 h-3.5" />
               <span>Lonavala Stay Guide</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
-              {config.editorialTitle}
-            </h2>
+            {useMainH1 ? (
+              <h1 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
+                {config.editorialTitle || config.h1}
+              </h1>
+            ) : (
+              <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
+                {config.editorialTitle}
+              </h2>
+            )}
             <div className="space-y-3 text-sm text-neutral-600 leading-relaxed">
               {config.editorialParagraphs?.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
@@ -378,12 +384,10 @@ export function LonavalaLandingView({ config }) {
           initialPriceMin={config.priceMin}
           initialPriceMax={config.priceMax}
           initialPriceRangeId={config.priceRangeId}
-          headingTitle={config.h1}
-          headingSubtitle={config.subtitle}
-          seoBadge={config.badge}
+          hideHeaderBanner
         />
       </Suspense>
-      <LonavalaSeoSection config={config} />
+      <LonavalaSeoSection config={config} useMainH1 />
     </div>
   );
 }
