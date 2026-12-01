@@ -1,51 +1,38 @@
 "use client";
 
-import { useEffect } from "react";
-import { XCircle } from "lucide-react";
 import PremiumPropertyHero from "./premium-property-hero";
 import PropertyHeaderSection from "./property-header-section";
 import StickyTabsNavigation from "./sticky-tabs-navigation";
 import PropertyContentSections from "./property-content-sections";
 import StickyBookingWidget from "./sticky-booking-widget";
 import VillaDetailHeader from "./villa-detail-header";
+import PropertyViewState from "./property-view-state";
 import { useParams } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import VillaScreenSkeleton from "./villa-screen-skeleton";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
-import { fetchCottageById } from "@/Redux/Slices/cottageSlice";
+import { fetchCottageById, hydrateCottage } from "@/Redux/Slices/cottageSlice";
+import { usePropertyDetail } from "@/hooks/usePropertyDetail";
 import { CottageProvider } from "@/lib/context/CottageContext";
 import { VillaProvider } from "@/lib/context/VillaContext";
 
-export default function CottageDetails() {
-  const dispatch = useDispatch();
+export default function CottageDetails({ initialCottage = null }) {
   const params = useParams();
-  const { id } = params;
-  const { cottage, loading, error } = useSelector((state) => state.cottage);
-
-  useEffect(() => {
-    dispatch(fetchCottageById(id));
-  }, [id, dispatch]);
-
-  if (loading) {
-    return <VillaScreenSkeleton view="desktop" />;
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading cottage details</p>
-        </div>
-      </div>
-    );
-  }
+  const id = params?.id;
+  const { property: cottage, error, retry } = usePropertyDetail({
+    sliceKey: "cottage",
+    id,
+    initialProperty: initialCottage,
+    hydrateAction: hydrateCottage,
+    fetchAction: fetchCottageById,
+  });
 
   if (!cottage) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="desktop"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="cottage"
+        onRetry={retry}
+      />
     );
   }
 

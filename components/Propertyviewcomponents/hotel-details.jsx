@@ -1,52 +1,38 @@
 "use client";
 
-import { useEffect } from "react";
-import { XCircle } from "lucide-react";
 import PremiumPropertyHero from "./premium-property-hero";
 import PropertyHeaderSection from "./property-header-section";
 import StickyTabsNavigation from "./sticky-tabs-navigation";
 import PropertyContentSections from "./property-content-sections";
 import StickyBookingWidget from "./sticky-booking-widget";
 import VillaDetailHeader from "./villa-detail-header";
-import { useParams, useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import VillaScreenSkeleton from "./villa-screen-skeleton";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
-import { fetchHotelById } from "@/Redux/Slices/hotelSlice";
+import PropertyViewState from "./property-view-state";
+import { useParams } from "next/navigation";
+import { fetchHotelById, hydrateHotel } from "@/Redux/Slices/hotelSlice";
+import { usePropertyDetail } from "@/hooks/usePropertyDetail";
 import { HotelProvider } from "@/lib/context/HotelContext";
 import { VillaProvider } from "@/lib/context/VillaContext";
 
-export default function HotelDetails() {
-  const dispatch = useDispatch();
+export default function HotelDetails({ initialHotel = null }) {
   const params = useParams();
-  const { id } = params;
-  const { hotel, loading, error } = useSelector((state) => state.hotel);
-  const router = useRouter();
-
-  useEffect(() => {
-    dispatch(fetchHotelById(id));
-  }, [id, dispatch]);
-
-  if (loading) {
-    return <VillaScreenSkeleton view="desktop" />;
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading hotel details</p>
-        </div>
-      </div>
-    );
-  }
+  const id = params?.id;
+  const { property: hotel, error, retry } = usePropertyDetail({
+    sliceKey: "hotel",
+    id,
+    initialProperty: initialHotel,
+    hydrateAction: hydrateHotel,
+    fetchAction: fetchHotelById,
+  });
 
   if (!hotel) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="desktop"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="hotel"
+        onRetry={retry}
+      />
     );
   }
 

@@ -7,12 +7,10 @@ import HotelHeader from "./HotelHeader";
 import HotelHero from "./HotelHero";
 import HotelDetails from "./HotelDetails";
 import { HotelProvider } from "@/lib/context/HotelContext";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams, useRouter } from "next/navigation";
-import { fetchHotelById } from "@/Redux/Slices/hotelSlice";
-import VillaScreenSkeleton from "../Propertyviewcomponents/villa-screen-skeleton";
-import { XCircle } from "lucide-react";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
+import { useParams } from "next/navigation";
+import { fetchHotelById, hydrateHotel } from "@/Redux/Slices/hotelSlice";
+import { usePropertyDetail } from "@/hooks/usePropertyDetail";
+import PropertyViewState from "../Propertyviewcomponents/property-view-state";
 import { BaseUrl } from "@/lib/API/Baseurl";
 
 const tabs = [
@@ -28,21 +26,21 @@ const tabs = [
   { id: "faqs", label: "FAQ's" },
 ];
 
-const Viewhotel = () => {
+const Viewhotel = ({ initialHotel = null }) => {
   const [activeTab, setActiveTab] = useState("highlights");
   const [events, setEvents] = useState([]);
   const isManualScrollingRef = useRef(false);
   const manualTimerRef = useRef(null);
 
-  const dispatch = useDispatch();
   const params = useParams();
-  const { id } = params;
-  const { hotel, loading, error } = useSelector((state) => state.hotel);
-  const router = useRouter();
-
-  useEffect(() => {
-    dispatch(fetchHotelById(id));
-  }, [id, dispatch]);
+  const id = params?.id;
+  const { property: hotel, error, retry } = usePropertyDetail({
+    sliceKey: "hotel",
+    id,
+    initialProperty: initialHotel,
+    hydrateAction: hydrateHotel,
+    fetchAction: fetchHotelById,
+  });
 
   useEffect(() => {
     if (id) {
@@ -133,26 +131,15 @@ const Viewhotel = () => {
     }, 800);
   };
 
-  if (loading) {
-    return <VillaScreenSkeleton view="mobile" />;
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading villa details</p>
-        </div>
-      </div>
-    );
-  }
-
   if (!hotel) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="mobile"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="hotel"
+        onRetry={retry}
+      />
     );
   }
 

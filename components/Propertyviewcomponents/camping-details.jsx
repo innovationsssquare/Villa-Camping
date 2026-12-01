@@ -1,52 +1,38 @@
 "use client";
 
-import { useEffect } from "react";
-import { XCircle } from "lucide-react";
 import PremiumPropertyHero from "./premium-property-hero";
 import PropertyHeaderSection from "./property-header-section";
 import StickyTabsNavigation from "./sticky-tabs-navigation";
 import PropertyContentSections from "./property-content-sections";
 import StickyBookingWidget from "./sticky-booking-widget";
-import { useParams, useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import VillaScreenSkeleton from "./villa-screen-skeleton";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
-import { fetchCampingById } from "@/Redux/Slices/campingSlice";
+import PropertyViewState from "./property-view-state";
+import { useParams } from "next/navigation";
+import { fetchCampingById, hydrateCamping } from "@/Redux/Slices/campingSlice";
+import { usePropertyDetail } from "@/hooks/usePropertyDetail";
 import { CampingProvider } from "@/lib/context/CampingContext";
 import { VillaProvider } from "@/lib/context/VillaContext";
 import CampingDetailHeader from "./camping-detail-header";
 
-export default function CampingDetails() {
-  const dispatch = useDispatch();
+export default function CampingDetails({ initialCamping = null }) {
   const params = useParams();
-  const { id } = params;
-  const { camping, loading, error } = useSelector((state) => state.camping);
-  const router = useRouter();
-
-  useEffect(() => {
-    dispatch(fetchCampingById(id));
-  }, [id, dispatch]);
-
-  if (loading) {
-    return <VillaScreenSkeleton view="desktop" />;
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading camping details</p>
-        </div>
-      </div>
-    );
-  }
+  const id = params?.id;
+  const { property: camping, error, retry } = usePropertyDetail({
+    sliceKey: "camping",
+    id,
+    initialProperty: initialCamping,
+    hydrateAction: hydrateCamping,
+    fetchAction: fetchCampingById,
+  });
 
   if (!camping) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="desktop"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="camping"
+        onRetry={retry}
+      />
     );
   }
 

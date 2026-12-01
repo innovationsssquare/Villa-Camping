@@ -25,47 +25,36 @@ import PropertyHeaderSection from "./property-header-section";
 import StickyTabsNavigation from "./sticky-tabs-navigation";
 import PropertyContentSections from "./property-content-sections";
 import StickyBookingWidget from "./sticky-booking-widget";
+import PropertyViewState from "./property-view-state";
 import Logo from "../../public/Productasset/Logo2.png";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import { fetchVillaById } from "@/Redux/Slices/villaSlice";
-import { useDispatch, useSelector } from "react-redux";
-import VillaScreenSkeleton from "./villa-screen-skeleton";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
+import { useParams } from "next/navigation";
+import { fetchVillaById, hydrateVilla } from "@/Redux/Slices/villaSlice";
+import { usePropertyDetail } from "@/hooks/usePropertyDetail";
 import VillaDetailHeader from "./villa-detail-header";
 import { VillaProvider } from "@/lib/context/VillaContext";
 
-export default function PropertyDetails() {
-  const dispatch = useDispatch();
+export default function PropertyDetails({ initialVilla = null }) {
   const params = useParams();
-  const { id } = params;
-  const { villa, loading, error } = useSelector((state) => state.villa);
-  const router = useRouter();
-  useEffect(() => {
-    dispatch(fetchVillaById(id));
-  }, [id]);
-
-  if (loading) {
-    return <VillaScreenSkeleton view="desktop" />;
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading villa details</p>
-        </div>
-      </div>
-    );
-  }
+  const id = params?.id;
+  const { property: villa, error, retry } = usePropertyDetail({
+    sliceKey: "villa",
+    id,
+    initialProperty: initialVilla,
+    hydrateAction: hydrateVilla,
+    fetchAction: fetchVillaById,
+  });
 
   if (!villa) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="desktop"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="villa"
+        onRetry={retry}
+      />
     );
   }
 

@@ -60,8 +60,8 @@ export default async function Home({ params }) {
     <div className="min-h-screen">
       <JsonLd villa={cottage} category="Cottage" />
       <TrackPropertyVisit property={cottage} category="Cottage" />
-      <Cottageview />
-      <CottageDetails />
+      <Cottageview initialCottage={cottage} />
+      <CottageDetails initialCottage={cottage} />
       <PropertySeoSummary property={cottage} categoryLabel="Cottage" />
     </div>
   );

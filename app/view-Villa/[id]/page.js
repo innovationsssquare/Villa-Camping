@@ -60,8 +60,8 @@ export default async function Home({ params }) {
       {/* Structured data for SEO */}
       <JsonLd villa={villa} category="Villa" />
       <TrackPropertyVisit property={villa} category="Villa" />
-      <Villaview />
-      <PropertyDetails />
+      <Villaview initialVilla={villa} />
+      <PropertyDetails initialVilla={villa} />
       <PropertySeoSummary property={villa} categoryLabel="Villa" />
     </div>
   );

@@ -1,25 +1,34 @@
-// src/redux/slices/villaSlice.js
+// src/redux/slices/hotelSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
   GetHotelbyid,
   Gethoteldaydetails,
 } from "@/lib/API/category/Hotel/Hotel";
+import { getPropertyResponseError } from "@/lib/API/category/fetchCategoryPropertyById";
 
 export const fetchHotelById = createAsyncThunk(
   "hotel/fetchById",
   async (id, { rejectWithValue }) => {
     try {
       const response = await GetHotelbyid(id);
-      if (
-        response?.data &&
-        (response.data.isapproved !== "approved" || response.data.isLive === false)
-      ) {
-        return rejectWithValue("This property is unavailable or pending verification");
+      const validationError = getPropertyResponseError(
+        response,
+        "Failed to load hotel details"
+      );
+      if (validationError) {
+        return rejectWithValue(validationError);
       }
       return response.data;
     } catch (error) {
       return rejectWithValue(error.message || "Something went wrong");
     }
+  },
+  {
+    condition: (id, { getState }) => {
+      if (!id) return false;
+      const s = getState().hotel;
+      return !(s?.loading && s?.fetchingId === id);
+    },
   }
 );
 
@@ -40,6 +49,7 @@ const hotelSlice = createSlice({
   initialState: {
     hotel: null,
     loading: false,
+    fetchingId: null,
     error: null,
 
     dayDetails: null,
@@ -47,25 +57,36 @@ const hotelSlice = createSlice({
     dayDetailsError: null,
   },
   reducers: {
+    hydrateHotel: (state, action) => {
+      const incoming = action.payload;
+      if (incoming?._id && state.hotel?._id !== incoming._id) {
+        state.hotel = incoming;
+        state.error = null;
+      }
+    },
     clearHotel: (state) => {
       state.hotel = null;
       state.error = null;
       state.loading = false;
+      state.fetchingId = null;
     },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchHotelById.pending, (state) => {
+      .addCase(fetchHotelById.pending, (state, action) => {
         state.loading = true;
+        state.fetchingId = action.meta.arg;
         state.error = null;
       })
       .addCase(fetchHotelById.fulfilled, (state, action) => {
         state.loading = false;
+        state.fetchingId = null;
         state.hotel = action.payload;
       })
       .addCase(fetchHotelById.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || "Failed to fetch camping";
+        state.fetchingId = null;
+        state.error = action.payload || "Failed to fetch hotel details";
       })
       .addCase(getHotelDayDetailsThunk.pending, (state) => {
         state.dayDetailsLoading = true;
@@ -82,5 +103,5 @@ const hotelSlice = createSlice({
   },
 });
 
-export const { clearHotel } = hotelSlice.actions;
+export const { hydrateHotel, clearHotel } = hotelSlice.actions;
 export default hotelSlice.reducer;

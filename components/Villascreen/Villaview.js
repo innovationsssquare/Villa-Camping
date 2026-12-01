@@ -8,12 +8,10 @@ import StickyTabs from "./StickyTabs";
 import AllTabsContent from "./AllTabsContent";
 import FixedBookingBar from "./FixedBookingBar";
 import { VillaProvider } from "@/lib/context/VillaContext";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
-import VillaScreenSkeleton from "../Propertyviewcomponents/villa-screen-skeleton";
-import { XCircle } from "lucide-react";
-import { useParams, useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchVillaById } from "@/Redux/Slices/villaSlice";
+import PropertyViewState from "../Propertyviewcomponents/property-view-state";
+import { useParams } from "next/navigation";
+import { fetchVillaById, hydrateVilla } from "@/Redux/Slices/villaSlice";
+import { usePropertyDetail } from "@/hooks/usePropertyDetail";
 import { BaseUrl } from "@/lib/API/Baseurl";
 
 const tabs = [
@@ -29,18 +27,19 @@ const tabs = [
   { id: "faqs", label: "FAQ's" },
 ];
 
-const Villaview = () => {
+const Villaview = ({ initialVilla = null }) => {
   const [activeTab, setActiveTab] = useState("highlights");
   const [events, setEvents] = useState([]);
 
-  const dispatch = useDispatch();
   const params = useParams();
-  const { id } = params;
-  const { villa, loading, error } = useSelector((state) => state.villa);
-  const router = useRouter();
-  useEffect(() => {
-    dispatch(fetchVillaById(id));
-  }, [id]);
+  const id = params?.id;
+  const { property: villa, error, retry } = usePropertyDetail({
+    sliceKey: "villa",
+    id,
+    initialProperty: initialVilla,
+    hydrateAction: hydrateVilla,
+    fetchAction: fetchVillaById,
+  });
 
   useEffect(() => {
     if (id) {
@@ -126,26 +125,15 @@ const Villaview = () => {
     }
   };
 
-  if (loading) {
-    return <VillaScreenSkeleton view="mobile" />;
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading villa details</p>
-        </div>
-      </div>
-    );
-  }
-
   if (!villa) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="mobile"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="villa"
+        onRetry={retry}
+      />
     );
   }
 

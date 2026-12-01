@@ -61,8 +61,7 @@ import BookingDialog from "./booking-dialog";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, useRouter } from "next/navigation";
 import { fetchVillaById } from "@/Redux/Slices/villaSlice";
-import VillaScreenSkeleton from "./villa-screen-skeleton";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
+import PropertyViewState from "./property-view-state";
 import {
   setcategoryId,
   setOwnerId,
@@ -233,26 +232,15 @@ export default function Villascreen() {
     setIsVideoPlaying(true);
   };
 
-  if (loading) {
-    return <VillaScreenSkeleton />;
-  }
-
-  if (error) {
+  if (!villa || villa._id !== id) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading villa details</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!villa) {
-    return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="mobile"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="villa"
+        onRetry={() => id && dispatch(fetchVillaById(id))}
+      />
     );
   }
 

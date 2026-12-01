@@ -7,12 +7,10 @@ import CottageHeader from "./CottageHeader";
 import CottageHero from "./CottageHero";
 import CottageDetails from "./CottageDetails";
 import { CottageProvider } from "@/lib/context/CottageContext";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams, useRouter } from "next/navigation";
-import { fetchCottageById } from "@/Redux/Slices/cottageSlice";
-import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
-import { XCircle } from "lucide-react";
-import VillaScreenSkeleton from "../Propertyviewcomponents/villa-screen-skeleton";
+import { useParams } from "next/navigation";
+import { fetchCottageById, hydrateCottage } from "@/Redux/Slices/cottageSlice";
+import { usePropertyDetail } from "@/hooks/usePropertyDetail";
+import PropertyViewState from "../Propertyviewcomponents/property-view-state";
 import { BaseUrl } from "@/lib/API/Baseurl";
 
 const tabs = [
@@ -28,21 +26,21 @@ const tabs = [
   { id: "faqs", label: "FAQ's" },
 ];
 
-const Cottageview = () => {
+const Cottageview = ({ initialCottage = null }) => {
   const [activeTab, setActiveTab] = useState("highlights");
   const [events, setEvents] = useState([]);
   const isManualScrollingRef = useRef(false);
   const manualTimerRef = useRef(null);
 
-  const dispatch = useDispatch();
   const params = useParams();
-  const { id } = params;
-  const { cottage, loading, error } = useSelector((state) => state.cottage);
-  const router = useRouter();
-
-  useEffect(() => {
-    dispatch(fetchCottageById(id));
-  }, [id, dispatch]);
+  const id = params?.id;
+  const { property: cottage, error, retry } = usePropertyDetail({
+    sliceKey: "cottage",
+    id,
+    initialProperty: initialCottage,
+    hydrateAction: hydrateCottage,
+    fetchAction: fetchCottageById,
+  });
 
   useEffect(() => {
     if (id) {
@@ -134,26 +132,15 @@ const Cottageview = () => {
   };
 
 
-  if (loading) {
-    return <VillaScreenSkeleton view="mobile" />;
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <XCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <p className="text-red-500">Error loading cottage details</p>
-        </div>
-      </div>
-    );
-  }
-
   if (!cottage) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
-        <VillaCampLoader size={96} />
-      </div>
+      <PropertyViewState
+        view="mobile"
+        status={error ? "error" : "loading"}
+        errorMessage={error}
+        propertyLabel="cottage"
+        onRetry={retry}
+      />
     );
   }
 

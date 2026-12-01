@@ -60,8 +60,8 @@ export default async function Home({ params }) {
     <div className="min-h-screen">
       <JsonLd villa={camping} category="Camping" />
       <TrackPropertyVisit property={camping} category="Camping" />
-      <Tentview />
-      <CampingDetails />
+      <Tentview initialCamping={camping} />
+      <CampingDetails initialCamping={camping} />
       <PropertySeoSummary property={camping} categoryLabel="Camping" />
     </div>
   );
