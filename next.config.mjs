@@ -94,6 +94,21 @@ const nextConfig = {
         destination: "/view-Hotel/:id",
         permanent: true,
       },
+      {
+        source: "/BecomeAHost",
+        destination: "/become-host",
+        permanent: true,
+      },
+      {
+        source: "/becomeahost",
+        destination: "/become-host",
+        permanent: true,
+      },
+      {
+        source: "/become-a-host",
+        destination: "/become-host",
+        permanent: true,
+      },
     ];
   },
 };

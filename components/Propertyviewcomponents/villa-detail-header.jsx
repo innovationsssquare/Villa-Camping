@@ -102,11 +102,21 @@ export default function VillaDetailHeader() {
     }
   };
 
+  const inferredCategoryLabel = villa?.propertyType
+    ? villa.propertyType
+    : villa?.rooms?.length > 0
+      ? "Boutique Hotel"
+      : villa?.cottages?.length > 0
+        ? "Cozy Cottage"
+        : villa?.tents?.length > 0
+          ? "Lakeside Camping"
+          : "Luxury Villa";
+
   const propertyTypes = [
-    { name: "Villas", icon: Home, desc: "Private pools & luxury estates", slug: "villas" },
-    { name: "Cottages", icon: Trees, desc: "Cozy nature & hill retreats", slug: "cottages" },
-    { name: "Campings", icon: Tent, desc: "Lakeside tents & bonfire nights", slug: "campings" },
-    { name: "Hotels", icon: Hotel, desc: "Boutique suites & resorts", slug: "hotels" },
+    { name: "Villas", icon: Home, desc: "Private pools & luxury estates", slug: "villa" },
+    { name: "Cottages", icon: Trees, desc: "Cozy nature & hill retreats", slug: "cottage" },
+    { name: "Campings", icon: Tent, desc: "Lakeside tents & bonfire nights", slug: "camping" },
+    { name: "Hotels", icon: Hotel, desc: "Boutique suites & resorts", slug: "hotel" },
   ];
 
   return (
@@ -158,7 +168,7 @@ export default function VillaDetailHeader() {
                         Current Stay
                       </div>
                       <div className="text-sm font-bold text-neutral-900 mt-0.5">
-                        {villa?.name || "Luxury Villa"}
+                        {villa?.name || inferredCategoryLabel}
                       </div>
                       <div className="flex items-center gap-1 text-xs text-neutral-500 mt-0.5">
                         <MapPin className="w-3 h-3 text-[#ff6900]" />
@@ -169,7 +179,7 @@ export default function VillaDetailHeader() {
                       </div>
                       <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-md bg-orange-50 text-[#ff6900] text-[11px] font-semibold border border-orange-200/60">
                         <Sparkles className="w-3 h-3" />
-                        <span>{villa?.propertyType || "Luxury Villa"}</span>
+                        <span>{inferredCategoryLabel}</span>
                         <span>•</span>
                         <span>{villa?.bhkType || "Entire Place"}</span>
                       </div>
@@ -311,7 +321,7 @@ export default function VillaDetailHeader() {
           {/* 3. Right: Account and "Get in touch" Button */}
           <div className="flex items-center space-x-3 shrink-0">
             {/* Become a Host (optional link on wide screens) */}
-            <Link href="/BecomeAHost" className="hidden xl:block">
+            <Link href="/become-host" className="hidden xl:block">
               <Button
                 variant="ghost"
                 size="sm"
@@ -396,7 +406,7 @@ export default function VillaDetailHeader() {
 
                   <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs">
                     <Link
-                      href="/BecomeAHost"
+                      href="/become-host"
                       className="text-neutral-600 hover:text-[#ff6900] font-semibold transition-colors"
                     >
                       Host your property

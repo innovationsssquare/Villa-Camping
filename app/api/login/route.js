@@ -18,8 +18,14 @@ export async function POST(req) {
     const secret =
       process.env.NEXTAUTH_SECRET ||
       process.env.JWT_SECRET ||
-      process.env.JWT_SECRECT ||
-      "PAVAN2585";
+      process.env.JWT_SECRECT;
+
+    if (!secret) {
+      return NextResponse.json(
+        { error: "Server configuration error" },
+        { status: 500 }
+      );
+    }
 
     let decoded;
     try {
@@ -41,7 +47,11 @@ export async function POST(req) {
           .select(PUBLIC_USER_FIELDS)
           .lean();
         if (found) {
-          dbUser = { ...user, ...found };
+          dbUser = {
+            name: found.name || user?.name,
+            image: found.image || user?.image,
+            ...found,
+          };
         }
       }
     } catch (dbErr) {

@@ -103,17 +103,17 @@ export default function CampingDetailHeader() {
   };
 
   const propertyTypes = [
-    { name: "Campings", icon: Tent, desc: "Lakeside tents & bonfire nights", slug: "campings" },
-    { name: "Villas", icon: Home, desc: "Private pools & luxury estates", slug: "villas" },
-    { name: "Cottages", icon: Trees, desc: "Cozy nature & hill retreats", slug: "cottages" },
-    { name: "Hotels", icon: Hotel, desc: "Boutique suites & resorts", slug: "hotels" },
+    { name: "Campings", icon: Tent, desc: "Lakeside tents & bonfire nights", slug: "camping" },
+    { name: "Villas", icon: Home, desc: "Private pools & luxury estates", slug: "villa" },
+    { name: "Cottages", icon: Trees, desc: "Cozy nature & hill retreats", slug: "cottage" },
+    { name: "Hotels", icon: Hotel, desc: "Boutique suites & resorts", slug: "hotel" },
   ];
 
   return (
     <header className="bg-white/95 backdrop-blur-xl border-b border-gray-100 sticky top-0 z-40 shadow-xs transition-all h-16 md:h-[72px]">
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 h-full">
         <div className="flex items-center justify-between h-full gap-3">
-          
+
           {/* 1. Left: Brand Logo */}
           <div className="flex items-center space-x-6 shrink-0">
             <Link
@@ -134,7 +134,7 @@ export default function CampingDetailHeader() {
           {/* 2. Center: StayVista-style Pill Search Bar */}
           <div className="hidden md:flex items-center justify-center flex-1 max-w-2xl px-2">
             <div className="flex items-center h-11 bg-white rounded-full border border-neutral-300/80 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 pl-4 pr-1.5 py-1">
-              
+
               {/* Segment A: Property Type & Location */}
               <Popover open={propertyPopoverOpen} onOpenChange={setPropertyPopoverOpen}>
                 <PopoverTrigger asChild>
@@ -311,7 +311,7 @@ export default function CampingDetailHeader() {
           {/* 3. Right: Account and "Get in touch" Button */}
           <div className="flex items-center space-x-3 shrink-0">
             {/* Become a Host */}
-            <Link href="/BecomeAHost" className="hidden xl:block">
+            <Link href="/become-host" className="hidden xl:block">
               <Button
                 variant="ghost"
                 size="sm"
@@ -396,7 +396,7 @@ export default function CampingDetailHeader() {
 
                   <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs">
                     <Link
-                      href="/BecomeAHost"
+                      href="/become-host"
                       className="text-neutral-600 hover:text-[#ff6900] font-semibold transition-colors"
                     >
                       Host your property
