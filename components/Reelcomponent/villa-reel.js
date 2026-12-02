@@ -1,7 +1,14 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
-import { useRouter } from "next/navigation";
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useCallback,
+} from "react";
+import { useRouter, usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Heart,
@@ -28,6 +35,7 @@ import { getCategoryRouteName, getCleanPropertyType } from "@/lib/categoryUtils"
 
 export default function VillaReel({ villas: rawVillas = [] }) {
   const router = useRouter();
+  const pathname = usePathname();
   const dispatch = useDispatch();
 
   // Redux Wishlist integration
@@ -65,24 +73,77 @@ export default function VillaReel({ villas: rawVillas = [] }) {
 
   const containerRef = useRef(null);
   const videoRefs = useRef([]);
+  const mountedVideosRef = useRef(new Set());
+  const gestureCleanupRef = useRef(null);
+  const isTerminatedRef = useRef(false);
+  const isMutedRef = useRef(isMuted);
   const isScrolling = useRef(false);
   const lastTapRef = useRef(0);
 
+  isMutedRef.current = isMuted;
+
   const currentVilla = villas[currentIndex] || null;
 
-  // Stop all video instances cleanly
-  const stopAllVideos = useCallback(() => {
-    videoRefs.current.forEach((video) => {
+  const teardownVideoElement = useCallback((video) => {
+    if (!video) return;
+    try {
+      video.pause();
+      video.muted = true;
+      video.currentTime = 0;
+      video.removeAttribute("src");
+      video.load();
+    } catch {
+      // Ignore media teardown errors
+    }
+  }, []);
+
+  const clearGestureListeners = useCallback(() => {
+    if (gestureCleanupRef.current) {
+      try {
+        gestureCleanupRef.current();
+      } catch {
+        // Ignore cleanup errors
+      }
+      gestureCleanupRef.current = null;
+    }
+  }, []);
+
+  const pauseAllVideos = useCallback(() => {
+    clearGestureListeners();
+    mountedVideosRef.current.forEach((video) => {
       if (video) {
-        video.pause();
-        video.currentTime = 0;
+        try {
+          video.pause();
+        } catch {
+          // Ignore pause errors
+        }
       }
     });
-  }, []);
+    videoRefs.current.forEach((video) => {
+      if (video) {
+        try {
+          video.pause();
+        } catch {
+          // Ignore pause errors
+        }
+      }
+    });
+  }, [clearGestureListeners]);
+
+  // Hard stop and unload every video element (safe even after React nullifies callback refs on unmount)
+  const stopAllVideos = useCallback(() => {
+    isTerminatedRef.current = true;
+    clearGestureListeners();
+    mountedVideosRef.current.forEach((video) => teardownVideoElement(video));
+    mountedVideosRef.current.clear();
+    videoRefs.current.forEach((video) => teardownVideoElement(video));
+    videoRefs.current = [];
+  }, [clearGestureListeners, teardownVideoElement]);
 
   // Back navigation handler
   const handleBack = useCallback(() => {
     stopAllVideos();
+    setIsPlaying(false);
     if (typeof window !== "undefined" && window.history.length > 1) {
       router.back();
     } else {
@@ -94,6 +155,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
   const navigateToProperty = useCallback(() => {
     if (!currentVilla) return;
     stopAllVideos();
+    setIsPlaying(false);
     const id = currentVilla.id || currentVilla._id;
     const routeType = getCategoryRouteName(currentVilla);
     router.push(`/view-${routeType}/${id}`);
@@ -174,84 +236,162 @@ export default function VillaReel({ villas: rawVillas = [] }) {
     }
   }, [currentIndex]);
 
-  // 1. Critical unmount cleanup: stop, mute, remove src and unload all videos to guarantee no background audio
-  useEffect(() => {
+  // 1. Critical layout + unmount cleanup: stop, mute, remove src and unload all tracked videos
+  // before React finishes detaching DOM nodes / setting callback refs to null.
+  useLayoutEffect(() => {
+    isTerminatedRef.current = false;
     return () => {
-      videoRefs.current.forEach((video) => {
-        if (video) {
-          try {
-            video.pause();
-            video.muted = true;
-            video.removeAttribute("src");
-            video.load();
-          } catch (e) {}
-        }
-      });
-      videoRefs.current = [];
+      stopAllVideos();
     };
-  }, []);
+  }, [stopAllVideos]);
 
-  // 2. Browser tab switch, backgrounding, or back/forward popstate cleanup
+  // 2. Route change guard (handles App Router transitions, links, and hidden/cached layouts)
   useEffect(() => {
-    const handlePause = () => {
-      videoRefs.current.forEach((video) => {
-        if (video) {
-          try {
-            video.pause();
-          } catch (e) {}
-        }
-      });
+    if (pathname && !pathname.startsWith("/shorts")) {
+      stopAllVideos();
+      setIsPlaying(false);
+    }
+  }, [pathname, stopAllVideos]);
+
+  // 3. Browser tab switch, backgrounding, navigation API, or back/forward popstate cleanup
+  useEffect(() => {
+    const handlePauseOnly = () => {
+      pauseAllVideos();
       setIsPlaying(false);
     };
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        handlePause();
+        handlePauseOnly();
+      }
+    };
+
+    const handleExitStop = () => {
+      stopAllVideos();
+      setIsPlaying(false);
+    };
+
+    const handlePopState = () => {
+      if (typeof window !== "undefined" && !window.location.pathname.startsWith("/shorts")) {
+        handleExitStop();
+      } else {
+        handlePauseOnly();
+      }
+    };
+
+    const handlePageShow = (event) => {
+      if (event.persisted && typeof window !== "undefined") {
+        if (window.location.pathname.startsWith("/shorts")) {
+          isTerminatedRef.current = false;
+        } else {
+          handleExitStop();
+        }
+      }
+    };
+
+    const handleNavigate = (event) => {
+      try {
+        const destUrl = event?.destination?.url;
+        if (destUrl && !new URL(destUrl).pathname.startsWith("/shorts")) {
+          handleExitStop();
+        }
+      } catch {
+        // Ignore malformed URLs
       }
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("pagehide", handlePause);
-    window.addEventListener("beforeunload", handlePause);
-    window.addEventListener("popstate", handlePause);
+    window.addEventListener("pagehide", handleExitStop);
+    window.addEventListener("beforeunload", handleExitStop);
+    window.addEventListener("popstate", handlePopState);
+    window.addEventListener("pageshow", handlePageShow);
+
+    const navApi = typeof window !== "undefined" ? window.navigation : null;
+    navApi?.addEventListener?.("navigate", handleNavigate);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("pagehide", handlePause);
-      window.removeEventListener("beforeunload", handlePause);
-      window.removeEventListener("popstate", handlePause);
+      window.removeEventListener("pagehide", handleExitStop);
+      window.removeEventListener("beforeunload", handleExitStop);
+      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("pageshow", handlePageShow);
+      navApi?.removeEventListener?.("navigate", handleNavigate);
     };
-  }, []);
+  }, [pauseAllVideos, stopAllVideos]);
 
-  // 3. Video playback management across indexes
+  // 4. Video playback management across indexes
   useEffect(() => {
+    let cancelled = false;
+
+    // Unload any previously rendered videos that left the sliding window
+    mountedVideosRef.current.forEach((video) => {
+      if (!video.isConnected) {
+        teardownVideoElement(video);
+        mountedVideosRef.current.delete(video);
+      }
+    });
+
+    if (isTerminatedRef.current || (pathname && !pathname.startsWith("/shorts"))) {
+      pauseAllVideos();
+      return () => {
+        cancelled = true;
+      };
+    }
+
     videoRefs.current.forEach((video, index) => {
       if (!video) return;
+      if (!video.getAttribute("src") && villas[index]?.videoUrl) {
+        video.src = villas[index].videoUrl;
+      }
       if (index === currentIndex) {
         video.muted = isMuted;
         if (isPlaying) {
           const playPromise = video.play();
           if (playPromise !== undefined) {
-            playPromise.catch(() => {
+            playPromise.catch((err) => {
+              if (cancelled || isTerminatedRef.current || err?.name === "AbortError") {
+                return;
+              }
+
               // If autoplay policy requires a user gesture, mute first then resume
               video.muted = true;
-              video.play().catch(() => {});
+              const mutedPromise = video.play();
+              if (mutedPromise !== undefined) {
+                mutedPromise.catch(() => {});
+              }
 
-              // On the very first user interaction anywhere, restore sound
-              const unmuteOnUserGesture = () => {
-                if (video && !isMuted) {
+              clearGestureListeners();
+
+              const unmuteOnUserGesture = (event) => {
+                clearGestureListeners();
+                if (
+                  cancelled ||
+                  isTerminatedRef.current ||
+                  !video.isConnected ||
+                  (typeof window !== "undefined" && !window.location.pathname.startsWith("/shorts"))
+                ) {
+                  return;
+                }
+                const targetEl = event?.target;
+                if (targetEl?.closest?.('a[href], [aria-label="Back"], [aria-label="Details"]')) {
+                  return;
+                }
+                if (!isMutedRef.current) {
                   video.muted = false;
                 }
-                window.removeEventListener("pointerdown", unmuteOnUserGesture);
-                window.removeEventListener("touchstart", unmuteOnUserGesture);
-                window.removeEventListener("click", unmuteOnUserGesture);
-                window.removeEventListener("keydown", unmuteOnUserGesture);
               };
 
               window.addEventListener("pointerdown", unmuteOnUserGesture, { once: true });
               window.addEventListener("touchstart", unmuteOnUserGesture, { once: true });
               window.addEventListener("click", unmuteOnUserGesture, { once: true });
               window.addEventListener("keydown", unmuteOnUserGesture, { once: true });
+
+              gestureCleanupRef.current = () => {
+                window.removeEventListener("pointerdown", unmuteOnUserGesture);
+                window.removeEventListener("touchstart", unmuteOnUserGesture);
+                window.removeEventListener("click", unmuteOnUserGesture);
+                window.removeEventListener("keydown", unmuteOnUserGesture);
+              };
             });
           }
         } else {
@@ -264,14 +404,27 @@ export default function VillaReel({ villas: rawVillas = [] }) {
     });
 
     return () => {
+      cancelled = true;
+      clearGestureListeners();
       const activeVideo = videoRefs.current[currentIndex];
       if (activeVideo) {
         try {
           activeVideo.pause();
-        } catch (e) {}
+        } catch {
+          // Ignore pause errors
+        }
       }
     };
-  }, [currentIndex, isPlaying, isMuted, villas.length]);
+  }, [
+    currentIndex,
+    isPlaying,
+    isMuted,
+    pathname,
+    villas,
+    clearGestureListeners,
+    pauseAllVideos,
+    teardownVideoElement,
+  ]);
 
   // Time update progress tracker
   const handleTimeUpdate = (e) => {
@@ -539,7 +692,12 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                 }}
               >
                 <video
-                  ref={(el) => (videoRefs.current[index] = el)}
+                  ref={(el) => {
+                    videoRefs.current[index] = el;
+                    if (el) {
+                      mountedVideosRef.current.add(el);
+                    }
+                  }}
                   src={villa.videoUrl}
                   poster={villa.thumbnail}
                   loop
