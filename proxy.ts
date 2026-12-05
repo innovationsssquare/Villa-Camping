@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { pickValidCustomerCookieToken } from "./lib/authToken"
 
 // Define protected routes (account/support and account handle their own auth state)
 const protectedRoutes = ["/booking", "/checkout"]
@@ -10,8 +11,10 @@ export function proxy(request: NextRequest) {
   // Check if the current path is a protected route
   const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route))
 
-  // Check for authentication token in cookies
-  const token = request.cookies.get("token")
+  // Validate customer authentication token in cookies (ignores expired tokens and admin/owner cookies)
+  const token = pickValidCustomerCookieToken(
+    (name: string) => request.cookies.get(name)?.value
+  )
 
   // If user is trying to access /Signin, redirect to home (with in-place auth modal if unauthenticated)
   if (pathname === "/Signin") {

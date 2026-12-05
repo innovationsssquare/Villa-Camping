@@ -8,7 +8,9 @@ const MAX_DATA_URL_LENGTH = 8_000_000;
 export async function POST(req) {
   try {
     const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
+    const token =
+      cookieStore.get("customer_token")?.value ||
+      cookieStore.get("token")?.value;
     if (!token) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }

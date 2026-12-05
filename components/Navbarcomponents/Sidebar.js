@@ -19,6 +19,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import Listprop from "@/public/Homeasset/Listprop.jpg";
 import { useAuthModal } from "@/context/AuthModalContext";
+import { getStoredUser, verifyAndSyncSession, clearCustomerAuth } from "@/lib/auth";
 
 import {
   Home,
@@ -56,39 +57,39 @@ export function UserSidebar({ isTransparent = false }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  // Real-time synchronization of auth status
+  // Real-time synchronization of verified customer auth status
   const syncAuthState = useCallback(() => {
-    try {
-      const token = Cookies.get("token");
-      const storedUserStr = localStorage.getItem("thevilla_user");
-      const storedUserId = localStorage.getItem("thevilla_user_id");
-      if (token && storedUserStr) {
-        const parsed = JSON.parse(storedUserStr);
-        setCurrentUser(parsed);
-        setIsLoggedIn(true);
-        const uid = parsed?._id || storedUserId;
-        if (uid) {
-          dispatch(fetchMyBookings(uid));
-          dispatch(fetchWishlistIds(uid));
-        }
-      } else if (token) {
-        setCurrentUser({ fullName: "Valued Guest" });
-        setIsLoggedIn(true);
-        if (storedUserId) {
-          dispatch(fetchMyBookings(storedUserId));
-          dispatch(fetchWishlistIds(storedUserId));
-        }
-      } else {
-        setCurrentUser(null);
-        setIsLoggedIn(false);
-      }
-    } catch {
-      setIsLoggedIn(false);
+    const user = getStoredUser();
+    if (user && user._id && user.token) {
+      setCurrentUser(user);
+      setIsLoggedIn(true);
+      dispatch(fetchMyBookings(user._id));
+      dispatch(fetchWishlistIds(user._id));
+      return true;
     }
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+    return false;
   }, [dispatch]);
 
   useEffect(() => {
-    syncAuthState();
+    let active = true;
+    const hasLocal = syncAuthState();
+    if (hasLocal) {
+      verifyAndSyncSession({ force: open }).then((res) => {
+        if (!active) return;
+        if (!res?.valid || !res?.user) {
+          setCurrentUser(null);
+          setIsLoggedIn(false);
+        } else {
+          setCurrentUser(res.user);
+          setIsLoggedIn(true);
+        }
+      });
+    }
+    return () => {
+      active = false;
+    };
   }, [open, syncAuthState]);
 
   useEffect(() => {
@@ -111,11 +112,7 @@ export function UserSidebar({ isTransparent = false }) {
   };
 
   const handleLogout = () => {
-    Cookies.remove("token");
-    Cookies.remove("customer_id");
-    localStorage.removeItem("thevilla_user");
-    localStorage.removeItem("thevilla_user_id");
-    localStorage.removeItem("customer_id");
+    clearCustomerAuth({ dispatchEvent: true });
     setCurrentUser(null);
     setIsLoggedIn(false);
     setOpen(false);

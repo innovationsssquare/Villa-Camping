@@ -39,6 +39,7 @@ import { fetchWishlistIds, fetchmyWishlists, selectWishlistCount } from "@/Redux
 import { useAuthModal } from "@/context/AuthModalContext";
 import { NotificationSheet } from "./Notificationsheet";
 import { cn } from "@/lib/utils";
+import { getStoredUser, verifyAndSyncSession, clearCustomerAuth } from "@/lib/auth";
 
 export function ProfileSheet({ isTransparent = false }) {
   const [open, setOpen] = useState(false);
@@ -54,42 +55,42 @@ export function ProfileSheet({ isTransparent = false }) {
   const bookings = useSelector((state) => state?.myBookings?.bookings || []);
   const bookingsCount = bookings?.length || 0;
 
-  // Real-time synchronization of auth status
+  // Real-time synchronization of verified customer auth status
   const syncAuthState = useCallback(() => {
-    try {
-      const token = Cookies.get("token");
-      const storedUserStr = localStorage.getItem("thevilla_user");
-      const storedUserId = localStorage.getItem("thevilla_user_id");
-      if (token && storedUserStr) {
-        const parsed = JSON.parse(storedUserStr);
-        setCurrentUser(parsed);
-        setIsLoggedIn(true);
-        const uid = parsed?._id || storedUserId;
-        if (uid) {
-          dispatch(fetchMyBookings(uid));
-          dispatch(fetchWishlistIds(uid));
-          dispatch(fetchmyWishlists(uid));
-        }
-      } else if (token) {
-        setIsLoggedIn(true);
-        setCurrentUser({ fullName: "Valued Guest" });
-        if (storedUserId) {
-          dispatch(fetchMyBookings(storedUserId));
-          dispatch(fetchWishlistIds(storedUserId));
-          dispatch(fetchmyWishlists(storedUserId));
-        }
-      } else {
-        setCurrentUser(null);
-        setIsLoggedIn(false);
-      }
-    } catch {
-      setIsLoggedIn(false);
+    const user = getStoredUser();
+    if (user && user._id && user.token) {
+      setCurrentUser(user);
+      setIsLoggedIn(true);
+      dispatch(fetchMyBookings(user._id));
+      dispatch(fetchWishlistIds(user._id));
+      dispatch(fetchmyWishlists(user._id));
+      return true;
     }
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+    return false;
   }, [dispatch]);
 
   useEffect(() => {
-    syncAuthState();
-  }, [open, syncAuthState]);
+    let active = true;
+    const hasLocal = syncAuthState();
+    if (hasLocal) {
+      verifyAndSyncSession({ force: open }).then((res) => {
+        if (!active) return;
+        if (!res?.valid || !res?.user) {
+          dispatch(clearMyBookings());
+          setCurrentUser(null);
+          setIsLoggedIn(false);
+        } else {
+          setCurrentUser(res.user);
+          setIsLoggedIn(true);
+        }
+      });
+    }
+    return () => {
+      active = false;
+    };
+  }, [open, syncAuthState, dispatch]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -119,11 +120,7 @@ export function ProfileSheet({ isTransparent = false }) {
   };
 
   const handleLogout = () => {
-    Cookies.remove("token");
-    Cookies.remove("customer_id");
-    localStorage.removeItem("thevilla_user");
-    localStorage.removeItem("thevilla_user_id");
-    localStorage.removeItem("customer_id");
+    clearCustomerAuth({ dispatchEvent: true });
     dispatch(clearMyBookings());
     setCurrentUser(null);
     setIsLoggedIn(false);

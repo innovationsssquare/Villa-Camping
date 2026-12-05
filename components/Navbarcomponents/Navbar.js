@@ -740,7 +740,7 @@ export default function AirbnbNavbar() {
                   {/* Dropdown 2 & 3: Checkin & Checkout Popover (Dual Date Picker with Indian Holidays) */}
                   <AnimatePresence>
                     {(activeDropdown === "checkin" || activeDropdown === "checkout") && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50">
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 z-50 max-w-[calc(100vw-1.5rem)]">
                         <DualDatePicker
                           checkinDate={checkin}
                           checkoutDate={checkout}
@@ -751,6 +751,7 @@ export default function AirbnbNavbar() {
                           focusedSide={focusedSide}
                           setFocusedSide={setFocusedSide}
                           isMobile={isMobile}
+                          maxHeightClass="max-h-[calc(100dvh-10rem)]"
                         />
                       </div>
                     )}

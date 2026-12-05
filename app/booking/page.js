@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils";
 import { UserSidebar } from "@/components/Navbarcomponents/Sidebar";
 import { NotificationSheet } from "@/components/Navbarcomponents/Notificationsheet";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchMyBookings } from "@/Redux/Slices/myBookingSlice";
+import { clearMyBookings, fetchMyBookings } from "@/Redux/Slices/myBookingSlice";
 import { ReviewDrawer } from "./Review-drawer";
 import { DisputeDrawer } from "./Dispute-drawer";
 import { DisputeTrackerModal } from "./Dispute-tracker-modal";
@@ -46,7 +46,8 @@ import { ReservationPassModal } from "./Reservation-pass-modal";
 import { GetCustomerDisputesAPI } from "@/lib/API/Dispute/Dispute";
 import { addToast } from "@heroui/react";
 import ButtonLoader from "@/components/Loadercomponents/button-loader";
-import { getStoredUser, isUserLoggedIn } from "@/lib/auth";
+import { useAuthModal } from "@/context/AuthModalContext";
+import { getStoredUser, verifyAndSyncSession } from "@/lib/auth";
 
 /**
  * Resolves exact GPS coordinates from property or booking records.
@@ -102,6 +103,7 @@ export function extractCoordinates(propertyId, booking) {
 export default function BookingScreen() {
   const router = useRouter();
   const dispatch = useDispatch();
+  const { openAuthModal } = useAuthModal();
   const { bookings, loading } = useSelector((state) => state.myBookings);
 
   // Auth state
@@ -126,17 +128,49 @@ export default function BookingScreen() {
   // Razorpay payment state
   const [retryingBookingId, setRetryingBookingId] = useState(null);
 
-  // Load user from localStorage / cookies
-  useEffect(() => {
+  // Sync verified customer session from cookies / localStorage and backend
+  const syncAuthState = useCallback(() => {
     const user = getStoredUser();
     if (user && user._id && user.token) {
       setCurrentUser(user);
       setIsAuthenticated(true);
-    } else {
-      setCurrentUser(null);
-      setIsAuthenticated(false);
+      return user;
     }
+    setCurrentUser(null);
+    setIsAuthenticated(false);
+    return null;
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    const localUser = syncAuthState();
+    if (localUser) {
+      verifyAndSyncSession({ force: true }).then((res) => {
+        if (!active) return;
+        if (!res?.valid || !res?.user) {
+          dispatch(clearMyBookings());
+          setCurrentUser(null);
+          setIsAuthenticated(false);
+        } else {
+          setCurrentUser(res.user);
+          setIsAuthenticated(true);
+        }
+      });
+    }
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("thevilla_auth_changed", syncAuthState);
+      window.addEventListener("storage", syncAuthState);
+    }
+
+    return () => {
+      active = false;
+      if (typeof window !== "undefined") {
+        window.removeEventListener("thevilla_auth_changed", syncAuthState);
+        window.removeEventListener("storage", syncAuthState);
+      }
+    };
+  }, [syncAuthState, dispatch]);
 
   const customerId = currentUser?._id;
 
@@ -1575,7 +1609,7 @@ export default function BookingScreen() {
                 <div className="space-y-2 pt-2">
                   <Button
                     type="button"
-                    onClick={() => router.push("/Signin")}
+                    onClick={() => openAuthModal({ returnUrl: "/booking" })}
                     className="w-full h-11 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white font-bold text-xs shadow-md transition-all active:scale-98 cursor-pointer"
                   >
                     Log In / Register

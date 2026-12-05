@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
@@ -24,7 +24,7 @@ import VillaCampLoader from "@/components/Loadercomponents/VillaCampLoader";
 import { Button } from "@/components/ui/button";
 import { addToast } from "@heroui/react";
 import { useAuthModal } from "@/context/AuthModalContext";
-import { getStoredUser } from "@/lib/auth";
+import { getStoredUser, verifyAndSyncSession } from "@/lib/auth";
 import { fetchWishlistIds } from "@/Redux/Slices/wishlistSlice";
 
 export default function WishlistPage() {
@@ -38,15 +38,45 @@ export default function WishlistPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
+  const syncAuthState = useCallback(() => {
     const user = getStoredUser();
     setCurrentUser(user);
     setAuthLoaded(true);
     if (user?._id) {
       dispatch(fetchmyWishlists(user._id));
       dispatch(fetchWishlistIds(user._id));
+      return true;
     }
+    return false;
   }, [dispatch]);
+
+  useEffect(() => {
+    let active = true;
+    const hasLocal = syncAuthState();
+    if (hasLocal) {
+      verifyAndSyncSession({ force: true }).then((res) => {
+        if (!active) return;
+        if (!res?.valid || !res?.user) {
+          setCurrentUser(null);
+        } else {
+          setCurrentUser(res.user);
+        }
+      });
+    }
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("thevilla_auth_changed", syncAuthState);
+      window.addEventListener("storage", syncAuthState);
+    }
+
+    return () => {
+      active = false;
+      if (typeof window !== "undefined") {
+        window.removeEventListener("thevilla_auth_changed", syncAuthState);
+        window.removeEventListener("storage", syncAuthState);
+      }
+    };
+  }, [syncAuthState]);
 
   const validWishlistItems = useMemo(() => {
     return (wishlists || []).filter(

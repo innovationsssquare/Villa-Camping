@@ -1,24 +1,13 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { Mywishlist } from "@/lib/API/User/User";
-import Cookies from "js-cookie";
+import { getCustomerToken } from "@/lib/auth";
 import { BaseUrl, getBaseUrl } from "@/lib/API/Baseurl";
 
 /* ===============================
    Helpers
 ================================ */
 const getAuthHeaders = () => {
-  const token =
-    Cookies.get("token") ||
-    (typeof window !== "undefined"
-      ? localStorage.getItem("thevilla_token") ||
-        (() => {
-          try {
-            return JSON.parse(localStorage.getItem("thevilla_user") || "{}")?.token;
-          } catch {
-            return null;
-          }
-        })()
-      : null);
+  const token = getCustomerToken();
 
   return {
     "Content-Type": "application/json",

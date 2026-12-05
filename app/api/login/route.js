@@ -21,7 +21,7 @@ export async function POST(req) {
       process.env.JWT_SECRECT;
 
     if (!secret) {
-      return NextResponse.json(
+      return Response.json(
         { error: "Server configuration error" },
         { status: 500 }
       );

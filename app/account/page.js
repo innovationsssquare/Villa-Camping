@@ -28,6 +28,7 @@ import { useAuthModal } from "@/context/AuthModalContext";
 import { useSelector, useDispatch } from "react-redux";
 import { clearMyBookings, fetchMyBookings } from "@/Redux/Slices/myBookingSlice";
 import { fetchWishlistIds, fetchmyWishlists, selectWishlistCount } from "@/Redux/Slices/wishlistSlice";
+import { getStoredUser, verifyAndSyncSession, clearCustomerAuth } from "@/lib/auth";
 
 export default function AccountPage() {
   const router = useRouter();
@@ -41,40 +42,40 @@ export default function AccountPage() {
   const bookings = useSelector((state) => state?.myBookings?.bookings || []);
 
   const syncAuthState = useCallback(() => {
-    try {
-      const token = Cookies.get("token");
-      const storedUserStr = localStorage.getItem("thevilla_user");
-      const storedUserId = localStorage.getItem("thevilla_user_id");
-      if (token && storedUserStr) {
-        const parsed = JSON.parse(storedUserStr);
-        setCurrentUser(parsed);
-        setIsLoggedIn(true);
-        const uid = parsed?._id || storedUserId;
-        if (uid) {
-          dispatch(fetchMyBookings(uid));
-          dispatch(fetchWishlistIds(uid));
-          dispatch(fetchmyWishlists(uid));
-        }
-      } else if (token) {
-        setCurrentUser({ fullName: "Valued Guest" });
-        setIsLoggedIn(true);
-        if (storedUserId) {
-          dispatch(fetchMyBookings(storedUserId));
-          dispatch(fetchWishlistIds(storedUserId));
-          dispatch(fetchmyWishlists(storedUserId));
-        }
-      } else {
-        setCurrentUser(null);
-        setIsLoggedIn(false);
-      }
-    } catch {
-      setIsLoggedIn(false);
+    const user = getStoredUser();
+    if (user && user._id && user.token) {
+      setCurrentUser(user);
+      setIsLoggedIn(true);
+      dispatch(fetchMyBookings(user._id));
+      dispatch(fetchWishlistIds(user._id));
+      dispatch(fetchmyWishlists(user._id));
+      return true;
     }
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+    return false;
   }, [dispatch]);
 
   useEffect(() => {
-    syncAuthState();
-  }, [syncAuthState]);
+    let active = true;
+    const hasLocal = syncAuthState();
+    if (hasLocal) {
+      verifyAndSyncSession({ force: true }).then((res) => {
+        if (!active) return;
+        if (!res?.valid || !res?.user) {
+          dispatch(clearMyBookings());
+          setCurrentUser(null);
+          setIsLoggedIn(false);
+        } else {
+          setCurrentUser(res.user);
+          setIsLoggedIn(true);
+        }
+      });
+    }
+    return () => {
+      active = false;
+    };
+  }, [syncAuthState, dispatch]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -94,10 +95,8 @@ export default function AccountPage() {
   }, [router]);
 
   const handleLogout = () => {
-    Cookies.remove("token");
-    Cookies.remove("customer_id");
-    localStorage.removeItem("thevilla_user");
-    localStorage.removeItem("thevilla_user_id");
+    clearCustomerAuth({ dispatchEvent: true });
+    dispatch(clearMyBookings());
     localStorage.removeItem("customer_id");
     dispatch(clearMyBookings());
     setCurrentUser(null);

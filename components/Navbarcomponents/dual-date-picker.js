@@ -24,6 +24,7 @@ export function DualDatePicker({
   onClose,
   focusedSide,
   setFocusedSide,
+  maxHeightClass = "max-h-[min(calc(100dvh-2rem),var(--radix-popper-available-height,calc(100dvh-2rem)))]",
 }) {
   const currentYear = useMemo(() => {
     return checkinDate
@@ -329,7 +330,7 @@ export function DualDatePicker({
       days.push(
         <div
           key={day}
-          className="relative h-8 sm:h-8.5 w-full flex items-center justify-center"
+          className="relative h-7 sm:h-[30px] w-full flex items-center justify-center"
           onMouseEnter={() => {
             if (!isDisabled && checkinDate && !checkoutDate) {
               setHoveredDate(mCell.toDate());
@@ -366,7 +367,7 @@ export function DualDatePicker({
               }
             }}
             onMouseLeave={() => setTooltipHoliday(null)}
-            className={`relative z-10 w-7.5 h-7.5 sm:w-8 sm:h-8 rounded-full flex flex-col items-center justify-center transition-all duration-150 ${
+            className={`relative z-10 w-7 h-7 sm:w-[30px] sm:h-[30px] rounded-full flex flex-col items-center justify-center transition-all duration-150 ${
               isDisabled
                 ? "text-neutral-300 cursor-not-allowed line-through text-xs"
                 : isStart || isEnd
@@ -418,17 +419,17 @@ export function DualDatePicker({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.98 }}
       transition={{ type: "spring", stiffness: 450, damping: 32 }}
-      className={`relative z-50 bg-white rounded-3xl border border-neutral-200/90 shadow-[0_20px_60px_rgba(0,0,0,0.16)] overflow-hidden ${
-        isMobile ? "w-[330px] p-3.5" : "w-[640px] max-w-[95vw] p-4 sm:p-4.5"
+      className={`relative z-50 flex flex-col bg-white rounded-2xl sm:rounded-3xl border border-neutral-200/90 shadow-[0_20px_60px_rgba(0,0,0,0.16)] overflow-hidden ${maxHeightClass} ${
+        isMobile ? "w-[min(92vw,340px)] p-3" : "w-[min(94vw,620px)] p-3 sm:p-3.5"
       }`}
     >
       {/* Airbnb Sliding Header: Check-in vs Check-out Tabs */}
-      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-neutral-150">
-        <div className="flex items-center gap-1.5 p-1 bg-neutral-100 rounded-full relative">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-neutral-150">
+        <div className="flex items-center gap-1 p-1 bg-neutral-100 rounded-full relative max-w-full">
           <button
             type="button"
             onClick={() => updateSide("checkin")}
-            className={`relative z-10 px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+            className={`relative z-10 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
               currentSide === "checkin" ? "text-neutral-900" : "text-neutral-500 hover:text-neutral-800"
             }`}
           >
@@ -445,7 +446,7 @@ export function DualDatePicker({
           <button
             type="button"
             onClick={() => updateSide("checkout")}
-            className={`relative z-10 px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+            className={`relative z-10 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
               currentSide === "checkout" ? "text-neutral-900" : "text-neutral-500 hover:text-neutral-800"
             }`}
           >
@@ -461,11 +462,11 @@ export function DualDatePicker({
         </div>
 
         {/* Quick Weekend & Long Weekend Badges */}
-        <div className="hidden sm:flex items-center gap-1.5">
+        <div className="hidden sm:flex items-center gap-1.5 min-w-0">
           <button
             type="button"
             onClick={() => handleSelectWeekend(0)}
-            className="px-2.5 py-1 rounded-full text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 cursor-pointer transition-colors"
+            className="px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap bg-neutral-100 hover:bg-neutral-200 text-neutral-800 cursor-pointer transition-colors"
           >
             This Weekend
           </button>
@@ -473,101 +474,76 @@ export function DualDatePicker({
             <button
               type="button"
               onClick={handleSelectUpcomingLongWeekend}
-              className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 cursor-pointer transition-colors flex items-center gap-1"
+              title={nextLw.title}
+              className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 cursor-pointer transition-colors flex items-center gap-1 max-w-[160px]"
             >
-              <Sparkles className="w-3 h-3 text-amber-600" />
-              {nextLw.title}
+              <Sparkles className="w-3 h-3 text-amber-600 shrink-0" />
+              <span className="truncate">{nextLw.title}</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Prominent Indian Holidays Strip (Tap to Auto-Select, Hidden Scrollbar) */}
-      {upcomingHolidays.length > 0 && (
-        <div className="mb-2.5 pb-2 border-b border-neutral-150">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1">
-              <span>⭐</span> Upcoming Indian Gazetted Holidays
-            </span>
-            <span className="text-[10px] text-amber-700 font-medium">Tap to jump & select</span>
-          </div>
+      {/* Scrollable Body (keeps header & footer always visible on shorter viewports) */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-0.5 [scrollbar-width:thin]">
+        {/* Prominent Indian Holidays Strip (Tap to Auto-Select, Hidden Scrollbar) */}
+        {upcomingHolidays.length > 0 && (
+          <div className="mb-2 pb-1.5 border-b border-neutral-150">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1">
+                <span>⭐</span> Upcoming Indian Gazetted Holidays
+              </span>
+              <span className="text-[10px] text-amber-700 font-medium hidden sm:inline">Tap to jump & select</span>
+            </div>
 
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            {upcomingHolidays.map((h) => {
-              const formattedDate = moment(h.date).format("MMM D");
-              return (
-                <button
-                  key={h.date + h.name}
-                  type="button"
-                  onClick={() => handleSelectHoliday(h)}
-                  className="px-2.5 py-1 rounded-lg text-[11px] bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-medium shrink-0 cursor-pointer transition-all hover:scale-102 flex items-center gap-1.5 shadow-2xs"
-                >
-                  <Tag className="w-2.5 h-2.5 text-amber-600 shrink-0" />
-                  <span>{h.name}</span>
-                  <span className="text-[10px] text-amber-700 font-normal">({formattedDate})</span>
-                </button>
-              );
-            })}
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+              {upcomingHolidays.map((h) => {
+                const formattedDate = moment(h.date).format("MMM D");
+                return (
+                  <button
+                    key={h.date + h.name}
+                    type="button"
+                    onClick={() => handleSelectHoliday(h)}
+                    className="px-2 py-0.5 rounded-lg text-[11px] bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 font-medium shrink-0 cursor-pointer transition-all hover:scale-102 flex items-center gap-1.5 shadow-2xs"
+                  >
+                    <Tag className="w-2.5 h-2.5 text-amber-600 shrink-0" />
+                    <span>{h.name}</span>
+                    <span className="text-[10px] text-amber-700 font-normal">({formattedDate})</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Dual Month Calendar View */}
-      <div className={`grid ${isMobile ? "grid-cols-1 gap-3.5" : "grid-cols-2 gap-5 sm:gap-6"} relative`}>
-        {/* Left Month */}
-        <div>
-          <div className="flex items-center justify-between mb-2 px-1">
-            <button
-              type="button"
-              onClick={() => navigateMonth("prev")}
-              className="w-7 h-7 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700 transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <h4 className="font-bold text-neutral-900 text-xs sm:text-sm">
-              {monthNames[leftMonth.getMonth()]} {leftMonth.getFullYear()}
-            </h4>
-            {isMobile && (
+        {/* Dual Month Calendar View */}
+        <div className={`grid ${isMobile ? "grid-cols-1 gap-3" : "grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-5"} relative`}>
+          {/* Left Month */}
+          <div>
+            <div className="flex items-center justify-between mb-1.5 px-1">
               <button
                 type="button"
-                onClick={() => navigateMonth("next")}
-                className="w-7 h-7 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700 transition-colors cursor-pointer"
+                onClick={() => navigateMonth("prev")}
+                className="w-6.5 h-6.5 sm:w-7 sm:h-7 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700 transition-colors cursor-pointer"
+                aria-label="Previous month"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
-            )}
-            {!isMobile && <div className="w-7" />}
-          </div>
-
-          <div className="grid grid-cols-7 text-center mb-1">
-            {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
-              <span key={d} className="text-[10px] font-bold text-neutral-400 uppercase">
-                {d}
-              </span>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-7">{renderMonth(leftMonth)}</div>
-        </div>
-
-        {/* Right Month (Desktop) */}
-        {!isMobile && (
-          <div>
-            <div className="flex items-center justify-between mb-2 px-1">
-              <div className="w-7" />
               <h4 className="font-bold text-neutral-900 text-xs sm:text-sm">
-                {monthNames[rightMonth.getMonth()]} {rightMonth.getFullYear()}
+                {monthNames[leftMonth.getMonth()]} {leftMonth.getFullYear()}
               </h4>
               <button
                 type="button"
                 onClick={() => navigateMonth("next")}
-                className="w-7 h-7 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700 transition-colors cursor-pointer"
+                className={`${isMobile ? "flex" : "flex md:hidden"} w-6.5 h-6.5 sm:w-7 sm:h-7 rounded-full hover:bg-neutral-100 items-center justify-center text-neutral-700 transition-colors cursor-pointer`}
+                aria-label="Next month"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
+              {!isMobile && <div className="hidden md:block w-7" />}
             </div>
 
-            <div className="grid grid-cols-7 text-center mb-1">
+            <div className="grid grid-cols-7 text-center mb-0.5">
               {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
                 <span key={d} className="text-[10px] font-bold text-neutral-400 uppercase">
                   {d}
@@ -575,41 +551,71 @@ export function DualDatePicker({
               ))}
             </div>
 
-            <div className="grid grid-cols-7">{renderMonth(rightMonth)}</div>
+            <div className="grid grid-cols-7">{renderMonth(leftMonth)}</div>
           </div>
-        )}
-      </div>
 
-      {/* Holiday Hover Tooltip Banner */}
-      <div className="h-5 mt-1.5 flex items-center">
-        <AnimatePresence>
-          {tooltipHoliday ? (
-            <motion.div
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="flex items-center gap-1.5 text-[11px] text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md border border-amber-300 font-semibold"
-            >
-              <span>⭐</span>
-              <span>{tooltipHoliday.date}:</span>
-              <span>{tooltipHoliday.name} (Gazetted Holiday)</span>
-            </motion.div>
-          ) : (
-            <div className="flex items-center gap-3 text-[10px] text-neutral-500">
-              <span className="flex items-center gap-1 font-medium">
-                <span className="text-amber-500">⭐</span> Amber background = Indian Gazetted Holiday
-              </span>
-              <span className="flex items-center gap-1 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                Long Weekend
-              </span>
+          {/* Right Month (Desktop / >= md) */}
+          {!isMobile && (
+            <div className="hidden md:block">
+              <div className="flex items-center justify-between mb-1.5 px-1">
+                <div className="w-7" />
+                <h4 className="font-bold text-neutral-900 text-xs sm:text-sm">
+                  {monthNames[rightMonth.getMonth()]} {rightMonth.getFullYear()}
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => navigateMonth("next")}
+                  className="w-7 h-7 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700 transition-colors cursor-pointer"
+                  aria-label="Next month"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-7 text-center mb-0.5">
+                {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
+                  <span key={d} className="text-[10px] font-bold text-neutral-400 uppercase">
+                    {d}
+                  </span>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-7">{renderMonth(rightMonth)}</div>
             </div>
           )}
-        </AnimatePresence>
+        </div>
+
+        {/* Holiday Hover Tooltip Banner */}
+        <div className="min-h-4 mt-1 flex items-center">
+          <AnimatePresence>
+            {tooltipHoliday ? (
+              <motion.div
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="flex items-center gap-1.5 text-[11px] text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md border border-amber-300 font-semibold"
+              >
+                <span>⭐</span>
+                <span>{tooltipHoliday.date}:</span>
+                <span>{tooltipHoliday.name} (Gazetted Holiday)</span>
+              </motion.div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-neutral-500">
+                <span className="flex items-center gap-1 font-medium">
+                  <span className="text-amber-500">⭐</span> Amber background = Indian Gazetted Holiday
+                </span>
+                <span className="flex items-center gap-1 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+                  Long Weekend
+                </span>
+              </div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       {/* Bottom Bar: Selection Summary & Actions */}
-      <div className="flex items-center justify-between pt-2.5 mt-1.5 border-t border-neutral-150">
+      <div className="shrink-0 flex items-center justify-between gap-2 pt-2 mt-1.5 border-t border-neutral-150">
         <div className="text-xs text-neutral-600">
           {nightsCount ? (
             <span className="font-semibold text-neutral-900">

@@ -23,7 +23,7 @@ import {
 } from "@heroui/react";
 import { getDeviceId } from "@/lib/deviceId";
 import { BaseUrl } from "@/lib/API/Baseurl";
-import { getAuthCookieOptions } from "@/lib/authCookies";
+import { persistCustomerSession } from "@/lib/auth";
 
 /**
  * 6-Digit Individual OTP Input Boxes
@@ -520,23 +520,7 @@ const ResponsiveAuthModal = ({
       if (!localRes.ok) throw new Error("Local session creation failed");
       const data = await localRes.json();
 
-      if (data.user?._id) {
-        localStorage.setItem("thevilla_user_id", data.user._id);
-      }
-      if (data.user) {
-        localStorage.setItem("thevilla_user", JSON.stringify(data.user));
-      }
-      Cookies.set("token", data.token, getAuthCookieOptions());
-
-      // Immediately broadcast auth state change to all active components
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(
-          new CustomEvent("thevilla_auth_changed", {
-            detail: { user: data.user, token: data.token },
-          })
-        );
-        window.dispatchEvent(new Event("storage"));
-      }
+      persistCustomerSession({ token: data.token, user: data.user });
 
       if (!isControlled) {
         setInternalOpen(false);
