@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
+import { serializeJsonLd } from "@/lib/lonavalaSeo";
 
 export const metadata = {
   title: "Contact Us & Concierge Support | ThevillaCamp",
@@ -68,7 +69,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-neutral-50/60 pb-24 pt-28 md:pt-36">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* Page Header */}

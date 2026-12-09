@@ -64,10 +64,13 @@ import {
 import { getCampingDayDetailsThunk } from "@/Redux/Slices/campingSlice";
 import { getCottageDayDetailsThunk } from "@/Redux/Slices/cottageSlice";
 import { getHotelDayDetailsThunk } from "@/Redux/Slices/hotelSlice";
-import Cookies from "js-cookie";
+import { getCustomerToken } from "@/lib/auth";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { useVilla } from "@/lib/context/VillaContext";
-import { calculateBookingPrice } from "@/lib/bookingUtils";
+import {
+  calculateBookingPrice,
+  getAvailabilityBlockReason,
+} from "@/lib/bookingUtils";
 import {
   calculateBasePriceForRange,
   useHolidayDates,
@@ -96,6 +99,12 @@ export default function StickyBookingWidget() {
   const router = useRouter();
   const dispatch = useDispatch();
   const { openAuthModal } = useAuthModal();
+
+  useEffect(() => {
+    if (villa?._id) {
+      dispatch(setPropertyId(villa._id));
+    }
+  }, [villa?._id, dispatch]);
   const {
     checkin,
     checkout,
@@ -1435,68 +1444,63 @@ export default function StickyBookingWidget() {
               setAvailabilityError("");
               setAvailabilityChecking(true);
               try {
+                let avail = null;
+                let fallbackMsg = "This property is not available for the selected dates.";
+
                 if (isCamping) {
+                  fallbackMsg = "Selected tents are not available for these dates.";
                   const requestedTents = Object.entries(reduxSelectedTents || {}).map(([type, t]) => ({
                     tentType: type,
                     quantity: t.quantity,
                   }));
-                  const avail = await Getcampingavability({
+                  avail = await Getcampingavability({
                     propertyId: villa?._id,
                     checkIn: checkin,
                     checkOut: checkout,
                     tents: requestedTents,
                   });
-                  if (avail && avail.available === false) {
-                    setAvailabilityError(avail.message || "Selected tents are not available for these dates.");
-                    setAvailabilityChecking(false);
-                    return;
-                  }
                 } else if (isCottage) {
+                  fallbackMsg = "Selected cottages are not available for these dates.";
                   const requestedCottages = Object.entries(reduxSelectedCottages || {}).map(([type, c]) => ({
                     cottageType: type,
                     quantity: c.quantity,
                   }));
-                  const avail = await Getcottageavability({
+                  avail = await Getcottageavability({
                     propertyId: villa?._id,
                     checkIn: checkin,
                     checkOut: checkout,
                     cottages: requestedCottages,
                   });
-                  if (avail && avail.available === false) {
-                    setAvailabilityError(avail.message || "Selected cottages are not available for these dates.");
-                    setAvailabilityChecking(false);
-                    return;
-                  }
                 } else if (isHotel) {
+                  fallbackMsg = "Selected rooms are not available for these dates.";
                   const requestedRooms = Object.entries(reduxSelectedRooms || {}).map(([type, r]) => ({
                     roomType: type,
                     quantity: r.quantity,
                   }));
-                  const avail = await Gethotelavability({
+                  avail = await Gethotelavability({
                     propertyId: villa?._id,
                     checkIn: checkin,
                     checkOut: checkout,
                     rooms: requestedRooms,
                   });
-                  if (avail && avail.available === false) {
-                    setAvailabilityError(avail.message || "Selected rooms are not available for these dates.");
-                    setAvailabilityChecking(false);
-                    return;
-                  }
                 } else {
-                  const avail = await Checkvillaavailability({
+                  avail = await Checkvillaavailability({
                     propertyId: villa?._id,
                     checkIn: checkInDate.toISOString(),
                     checkOut: checkOutDate.toISOString(),
                   });
-                  if (avail && avail.available === false) {
-                    setAvailabilityError(avail.message || "This villa is not available for the selected dates.");
-                    setAvailabilityChecking(false);
-                    return;
-                  }
                 }
-              } catch (e) {
-                console.warn("Availability pre-check failed:", e);
+
+                const blockReason = getAvailabilityBlockReason(avail, fallbackMsg);
+                if (blockReason) {
+                  setAvailabilityError(blockReason);
+                  setAvailabilityChecking(false);
+                  return;
+                }
+              } catch {
+                setAvailabilityError("Unable to verify live availability. Please try again.");
+                setAvailabilityChecking(false);
+                return;
               }
               setAvailabilityChecking(false);
 
@@ -1515,7 +1519,7 @@ export default function StickyBookingWidget() {
                 )
               );
 
-              const token = Cookies.get("token");
+              const token = getCustomerToken();
               if (!token) {
                 openAuthModal({ returnUrl: "/checkout" });
                 return;

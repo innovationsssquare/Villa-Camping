@@ -4,65 +4,61 @@ import { useEffect, useRef, useState } from "react";
 
 export default function GoogleMap({
   center = { lat: 18.7645, lng: 73.4084 },
-
-  zoom = 8,
+  zoom = 12,
   className = "w-full h-64 rounded-lg",
   coordinates,
+  propertyName = "Property Location",
 }) {
   const mapRef = useRef(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [error, setError] = useState(null);
-  console.log(coordinates);
+  const [loadError, setLoadError] = useState(null);
+
+  const rawLat = Array.isArray(coordinates)
+    ? coordinates[0]
+    : coordinates?.lat ?? coordinates?.latitude ?? center?.lat;
+  const rawLng = Array.isArray(coordinates)
+    ? coordinates[1]
+    : coordinates?.lng ?? coordinates?.longitude ?? center?.lng;
+  const parsedLat = Number(rawLat);
+  const parsedLng = Number(rawLng);
+  const hasValidCoords = Number.isFinite(parsedLat) && Number.isFinite(parsedLng);
+
+  const mapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  const error = !hasValidCoords
+    ? "Location coordinates are not available for this property."
+    : !mapsApiKey
+    ? "Google Maps API key not found. Please add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to your environment variables."
+    : loadError;
+
   useEffect(() => {
-      const initializeMap = () => {
+    if (!hasValidCoords || !mapsApiKey) return;
+
+    const initializeMap = () => {
       if (!mapRef.current || !window.google) return;
 
+      const position = { lat: parsedLat, lng: parsedLng };
       const map = new window.google.maps.Map(mapRef.current, {
-        center: { lat: coordinates[0], lng: coordinates[1] },
+        center: position,
         zoom,
-        // styles: [
-        //   {
-        //     featureType: "all",
-        //     elementType: "geometry.fill",
-        //     stylers: [{ color: "#f5f5f5" }],
-        //   },
-        //   {
-        //     featureType: "water",
-        //     elementType: "geometry",
-        //     stylers: [{ color: "#e9e9e9" }, { lightness: 17 }],
-        //   },
-        //   {
-        //     featureType: "administrative",
-        //     elementType: "geometry.stroke",
-        //     stylers: [{ color: "#c9b2a6" }, { lightness: 17 }, { weight: 1.2 }],
-        //   },
-        // ],
       });
 
-      // Add marker for the property
       new window.google.maps.Marker({
-        position: { lat: coordinates[0], lng: coordinates[1] },
+        position,
         map,
-        title: "Vastalya Villa - Malawali",
-        
+        title: propertyName || "Property Location",
       });
     };
 
-    if (!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) {
-      setError(
-        "Google Maps API key not found. Please add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to your environment variables."
-      );
-      return;
-    }
     import("@/lib/googleMapsLoader").then(({ loadGoogleMaps }) => {
-      loadGoogleMaps(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY)
+      loadGoogleMaps(mapsApiKey)
         .then(() => {
+          setLoadError(null);
           setIsLoaded(true);
           initializeMap();
         })
-        .catch(() => setError("Failed to load Google Maps"));
+        .catch(() => setLoadError("Failed to load Google Maps"));
     });
-  }, [center, zoom]);
+  }, [hasValidCoords, mapsApiKey, parsedLat, parsedLng, zoom, propertyName]);
 
   if (error) {
     return (

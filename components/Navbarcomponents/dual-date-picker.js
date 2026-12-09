@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import moment from "moment-timezone";
 import { useIndianHolidays } from "@/hooks/useIndianHolidays";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export function DualDatePicker({
   checkinDate,
@@ -484,8 +485,9 @@ export function DualDatePicker({
         </div>
       </div>
 
-      {/* Scrollable Body (keeps header & footer always visible on shorter viewports) */}
-      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-0.5 [scrollbar-width:thin]">
+      {/* Scrollable Body with shadcn ScrollArea (keeps header & footer always visible on shorter viewports) */}
+      <ScrollArea type="auto" className="flex-1 min-h-0 w-full">
+        <div className="pr-2.5">
         {/* Prominent Indian Holidays Strip (Tap to Auto-Select, Hidden Scrollbar) */}
         {upcomingHolidays.length > 0 && (
           <div className="mb-2 pb-1.5 border-b border-neutral-150">
@@ -612,7 +614,8 @@ export function DualDatePicker({
             )}
           </AnimatePresence>
         </div>
-      </div>
+        </div>
+      </ScrollArea>
 
       {/* Bottom Bar: Selection Summary & Actions */}
       <div className="shrink-0 flex items-center justify-between gap-2 pt-2 mt-1.5 border-t border-neutral-150">

@@ -24,6 +24,7 @@ import {
 import Banner1 from "@/public/Loginasset/villa_banner.jpg";
 import { setSelectedCategory, setSelectedCategoryname } from "@/Redux/Slices/bookingSlice";
 import { GuestSelectionDrawer } from "@/components/Searchdatescomponents/guest-selection-drawer";
+import { getBaseUrl } from "@/lib/API/Baseurl";
 
 // High-aesthetic defaults (matches StayVista reference)
 const DEFAULT_SLIDES = [
@@ -94,8 +95,7 @@ export default function Hero() {
     let isMounted = true;
     const fetchBanners = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8086";
-        const res = await fetch(`${apiUrl}/api/v1/hero-banner/active`);
+        const res = await fetch(`${getBaseUrl()}/hero-banner/active`);
         if (res.ok) {
           const data = await res.json();
           if (

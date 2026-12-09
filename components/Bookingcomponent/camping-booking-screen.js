@@ -39,9 +39,20 @@ import {
   setAcceptedTerms,
 } from "@/Redux/Slices/bookingSlice";
 import confetti from "canvas-confetti";
-import { calculateBookingPrice } from "@/lib/bookingUtils";
+import {
+  calculateBasePriceForRange,
+  useHolidayDates,
+} from "@/lib/pricingUtils";
+import { calculateCampingTentTotal } from "@/lib/calculateTentBasePrice";
+import {
+  calculateBookingPrice,
+  doesCouponMatchPropertyType,
+  getAvailabilityBlockReason,
+} from "@/lib/bookingUtils";
 import { Createbooking, Verifybooking } from "@/lib/API/Booking/Booking";
 import { Getcampingavability } from "@/lib/API/category/Camping/Camping";
+import { getBaseUrl } from "@/lib/API/Baseurl";
+import { getCustomerAuthHeaders } from "@/lib/auth";
 import { useToast } from "@/components/ui/toast-provider";
 import Successmodal from "./Successmodal";
 import VillaCampLoader from "../Loadercomponents/VillaCampLoader";
@@ -56,7 +67,6 @@ import {
 } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { getDeviceId } from "@/lib/deviceId";
-import { calculateBasePriceForRange } from "@/lib/datePricing";
 
 export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
   const {
@@ -70,8 +80,11 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     customerDetails,
     specialRequests,
     acceptedTerms,
+    selectedTents: reduxSelectedTents = {},
   } = useSelector((state) => state.booking);
   const { property, loading, error } = useSelector((state) => state.properties);
+  const dayTents = useSelector((state) => state.camping?.dayDetails?.tents || []);
+  const holidayDates = useHolidayDates();
   const dispatch = useDispatch();
   const [openmodel, setopenmodal] = useState(false);
   const [open, setOpen] = useState(false);
@@ -116,13 +129,36 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     if (categoryId && propertyId) {
       dispatch(fetchproperty({ categoryId, propertyId }));
     }
-  }, [dispatch]);
+  }, [dispatch, categoryId, propertyId]);
 
   useEffect(() => {
     if (!categoryId && !propertyId) {
       setopenmodal(true);
     }
   }, [categoryId, propertyId]);
+
+  useEffect(() => {
+    if (!appliedCoupon) return;
+    if (!appliedCoupon._id && !appliedCoupon.couponId && !appliedCoupon.id) {
+      dispatch(removeCoupon());
+      return;
+    }
+    if (propertyId) {
+      if (appliedCoupon.property && appliedCoupon.property.toString() !== propertyId.toString()) {
+        dispatch(removeCoupon());
+        return;
+      }
+      if (!doesCouponMatchPropertyType(appliedCoupon.propertyTypes, propertyType || "Camping")) {
+        dispatch(removeCoupon());
+        return;
+      }
+    }
+    getDeviceId().then((did) => {
+      if (did && Array.isArray(appliedCoupon.devicesUsed) && appliedCoupon.devicesUsed.includes(did)) {
+        dispatch(removeCoupon());
+      }
+    });
+  }, [appliedCoupon, propertyId, propertyType, dispatch]);
 
   const getCustomerId = () => {
     try {
@@ -138,15 +174,26 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     }
   };
 
-  const basePrice = calculateBasePriceForRange(
-    checkInDate?.toISOString(),
-    checkOutDate?.toISOString(),
-    property?.pricing ?? {}
+  const hasSelectedTents = Object.values(reduxSelectedTents || {}).some(
+    (t) => Number(t?.quantity || 0) > 0
   );
+  const baseAmountForStay = hasSelectedTents
+    ? calculateCampingTentTotal(
+        reduxSelectedTents,
+        dayTents,
+        checkInDate?.toISOString(),
+        checkOutDate?.toISOString()
+      )
+    : calculateBasePriceForRange(
+        checkInDate?.toISOString(),
+        checkOutDate?.toISOString(),
+        property?.pricing ?? {},
+        holidayDates
+      );
 
   // Pass the precomputed basePrice into calculateBookingPrice (keeps your existing function)
-  const { discountAmount, finalTotal } = calculateBookingPrice(
-    basePrice,
+  const { basePrice, discountAmount } = calculateBookingPrice(
+    baseAmountForStay,
     1,
     appliedCoupon
   );
@@ -165,7 +212,10 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     selectedEvent && !selectedEvent.isIncludedInStay
       ? (Number(selectedEvent.pricePerPerson) || 0) * (Number(eventAttendees) || 1)
       : 0;
-  const finalPayableTotal = (finalTotal || 0) + eventExtraCharge;
+  const baseAmountWithDiscount = Math.max(0, (basePrice || 0) - (discountAmount || 0));
+  const taxableAmount = baseAmountWithDiscount + eventExtraCharge;
+  const dynamicTaxAmount = Math.round(taxableAmount * 0.18);
+  const finalPayableTotal = taxableAmount + dynamicTaxAmount;
 
   function formatRupee(amount) {
     if (amount == null || Number.isNaN(Number(amount))) return "₹0";
@@ -246,31 +296,63 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       return;
     }
 
-    if (finalTotal === null || finalTotal === undefined) {
+    if (!finalPayableTotal || finalPayableTotal <= 0) {
       addToast({
         title: "Total Amount is required",
-        description: "Please check  the amount before proceeding.",
+        description: "Please check the amount before proceeding.",
         variant: "destructive",
-        duration: 1000,
+        duration: 1500,
       });
       setloading(false);
       return;
     }
 
+    const normalizedType = String(propertyType || "camping").toLowerCase();
     let items = [];
 
-    if (propertyType === "Villa") {
+    if (normalizedType === "villa") {
       items = [
         {
           unitType: "VillaUnit",
           unitId: propertyId,
           unitName: property?.name,
           quantity: 1,
-          pricePerNight: Number(property?.pricing?.weekdayPrice),
+          pricePerNight: Math.round(basePrice / nights),
           nights: nights,
-          totalPrice: Number(property?.pricing?.weekdayPrice) * nights,
+          totalPrice: basePrice,
         },
       ];
+    } else {
+      items = Object.entries(reduxSelectedTents || {})
+        .map(([tentType, t]) => {
+          const qty = Number(t?.quantity || 0);
+          if (qty <= 0) return null;
+          const matchedTent = dayTents.find((dt) => dt.tentType === tentType);
+          const wPrice = Number(matchedTent?.price?.weekday ?? t?.weekdayPrice ?? 0);
+          const wePrice = Number(
+            matchedTent?.price?.weekend ??
+              matchedTent?.price?.weekday ??
+              t?.weekendPrice ??
+              wPrice
+          );
+          const tentTotal =
+            qty *
+            calculateBasePriceForRange(
+              checkin,
+              checkout,
+              { weekdayPrice: wPrice, weekendPrice: wePrice },
+              holidayDates
+            );
+          return {
+            unitType: "Tent",
+            unitId: t?.unitId || matchedTent?._id || t?._id,
+            typeName: tentType,
+            quantity: qty,
+            pricePerNight: wPrice,
+            totalPrice: tentTotal,
+          };
+        })
+        .filter(Boolean);
     }
 
     const customerId =
@@ -299,7 +381,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       null;
 
     const bookingData = {
-      propertyType,
+      propertyType: normalizedType === "villa" ? "Villa" : "Camping",
       propertyId,
       ownerId,
       customerId: customerId,
@@ -381,33 +463,43 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       return;
     }
 
-    // Availability re-check before booking
+    // Availability re-check before booking (fails closed)
     try {
-      const requestedTents = Object.entries(reduxSelectedTents).map(
-        ([type, t]) => ({
+      const requestedTents = Object.entries(reduxSelectedTents || {})
+        .filter(([, t]) => Number(t?.quantity || 0) > 0)
+        .map(([type, t]) => ({
           tentType: type,
           quantity: t.quantity,
-        })
-      );
+        }));
       const avail = await Getcampingavability({
         propertyId,
         checkIn: checkin,
         checkOut: checkout,
         tents: requestedTents,
       });
-      if (avail && avail.available === false) {
+      const blockReason = getAvailabilityBlockReason(
+        avail,
+        "Selected tents are no longer available for these dates."
+      );
+      if (blockReason) {
         addToast({
           title: "Tents Unavailable",
-          description:
-            avail.message || "Selected tents are no longer available for these dates.",
+          description: blockReason,
           variant: "destructive",
           duration: 2500,
         });
         setloading(false);
         return;
       }
-    } catch (e) {
-      console.warn("Tent availability verification check warning:", e);
+    } catch {
+      addToast({
+        title: "Availability Check Failed",
+        description: "Could not verify tent availability. Please try again.",
+        variant: "destructive",
+        duration: 2500,
+      });
+      setloading(false);
+      return;
     }
 
     setIsBookingDetailsOpen(false);
@@ -485,17 +577,37 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
               });
               setloading(false);
               if (Bookingid) {
-                const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8086";
-                fetch(`${apiBase}/api/v1/Booking/abandoned/${Bookingid}`, {
+                fetch(`${getBaseUrl()}/Booking/abandoned/${Bookingid}`, {
                   method: "POST",
-                  headers: { "Content-Type": "application/json" },
+                  headers: getCustomerAuthHeaders(),
                 }).catch((err) => console.warn("Abandoned alert trigger error:", err));
               }
             },
           },
         };
 
+        if (typeof window === "undefined" || !window.Razorpay) {
+          addToast({
+            title: "Payment Gateway Loading",
+            description: "Razorpay checkout is not ready yet. Your hold is saved in My Bookings.",
+            variant: "destructive",
+            duration: 3000,
+          });
+          setloading(false);
+          return;
+        }
+
         const razorpay = new window.Razorpay(razorpayOptions);
+        razorpay.on("payment.failed", (resp) => {
+          addToast({
+            title: "Payment Failed",
+            description:
+              resp?.error?.description || "Your payment did not go through. Please retry.",
+            variant: "destructive",
+            duration: 3500,
+          });
+          setloading(false);
+        });
         razorpay.open();
       } else {
         addToast({
@@ -526,6 +638,9 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
         property={property}
         pricingDetails={{
           totalAmount: finalPayableTotal,
+          subtotal: basePrice,
+          taxAmount: dynamicTaxAmount,
+          discountAmount,
         }}
         customerDetails={customerDetails}
         checkInDate={checkInDate}
@@ -537,7 +652,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white">
+      <div className="flex md:hidden justify-center items-center h-screen bg-white">
         <VillaCampLoader size={96} />
       </div>
     );
@@ -794,10 +909,10 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
             <div>
               <span className="text-black">GST</span>
               <span className="text-xs text-gray-500 ml-1">
-                (As per government guidelines)
+                (18% as per government guidelines)
               </span>
             </div>
-            <span className="font-medium text-black">{formatRupee(finalPayableTotal)}</span>
+            <span className="font-medium text-black">{formatRupee(dynamicTaxAmount)}</span>
           </div>
         </div>
 
@@ -842,7 +957,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
             Total Payable
           </span>
           <span className="text-md font-semibold text-black">
-            {formatRupee(finalTotal)}
+            {formatRupee(finalPayableTotal)}
           </span>
         </div>
       </div>
@@ -911,7 +1026,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           <Checkbox
             id="terms-camping-cb"
             checked={acceptedTerms}
-            onCheckedChange={(checked) => setAcceptedTerms(checked)}
+            onCheckedChange={(checked) => dispatch(setAcceptedTerms(Boolean(checked)))}
             className="mt-0.5 h-5 w-5 rounded-md border-neutral-400 data-[state=checked]:bg-[#ff6900] data-[state=checked]:border-[#ff6900]"
           />
           <label htmlFor="terms-camping-cb" className="text-xs text-neutral-700 leading-relaxed cursor-pointer select-none flex-1">
@@ -940,7 +1055,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
         <Textarea
           placeholder="(Birthday, Anniversary, Family getaway etc.)"
           value={specialRequests}
-          onChange={(e) => setSpecialRequests(e.target.value)}
+          onChange={(e) => dispatch(setSpecialRequests(e.target.value))}
           className="mb-3 min-h-[120px] resize-none bg-[#FFFFFF4D] border-gray-200 border"
         />
 

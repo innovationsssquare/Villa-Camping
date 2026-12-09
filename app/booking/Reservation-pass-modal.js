@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   X,
   Calendar,
@@ -186,13 +187,14 @@ export function ReservationPassModal({
       )
       : 1;
 
+  const fallbackSubtotal = Number(booking.totalPrice || 0);
   const pricing = booking.pricing || {
-    subtotal: booking.totalPrice || 1600,
+    subtotal: fallbackSubtotal,
     eventExtraCharge: 0,
     mealExtraCharge: 0,
     discountAmount: 0,
-    taxAmount: Math.round((booking.totalPrice || 1600) * 0.18),
-    totalAmount: booking.totalPrice ? Math.round(booking.totalPrice * 1.18) : 1888,
+    taxAmount: Math.round(fallbackSubtotal * 0.18),
+    totalAmount: Math.round(fallbackSubtotal * 1.18),
     currency: "INR",
   };
 
@@ -205,7 +207,7 @@ export function ReservationPassModal({
     booking.guestName ||
     booking.userId?.name ||
     booking.userId?.fullName ||
-    "San Santosh Alimkar";
+    "Guest";
 
   const guestPhone =
     booking.customerDetails?.mobile ||
@@ -213,21 +215,21 @@ export function ReservationPassModal({
     booking.userPhone ||
     booking.phone ||
     booking.userId?.mobile ||
-    "8669186483";
+    "";
 
   const guestEmail =
     booking.customerDetails?.email ||
     booking.userEmail ||
     booking.email ||
     booking.userId?.email ||
-    "santosh.sa4d@gmail.com";
+    "";
 
   const guestCity =
     booking.customerDetails?.city ||
     booking.userCity ||
     booking.city ||
     booking.userId?.city ||
-    "Pune";
+    "";
 
   // Payments & Balance Calculation
   const successfulPayments = (booking.payments || []).filter(
@@ -240,7 +242,7 @@ export function ReservationPassModal({
       : successfulPayments.length > 0
         ? successfulPayments.reduce((s, p) => s + (p.amount || 0), 0)
         : !isPending && !isCancelled
-          ? pricing.totalAmount || 1888
+          ? Number(pricing.totalAmount || 0)
           : 0;
 
   const balanceDue =
@@ -257,7 +259,7 @@ export function ReservationPassModal({
 
   const transactionRef = latestPayment?.transactionId
     ? `#${latestPayment.transactionId.slice(-10).toUpperCase()}`
-    : booking.paymentId || booking.razorpayPaymentId || "#T9IQJYWB1";
+    : booking.paymentId || booking.razorpayPaymentId || null;
 
   const hostPhone =
     prop?.contactNumber ||
@@ -265,9 +267,9 @@ export function ReservationPassModal({
     prop?.mobileNumber ||
     prop?.hostPhone ||
     booking.hostPhone ||
-    "8669186483";
+    "";
 
-  const hostPhoneClean = hostPhone.replace(/\D/g, "").slice(-10) || "8669186483";
+  const hostPhoneClean = hostPhone ? hostPhone.replace(/\D/g, "").slice(-10) : "";
 
   const handleCopyId = (e) => {
     e?.stopPropagation();
@@ -284,17 +286,7 @@ export function ReservationPassModal({
   };
 
   // Reserved Accommodations list
-  const accommodations =
-    Array.isArray(booking.items) && booking.items.length > 0
-      ? booking.items
-      : [
-        {
-          quantity: 2,
-          typeName: "Single",
-          pricePerNight: 800,
-          totalPrice: 1600,
-        },
-      ];
+  const accommodations = Array.isArray(booking.items) ? booking.items : [];
 
   // Inner Content Layout (Exact 1:1 replication of Thevillacamp app)
   const modalContent = (
@@ -383,7 +375,7 @@ export function ReservationPassModal({
             </p>
             {localCancellation?.reason && (
               <div className="text-[11px] text-amber-800/90 pt-1.5 border-t border-amber-200/70">
-                <span className="font-bold">Reason Provided:</span> "{localCancellation.reason}"
+                <span className="font-bold">Reason Provided:</span> &ldquo;{localCancellation.reason}&rdquo;
               </div>
             )}
           </div>
@@ -519,9 +511,13 @@ export function ReservationPassModal({
               <div className="text-xs sm:text-sm font-black text-neutral-900 truncate">
                 {guestName}
               </div>
-              <div className="text-[11px] text-neutral-500 truncate mt-0.5">
-                +91 {guestPhone} • {guestEmail}
-              </div>
+              {(guestPhone || guestEmail) && (
+                <div className="text-[11px] text-neutral-500 truncate mt-0.5">
+                  {[guestPhone ? `+91 ${guestPhone}` : null, guestEmail || null]
+                    .filter(Boolean)
+                    .join(" • ")}
+                </div>
+              )}
               {guestCity && (
                 <div className="text-[11px] text-neutral-500 truncate mt-0.5">
                   Location: {guestCity}
@@ -532,31 +528,33 @@ export function ReservationPassModal({
         </div>
 
         {/* 4. Reserved Accommodations */}
-        <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2.5">
-          <span className="text-[10px] font-black text-neutral-400 uppercase tracking-wider block">
-            RESERVED ACCOMMODATIONS
-          </span>
-          {accommodations.map((item, idx) => (
-            <div key={idx} className="flex items-start justify-between gap-2 pt-1 first:pt-0">
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#EA580C] shrink-0" />
-                  <span className="text-xs sm:text-sm font-bold text-neutral-900 truncate">
-                    {item.quantity || 1} × {item.typeName || item.unitType || "Single"}
-                  </span>
-                </div>
-                {item.pricePerNight ? (
-                  <div className="text-[11px] text-neutral-400 pl-4 mt-0.5">
-                    ₹{Number(item.pricePerNight).toLocaleString("en-IN")} / night
+        {accommodations.length > 0 && (
+          <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2.5">
+            <span className="text-[10px] font-black text-neutral-400 uppercase tracking-wider block">
+              RESERVED ACCOMMODATIONS
+            </span>
+            {accommodations.map((item, idx) => (
+              <div key={idx} className="flex items-start justify-between gap-2 pt-1 first:pt-0">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#EA580C] shrink-0" />
+                    <span className="text-xs sm:text-sm font-bold text-neutral-900 truncate">
+                      {item.quantity || 1} × {item.typeName || item.unitType || "Stay Unit"}
+                    </span>
                   </div>
-                ) : null}
+                  {item.pricePerNight ? (
+                    <div className="text-[11px] text-neutral-400 pl-4 mt-0.5">
+                      ₹{Number(item.pricePerNight).toLocaleString("en-IN")} / night
+                    </div>
+                  ) : null}
+                </div>
+                <span className="text-xs sm:text-sm font-black text-neutral-900 shrink-0">
+                  ₹{Number(item.totalPrice ?? (Number(item.pricePerNight || 0) * Number(item.quantity || 1))).toLocaleString("en-IN")}
+                </span>
               </div>
-              <span className="text-xs sm:text-sm font-black text-neutral-900 shrink-0">
-                ₹{Number(item.totalPrice || item.pricePerNight * item.quantity || 1600).toLocaleString("en-IN")}
-              </span>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* 5. Official Price Breakdown (INR) */}
         <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2.5">
@@ -701,33 +699,41 @@ export function ReservationPassModal({
 
           {/* Action Buttons Row */}
           <div className="grid grid-cols-3 gap-2 pt-1">
-            <a
-              href={`tel:${hostPhoneClean}`}
-              className="py-2.5 px-2 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>Call Host</span>
-            </a>
+            {hostPhoneClean ? (
+              <>
+                <a
+                  href={`tel:${hostPhoneClean}`}
+                  className="py-2.5 px-2 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call Host</span>
+                </a>
 
-            <a
-              href={`https://wa.me/91${hostPhoneClean}?text=${encodeURIComponent(
-                `Hello! I have a confirmed reservation #${bookingCode} for ${propName}. I need assistance regarding my stay.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
-            </a>
+                <a
+                  href={`https://wa.me/91${hostPhoneClean}?text=${encodeURIComponent(
+                    `Hello! I have a confirmed reservation #${bookingCode} for ${propName}. I need assistance regarding my stay.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  <span>WhatsApp</span>
+                </a>
+              </>
+            ) : (
+              <span className="col-span-2 py-2.5 px-2 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-500 text-xs font-medium flex items-center justify-center">
+                Host contact shared before check-in
+              </span>
+            )}
 
-            <a
-              href="tel:8669186483"
+            <Link
+              href="/contact"
               className="py-2.5 px-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <HelpCircle className="w-3.5 h-3.5 text-neutral-500" />
               <span>24/7 Help</span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -836,7 +842,7 @@ export function ReservationPassModal({
             <CreditCard className="w-4 h-4" />
             <span>Pay Now • ₹{balanceDue.toLocaleString("en-IN")}</span>
           </button>
-        ) : (
+        ) : hostPhoneClean ? (
           <>
             <a
               href={`tel:${hostPhoneClean}`}
@@ -858,6 +864,14 @@ export function ReservationPassModal({
               <WhatsAppIcon className="w-5 h-5" />
             </a>
           </>
+        ) : (
+          <Link
+            href="/contact"
+            className="flex-1 h-11 sm:h-12 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
+          >
+            <HelpCircle className="w-4 h-4" />
+            <span>Contact Concierge</span>
+          </Link>
         )}
 
         <button

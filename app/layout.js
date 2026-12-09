@@ -8,7 +8,7 @@ import { Suspense } from "react";
 import VillaCampLoader from "@/components/Loadercomponents/VillaCampLoader";
 import WebPermissionsPrompt from "@/components/Permissions/web-permissions-prompt";
 import { Inter } from "next/font/google";
-import { LONAVALA_CORE_KEYWORDS, getSiteUrl } from "@/lib/lonavalaSeo";
+import { LONAVALA_CORE_KEYWORDS, getSiteUrl, serializeJsonLd } from "@/lib/lonavalaSeo";
 
 const geist = Inter({
   subsets: ["latin"],
@@ -151,7 +151,7 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: serializeJsonLd({
               "@context": "https://schema.org",
               "@graph": [
                 {

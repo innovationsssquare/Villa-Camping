@@ -58,7 +58,11 @@ import {
 import { getCampingDayDetailsThunk } from "@/Redux/Slices/campingSlice";
 import { getCottageDayDetailsThunk } from "@/Redux/Slices/cottageSlice";
 import { getHotelDayDetailsThunk } from "@/Redux/Slices/hotelSlice";
-import { calculateBookingPrice } from "@/lib/bookingUtils";
+import {
+  calculateBookingPrice,
+  getAvailabilityBlockReason,
+} from "@/lib/bookingUtils";
+import { getCustomerToken } from "@/lib/auth";
 import {
   calculateBasePriceForRange,
   useHolidayDates,
@@ -942,13 +946,19 @@ export default function BookingDialog({
           checkOut: checkoutISO,
           tents: requestedTents,
         });
-        if (avail && avail.available === false) {
+        const blockReason = getAvailabilityBlockReason(
+          avail,
+          "Selected tents are not available for these dates."
+        );
+        if (blockReason) {
           setIsLoading(false);
-          setTentError(avail.message || "Selected tents are not available for these dates.");
+          setTentError(blockReason);
           return;
         }
-      } catch (e) {
-        console.warn("Camping availability check failed:", e);
+      } catch {
+        setIsLoading(false);
+        setTentError("Unable to verify tent availability. Please try again.");
+        return;
       }
     } else if (propertyType === "Cottage") {
       if (totalSelectedCottagesCount === 0) {
@@ -990,13 +1000,19 @@ export default function BookingDialog({
           checkOut: checkoutISO,
           cottages: requestedCottages,
         });
-        if (avail && avail.available === false) {
+        const blockReason = getAvailabilityBlockReason(
+          avail,
+          "Selected cottages are not available for these dates."
+        );
+        if (blockReason) {
           setIsLoading(false);
-          setTentError(avail.message || "Selected cottages are not available for these dates.");
+          setTentError(blockReason);
           return;
         }
-      } catch (e) {
-        console.warn("Cottage availability check failed:", e);
+      } catch {
+        setIsLoading(false);
+        setTentError("Unable to verify cottage availability. Please try again.");
+        return;
       }
     } else if (propertyType === "Hotel") {
       if (totalSelectedRoomsCount === 0) {
@@ -1038,13 +1054,19 @@ export default function BookingDialog({
           checkOut: checkoutISO,
           rooms: requestedRooms,
         });
-        if (avail && avail.available === false) {
+        const blockReason = getAvailabilityBlockReason(
+          avail,
+          "Selected rooms are not available for these dates."
+        );
+        if (blockReason) {
           setIsLoading(false);
-          setTentError(avail.message || "Selected rooms are not available for these dates.");
+          setTentError(blockReason);
           return;
         }
-      } catch (e) {
-        console.warn("Hotel availability check failed:", e);
+      } catch {
+        setIsLoading(false);
+        setTentError("Unable to verify room availability. Please try again.");
+        return;
       }
     } else {
       // Villa
@@ -1061,13 +1083,19 @@ export default function BookingDialog({
           checkOut: checkoutISO,
         });
 
-        if (availabilityRes && availabilityRes.available === false) {
+        const blockReason = getAvailabilityBlockReason(
+          availabilityRes,
+          "Villa is not available for selected dates"
+        );
+        if (blockReason) {
           setIsLoading(false);
-          setTentError(availabilityRes?.message || "Villa is not available for selected dates");
+          setTentError(blockReason);
           return;
         }
-      } catch (e) {
-        console.warn("Villa availability check failed:", e);
+      } catch {
+        setIsLoading(false);
+        setTentError("Unable to verify villa availability. Please try again.");
+        return;
       }
     }
 
@@ -1077,7 +1105,7 @@ export default function BookingDialog({
     if (ownerId) dispatch(setOwnerId(ownerId));
     if (propertyType) dispatch(setPropertyType(propertyType));
 
-    const token = Cookies.get("token");
+    const token = getCustomerToken();
     if (!token) {
       onClose?.();
       openAuthModal({ returnUrl: "/checkout" });

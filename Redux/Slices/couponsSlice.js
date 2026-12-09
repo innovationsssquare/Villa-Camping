@@ -12,8 +12,10 @@ export const fetchCouponsByProperty = createAsyncThunk(
       if (propertyId) {
         try {
           const res = await Getallcouponbypropertyid(propertyId);
-          if (res?.data?.coupons && Array.isArray(res.data.coupons)) {
+          if (Array.isArray(res?.data?.coupons)) {
             coupons = res.data.coupons;
+          } else if (Array.isArray(res?.data)) {
+            coupons = res.data;
           }
         } catch (e) {
           coupons = [];
@@ -33,14 +35,23 @@ export const applyCoupon = createAsyncThunk(
     // payload expected: { couponCode, orderValue, userId, deviceId, propertyType, propertyId, checkIn, checkOut }
     try {
       const res = await Applycoupon(payload);
-      // Your frontend helper currently returns whatever backend returns; handle success/failure
-      // Expectation: res = { status: "success", data: { coupon, discountAmount } }
-      if (!res) return rejectWithValue("No response from server");
-      if (res?.status === false || res?.status === "failed") {
+      if (!res || typeof res === "string") {
+        return rejectWithValue(
+          typeof res === "string" && res.trim() ? res : "Failed to apply coupon"
+        );
+      }
+      if (
+        res?.success === false ||
+        res?.status === false ||
+        res?.status === "failed" ||
+        res?.status === "error"
+      ) {
         return rejectWithValue(res?.message || "Failed to apply coupon");
       }
-      // If your API returns `data` with coupon + discountAmount
       const data = res?.data ?? res;
+      if (!data?.coupon && !data?.code) {
+        return rejectWithValue(res?.message || "Invalid coupon response");
+      }
       return data;
     } catch (err) {
       return rejectWithValue(err.message || "Failed to apply coupon");

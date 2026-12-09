@@ -46,12 +46,16 @@ import {
   setPropertyType,
 } from "@/Redux/Slices/bookingSlice";
 import { useCottage } from "@/lib/context/CottageContext";
-import { calculateBookingPrice } from "@/lib/bookingUtils";
+import {
+  calculateBookingPrice,
+  getAvailabilityBlockReason,
+} from "@/lib/bookingUtils";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
+import { getCustomerToken } from "@/lib/auth";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { calculateCottageTotal } from "@/lib/calculateCottageBasePrice";
 import CottageSelectionDrawer from "@/components/Cottagescreen/cottage-selection-drawer";
+import { Applycoupon, Getallcouponbypropertyid } from "@/lib/API/Coupon/Coupon";
 import { BaseUrl } from "@/lib/API/Baseurl";
 import { getDeviceId } from "@/lib/deviceId";
 import { Getcottageavability } from "@/lib/API/category/Cottage/Cottage";
@@ -116,6 +120,9 @@ export default function StickyBookingWidget() {
 
   useEffect(() => {
     let isMounted = true;
+    if (cottage?._id) {
+      dispatch(setPropertyId(cottage._id));
+    }
     async function loadCoupons() {
       try {
         let res = null;
@@ -855,7 +862,7 @@ export default function StickyBookingWidget() {
                   return;
                 }
 
-                // Check availability before navigating to checkout
+                // Check availability before navigating to checkout (fails closed)
                 try {
                   const requestedCottages = Object.entries(reduxSelectedCottages).map(([type, c]) => ({
                     cottageType: type,
@@ -867,16 +874,25 @@ export default function StickyBookingWidget() {
                     checkOut: checkout,
                     cottages: requestedCottages,
                   });
-                  if (avail && avail.available === false) {
+                  const blockReason = getAvailabilityBlockReason(
+                    avail,
+                    "Selected cottages are no longer available for these dates."
+                  );
+                  if (blockReason) {
                     addToast({
                       title: "Cottages Unavailable",
-                      description: avail.message || "Selected cottages are no longer available for these dates.",
+                      description: blockReason,
                       color: "danger",
                     });
                     return;
                   }
-                } catch (e) {
-                  console.warn("Cottage availability pre-check failed:", e);
+                } catch {
+                  addToast({
+                    title: "Availability Check Failed",
+                    description: "Unable to verify cottage availability. Please try again.",
+                    color: "danger",
+                  });
+                  return;
                 }
 
                 dispatch(setPropertyId(cottage?._id));
@@ -884,7 +900,7 @@ export default function StickyBookingWidget() {
                 dispatch(setOwnerId(cottage?.owner));
                 dispatch(setPropertyType("Cottage"));
 
-                const token = Cookies.get("token");
+                const token = getCustomerToken();
                 if (!token) {
                   openAuthModal({ returnUrl: "/checkout" });
                   return;

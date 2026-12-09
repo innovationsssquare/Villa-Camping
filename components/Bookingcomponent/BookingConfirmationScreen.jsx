@@ -174,7 +174,19 @@ export default function BookingConfirmationScreen({
     bookingData?.ownerId?.fullName ||
     prop?.owner?.name ||
     prop?.owner?.fullName ||
-    "Rakesh";
+    "Property Host";
+
+  const hostPhoneRaw =
+    prop?.contactNumber ||
+    prop?.phone ||
+    prop?.mobileNumber ||
+    prop?.hostPhone ||
+    bookingData?.ownerId?.mobile ||
+    bookingData?.ownerId?.phone ||
+    "";
+  const hostPhoneClean = hostPhoneRaw
+    ? String(hostPhoneRaw).replace(/\D/g, "").slice(-10)
+    : "";
 
   const customerName = bookingData?.customerDetails
     ? `${bookingData.customerDetails.firstName || ""} ${
@@ -187,7 +199,7 @@ export default function BookingConfirmationScreen({
   const customerPhone =
     bookingData?.customerDetails?.mobile ||
     propCustomer?.mobile ||
-    "8669186483";
+    "";
 
   // Dynamic Badges
   const dynamicChips = useMemo(() => {
@@ -279,11 +291,13 @@ export default function BookingConfirmationScreen({
 
   // Pricing calculations
   const pricing = bookingData?.pricing || propPricing;
-  const rawTotal =
-    pricing?.totalAmount ||
-    pricing?.totalPrice ||
-    36170;
-  const formattedTotal = `₹${Number(rawTotal).toLocaleString("en-IN")}`;
+  const rawTotal = Number(
+    pricing?.totalAmount ??
+      pricing?.totalPrice ??
+      bookingData?.totalPrice ??
+      0
+  );
+  const formattedTotal = `₹${rawTotal.toLocaleString("en-IN")}`;
 
   const payments = bookingData?.payments || [];
   const successfulPayment =
@@ -291,7 +305,7 @@ export default function BookingConfirmationScreen({
   const transactionId =
     successfulPayment?.transactionId ||
     bookingData?.razorpayPaymentId ||
-    `TXN_${Date.now().toString().slice(-10)}`;
+    "Confirmed";
 
   // Dates
   const checkInRaw = bookingData?.checkIn || propCheckIn;
@@ -308,22 +322,22 @@ export default function BookingConfirmationScreen({
     });
   };
 
-  const checkInFormatted = formatDateDisplay(checkInDate, "Fri, 25 Oct");
-  const checkOutFormatted = formatDateDisplay(checkOutDate, "Sun, 27 Oct");
+  const checkInFormatted = formatDateDisplay(checkInDate, "Check-in confirmed");
+  const checkOutFormatted = formatDateDisplay(checkOutDate, "Check-out confirmed");
 
   const nights =
     propTotalDays ||
     (checkInDate && checkOutDate
       ? Math.max(1, Math.round((checkOutDate.getTime() - checkInDate.getTime()) / 86400000))
-      : 2);
+      : 1);
 
-  const adults = bookingData?.guests?.adults || bookingData?.adultsCount || 4;
+  const adults = bookingData?.guests?.adults || bookingData?.adultsCount || 1;
 
-  const subtotal = pricing?.subtotal || Math.round(rawTotal * 0.83);
-  const pricePerNight = Math.round(subtotal / nights);
-  const cleaningFee = pricing?.mealExtraCharge || pricing?.cleaningFee || 1500;
-  const taxes = pricing?.taxAmount || pricing?.taxes || Math.round(subtotal * 0.18);
-  const discount = pricing?.discountAmount || pricing?.discount || 0;
+  const subtotal = Number(pricing?.subtotal ?? rawTotal ?? 0);
+  const pricePerNight = Math.round(subtotal / Math.max(1, nights));
+  const cleaningFee = Number(pricing?.mealExtraCharge ?? pricing?.cleaningFee ?? 0);
+  const taxes = Number(pricing?.taxAmount ?? pricing?.taxes ?? 0);
+  const discount = Number(pricing?.discountAmount ?? pricing?.discount ?? 0);
 
   const handleCopyTxn = async () => {
     try {
@@ -524,9 +538,11 @@ export default function BookingConfirmationScreen({
                   <p className="text-sm font-bold text-[#121C2A]">
                     {customerName}
                   </p>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    +91 {customerPhone}
-                  </p>
+                  {customerPhone && (
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      +91 {customerPhone}
+                    </p>
+                  )}
                 </div>
                 <span className="text-[10px] font-bold px-2 py-1 rounded bg-[#EFF4FF] text-[#1D4ED8]">
                   Primary Guest
@@ -534,13 +550,23 @@ export default function BookingConfirmationScreen({
               </div>
 
               <div className="pt-2">
-                <a
-                  href="tel:+919800000000"
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#121C2A] hover:bg-slate-100 transition-colors"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#EA580C]" />
-                  <span>Call Host Directly</span>
-                </a>
+                {hostPhoneClean ? (
+                  <a
+                    href={`tel:+91${hostPhoneClean}`}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#121C2A] hover:bg-slate-100 transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#EA580C]" />
+                    <span>Call Host Directly</span>
+                  </a>
+                ) : (
+                  <Link
+                    href="/contact"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#121C2A] hover:bg-slate-100 transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#EA580C]" />
+                    <span>Contact Concierge</span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -565,12 +591,14 @@ export default function BookingConfirmationScreen({
                     <span>₹{pricePerNight.toLocaleString("en-IN")} × {nights} {nights === 1 ? "night" : "nights"}</span>
                     <span className="font-semibold text-[#121C2A]">₹{subtotal.toLocaleString("en-IN")}</span>
                   </div>
+                  {cleaningFee > 0 && (
+                    <div className="flex justify-between text-[#5A4138]">
+                      <span>Cleaning &amp; Hospitality Fee</span>
+                      <span className="font-semibold text-[#121C2A]">₹{cleaningFee.toLocaleString("en-IN")}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-[#5A4138]">
-                    <span>Cleaning & Hospitality Fee</span>
-                    <span className="font-semibold text-[#121C2A]">₹{cleaningFee.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div className="flex justify-between text-[#5A4138]">
-                    <span>Taxes & GST (18%)</span>
+                    <span>Taxes &amp; GST (18%)</span>
                     <span className="font-semibold text-[#121C2A]">₹{taxes.toLocaleString("en-IN")}</span>
                   </div>
                   {discount > 0 && (

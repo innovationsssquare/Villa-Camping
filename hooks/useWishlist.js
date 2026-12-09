@@ -28,12 +28,7 @@ export function useWishlist({
   const { openAuthModal } = useAuthModal() || {};
 
   // Safe context fallback if property was not explicitly passed
-  let contextVilla = null;
-  try {
-    contextVilla = useContext(VillaContext);
-  } catch (e) {
-    contextVilla = null;
-  }
+  const contextVilla = useContext(VillaContext);
 
   const property = propProperty || contextVilla || null;
   const rawPropertyId =

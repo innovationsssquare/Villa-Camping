@@ -18,6 +18,7 @@ import {
 } from "@/Redux/Slices/propertiesSlice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CarouselIndicator } from "../Availableweekend/carousel-indicators";
+import { serializeJsonLd } from "@/lib/lonavalaSeo";
 
 // Curated Airbnb-style punchy taglines for destinations
 const CURATED_TAGLINES = {
@@ -339,7 +340,7 @@ export function DestinationHighlights() {
       {/* 🚀 Dynamic SEO Structured Data (JSON-LD ItemList & TouristDestination Schema) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdData) }}
       />
 
       {/* 🤖 Visually Hidden Crawlable Semantic Content for Search Engines */}

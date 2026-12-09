@@ -8,6 +8,7 @@ import {
   LONAVALA_FILTER_TABS,
   LONAVALA_MICRO_LOCATIONS,
   getSiteUrl,
+  serializeJsonLd,
 } from "@/lib/lonavalaSeo";
 
 export async function DynamicCollectionSchema({
@@ -82,7 +83,7 @@ export async function DynamicCollectionSchema({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }}
     />
   );
 }
@@ -198,12 +199,12 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
     <section className="bg-white border-t border-neutral-200/80 py-10 sm:py-14">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
         />
       )}
       <Suspense fallback={null}>

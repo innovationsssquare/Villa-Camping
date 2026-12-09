@@ -68,7 +68,13 @@ import {
   setAcceptedTerms,
   setCustomerDetails,
 } from "@/Redux/Slices/bookingSlice";
-import { calculateBookingPrice } from "@/lib/bookingUtils";
+import {
+  calculateBookingPrice,
+  doesCouponMatchPropertyType,
+  getAvailabilityBlockReason,
+} from "@/lib/bookingUtils";
+import { getBaseUrl } from "@/lib/API/Baseurl";
+import { getCustomerAuthHeaders } from "@/lib/auth";
 import { calculateCampingTentTotal } from "@/lib/calculateTentBasePrice";
 import { calculateCottageTotal } from "@/lib/calculateCottageBasePrice";
 import { calculateHotelTotal } from "@/lib/calculateHotelBasePrice";
@@ -181,7 +187,7 @@ const PropertyBooking = () => {
         if (appliedCoupon.property && appliedCoupon.property.toString() !== propertyId.toString()) {
           dispatch(removeCoupon());
           return;
-        } else if (appliedCoupon.propertyTypes && propertyType && appliedCoupon.propertyTypes.toLowerCase() !== propertyType.toLowerCase()) {
+        } else if (!doesCouponMatchPropertyType(appliedCoupon.propertyTypes, propertyType)) {
           dispatch(removeCoupon());
           return;
         }
@@ -417,81 +423,65 @@ const PropertyBooking = () => {
       return;
     }
 
-    // Availability re-check before opening Razorpay
+    // Availability re-check before opening Razorpay (fails closed)
     try {
+      let avail = null;
+      let unavailableTitle = "Dates Unavailable";
+      let unavailableFallback = "This stay is no longer available for the selected dates.";
+
       if (normalizedType === "villa") {
-        const avail = await Checkvillaavailability({
+        avail = await Checkvillaavailability({
           propertyId,
           checkIn: checkInDate?.toISOString(),
           checkOut: checkOutDate?.toISOString(),
         });
-        if (avail && avail.available === false) {
-          addToast({
-            title: "Dates Unavailable",
-            description: avail.message || "This villa is no longer available for the selected dates.",
-            variant: "destructive",
-            duration: 2500,
-          });
-          setloading(false);
-          return;
-        }
       } else if (normalizedType === "camping") {
+        unavailableTitle = "Tents Unavailable";
+        unavailableFallback = "Selected tents are no longer available for these dates.";
         const requestedTents = Object.entries(reduxSelectedTents).map(([type, t]) => ({
           tentType: type,
           quantity: t.quantity,
         }));
-        const avail = await Getcampingavability({
+        avail = await Getcampingavability({
           propertyId,
           checkIn: checkin,
           checkOut: checkout,
           tents: requestedTents,
         });
-        if (avail && avail.available === false) {
-          addToast({
-            title: "Tents Unavailable",
-            description: avail.message || "Selected tents are no longer available for these dates.",
-            variant: "destructive",
-            duration: 2500,
-          });
-          setloading(false);
-          return;
-        }
       } else if (normalizedType === "cottage") {
+        unavailableTitle = "Cottages Unavailable";
+        unavailableFallback = "Selected cottages are no longer available for these dates.";
         const requestedCottages = Object.entries(reduxSelectedCottages).map(([type, c]) => ({
           cottageType: type,
           quantity: c.quantity,
         }));
-        const avail = await Getcottageavability({
+        avail = await Getcottageavability({
           propertyId,
           checkIn: checkin,
           checkOut: checkout,
           cottages: requestedCottages,
         });
-        if (avail && avail.available === false) {
-          addToast({
-            title: "Cottages Unavailable",
-            description: avail.message || "Selected cottages are no longer available for these dates.",
-            variant: "destructive",
-            duration: 2500,
-          });
-          setloading(false);
-          return;
-        }
       } else if (normalizedType === "hotel") {
+        unavailableTitle = "Rooms Unavailable";
+        unavailableFallback = "Selected rooms are no longer available for these dates.";
         const requestedRooms = Object.values(reduxSelectedRooms).map((r) => ({
           roomType: r.typeName || r.name,
           quantity: r.quantity,
         }));
-        const avail = await Gethotelavability({
+        avail = await Gethotelavability({
           propertyId,
           checkIn: checkin,
           checkOut: checkout,
           rooms: requestedRooms,
         });
-        if (avail && avail.available === false) {
+      }
+
+      if (avail !== null) {
+        const blockReason = getAvailabilityBlockReason(avail, unavailableFallback);
+        if (blockReason) {
           addToast({
-            title: "Rooms Unavailable",
-            description: avail.message || "Selected rooms are no longer available for these dates.",
+            title: unavailableTitle,
+            description: blockReason,
             variant: "destructive",
             duration: 2500,
           });
@@ -499,8 +489,15 @@ const PropertyBooking = () => {
           return;
         }
       }
-    } catch (e) {
-      console.warn("Availability verification check warning:", e);
+    } catch {
+      addToast({
+        title: "Availability Check Failed",
+        description: "Unable to verify live availability. Please try again.",
+        variant: "destructive",
+        duration: 2500,
+      });
+      setloading(false);
+      return;
     }
 
     // Prepare synchronized items payload where sum(item.totalPrice) === basePrice
@@ -752,17 +749,37 @@ const PropertyBooking = () => {
               });
               setloading(false);
               if (Bookingid) {
-                const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8086";
-                fetch(`${apiBase}/api/v1/Booking/abandoned/${Bookingid}`, {
+                fetch(`${getBaseUrl()}/Booking/abandoned/${Bookingid}`, {
                   method: "POST",
-                  headers: { "Content-Type": "application/json" },
+                  headers: getCustomerAuthHeaders(),
                 }).catch((err) => console.warn("Abandoned alert trigger error:", err));
               }
             },
           },
         };
 
+        if (typeof window === "undefined" || !window.Razorpay) {
+          addToast({
+            title: "Payment Gateway Loading",
+            description: "Razorpay checkout is not ready yet. Your hold is saved in My Bookings.",
+            variant: "destructive",
+            duration: 3000,
+          });
+          setloading(false);
+          return;
+        }
+
         const razorpay = new window.Razorpay(razorpayOptions);
+        razorpay.on("payment.failed", (resp) => {
+          addToast({
+            title: "Payment Failed",
+            description:
+              resp?.error?.description || "Your payment did not complete. Please retry.",
+            variant: "destructive",
+            duration: 3500,
+          });
+          setloading(false);
+        });
         razorpay.open();
       } else {
         addToast({
@@ -850,7 +867,7 @@ const PropertyBooking = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-screen bg-white w-full">
+      <div className="hidden md:flex justify-center items-center h-screen bg-white w-full">
         <div className="bg-black/90 rounded-full flex justify-center items-center p-4 shadow-xl">
           <Overlay isLoading={true} />
         </div>

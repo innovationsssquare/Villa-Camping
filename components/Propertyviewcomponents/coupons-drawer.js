@@ -210,13 +210,15 @@ const CouponsDrawer = ({
       onClose();
       return normalized;
     } catch (err) {
-      const msg = err?.message || applyError || "Failed to apply coupon";
+      const msg =
+        typeof err === "string"
+          ? err
+          : err?.message || applyError || "Failed to apply coupon";
       addToast?.({
         title: "Apply failed",
         description: msg,
         color: "danger",
       });
-      console.error("apply coupon error:", err);
       throw err;
     } finally {
       if (source === "manual") setIsApplyingManual(false);

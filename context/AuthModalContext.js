@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, Suspense } from "react";
 import { useSearchParams, usePathname } from "next/navigation";
 import ResponsiveAuthModal from "@/components/Logincomponents/responsive-auth-modal";
+import { sanitizeReturnUrl } from "@/lib/authToken";
 
 const AuthModalContext = createContext({
   isOpen: false,
@@ -18,7 +19,11 @@ function AuthModalSync({ onTriggerAuth }) {
   useEffect(() => {
     const authParam = searchParams.get("auth");
     if (authParam === "required" || authParam === "true") {
-      const targetReturnUrl = searchParams.get("returnUrl") || pathname;
+      const safePathname = sanitizeReturnUrl(pathname, "/");
+      const targetReturnUrl = sanitizeReturnUrl(
+        searchParams.get("returnUrl"),
+        safePathname
+      );
       onTriggerAuth(targetReturnUrl);
     }
   }, [searchParams, pathname, onTriggerAuth]);
@@ -32,7 +37,7 @@ export function AuthModalProvider({ children }) {
 
   const openAuthModal = (options = {}) => {
     if (options?.returnUrl) {
-      setReturnUrl(options.returnUrl);
+      setReturnUrl(sanitizeReturnUrl(options.returnUrl, "/"));
     }
     setIsOpen(true);
   };
@@ -49,7 +54,7 @@ export function AuthModalProvider({ children }) {
   };
 
   const handleTriggerFromUrl = React.useCallback((targetReturnUrl) => {
-    setReturnUrl(targetReturnUrl);
+    setReturnUrl(sanitizeReturnUrl(targetReturnUrl, "/"));
     setIsOpen(true);
   }, []);
 

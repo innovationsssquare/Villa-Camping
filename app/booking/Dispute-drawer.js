@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { CreateDisputeAPI } from "@/lib/API/Dispute/Dispute";
+import { getCustomerAuthHeaders } from "@/lib/auth";
 import { addToast, Button } from "@heroui/react";
 import ButtonLoader from "@/components/Loadercomponents/button-loader";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -278,12 +279,14 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
 
     const res = await fetch("/api/upload", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: getCustomerAuthHeaders(),
       body: JSON.stringify({ file: base64 }),
     });
 
-    const data = await res.json();
-    if (!data.success) throw new Error("Upload failed");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.success) {
+      throw new Error(data?.error || "Photo upload failed");
+    }
     return data.url;
   };
 
@@ -353,7 +356,14 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
       try {
         uploadedUrls = await uploadAllImages();
       } catch (uploadErr) {
-        console.warn("Evidence photo upload warning:", uploadErr);
+        const msg = uploadErr?.message || "Failed to upload evidence photos. Please retry.";
+        setErrorMessage(msg);
+        addToast({
+          title: "Evidence Upload Failed",
+          description: msg,
+          color: "danger",
+        });
+        return;
       }
 
       const payload = {

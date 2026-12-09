@@ -83,6 +83,12 @@ const bookingSlice = createSlice({
     setPropertyId: (state, action) => {
       if (state.propertyId !== action.payload) {
         state.appliedCoupon = null;
+        state.selectedTents = {};
+        state.selectedCottages = {};
+        state.selectedRooms = {};
+        state.selectedSubtype = { type: "", quantity: 1 };
+        state.specialRequests = "";
+        state.acceptedTerms = false;
       }
       state.propertyId = action.payload;
     },

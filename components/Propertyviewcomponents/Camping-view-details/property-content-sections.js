@@ -25,6 +25,7 @@ import { calculateBasePriceForRange } from "@/lib/datePricing";
 import Image from "next/image";
 import PropertyCard from "@/components/Availableweekend/Weekendcard";
 import { BaseUrl } from "@/lib/API/Baseurl";
+import { isSafeHttpUrl } from "@/lib/utils";
 import {
   Trees,
   Tent,
@@ -146,6 +147,11 @@ export default function PropertyContentSections() {
         const res = await fetch(`${BaseUrl}/Camping/get/campings`);
         if (res.ok) {
           const data = await res.json();
+          const list = Array.isArray(data?.data)
+            ? data.data
+            : Array.isArray(data)
+            ? data
+            : [];
           const others = list.filter((p) => {
             const isCurrent = String(p._id) === String(camping?._id);
             const isApproved = p.isapproved === "approved";
@@ -254,9 +260,9 @@ export default function PropertyContentSections() {
             <h3 className="text-lg font-bold text-gray-900">
               About {camping?.name || "This Campsite"}
             </h3>
-            {camping?.brochure && (
+            {isSafeHttpUrl(camping?.brochure) && (
               <a
-                href={camping.brochure}
+                href={camping.brochure.trim()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff6900] hover:text-[#e05d00] bg-orange-50 px-3 py-1.5 rounded-xl border border-orange-200/60 transition-colors"

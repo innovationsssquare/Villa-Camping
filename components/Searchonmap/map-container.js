@@ -8,17 +8,22 @@ export function MapContainer({
   onPropertySelect,
 }) {
   const mapRef = useRef(null);
+  const markersRef = useRef([]);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
+  const [loadError, setLoadError] = useState("");
   const [map, setMap] = useState(null);
-  const [markers, setMarkers] = useState([]);
+  const mapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  const mapError = !mapsApiKey ? "Google Maps API key is not configured." : loadError;
 
   useEffect(() => {
+    if (!mapsApiKey) return;
+
     import("@/lib/googleMapsLoader").then(({ loadGoogleMaps }) => {
-      loadGoogleMaps(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "YOUR_API_KEY")
+      loadGoogleMaps(mapsApiKey)
         .then(() => setIsMapLoaded(true))
-        .catch(() => console.error("Failed to load Google Maps"));
+        .catch(() => setLoadError("Failed to load Google Maps."));
     });
-  }, []);
+  }, [mapsApiKey]);
 
   useEffect(() => {
     if (isMapLoaded && mapRef.current && !map) {
@@ -59,41 +64,33 @@ export function MapContainer({
   }, [isMapLoaded, map]);
 
   useEffect(() => {
-    if (map && properties.length > 0) {
-      // Clear existing markers
-      markers.forEach((marker) => marker.setMap(null));
+    markersRef.current.forEach((marker) => marker.setMap(null));
+    markersRef.current = [];
 
-      const newMarkers = properties.map((property) => {
-        // Create custom marker content
-        const markerDiv = document.createElement("div");
-        markerDiv.className = `marker-container ${
-          property.isHot ? "hot" : ""
-        } ${selectedProperty === property.id ? "selected" : ""}`;
-        markerDiv.innerHTML = `
-          <div class="marker-price">₹${(property.price / 1000).toFixed(
-            0
-          )}K</div>
-          ${property.isHot ? '<div class="marker-hot-indicator"></div>' : ""}
-        `;
+    if (!map || !Array.isArray(properties) || properties.length === 0) {
+      return;
+    }
 
-        // Create marker using standard Marker API
+    const newMarkers = properties
+      .map((property) => {
+        const lat = Number(property?.coordinates?.lat ?? property?.coordinates?.[1]);
+        const lng = Number(property?.coordinates?.lng ?? property?.coordinates?.[0]);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+        const priceK = Math.max(0, Math.round(Number(property?.price || 0) / 1000));
+        const fillColor = property.isHot ? "#f97316" : "#164e63";
+
         const marker = new window.google.maps.Marker({
-          position: property.coordinates,
-          map: map,
+          position: { lat, lng },
+          map,
           icon: {
             url:
               "data:image/svg+xml;charset=UTF-8," +
               encodeURIComponent(`
               <svg width="80" height="40" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="2" width="76" height="30" rx="15" fill="${
-                  property.isHot ? "#f97316" : "#164e63"
-                }" stroke="white" strokeWidth="2"/>
-                <text x="40" y="20" textAnchor="middle" fill="white" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="600">₹${(
-                  property.price / 1000
-                ).toFixed(0)}K</text>
-                <polygon points="40,32 35,38 45,38" fill="${
-                  property.isHot ? "#f97316" : "#164e63"
-                }"/>
+                <rect x="2" y="2" width="76" height="30" rx="15" fill="${fillColor}" stroke="white" strokeWidth="2"/>
+                <text x="40" y="20" textAnchor="middle" fill="white" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="600">₹${priceK}K</text>
+                <polygon points="40,32 35,38 45,38" fill="${fillColor}"/>
                 ${
                   property.isHot
                     ? '<circle cx="70" cy="8" r="4" fill="#dc2626" stroke="white" strokeWidth="1"/>'
@@ -104,19 +101,32 @@ export function MapContainer({
             scaledSize: new window.google.maps.Size(80, 40),
             anchor: new window.google.maps.Point(40, 38),
           },
-          title: property.title,
+          title: String(property?.title || "Property"),
         });
 
         marker.addListener("click", () => {
-          onPropertySelect(property.id);
+          onPropertySelect?.(property.id);
         });
 
         return marker;
-      });
+      })
+      .filter(Boolean);
 
-      setMarkers(newMarkers);
-    }
-  }, [map, properties, selectedProperty, onPropertySelect, markers]);
+    markersRef.current = newMarkers;
+
+    return () => {
+      markersRef.current.forEach((marker) => marker.setMap(null));
+      markersRef.current = [];
+    };
+  }, [map, properties, selectedProperty, onPropertySelect]);
+
+  if (mapError) {
+    return (
+      <div className="absolute inset-0 flex items-center justify-center bg-neutral-100 text-sm text-neutral-600 p-4 text-center">
+        {mapError}
+      </div>
+    );
+  }
 
   return (
     <div className="absolute inset-0">

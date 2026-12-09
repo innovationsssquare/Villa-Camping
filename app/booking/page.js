@@ -47,7 +47,8 @@ import { GetCustomerDisputesAPI } from "@/lib/API/Dispute/Dispute";
 import { addToast } from "@heroui/react";
 import ButtonLoader from "@/components/Loadercomponents/button-loader";
 import { useAuthModal } from "@/context/AuthModalContext";
-import { getStoredUser, verifyAndSyncSession } from "@/lib/auth";
+import { getCustomerAuthHeaders, getStoredUser, verifyAndSyncSession } from "@/lib/auth";
+import { getBaseUrl } from "@/lib/API/Baseurl";
 
 /**
  * Resolves exact GPS coordinates from property or booking records.
@@ -226,6 +227,9 @@ export default function BookingScreen() {
   // Helper to determine if a reservation hold has expired (20 min window or check-in passed)
   const isReservationHoldExpired = (booking) => {
     if (!booking) return false;
+    const s = (booking.status || booking.bookingStatus || "").toLowerCase();
+    const p = (booking.paymentStatus || "").toLowerCase();
+    if (s !== "pending" && p !== "unpaid") return false;
     const now = Date.now();
     if (booking.holdExpiresAt && new Date(booking.holdExpiresAt).getTime() < now) {
       return true;
@@ -246,9 +250,14 @@ export default function BookingScreen() {
     return allList.filter((b) => {
       const s = (b.status || b.bookingStatus || "").toLowerCase();
       const p = (b.paymentStatus || "").toLowerCase();
-      const isCancelled = s === "cancelled" || Boolean(b?.cancellation?.cancelled) || p === "failed";
+      const isCancelledOrRequested =
+        s === "cancelled" ||
+        s === "cancellation_requested" ||
+        Boolean(b?.cancellation?.requested) ||
+        Boolean(b?.cancellation?.cancelled) ||
+        p === "failed";
       const isExpired = isReservationHoldExpired(b);
-      return !isCancelled && !isExpired && (s === "pending" || p === "unpaid");
+      return !isCancelledOrRequested && !isExpired && (s === "pending" || p === "unpaid");
     });
   }, [allList]);
 
@@ -256,9 +265,14 @@ export default function BookingScreen() {
     return allList.filter((b) => {
       const s = (b.status || b.bookingStatus || "").toLowerCase();
       const p = (b.paymentStatus || "").toLowerCase();
-      const isCancelled = s === "cancelled" || Boolean(b?.cancellation?.cancelled) || p === "failed";
-      const isPending = !isCancelled && !isReservationHoldExpired(b) && (s === "pending" || p === "unpaid");
-      return !isCancelled && !isPending && !isCheckoutInPast(b.checkOut);
+      const isCancelledOrRequested =
+        s === "cancelled" ||
+        s === "cancellation_requested" ||
+        Boolean(b?.cancellation?.requested) ||
+        Boolean(b?.cancellation?.cancelled) ||
+        p === "failed";
+      const isPending = !isCancelledOrRequested && !isReservationHoldExpired(b) && (s === "pending" || p === "unpaid");
+      return !isCancelledOrRequested && !isPending && !isCheckoutInPast(b.checkOut);
     });
   }, [allList]);
 
@@ -444,20 +458,21 @@ export default function BookingScreen() {
   const handleRetryPayment = async (booking) => {
     setRetryingBookingId(booking._id);
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8086";
-      const res = await fetch(`${apiBase}/api/v1/Booking/retry-payment/${booking._id}`, {
+      const baseUrl = getBaseUrl();
+      const res = await fetch(`${baseUrl}/Booking/retry-payment/${booking._id}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: getCustomerAuthHeaders(),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
-      if (!data?.success) {
+      if (!res.ok || !data?.success) {
         addToast({
           title: "Payment Notice",
           description:
             data?.message || "Failed to initialize payment retry. The dates may no longer be available.",
           color: "danger",
         });
+        setRetryingBookingId(null);
         loadData();
         return;
       }
@@ -468,6 +483,7 @@ export default function BookingScreen() {
           description: "This reservation is already paid and confirmed!",
           color: "success",
         });
+        setRetryingBookingId(null);
         loadData();
         return;
       }
@@ -491,9 +507,9 @@ export default function BookingScreen() {
           order_id: order.id,
           handler: async function (resp) {
             try {
-              const vRes = await fetch(`${apiBase}/api/v1/Booking/verify`, {
+              const vRes = await fetch(`${baseUrl}/Booking/verify`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: getCustomerAuthHeaders(),
                 body: JSON.stringify({
                   razorpayPaymentId: resp.razorpay_payment_id,
                   razorpayOrderId: resp.razorpay_order_id,
@@ -501,8 +517,8 @@ export default function BookingScreen() {
                   bookingId: booking._id,
                 }),
               });
-              const vData = await vRes.json();
-              if (vData.success) {
+              const vData = await vRes.json().catch(() => ({}));
+              if (vRes.ok && vData.success) {
                 addToast({
                   title: "Payment Successful! 🎉",
                   description: "Your booking is now confirmed. See you on your getaway!",
@@ -545,9 +561,26 @@ export default function BookingScreen() {
         };
 
         const rzp = new window.Razorpay(options);
+        rzp.on("payment.failed", (resp) => {
+          addToast({
+            title: "Payment Failed",
+            description:
+              resp?.error?.description || "Payment attempt failed. Please retry.",
+            color: "danger",
+          });
+          setRetryingBookingId(null);
+        });
         rzp.open();
       } else if (data.data?.paymentLink?.shortUrl) {
-        window.open(data.data.paymentLink.shortUrl, "_blank");
+        window.open(data.data.paymentLink.shortUrl, "_blank", "noopener,noreferrer");
+        setRetryingBookingId(null);
+      } else {
+        addToast({
+          title: "Payment Gateway Loading",
+          description: "Razorpay checkout is initializing. Please try again in a moment.",
+          color: "warning",
+        });
+        setRetryingBookingId(null);
       }
     } catch (err) {
       addToast({
@@ -555,7 +588,6 @@ export default function BookingScreen() {
         description: err?.message || "Failed to connect to payment gateway. Please retry.",
         color: "danger",
       });
-    } finally {
       setRetryingBookingId(null);
     }
   };

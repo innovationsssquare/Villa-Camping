@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
-import { pickValidCustomerCookieToken } from "./lib/authToken"
+import { pickValidCustomerCookieToken, sanitizeReturnUrl } from "./lib/authToken"
 
 // Define protected routes (account/support and account handle their own auth state)
 const protectedRoutes = ["/booking", "/checkout"]
@@ -24,7 +24,7 @@ export function proxy(request: NextRequest) {
       url.searchParams.set("auth", "required")
       const returnUrl = request.nextUrl.searchParams.get("returnUrl")
       if (returnUrl) {
-        url.searchParams.set("returnUrl", returnUrl)
+        url.searchParams.set("returnUrl", sanitizeReturnUrl(returnUrl, "/"))
       }
     }
     return NextResponse.redirect(url)

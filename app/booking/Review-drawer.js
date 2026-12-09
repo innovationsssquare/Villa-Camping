@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Writereview } from "@/lib/API/Booking/Booking";
+import { getCustomerAuthHeaders } from "@/lib/auth";
 import { addToast, Button } from "@heroui/react";
 import ButtonLoader from "@/components/Loadercomponents/button-loader";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -213,7 +214,7 @@ function ReviewFormBody({
   );
 }
 
-export function ReviewDrawer({ isOpen, onClose, booking }) {
+export function ReviewDrawer({ isOpen, onClose, booking, initialRating = 0, onSuccess }) {
   const isMobile = useIsMobile();
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
@@ -237,8 +238,9 @@ export function ReviewDrawer({ isOpen, onClose, booking }) {
     if (isOpen) {
       setErrorMessage("");
       setSuccessMessage("");
+      setRating(initialRating > 0 ? initialRating : 0);
     }
-  }, [isOpen]);
+  }, [isOpen, initialRating]);
 
   const toggleCategory = (category) => {
     setSelectedCategories((prev) =>
@@ -260,12 +262,14 @@ export function ReviewDrawer({ isOpen, onClose, booking }) {
 
     const res = await fetch("/api/upload", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: getCustomerAuthHeaders(),
       body: JSON.stringify({ file: base64 }),
     });
 
-    const data = await res.json();
-    if (!data.success) throw new Error("Upload failed");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.success) {
+      throw new Error(data?.error || "Image upload failed");
+    }
     return data.url;
   };
 
@@ -362,6 +366,10 @@ export function ReviewDrawer({ isOpen, onClose, booking }) {
           description: "Your review has been submitted successfully.",
           color: "success",
         });
+
+        if (typeof onSuccess === "function") {
+          onSuccess();
+        }
 
         setTimeout(() => {
           onClose();

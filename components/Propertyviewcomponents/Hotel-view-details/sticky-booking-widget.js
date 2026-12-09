@@ -47,9 +47,12 @@
     setPropertyType,
   } from "@/Redux/Slices/bookingSlice";
   import { useHotel } from "@/lib/context/HotelContext";
-  import { calculateBookingPrice } from "@/lib/bookingUtils";
+  import {
+    calculateBookingPrice,
+    getAvailabilityBlockReason,
+  } from "@/lib/bookingUtils";
   import { useRouter } from "next/navigation";
-  import Cookies from "js-cookie";
+  import { getCustomerToken } from "@/lib/auth";
   import { useAuthModal } from "@/context/AuthModalContext";
   import { calculateHotelTotal } from "@/lib/calculateHotelBasePrice";
   import RoomSelectionDrawer from "@/components/Hotelscreen/RoomSelectionDrawer";
@@ -118,6 +121,9 @@
 
     useEffect(() => {
       let isMounted = true;
+      if (hotel?._id) {
+        dispatch(setPropertyId(hotel._id));
+      }
       async function loadCoupons() {
         try {
           let res = null;
@@ -855,7 +861,7 @@
                     return;
                   }
 
-                  // Check hotel room availability
+                  // Check hotel room availability (fails closed)
                   try {
                     const requestedRooms = Object.entries(reduxSelectedRooms || {}).map(([type, r]) => ({
                       roomType: type,
@@ -867,16 +873,25 @@
                       checkOut: checkout,
                       rooms: requestedRooms,
                     });
-                    if (avail && avail.available === false) {
+                    const blockReason = getAvailabilityBlockReason(
+                      avail,
+                      "Selected rooms are no longer available for these dates."
+                    );
+                    if (blockReason) {
                       addToast({
                         title: "Rooms Unavailable",
-                        description: avail.message || "Selected rooms are no longer available for these dates.",
+                        description: blockReason,
                         color: "danger",
                       });
                       return;
                     }
-                  } catch (e) {
-                    console.warn("Hotel availability pre-check failed:", e);
+                  } catch {
+                    addToast({
+                      title: "Availability Check Failed",
+                      description: "Unable to verify room availability. Please try again.",
+                      color: "danger",
+                    });
+                    return;
                   }
 
                   dispatch(setPropertyId(hotel?._id));
@@ -884,7 +899,7 @@
                   dispatch(setOwnerId(hotel?.owner));
                   dispatch(setPropertyType("Hotel"));
 
-                  const token = Cookies.get("token");
+                  const token = getCustomerToken();
                   if (!token) {
                     openAuthModal({ returnUrl: "/checkout" });
                     return;

@@ -9,8 +9,8 @@ import {
   GetDestinations,
   GetAllreels,
 } from "@/lib/API/properties/Property";
-import { BaseUrl } from "@/lib/API/Baseurl";
-import Cookies from "js-cookie";
+import { BaseUrl, getBaseUrl } from "@/lib/API/Baseurl";
+import { getCustomerAuthHeaders } from "@/lib/auth";
 
 /* ----------------------------------
    Thunks
@@ -170,13 +170,8 @@ export const fetchTrendingReels = createAsyncThunk(
   "reels/fetchTrendingReels",
   async (_, { rejectWithValue }) => {
     try {
-      const token = Cookies.get("token");
-
-      const res = await fetch(`${BaseUrl}/User/reels/trending`, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+      const res = await fetch(`${getBaseUrl()}/User/reels/trending`, {
+        headers: getCustomerAuthHeaders(),
       });
 
       if (!res.ok) throw new Error("Failed to fetch reels");
@@ -193,7 +188,7 @@ export const fetchReviewHighlights = createAsyncThunk(
   "reviews/fetchReviewHighlights",
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${BaseUrl}/User/reviews/highlights`);
+      const res = await fetch(`${getBaseUrl()}/User/reviews/highlights`);
       if (!res.ok) throw new Error("Failed to fetch reviews");
 
       const data = await res.json();
@@ -205,11 +200,7 @@ export const fetchReviewHighlights = createAsyncThunk(
 );
 
 export const fetchAllReels = createAsyncThunk("reels/fetchAll", async () => {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL ||
-    process.env.NEXT_PUBLIC_PRODUCTION_URL ||
-    "http://localhost:8086/api/v1";
-  const res = await fetch(`${baseUrl}/User/api/reels`);
+  const res = await fetch(`${getBaseUrl()}/User/api/reels`);
   const json = await res.json();
 
   const nowIST = new Date(

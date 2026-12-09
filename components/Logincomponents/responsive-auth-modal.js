@@ -24,6 +24,7 @@ import {
 import { getDeviceId } from "@/lib/deviceId";
 import { BaseUrl } from "@/lib/API/Baseurl";
 import { persistCustomerSession } from "@/lib/auth";
+import { sanitizeReturnUrl } from "@/lib/authToken";
 
 /**
  * 6-Digit Individual OTP Input Boxes
@@ -533,10 +534,11 @@ const ResponsiveAuthModal = ({
         color: "success",
       });
 
-      // Immediately reload or navigate to returnUrl so all components display logged in UI
+      // Immediately reload or navigate to sanitized same-origin returnUrl so all components display logged in UI
       setTimeout(() => {
-        if (returnUrl && returnUrl !== window.location.pathname) {
-          window.location.href = returnUrl;
+        const safeReturnUrl = returnUrl ? sanitizeReturnUrl(returnUrl, "/") : "";
+        if (safeReturnUrl && safeReturnUrl !== window.location.pathname) {
+          window.location.assign(safeReturnUrl);
         } else {
           window.location.reload();
         }

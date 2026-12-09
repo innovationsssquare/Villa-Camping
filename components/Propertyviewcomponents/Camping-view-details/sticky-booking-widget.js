@@ -41,17 +41,21 @@ import {
   setPropertyType,
 } from "@/Redux/Slices/bookingSlice";
 import { useCamping } from "@/lib/context/CampingContext";
-import { calculateBookingPrice } from "@/lib/bookingUtils";
+import {
+  calculateBookingPrice,
+  getAvailabilityBlockReason,
+} from "@/lib/bookingUtils";
 import {
   calculateBasePriceForRange,
   useHolidayDates,
 } from "@/lib/pricingUtils";
 import { calculateCampingTentTotal } from "@/lib/calculateTentBasePrice";
-import { Getallcouponbypropertyid } from "@/lib/API/Coupon/Coupon";
+import { Applycoupon, Getallcouponbypropertyid } from "@/lib/API/Coupon/Coupon";
 import TentSelectionDrawer from "@/components/Tentscreen/tent-selection-drawer";
 import CouponsDrawer from "../coupons-drawer";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
+import { getCustomerToken, getStoredUser } from "@/lib/auth";
+import { getDeviceId } from "@/lib/deviceId";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { Getcampingavability } from "@/lib/API/category/Camping/Camping";
 import { addToast } from "@heroui/react";
@@ -98,15 +102,23 @@ export default function StickyBookingWidget() {
     ? Math.max(1, Math.round((+checkOutDate - +checkInDate) / msPerDay))
     : 1;
 
-  // Fetch coupons
+  // Fetch coupons and sync propertyId on mount
   useEffect(() => {
     let isMounted = true;
+    if (camping?._id) {
+      dispatch(setPropertyId(camping._id));
+    }
     async function fetchCoupons() {
       if (!camping?._id) return;
       try {
         const res = await Getallcouponbypropertyid(camping._id);
-        if (isMounted && res && res.data) {
-          setCouponsList(res.data);
+        if (isMounted && res) {
+          const list = Array.isArray(res?.data?.coupons)
+            ? res.data.coupons
+            : Array.isArray(res?.data)
+            ? res.data
+            : [];
+          setCouponsList(list);
         }
       } catch (err) {
         console.warn("Failed to fetch coupons:", err);
@@ -157,38 +169,59 @@ export default function StickyBookingWidget() {
     appliedCoupon
   );
 
-  // Coupon handlers
-  const handleApplyCoupon = () => {
+  // Coupon handlers (validated against backend /Coupon/ApplyCoupon)
+  const handleApplyCoupon = async () => {
     if (!couponCode.trim()) return;
     setIsApplyingCoupon(true);
     setCouponError("");
 
-    const found = couponsList.find(
-      (c) => c.code.toLowerCase() === couponCode.trim().toLowerCase()
-    );
+    try {
+      const deviceId = await getDeviceId();
+      const userId = getStoredUser()?._id || null;
+      const res = await Applycoupon({
+        couponCode: couponCode.trim().toUpperCase(),
+        orderValue: baseAmount || 0,
+        userId,
+        deviceId,
+        propertyId: camping?._id,
+        propertyType: "camping",
+        checkIn: checkin,
+        checkOut: checkout,
+      });
 
-    if (!found) {
-      setCouponError("Invalid coupon code.");
+      if (
+        res &&
+        res?.success !== false &&
+        res?.status !== false &&
+        res?.status !== "failed" &&
+        (res?.status === "success" || res?.data?.coupon || res?.coupon)
+      ) {
+        const backendCoupon = res?.data?.coupon || res?.coupon || {};
+        dispatch(
+          setAppliedCoupon({
+            ...backendCoupon,
+            code: backendCoupon.code || couponCode.trim().toUpperCase(),
+            discountAmount: res?.data?.discountAmount ?? res?.discountAmount,
+            discountType: backendCoupon.discount?.type || backendCoupon.discountType || "percentage",
+            discountValue: backendCoupon.discount?.amount ?? backendCoupon.discountValue ?? 0,
+            maxDiscount: backendCoupon.maxDiscount || Infinity,
+          })
+        );
+        setCouponCode("");
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ["#ff6900", "#10b981", "#3b82f6", "#f59e0b"],
+        });
+      } else {
+        setCouponError(res?.message || "Invalid or inapplicable coupon code.");
+      }
+    } catch {
+      setCouponError("Failed to validate coupon. Please try again.");
+    } finally {
       setIsApplyingCoupon(false);
-      return;
     }
-
-    if (found.minAmount && baseAmount < found.minAmount) {
-      setCouponError(`Min booking ₹${found.minAmount.toLocaleString()} required`);
-      setIsApplyingCoupon(false);
-      return;
-    }
-
-    dispatch(setAppliedCoupon(found));
-    setCouponCode("");
-    setIsApplyingCoupon(false);
-
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ["#ff6900", "#10b981", "#3b82f6", "#f59e0b"],
-    });
   };
 
   const handleApplyCouponFromDrawer = (coupon) => {
@@ -250,7 +283,7 @@ export default function StickyBookingWidget() {
       return;
     }
 
-    // Check availability
+    // Check availability (fails closed)
     try {
       const requestedTents = Object.entries(reduxSelectedTents || {}).map(([type, t]) => ({
         tentType: type,
@@ -262,16 +295,25 @@ export default function StickyBookingWidget() {
         checkOut: checkout,
         tents: requestedTents,
       });
-      if (avail && avail.available === false) {
+      const blockReason = getAvailabilityBlockReason(
+        avail,
+        "Selected tents are no longer available for these dates."
+      );
+      if (blockReason) {
         addToast({
           title: "Tents Unavailable",
-          description: avail.message || "Selected tents are no longer available for these dates.",
+          description: blockReason,
           color: "danger",
         });
         return;
       }
-    } catch (e) {
-      console.warn("Camping availability pre-check failed:", e);
+    } catch {
+      addToast({
+        title: "Availability Check Failed",
+        description: "Unable to verify tent availability. Please try again.",
+        color: "danger",
+      });
+      return;
     }
 
     dispatch(setPropertyId(camping?._id));
@@ -279,7 +321,7 @@ export default function StickyBookingWidget() {
     dispatch(setOwnerId(camping?.owner));
     dispatch(setPropertyType("Camping"));
 
-    const token = Cookies.get("token");
+    const token = getCustomerToken();
     if (!token) {
       openAuthModal({ returnUrl: "/checkout" });
       return;

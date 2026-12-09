@@ -25,6 +25,7 @@ import NearbyStaysEmptyCard from "./NearbyStaysEmptyCard";
 import { fetchNearbyStays } from "@/lib/nearbyStaysUtils";
 import { BaseUrl } from "@/lib/API/Baseurl";
 import { getPropertyRating } from "@/lib/ratingUtils";
+import { isSafeHttpUrl } from "@/lib/utils";
 import {
   Trees,
   Bed,
@@ -617,12 +618,12 @@ export default function PropertyContentSections() {
               <p className="text-xs leading-relaxed text-gray-600">
                 {typeof villa?.description === "string" ? villa.description : ""}
               </p>
-              {typeof villa?.brochure === "string" && villa.brochure && (
+              {isSafeHttpUrl(villa?.brochure) && (
                 <div className="pt-2">
                   <a
-                    href={villa.brochure}
+                    href={villa.brochure.trim()}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all"
                   >
                     <Download className="w-4 h-4" />

@@ -113,6 +113,12 @@ export default function Villascreen() {
   const { id } = params;
   const { villa, loading, error } = useSelector((state) => state.villa);
   const router = useRouter();
+
+  useEffect(() => {
+    if (villa?._id) {
+      dispatch(setPropertyId(villa._id));
+    }
+  }, [villa?._id, dispatch]);
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -695,7 +701,14 @@ export default function Villascreen() {
             </Card>
 
             {/* Map */}
-            <GoogleMap/>
+            <GoogleMap
+              coordinates={
+                villa?.coordinates ||
+                villa?.address?.coordinates ||
+                villa?.location?.coordinates
+              }
+              propertyName={villa?.name}
+            />
             {/* <MapEmbed
               lat={villa.location.lat}
               lng={villa.location.lng}

@@ -17,7 +17,11 @@ import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { buildPropertyViewUrl, getCleanPropertyType } from "@/lib/categoryUtils";
-import { toggleWishlist, optimisticToggle } from "@/Redux/Slices/wishlistSlice";
+import {
+  fetchWishlistIds,
+  toggleWishlist,
+  optimisticToggle,
+} from "@/Redux/Slices/wishlistSlice";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { getStoredUser } from "@/lib/auth";
 

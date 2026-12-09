@@ -68,12 +68,16 @@ export function PropertyCard({
     );
   };
 
-  // Mock multiple images for carousel
-  const images = [
-    property.image,
-    property.image.replace("key=99cvr", "key=abc123"),
-    property.image.replace("key=99cvr", "key=def456"),
-  ];
+  // Safe image array when property.image is absent or lacks Unsplash query params
+  const baseImage = property?.image || "/placeholder.svg";
+  const images =
+    typeof property?.image === "string" && property.image.includes("key=99cvr")
+      ? [
+          baseImage,
+          baseImage.replace("key=99cvr", "key=abc123"),
+          baseImage.replace("key=99cvr", "key=def456"),
+        ]
+      : [baseImage];
 
   if (variant === "compact") {
     return (
@@ -243,7 +247,7 @@ export function PropertyCard({
             </div>
             <div className="text-right">
               <div className="text-lg font-bold text-primary">
-                ₹{property.price.toLocaleString()}
+                ₹{Number(property?.price || 0).toLocaleString()}
               </div>
               <div className="text-xs text-muted-foreground">per night</div>
             </div>
@@ -251,12 +255,12 @@ export function PropertyCard({
 
           {/* Amenities */}
           <div className="flex flex-wrap gap-1">
-            {property.amenities.slice(0, 3).map((amenity) => (
+            {(property?.amenities || []).slice(0, 3).map((amenity) => (
               <Badge key={amenity} variant="outline" className="text-xs">
                 {amenity}
               </Badge>
             ))}
-            {property.amenities.length > 3 && (
+            {(property?.amenities || []).length > 3 && (
               <Badge variant="outline" className="text-xs">
                 +{property.amenities.length - 3} more
               </Badge>

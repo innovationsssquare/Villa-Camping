@@ -1,42 +1,37 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { BaseUrl } from "@/lib/API/Baseurl";
 import { useSocket } from "@/lib/context/SocketProvider";
-import Cookies from "js-cookie";
-import { useSelector } from "react-redux";
-import { getStoredUser } from "@/lib/auth";
+import { getCustomerAuthHeaders, getCustomerToken, getStoredUser } from "@/lib/auth";
 
 export function useNotifications() {
   const [notifications, setNotifications] = useState([]);
-  const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(true);
+  const notificationsRef = useRef([]);
   const socket = useSocket();
-  const reduxUser = useSelector((state) => state.auth?.user);
+
+  useEffect(() => {
+    notificationsRef.current = notifications;
+  }, [notifications]);
+
+  const unreadCount = useMemo(
+    () => notifications.filter((n) => !n.isRead && n.status !== "read").length,
+    [notifications]
+  );
 
   const getAuth = useCallback(() => {
     if (typeof window === "undefined") return { customerId: null, token: null };
-    const stored = getStoredUser() || {};
-    const token =
-      Cookies.get("token") ||
-      stored.token ||
-      localStorage.getItem("thevilla_token") ||
-      null;
-    const customerId =
-      stored._id ||
-      localStorage.getItem("thevilla_user_id") ||
-      localStorage.getItem("customer_id") ||
-      Cookies.get("customer_id") ||
-      reduxUser?._id ||
-      null;
+    const token = getCustomerToken();
+    const stored = token ? getStoredUser() : null;
+    const customerId = stored?._id || null;
     return { customerId, token };
-  }, [reduxUser]);
+  }, []);
 
   const fetchNotifications = useCallback(async () => {
     const { customerId, token } = getAuth();
     if (!customerId || !token) {
       setNotifications([]);
-      setUnreadCount(0);
       setLoading(false);
       return;
     }
@@ -44,19 +39,13 @@ export function useNotifications() {
     try {
       setLoading(true);
       const res = await fetch(`${BaseUrl}/Notification/user/${customerId}?limit=40`, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-          token: token,
-        },
+        headers: getCustomerAuthHeaders(),
       });
 
       if (res.ok) {
         const json = await res.json();
         const data = Array.isArray(json.data) ? json.data : [];
         setNotifications(data);
-        const unread = data.filter((n) => !n.isRead && n.status !== "read").length;
-        setUnreadCount(unread);
       } else if (res.status === 401 || res.status === 403) {
         console.warn("Notification fetch unauthorized (invalid or expired token)");
       }
@@ -93,8 +82,8 @@ export function useNotifications() {
     if (!socket) return;
 
     const handleNewNotification = (newNotification) => {
+      if (!newNotification || typeof newNotification !== "object") return;
       setNotifications((prev) => [newNotification, ...prev]);
-      setUnreadCount((prev) => prev + 1);
     };
 
     socket.on("customer_notification_new", handleNewNotification);
@@ -105,63 +94,64 @@ export function useNotifications() {
 
   const markAsRead = async (id) => {
     const { token } = getAuth();
+    if (!token) return;
+    const prevSnapshot = notificationsRef.current;
     setNotifications((prev) =>
       prev.map((n) => (n._id === id || n.id === id ? { ...n, isRead: true, status: "read" } : n))
     );
-    setUnreadCount((prev) => Math.max(0, prev - 1));
 
-    if (token) {
-      try {
-        await fetch(`${BaseUrl}/Notification/read/${id}`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-            token: token,
-          },
-        });
-      } catch (e) {}
+    try {
+      const res = await fetch(`${BaseUrl}/Notification/read/${id}`, {
+        method: "PATCH",
+        headers: getCustomerAuthHeaders(),
+      });
+      if (!res.ok) {
+        setNotifications(prevSnapshot);
+      }
+    } catch {
+      setNotifications(prevSnapshot);
     }
   };
 
   const markAllAsRead = async () => {
     const { customerId, token } = getAuth();
+    if (!customerId || !token) return;
+    const prevSnapshot = notificationsRef.current;
     setNotifications((prev) =>
       prev.map((n) => ({ ...n, isRead: true, status: "read" }))
     );
-    setUnreadCount(0);
 
-    if (customerId && token) {
-      try {
-        await fetch(`${BaseUrl}/Notification/read-all/${customerId}`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-            token: token,
-          },
-        });
-      } catch (e) {}
+    try {
+      const res = await fetch(`${BaseUrl}/Notification/read-all/${customerId}`, {
+        method: "PATCH",
+        headers: getCustomerAuthHeaders(),
+      });
+      if (!res.ok) {
+        setNotifications(prevSnapshot);
+      }
+    } catch {
+      setNotifications(prevSnapshot);
     }
   };
 
   const removeNotification = async (id) => {
     const { token } = getAuth();
+    if (!token) return;
+    const prevSnapshot = notificationsRef.current;
     setNotifications((prev) =>
       prev.filter((n) => n._id !== id && n.id !== id)
     );
 
-    if (token) {
-      try {
-        await fetch(`${BaseUrl}/Notification/${id}`, {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-            token: token,
-          },
-        });
-      } catch (e) {}
+    try {
+      const res = await fetch(`${BaseUrl}/Notification/${id}`, {
+        method: "DELETE",
+        headers: getCustomerAuthHeaders(),
+      });
+      if (!res.ok) {
+        setNotifications(prevSnapshot);
+      }
+    } catch {
+      setNotifications(prevSnapshot);
     }
   };
 

@@ -1,66 +1,92 @@
+import mongoose from "mongoose";
 import connectDB from "@/lib/dbConnect";
 import User from "@/Model/Userschema";
-import jwt from "jsonwebtoken";
+import { getBaseUrl } from "@/lib/API/Baseurl";
+import { verifyCustomerJwt } from "@/lib/serverAuth";
 
-const PUBLIC_USER_FIELDS = "fullName email mobile profilePic";
+const PUBLIC_USER_FIELDS = "fullName name email mobile profilePic";
+
+function buildSafeUserDto(record, fallbackId, fallbackRole) {
+  if (!record || typeof record !== "object") return null;
+  const fullName = record.fullName || record.name || "Member";
+  return {
+    _id: String(record._id || fallbackId),
+    fullName,
+    name: record.name || fullName,
+    email: record.email || null,
+    mobile: record.mobile || record.phone || null,
+    profilePic: record.profilePic || null,
+    role: fallbackRole || "user",
+  };
+}
 
 export async function POST(req) {
   try {
-    const { token, user } = await req.json();
+    const body = await req.json().catch(() => ({}));
+    const token = body?.token;
 
-    if (!token || !user) {
+    if (!token || typeof token !== "string") {
       return Response.json(
-        { error: "Token and user details are required" },
+        { error: "Session token is required" },
         { status: 400 }
       );
     }
 
-    const secret =
-      process.env.NEXTAUTH_SECRET ||
-      process.env.JWT_SECRET ||
-      process.env.JWT_SECRECT;
-
-    if (!secret) {
-      return Response.json(
-        { error: "Server configuration error" },
-        { status: 500 }
-      );
+    const auth = verifyCustomerJwt(token);
+    if (!auth.ok) {
+      return Response.json({ error: auth.error }, { status: auth.status });
     }
 
-    let decoded;
-    try {
-      decoded = jwt.verify(token, secret);
-    } catch (err) {
-      console.error("JWT verification failed in Next.js login API:", err.message);
-      return Response.json(
-        { error: "Invalid or expired session token" },
-        { status: 401 }
-      );
-    }
+    let safeUser = null;
+    await connectDB();
 
-    let dbUser = user;
-    try {
-      await connectDB();
-      const targetId = decoded?.id || user?._id;
-      if (targetId) {
-        const found = await User.findById(targetId)
-          .select(PUBLIC_USER_FIELDS)
-          .lean();
-        if (found) {
-          dbUser = {
-            name: found.name || user?.name,
-            image: found.image || user?.image,
-            ...found,
-          };
-        }
+    if (mongoose.connections[0]?.readyState === 1) {
+      const found = await User.findById(auth.userId)
+        .select(PUBLIC_USER_FIELDS)
+        .lean();
+      if (!found) {
+        return Response.json({ error: "Account not found" }, { status: 401 });
       }
-    } catch (dbErr) {
-      console.warn("MongoDB user query in Next.js login skipped:", dbErr.message);
+      safeUser = buildSafeUserDto(found, auth.userId, auth.role);
+    } else {
+      const verifyRes = await fetch(`${getBaseUrl()}/auth/session/verify`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        signal: AbortSignal.timeout(5000),
+      }).catch(() => null);
+
+      if (!verifyRes) {
+        return Response.json(
+          { error: "Session verification service unavailable" },
+          { status: 503 }
+        );
+      }
+
+      if (verifyRes.status === 401 || verifyRes.status === 404) {
+        return Response.json(
+          { error: "Invalid or expired session token" },
+          { status: 401 }
+        );
+      }
+
+      const verifyData = await verifyRes.json().catch(() => ({}));
+      const verifiedAccount = verifyData?.user || verifyData?.customer || null;
+      if (!verifyRes.ok || !verifyData?.success || !verifiedAccount) {
+        return Response.json(
+          { error: "Unable to verify session" },
+          { status: 401 }
+        );
+      }
+
+      safeUser = buildSafeUserDto(verifiedAccount, auth.userId, auth.role);
     }
 
-    return Response.json({ success: true, user: dbUser, token });
+    return Response.json({ success: true, user: safeUser, token });
   } catch (err) {
-    console.error("Login API route error:", err);
-    return Response.json({ error: err.message || "Internal Server Error" }, { status: 500 });
+    console.error("Login API route error:", err?.message || err);
+    return Response.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

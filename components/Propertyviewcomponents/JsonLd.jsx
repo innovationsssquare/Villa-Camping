@@ -1,6 +1,6 @@
 import { KNOWN_CATEGORY_IDS } from "@/lib/categoryUtils";
 import { getPropertyRating } from "@/lib/ratingUtils";
-import { buildPropertySeoMeta, getSiteUrl } from "@/lib/lonavalaSeo";
+import { buildPropertySeoMeta, getSiteUrl, serializeJsonLd } from "@/lib/lonavalaSeo";
 
 export default function JsonLd({ villa, category = "Villa" }) {
   if (!villa) return null;
@@ -192,11 +192,11 @@ export default function JsonLd({ villa, category = "Villa" }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(lodgingSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
     </>
   );

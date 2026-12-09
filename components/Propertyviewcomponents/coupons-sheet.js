@@ -214,14 +214,16 @@ const CouponsSheet = ({
       onClose();
       return normalized;
     } catch (err) {
-      const msg = err?.message || applyError || "Failed to apply coupon";
+      const msg =
+        typeof err === "string"
+          ? err
+          : err?.message || applyError || "Failed to apply coupon";
       addToast?.({
         title: "Cannot Apply Coupon",
         description: msg,
         variant: "destructive",
         duration: 3000,
       });
-      console.error("apply coupon error:", err);
       throw err;
     } finally {
       if (source === "manual") setIsApplyingManual(false);
