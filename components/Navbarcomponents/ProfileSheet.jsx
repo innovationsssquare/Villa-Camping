@@ -39,7 +39,12 @@ import { fetchWishlistIds, fetchmyWishlists, selectWishlistCount } from "@/Redux
 import { useAuthModal } from "@/context/AuthModalContext";
 import { NotificationSheet } from "./Notificationsheet";
 import { cn } from "@/lib/utils";
-import { getStoredUser, verifyAndSyncSession, clearCustomerAuth } from "@/lib/auth";
+import {
+  clearCustomerAuth,
+  getStoredUser,
+  hasCustomerSessionHint,
+  verifyAndSyncSession,
+} from "@/lib/auth";
 
 export function ProfileSheet({ isTransparent = false }) {
   const [open, setOpen] = useState(false);
@@ -74,7 +79,7 @@ export function ProfileSheet({ isTransparent = false }) {
   useEffect(() => {
     let active = true;
     const hasLocal = syncAuthState();
-    if (hasLocal) {
+    if (hasLocal || hasCustomerSessionHint()) {
       verifyAndSyncSession({ force: open }).then((res) => {
         if (!active) return;
         if (!res?.valid || !res?.user) {

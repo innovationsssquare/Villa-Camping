@@ -19,7 +19,12 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import Listprop from "@/public/Homeasset/Listprop.jpg";
 import { useAuthModal } from "@/context/AuthModalContext";
-import { getStoredUser, verifyAndSyncSession, clearCustomerAuth } from "@/lib/auth";
+import {
+  clearCustomerAuth,
+  getStoredUser,
+  hasCustomerSessionHint,
+  verifyAndSyncSession,
+} from "@/lib/auth";
 
 import {
   Home,
@@ -75,7 +80,7 @@ export function UserSidebar({ isTransparent = false }) {
   useEffect(() => {
     let active = true;
     const hasLocal = syncAuthState();
-    if (hasLocal) {
+    if (hasLocal || hasCustomerSessionHint()) {
       verifyAndSyncSession({ force: open }).then((res) => {
         if (!active) return;
         if (!res?.valid || !res?.user) {

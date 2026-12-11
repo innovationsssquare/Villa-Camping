@@ -24,7 +24,11 @@ import VillaCampLoader from "@/components/Loadercomponents/VillaCampLoader";
 import { Button } from "@/components/ui/button";
 import { addToast } from "@heroui/react";
 import { useAuthModal } from "@/context/AuthModalContext";
-import { getStoredUser, verifyAndSyncSession } from "@/lib/auth";
+import {
+  getStoredUser,
+  hasCustomerSessionHint,
+  verifyAndSyncSession,
+} from "@/lib/auth";
 import { fetchWishlistIds } from "@/Redux/Slices/wishlistSlice";
 
 export default function WishlistPage() {
@@ -53,7 +57,7 @@ export default function WishlistPage() {
   useEffect(() => {
     let active = true;
     const hasLocal = syncAuthState();
-    if (hasLocal) {
+    if (hasLocal || hasCustomerSessionHint()) {
       verifyAndSyncSession({ force: true }).then((res) => {
         if (!active) return;
         if (!res?.valid || !res?.user) {

@@ -64,7 +64,7 @@ import {
 import { getCampingDayDetailsThunk } from "@/Redux/Slices/campingSlice";
 import { getCottageDayDetailsThunk } from "@/Redux/Slices/cottageSlice";
 import { getHotelDayDetailsThunk } from "@/Redux/Slices/hotelSlice";
-import { getCustomerToken } from "@/lib/auth";
+import { getValidCustomerToken } from "@/lib/auth";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { useVilla } from "@/lib/context/VillaContext";
 import {
@@ -1519,7 +1519,7 @@ export default function StickyBookingWidget() {
                 )
               );
 
-              const token = getCustomerToken();
+              const token = await getValidCustomerToken();
               if (!token) {
                 openAuthModal({ returnUrl: "/checkout" });
                 return;

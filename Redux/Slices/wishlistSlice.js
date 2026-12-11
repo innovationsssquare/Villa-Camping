@@ -1,20 +1,11 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { Mywishlist } from "@/lib/API/User/User";
-import { getCustomerToken } from "@/lib/auth";
-import { BaseUrl, getBaseUrl } from "@/lib/API/Baseurl";
+import { customerFetch } from "@/lib/auth";
+import { getBaseUrl } from "@/lib/API/Baseurl";
 
 /* ===============================
    Helpers
 ================================ */
-const getAuthHeaders = () => {
-  const token = getCustomerToken();
-
-  return {
-    "Content-Type": "application/json",
-    ...(token ? { token, Authorization: `Bearer ${token}` } : {}),
-  };
-};
-
 const normalizeKeys = (propertyType, propertyId) => {
   const type = (propertyType || "villa").toLowerCase();
   const rawId = String(propertyId);
@@ -34,9 +25,8 @@ export const toggleWishlist = createAsyncThunk(
       if (!userId) throw new Error("User authentication required");
 
       const baseUrl = getBaseUrl();
-      const res = await fetch(`${baseUrl}/Wishlist/wishlist/toggle`, {
+      const res = await customerFetch(`${baseUrl}/Wishlist/wishlist/toggle`, {
         method: "POST",
-        headers: getAuthHeaders(),
         body: JSON.stringify({ propertyId, propertyType, userId }),
       });
 
@@ -63,11 +53,10 @@ export const fetchWishlistIds = createAsyncThunk(
       if (!userId) return [];
 
       const baseUrl = getBaseUrl();
-      const res = await fetch(
+      const res = await customerFetch(
         `${baseUrl}/Wishlist/wishlist/ids/${userId}`,
         {
           method: "GET",
-          headers: getAuthHeaders(),
         }
       );
 

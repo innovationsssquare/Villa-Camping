@@ -47,7 +47,13 @@ import { GetCustomerDisputesAPI } from "@/lib/API/Dispute/Dispute";
 import { addToast } from "@heroui/react";
 import ButtonLoader from "@/components/Loadercomponents/button-loader";
 import { useAuthModal } from "@/context/AuthModalContext";
-import { getCustomerAuthHeaders, getStoredUser, verifyAndSyncSession } from "@/lib/auth";
+import {
+  customerFetch,
+  getCustomerAuthHeaders,
+  getStoredUser,
+  hasCustomerSessionHint,
+  verifyAndSyncSession,
+} from "@/lib/auth";
 import { getBaseUrl } from "@/lib/API/Baseurl";
 
 /**
@@ -145,7 +151,7 @@ export default function BookingScreen() {
   useEffect(() => {
     let active = true;
     const localUser = syncAuthState();
-    if (localUser) {
+    if (localUser || hasCustomerSessionHint()) {
       verifyAndSyncSession({ force: true }).then((res) => {
         if (!active) return;
         if (!res?.valid || !res?.user) {
@@ -459,9 +465,8 @@ export default function BookingScreen() {
     setRetryingBookingId(booking._id);
     try {
       const baseUrl = getBaseUrl();
-      const res = await fetch(`${baseUrl}/Booking/retry-payment/${booking._id}`, {
+      const res = await customerFetch(`${baseUrl}/Booking/retry-payment/${booking._id}`, {
         method: "POST",
-        headers: getCustomerAuthHeaders(),
       });
       const data = await res.json().catch(() => ({}));
 
@@ -507,9 +512,8 @@ export default function BookingScreen() {
           order_id: order.id,
           handler: async function (resp) {
             try {
-              const vRes = await fetch(`${baseUrl}/Booking/verify`, {
+              const vRes = await customerFetch(`${baseUrl}/Booking/verify`, {
                 method: "POST",
-                headers: getCustomerAuthHeaders(),
                 body: JSON.stringify({
                   razorpayPaymentId: resp.razorpay_payment_id,
                   razorpayOrderId: resp.razorpay_order_id,

@@ -28,7 +28,12 @@ import { useAuthModal } from "@/context/AuthModalContext";
 import { useSelector, useDispatch } from "react-redux";
 import { clearMyBookings, fetchMyBookings } from "@/Redux/Slices/myBookingSlice";
 import { fetchWishlistIds, fetchmyWishlists, selectWishlistCount } from "@/Redux/Slices/wishlistSlice";
-import { getStoredUser, verifyAndSyncSession, clearCustomerAuth } from "@/lib/auth";
+import {
+  clearCustomerAuth,
+  getStoredUser,
+  hasCustomerSessionHint,
+  verifyAndSyncSession,
+} from "@/lib/auth";
 
 export default function AccountPage() {
   const router = useRouter();
@@ -59,7 +64,7 @@ export default function AccountPage() {
   useEffect(() => {
     let active = true;
     const hasLocal = syncAuthState();
-    if (hasLocal) {
+    if (hasLocal || hasCustomerSessionHint()) {
       verifyAndSyncSession({ force: true }).then((res) => {
         if (!active) return;
         if (!res?.valid || !res?.user) {

@@ -515,8 +515,15 @@ const ResponsiveAuthModal = ({
 
       const localRes = await fetch("/api/login", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: backendData.token, user: backendData.user }),
+        body: JSON.stringify({
+          token: backendData.token,
+          refreshToken: backendData.refreshToken,
+          expiresIn: backendData.expiresIn,
+          refreshExpiresIn: backendData.refreshExpiresIn,
+          user: backendData.user,
+        }),
       });
       if (!localRes.ok) throw new Error("Local session creation failed");
       const data = await localRes.json();

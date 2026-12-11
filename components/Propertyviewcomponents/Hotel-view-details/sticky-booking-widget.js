@@ -52,7 +52,7 @@
     getAvailabilityBlockReason,
   } from "@/lib/bookingUtils";
   import { useRouter } from "next/navigation";
-  import { getCustomerToken } from "@/lib/auth";
+  import { getValidCustomerToken } from "@/lib/auth";
   import { useAuthModal } from "@/context/AuthModalContext";
   import { calculateHotelTotal } from "@/lib/calculateHotelBasePrice";
   import RoomSelectionDrawer from "@/components/Hotelscreen/RoomSelectionDrawer";
@@ -899,7 +899,7 @@
                   dispatch(setOwnerId(hotel?.owner));
                   dispatch(setPropertyType("Hotel"));
 
-                  const token = getCustomerToken();
+                  const token = await getValidCustomerToken();
                   if (!token) {
                     openAuthModal({ returnUrl: "/checkout" });
                     return;

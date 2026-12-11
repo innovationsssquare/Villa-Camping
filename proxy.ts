@@ -1,74 +1,144 @@
-import { NextResponse } from "next/server"
-import type { NextRequest } from "next/server"
-import { pickValidCustomerCookieToken, sanitizeReturnUrl } from "./lib/authToken"
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import {
+  applySessionCookies,
+  clearSessionCookies,
+  resolveServerBackendBaseUrl,
+} from "./lib/authCookies";
+import {
+  CUSTOMER_REFRESH_COOKIE,
+  pickValidCustomerCookieToken,
+  sanitizeReturnUrl,
+} from "./lib/authToken";
 
 // Define protected routes (account/support and account handle their own auth state)
-const protectedRoutes = ["/booking", "/checkout"]
+const protectedRoutes = ["/booking", "/checkout"];
 
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl
+async function tryServerSideRefresh(request: NextRequest, refreshToken: string) {
+  try {
+    const backendBaseUrl = resolveServerBackendBaseUrl(request);
+    const res = await fetch(`${backendBaseUrl}/auth/refresh`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken }),
+      signal: AbortSignal.timeout(5000),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.success && (data.token || data.accessToken)) {
+      return {
+        ok: true as const,
+        token: data.token || data.accessToken,
+        refreshToken: data.refreshToken || refreshToken,
+        userId: data.user?._id || data.user?.id || null,
+        expiresIn: data.expiresIn,
+        refreshExpiresIn: data.refreshExpiresIn,
+      };
+    }
+    if (res.status === 401 || res.status === 403 || res.status === 404) {
+      return { ok: false as const, unauthorized: true };
+    }
+    return { ok: false as const, transientError: true };
+  } catch {
+    return { ok: false as const, transientError: true };
+  }
+}
 
-  // Check if the current path is a protected route
-  const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route))
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
 
-  // Validate customer authentication token in cookies (ignores expired tokens and admin/owner cookies)
-  const token = pickValidCustomerCookieToken(
+  let token = pickValidCustomerCookieToken(
     (name: string) => request.cookies.get(name)?.value
-  )
+  );
+  const refreshToken = request.cookies.get(CUSTOMER_REFRESH_COOKIE)?.value || null;
+  let refreshedSession: Awaited<ReturnType<typeof tryServerSideRefresh>> | null = null;
+
+  if (!token && refreshToken && (isProtectedRoute || pathname === "/Signin")) {
+    refreshedSession = await tryServerSideRefresh(request, refreshToken);
+    if (refreshedSession.ok) {
+      token = refreshedSession.token;
+    }
+  }
 
   // If user is trying to access /Signin, redirect to home (with in-place auth modal if unauthenticated)
   if (pathname === "/Signin") {
-    const url = request.nextUrl.clone()
-    url.pathname = "/"
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
     if (!token) {
-      url.searchParams.set("auth", "required")
-      const returnUrl = request.nextUrl.searchParams.get("returnUrl")
+      url.searchParams.set("auth", "required");
+      const returnUrl = request.nextUrl.searchParams.get("returnUrl");
       if (returnUrl) {
-        url.searchParams.set("returnUrl", sanitizeReturnUrl(returnUrl, "/"))
+        url.searchParams.set("returnUrl", sanitizeReturnUrl(returnUrl, "/"));
       }
     }
-    return NextResponse.redirect(url)
+    const response = NextResponse.redirect(url);
+    if (refreshedSession?.ok) {
+      applySessionCookies(response, request, {
+        token: refreshedSession.token,
+        refreshToken: refreshedSession.refreshToken,
+        userId: refreshedSession.userId,
+        accessMaxAgeSeconds: refreshedSession.expiresIn,
+        refreshMaxAgeSeconds: refreshedSession.refreshExpiresIn,
+      });
+    } else if (refreshedSession && !refreshedSession.ok && refreshedSession.unauthorized) {
+      clearSessionCookies(response, request);
+    }
+    return response;
   }
 
-  // If it's a protected route and no token exists, redirect to referer if available, or home with auth=required & returnUrl
+  // Protected route handling: allow transient errors through when refresh cookie exists so client sync can retry cleanly
   if (isProtectedRoute && !token) {
-    const referer = request.headers.get("referer")
+    if (refreshToken && refreshedSession && !refreshedSession.ok && refreshedSession.transientError) {
+      return NextResponse.next();
+    }
+
+    const referer = request.headers.get("referer");
+    let redirectResponse: NextResponse | null = null;
     if (referer) {
       try {
-        const refererUrl = new URL(referer)
-        // If referer is from the same origin and not another protected route
+        const refererUrl = new URL(referer);
         if (
           refererUrl.origin === request.nextUrl.origin &&
           !protectedRoutes.some((route) => refererUrl.pathname.startsWith(route))
         ) {
-          refererUrl.searchParams.set("auth", "required")
-          refererUrl.searchParams.set("returnUrl", pathname)
-          return NextResponse.redirect(refererUrl)
+          refererUrl.searchParams.set("auth", "required");
+          refererUrl.searchParams.set("returnUrl", pathname);
+          redirectResponse = NextResponse.redirect(refererUrl);
         }
       } catch {
         // ignore url parsing error
       }
     }
 
-    const url = request.nextUrl.clone()
-    url.pathname = "/"
-    url.searchParams.set("auth", "required")
-    url.searchParams.set("returnUrl", pathname)
-    return NextResponse.redirect(url)
+    if (!redirectResponse) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      url.searchParams.set("auth", "required");
+      url.searchParams.set("returnUrl", pathname);
+      redirectResponse = NextResponse.redirect(url);
+    }
+
+    if (refreshedSession && !refreshedSession.ok && refreshedSession.unauthorized) {
+      clearSessionCookies(redirectResponse, request);
+    }
+    return redirectResponse;
   }
 
-  return NextResponse.next()
+  const response = NextResponse.next();
+  if (refreshedSession?.ok) {
+    applySessionCookies(response, request, {
+      token: refreshedSession.token,
+      refreshToken: refreshedSession.refreshToken,
+      userId: refreshedSession.userId,
+      accessMaxAgeSeconds: refreshedSession.expiresIn,
+      refreshMaxAgeSeconds: refreshedSession.refreshExpiresIn,
+    });
+  }
+  return response;
 }
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
     "/((?!api|_next/static|_next/image|favicon.ico).*)",
   ],
-}
+};

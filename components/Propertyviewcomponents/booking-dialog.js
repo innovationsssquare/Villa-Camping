@@ -62,7 +62,7 @@ import {
   calculateBookingPrice,
   getAvailabilityBlockReason,
 } from "@/lib/bookingUtils";
-import { getCustomerToken } from "@/lib/auth";
+import { getValidCustomerToken } from "@/lib/auth";
 import {
   calculateBasePriceForRange,
   useHolidayDates,
@@ -1105,7 +1105,7 @@ export default function BookingDialog({
     if (ownerId) dispatch(setOwnerId(ownerId));
     if (propertyType) dispatch(setPropertyType(propertyType));
 
-    const token = getCustomerToken();
+    const token = await getValidCustomerToken();
     if (!token) {
       onClose?.();
       openAuthModal({ returnUrl: "/checkout" });

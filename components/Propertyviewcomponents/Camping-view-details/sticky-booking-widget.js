@@ -54,7 +54,7 @@ import { Applycoupon, Getallcouponbypropertyid } from "@/lib/API/Coupon/Coupon";
 import TentSelectionDrawer from "@/components/Tentscreen/tent-selection-drawer";
 import CouponsDrawer from "../coupons-drawer";
 import { useRouter } from "next/navigation";
-import { getCustomerToken, getStoredUser } from "@/lib/auth";
+import { getStoredUser, getValidCustomerToken } from "@/lib/auth";
 import { getDeviceId } from "@/lib/deviceId";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { Getcampingavability } from "@/lib/API/category/Camping/Camping";
@@ -321,7 +321,7 @@ export default function StickyBookingWidget() {
     dispatch(setOwnerId(camping?.owner));
     dispatch(setPropertyType("Camping"));
 
-    const token = getCustomerToken();
+    const token = await getValidCustomerToken();
     if (!token) {
       openAuthModal({ returnUrl: "/checkout" });
       return;

@@ -51,7 +51,7 @@ import {
   getAvailabilityBlockReason,
 } from "@/lib/bookingUtils";
 import { useRouter } from "next/navigation";
-import { getCustomerToken } from "@/lib/auth";
+import { getValidCustomerToken } from "@/lib/auth";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { calculateCottageTotal } from "@/lib/calculateCottageBasePrice";
 import CottageSelectionDrawer from "@/components/Cottagescreen/cottage-selection-drawer";
@@ -900,7 +900,7 @@ export default function StickyBookingWidget() {
                 dispatch(setOwnerId(cottage?.owner));
                 dispatch(setPropertyType("Cottage"));
 
-                const token = getCustomerToken();
+                const token = await getValidCustomerToken();
                 if (!token) {
                   openAuthModal({ returnUrl: "/checkout" });
                   return;
