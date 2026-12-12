@@ -26,10 +26,10 @@ export function SearchInputCard({
         {icon}
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 leading-tight">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 leading-tight">
           {label}
         </div>
-        <div className="text-sm font-bold text-neutral-900 truncate mt-0.5">
+        <div className="text-sm font-semibold text-neutral-900 truncate mt-0.5">
           {value}
         </div>
         {subtitle && (
@@ -39,7 +39,7 @@ export function SearchInputCard({
         )}
       </div>
       {badge && (
-        <span className="px-2.5 py-1 text-xs font-bold bg-orange-50 text-[#ff6900] border border-orange-200/80 rounded-full shrink-0">
+        <span className="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-[#1E293B] border border-slate-200 rounded-full shrink-0">
           {badge}
         </span>
       )}

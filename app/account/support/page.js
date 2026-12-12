@@ -68,8 +68,8 @@ export default function SupportPage() {
         <div className="flex items-center gap-2.5">
           <UserSidebar />
           <div className="flex items-center gap-1.5">
-            <LifeBuoy className="w-4 h-4 text-[#ff6900]" />
-            <span className="text-sm font-bold text-neutral-900">Help & Support</span>
+            <LifeBuoy className="w-4 h-4 text-[#1E293B]" />
+            <span className="text-sm font-semibold text-neutral-900">Help & Support</span>
           </div>
         </div>
         <NotificationSheet />
@@ -77,20 +77,18 @@ export default function SupportPage() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-8">
         {/* Support Header Card */}
-        <section className="bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg relative overflow-hidden border border-neutral-800">
-          <div className="absolute top-0 right-1/4 w-72 h-72 bg-[#ff6900]/15 rounded-full blur-3xl pointer-events-none" />
-          
+        <section className="bg-slate-50 text-slate-900 rounded-3xl p-6 sm:p-10 shadow-xs relative overflow-hidden border border-slate-200">
           <div className="relative z-10 space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-orange-400 text-xs font-bold backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#1E293B] text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
               <span>24/7 Dedicated Concierge Care</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
+            <h1 className="text-2xl sm:text-4xl font-semibold text-slate-900">
               How Can We Help You Today?
             </h1>
 
-            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Have questions about your upcoming villa booking, date rescheduling, or on-ground amenities? Our team is available 24/7.
             </p>
 
@@ -101,7 +99,7 @@ export default function SupportPage() {
                 placeholder="Search check-in, refunds, food, wifi..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:max-w-md px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-white/20 bg-white/10 text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#ff6900]/50 backdrop-blur-md"
+                className="w-full sm:max-w-md px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B]"
               />
             </div>
           </div>
@@ -119,7 +117,7 @@ export default function SupportPage() {
               <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-3 group-hover:scale-105 transition-transform">
                 <MessageSquare className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-900">WhatsApp Live Chat</h3>
+              <h3 className="text-sm font-semibold text-neutral-900">WhatsApp Live Chat</h3>
               <p className="text-xs text-neutral-500 mt-1">
                 Fastest response for active bookings & caretaker coordination.
               </p>
@@ -131,18 +129,18 @@ export default function SupportPage() {
 
           <a
             href="tel:+918669186483"
-            className="p-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-orange-300 transition-all flex flex-col justify-between group cursor-pointer"
+            className="p-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between group cursor-pointer"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#ff6900] mb-3 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-[#1E293B] mb-3 group-hover:scale-105 transition-transform">
                 <Phone className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-900">Phone Support</h3>
+              <h3 className="text-sm font-semibold text-neutral-900">Phone Support</h3>
               <p className="text-xs text-neutral-500 mt-1">
                 Speak directly with an on-ground stay coordinator.
               </p>
             </div>
-            <span className="text-xs font-semibold text-[#ff6900] mt-3 flex items-center gap-1">
+            <span className="text-xs font-semibold text-[#1E293B] mt-3 flex items-center gap-1">
               Call Hotline <ChevronRight className="w-3.5 h-3.5" />
             </span>
           </a>
@@ -155,7 +153,7 @@ export default function SupportPage() {
               <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 mb-3 group-hover:scale-105 transition-transform">
                 <Mail className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-900">Email Inquiries</h3>
+              <h3 className="text-sm font-semibold text-neutral-900">Email Inquiries</h3>
               <p className="text-xs text-neutral-500 mt-1">
                 For corporate stays, large event bookings & formal billing.
               </p>
@@ -170,10 +168,10 @@ export default function SupportPage() {
         <section className="bg-white rounded-3xl p-6 sm:p-8 border border-neutral-200/80 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-bold text-[#ff6900] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#1E293B] uppercase tracking-wider">
                 Instant Answers
               </span>
-              <h2 className="text-xl font-bold text-neutral-900 mt-0.5">
+              <h2 className="text-xl font-semibold text-neutral-900 mt-0.5">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -185,7 +183,7 @@ export default function SupportPage() {
           <Accordion type="single" collapsible className="divide-y divide-neutral-100">
             {filteredFaqs.map((faq, idx) => (
               <AccordionItem key={idx} value={`faq-${idx}`} className="border-none py-1">
-                <AccordionTrigger className="text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#ff6900] text-left hover:no-underline">
+                <AccordionTrigger className="text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#1E293B] text-left hover:no-underline">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-xs text-neutral-600 leading-relaxed">
@@ -200,30 +198,30 @@ export default function SupportPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link
             href="/cancellation-policy"
-            className="p-4 rounded-2xl bg-neutral-900 text-white flex items-center justify-between group hover:bg-neutral-800 transition-colors"
+            className="p-4 rounded-2xl bg-white border border-slate-200 text-slate-900 flex items-center justify-between group hover:bg-slate-50 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <RotateCcw className="w-5 h-5 text-[#ff6900]" />
+              <RotateCcw className="w-5 h-5 text-[#1E293B]" />
               <div>
-                <h4 className="text-xs font-bold">Cancellation Policy</h4>
-                <p className="text-[10px] text-neutral-400">View refund tiers and terms</p>
+                <h4 className="text-xs font-semibold text-slate-900">Cancellation Policy</h4>
+                <p className="text-[10px] text-slate-500">View refund tiers and terms</p>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
+            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors" />
           </Link>
 
           <Link
             href="/terms-of-service"
-            className="p-4 rounded-2xl bg-neutral-900 text-white flex items-center justify-between group hover:bg-neutral-800 transition-colors"
+            className="p-4 rounded-2xl bg-white border border-slate-200 text-slate-900 flex items-center justify-between group hover:bg-slate-50 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <FileText className="w-5 h-5 text-[#ff6900]" />
+              <FileText className="w-5 h-5 text-[#1E293B]" />
               <div>
-                <h4 className="text-xs font-bold">Terms of Service</h4>
-                <p className="text-[10px] text-neutral-400">House rules & stay guidelines</p>
+                <h4 className="text-xs font-semibold text-slate-900">Terms of Service</h4>
+                <p className="text-[10px] text-slate-500">House rules & stay guidelines</p>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-white transition-colors" />
+            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors" />
           </Link>
         </div>
       </div>

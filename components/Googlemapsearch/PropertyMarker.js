@@ -49,7 +49,7 @@ export const PropertyMarker = ({
             />
           )}
 
-          <span className="font-extrabold text-xs tracking-tight whitespace-nowrap text-neutral-900">
+          <span className="font-semibold text-xs tracking-tight whitespace-nowrap text-neutral-900">
             {formatRupee(price)}
           </span>
         </div>
@@ -59,4 +59,4 @@ export const PropertyMarker = ({
       </div>
     </div>
   );
-};
+};

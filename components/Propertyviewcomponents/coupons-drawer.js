@@ -316,7 +316,7 @@ const CouponsDrawer = ({
 
         {fetchStatus === "loading" ? (
           <div className="flex justify-center items-center h-[30vh] bg-white">
-            <div className="bg-black rounded-full flex justify-center items-center">
+            <div className="bg-slate-900 rounded-full flex justify-center items-center">
               <ButtonLoader />
             </div>
           </div>
@@ -329,12 +329,12 @@ const CouponsDrawer = ({
                 placeholder="Enter coupon code"
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value)}
-                className="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-100 focus:border-[#ff6900] font-mono font-bold text-sm"
+                className="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-200 focus:border-[#1E293B] font-mono font-semibold text-sm"
               />
               <Button
                 onPress={handleManualApply}
                 disabled={!couponCode.trim() || isApplyingManual}
-                className="w-full bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white py-3 rounded-xl font-bold disabled:opacity-50 disabled:cursor-not-allowed shadow-md transition-all active:scale-98"
+                className="w-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white py-3 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed shadow-md transition-all active:scale-98"
               >
                 {isApplyingManual ? "Applying..." : "APPLY"}
               </Button>
@@ -343,7 +343,7 @@ const CouponsDrawer = ({
             {/* Offers header */}
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                   Offers Available
                 </h3>
                 <span className="text-[10px] text-gray-400">T&C Apply</span>
@@ -363,7 +363,7 @@ const CouponsDrawer = ({
                 return (
                   <div
                     key={coupon.code}
-                    className="border border-orange-100 bg-orange-50/30 rounded-2xl p-4 space-y-3 hover:border-orange-300 transition-all duration-200"
+                    className="border border-slate-200 bg-slate-50/80 rounded-2xl p-4 space-y-3 hover:border-slate-300 transition-all duration-200"
                   >
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
@@ -374,13 +374,13 @@ const CouponsDrawer = ({
                           {coupon.description}
                         </p>
                         {coupon.minNights && (
-                          <p className="text-xs text-[#ff6900] font-semibold mb-1">
+                          <p className="text-xs text-[#1E293B] font-semibold mb-1">
                             Min nights: {coupon.minNights}
                           </p>
                         )}
                         <div className="flex items-center gap-2">
-                          <FaTicketAlt className="w-4 h-4 text-[#ff6900]" />
-                          <span className="font-mono font-bold text-gray-900 text-base">
+                          <FaTicketAlt className="w-4 h-4 text-[#1E293B]" />
+                          <span className="font-mono font-semibold text-gray-900 text-base">
                             {coupon.code}
                           </span>
                         </div>
@@ -389,12 +389,12 @@ const CouponsDrawer = ({
                       <button
                         onClick={() => handleCouponApply(coupon)}
                         disabled={isThisApplying || isApplied || coupon.isUsedOnThisDevice}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                           coupon.isUsedOnThisDevice
                             ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
                             : isApplied
                             ? "bg-emerald-50 text-emerald-700 border border-emerald-300 cursor-not-allowed"
-                            : "bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white shadow-xs"
+                            : "bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white shadow-xs"
                         }`}
                       >
                         {coupon.isUsedOnThisDevice

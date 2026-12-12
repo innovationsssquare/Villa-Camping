@@ -40,14 +40,14 @@ function Slider({
         <SliderPrimitive.Range
           data-slot="slider-range"
           className={cn(
-            "bg-[#ff6900] absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+            "bg-[#1E293B] absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
           )} />
       </SliderPrimitive.Track>
       {Array.from({ length: _values.length }, (_, index) => (
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
-          className="border-[#ff6900] bg-white ring-orange-500/30 block size-4.5 shrink-0 rounded-full border-2 shadow-sm transition-[color,box-shadow] hover:ring-3 focus-visible:ring-[#ff6900] focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 z-10 cursor-grab active:cursor-grabbing" />
+          className="border-[#1E293B] bg-white ring-slate-900/20 block size-4.5 shrink-0 rounded-full border-2 shadow-sm transition-[color,box-shadow] hover:ring-3 focus-visible:ring-[#1E293B] focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 z-10 cursor-grab active:cursor-grabbing" />
       ))}
     </SliderPrimitive.Root>)
   );

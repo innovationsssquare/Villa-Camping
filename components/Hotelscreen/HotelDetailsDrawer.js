@@ -84,11 +84,11 @@ export default function HotelDetailsDrawer({
         {/* Header */}
         <div className="px-5 pb-3 border-b border-gray-100 flex items-center justify-between">
           <div>
-            <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff6900] uppercase tracking-wider">
+            <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E293B] uppercase tracking-wider">
               <Hotel className="w-3 h-3" />
               <span>Room / Suite</span>
             </div>
-            <DrawerTitle className="text-xl font-bold text-gray-900">
+            <DrawerTitle className="text-xl font-semibold text-gray-900">
               {activeRoom.roomType || activeRoom.name || "Room"}
             </DrawerTitle>
           </div>
@@ -147,23 +147,23 @@ export default function HotelDetailsDrawer({
           {/* Quick Specs */}
           <div className="grid grid-cols-3 gap-2">
             <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-150 flex flex-col items-center text-center">
-              <Users className="w-4 h-4 text-[#ff6900] mb-1" />
+              <Users className="w-4 h-4 text-[#1E293B] mb-1" />
               <span className="text-[10px] text-gray-500 font-medium">Capacity</span>
-              <span className="text-xs font-bold text-gray-900">
+              <span className="text-xs font-semibold text-gray-900">
                 Up to {activeRoom.maxCapacity || 2} Guests
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-150 flex flex-col items-center text-center">
-              <Bed className="w-4 h-4 text-[#ff6900] mb-1" />
+              <Bed className="w-4 h-4 text-[#1E293B] mb-1" />
               <span className="text-[10px] text-gray-500 font-medium">Bed Setup</span>
-              <span className="text-xs font-bold text-gray-900 truncate w-full">
+              <span className="text-xs font-semibold text-gray-900 truncate w-full">
                 {activeRoom.bedType || "King / Queen"}
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-150 flex flex-col items-center text-center">
-              <ShieldCheck className="w-4 h-4 text-[#ff6900] mb-1" />
+              <ShieldCheck className="w-4 h-4 text-[#1E293B] mb-1" />
               <span className="text-[10px] text-gray-500 font-medium">Inventory</span>
-              <span className="text-xs font-bold text-emerald-600">
+              <span className="text-xs font-semibold text-emerald-600">
                 {totalUnits} Available
               </span>
             </div>
@@ -172,7 +172,7 @@ export default function HotelDetailsDrawer({
           {/* Description */}
           {activeRoom.description && (
             <div className="space-y-1.5">
-              <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">
                 About this Room
               </h4>
               <p className="text-xs text-gray-600 leading-relaxed">
@@ -184,7 +184,7 @@ export default function HotelDetailsDrawer({
           {/* Amenities */}
           {activeRoom.amenities && activeRoom.amenities.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">
                 Room Amenities
               </h4>
               <div className="grid grid-cols-2 gap-2">
@@ -193,7 +193,7 @@ export default function HotelDetailsDrawer({
                     key={idx}
                     className="flex items-center gap-2 p-2 rounded-xl bg-neutral-50 border border-neutral-150"
                   >
-                    <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span className="text-xs text-gray-700 font-medium truncate">
                       {amenity}
                     </span>
@@ -208,7 +208,7 @@ export default function HotelDetailsDrawer({
         {/* Footer */}
         <div className="p-4 border-t border-gray-100 bg-white flex items-center justify-between">
           <div>
-            <div className="text-lg font-black text-gray-900">
+            <div className="text-lg font-semibold text-gray-900">
               {formatRupee(weekdayPrice)}
             </div>
             <div className="text-[10px] text-gray-500">Per night + taxes</div>
@@ -216,7 +216,7 @@ export default function HotelDetailsDrawer({
           <Button
             type="button"
             onClick={handleSelect}
-            className="bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-bold text-xs px-6 py-2.5 rounded-xl shadow-md shadow-orange-500/20 active:scale-95 transition-all cursor-pointer"
+            className="bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold text-xs px-6 py-2.5 rounded-xl shadow-md shadow-slate-900/15 active:scale-95 transition-all cursor-pointer"
           >
             Select Room
           </Button>

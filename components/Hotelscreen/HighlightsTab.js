@@ -10,7 +10,7 @@ const HighlightssTab = ({ highlights}) => {
   return (
     <div className="p-3 space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4 border-l-3 border-orange-500 pl-2">
+        <h3 className="text-lg font-semibold mb-4 border-l-3 border-[#1E293B] pl-2">
           Highlights
         </h3>
 

@@ -57,12 +57,12 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h3 className="text-base font-bold border-l-4 border-[#ff6900] pl-2.5 text-gray-900 flex items-center gap-2">
+          <h3 className="text-base font-semibold border-l-4 border-[#1E293B] pl-2.5 text-gray-900 flex items-center gap-2">
             Property Events
           </h3>
 
           {activeEvents.length > 0 ? (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-[#ff6900] to-rose-500 text-white shadow-xs animate-pulse">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white shadow-xs animate-pulse">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
@@ -71,7 +71,7 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
             </span>
           ) : (
             <span className="text-[11px] font-medium text-neutral-400 flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-500" />
+              <Sparkles className="w-3 h-3 text-[#1E293B]" />
               Special Occasions
             </span>
           )}
@@ -118,13 +118,13 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
 
                     {/* Top Badges */}
                     <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 backdrop-blur-md text-gray-900 shadow-xs">
-                        <PartyPopper className="w-3 h-3 text-[#ff6900]" />
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 backdrop-blur-md text-gray-900 shadow-xs">
+                        <PartyPopper className="w-3 h-3 text-[#1E293B]" />
                         {evt.eventType || "Exclusive Event"}
                       </span>
 
                       {evt.price !== undefined && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ff6900] text-white shadow-xs">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#1E293B] text-white shadow-xs">
                           {Number(evt.price) > 0 ? `₹${evt.price} / person` : "Included with Stay"}
                         </span>
                       )}
@@ -132,12 +132,12 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
 
                     {/* Bottom Title on Image */}
                     <div className="absolute bottom-2.5 left-2.5 right-2.5">
-                      <h4 className="text-white text-sm font-bold leading-snug line-clamp-1 drop-shadow-sm">
+                      <h4 className="text-white text-sm font-semibold leading-snug line-clamp-1 drop-shadow-sm">
                         {evt.title}
                       </h4>
                       {(startFormatted || endFormatted) && (
-                        <div className="flex items-center gap-1.5 text-orange-200 text-[10px] font-medium mt-0.5">
-                          <Calendar className="w-3 h-3 text-[#ff994d]" />
+                        <div className="flex items-center gap-1.5 text-slate-200 text-[10px] font-medium mt-0.5">
+                          <Calendar className="w-3 h-3 text-white" />
                           <span>
                             {startFormatted}
                             {endFormatted && endFormatted !== startFormatted ? ` - ${endFormatted}` : ""}
@@ -162,9 +162,9 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
                       <button
                         type="button"
                         onClick={() => setSelectedEvent(evt)}
-                        className="w-full py-2 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                        className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                       >
-                        <Ticket className="w-3.5 h-3.5 text-amber-400" />
+                        <Ticket className="w-3.5 h-3.5 text-white" />
                         View Event Details & Inclusions
                       </button>
                     </div>
@@ -174,12 +174,12 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
             })}
           </div>
         ) : (
-          <div className="bg-gradient-to-br from-orange-50/40 via-white to-neutral-50 rounded-2xl p-4 border border-neutral-200/90 shadow-2xs space-y-3 text-center">
-            <div className="w-10 h-10 rounded-full bg-orange-100/80 text-[#ff6900] flex items-center justify-center mx-auto">
+          <div className="bg-gradient-to-br from-slate-50 via-white to-neutral-50 rounded-2xl p-4 border border-neutral-200/90 shadow-2xs space-y-3 text-center">
+            <div className="w-10 h-10 rounded-full bg-slate-100 text-[#1E293B] flex items-center justify-center mx-auto">
               <PartyPopper className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-gray-900">
+              <h4 className="text-xs font-semibold text-gray-900">
                 Seasonal Gatherings & Custom Events
               </h4>
               <p className="text-[11px] text-gray-500 mt-1 max-w-sm mx-auto leading-relaxed">
@@ -187,8 +187,8 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
               </p>
             </div>
             <div className="pt-1">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-semibold bg-white border border-orange-200 text-neutral-700">
-                <Sparkles className="w-3 h-3 text-[#ff6900]" />
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-semibold bg-white border border-slate-200 text-neutral-700">
+                <Sparkles className="w-3 h-3 text-[#1E293B]" />
                 Custom party setup available upon request
               </span>
             </div>
@@ -202,16 +202,16 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
           {selectedEvent && (
             <>
               {/* Header */}
-              <div className="p-4 border-b border-gray-100 bg-gradient-to-r from-orange-50/50 via-white to-amber-50/40 flex items-start justify-between relative flex-shrink-0">
+              <div className="p-4 border-b border-gray-100 bg-gradient-to-r from-slate-50 via-white to-slate-50/50 flex items-start justify-between relative flex-shrink-0">
                 <div className="pr-8">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff6900] text-[10px] font-semibold uppercase tracking-wider mb-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-[#1E293B] text-[10px] font-semibold uppercase tracking-wider mb-1">
                     <Sparkles className="w-3 h-3" />
                     <span>{selectedEvent.eventType || "Exclusive Event"}</span>
                   </div>
-                  <DialogTitle className="text-base sm:text-lg font-bold text-gray-900 leading-snug">
+                  <DialogTitle className="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
                     {selectedEvent.title}
                   </DialogTitle>
-                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-neutral-900 text-white shadow-xs">
+                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-900 text-white shadow-xs">
                     {Number(selectedEvent.price) > 0
                       ? `₹${Number(selectedEvent.price).toLocaleString("en-IN")} / person`
                       : "Included with Stay"}
@@ -241,7 +241,7 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
                   <div className="bg-neutral-50 rounded-2xl p-3.5 space-y-2 border border-neutral-200/80 text-xs">
                     {selectedEvent.startDate && (
                       <div className="flex items-center gap-2 text-gray-700">
-                        <Calendar className="w-4 h-4 text-[#ff6900] shrink-0" />
+                        <Calendar className="w-4 h-4 text-[#1E293B] shrink-0" />
                         <span className="font-medium">
                           {new Date(selectedEvent.startDate).toLocaleDateString("en-IN", {
                             weekday: "short",
@@ -261,7 +261,7 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
                     )}
 
                     <div className="flex items-center gap-2 text-gray-700">
-                      <Clock className="w-4 h-4 text-[#ff6900] shrink-0" />
+                      <Clock className="w-4 h-4 text-[#1E293B] shrink-0" />
                       <span className="font-medium">
                         {selectedEvent.timings || "06:30 PM – 09:30 PM"}
                       </span>
@@ -271,7 +271,7 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
                   {/* Description */}
                   {selectedEvent.description && (
                     <div className="space-y-1">
-                      <h5 className="text-xs font-bold text-gray-900">About This Event</h5>
+                      <h5 className="text-xs font-semibold text-gray-900">About This Event</h5>
                       <p className="text-xs text-gray-600 leading-relaxed">
                         {selectedEvent.description}
                       </p>
@@ -280,7 +280,7 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
 
                   {/* What's Included / Inclusions */}
                   <div className="space-y-1.5 pt-1">
-                    <h5 className="text-xs font-bold text-gray-900">What's Included:</h5>
+                    <h5 className="text-xs font-semibold text-gray-900">What's Included:</h5>
                     <div className="grid grid-cols-1 gap-1.5">
                       {(
                         Array.isArray(selectedEvent.inclusions) && selectedEvent.inclusions.length > 0
@@ -309,7 +309,7 @@ export default function MobileEventsSection({ property, propertyType = "villa" }
                 <button
                   type="button"
                   onClick={() => setSelectedEvent(null)}
-                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white text-xs font-semibold shadow-md hover:shadow-lg transition-all cursor-pointer"
                 >
                   Close & Continue Viewing Stay
                 </button>

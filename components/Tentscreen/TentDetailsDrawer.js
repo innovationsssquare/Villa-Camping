@@ -99,7 +99,7 @@ const TentDetailsDrawer = ({ tent, open, onOpenChange, onBookNow }) => {
       case "available":
         return "bg-green-500/10 text-green-600 border-green-500/20";
       case "booked":
-        return "bg-orange-500/10 text-orange-600 border-orange-500/20";
+        return "bg-slate-100 text-[#1E293B] border-slate-200";
       default:
         return "bg-muted text-muted-foreground";
     }
@@ -169,7 +169,7 @@ const TentDetailsDrawer = ({ tent, open, onOpenChange, onBookNow }) => {
         <div className="mx-auto w-full max-w-lg overflow-y-auto">
           <DrawerHeader className="text-left">
             <div className="flex items-center justify-between">
-              <DrawerTitle className="text-xl font-bold">
+              <DrawerTitle className="text-xl font-semibold">
                 {tent.tentType} Tent
               </DrawerTitle>
             </div>
@@ -222,19 +222,19 @@ const TentDetailsDrawer = ({ tent, open, onOpenChange, onBookNow }) => {
             {/* Quick Info Cards */}
             <div className="grid grid-cols-3 gap-3">
               <div className="bg-muted/50 rounded-lg p-3 text-center">
-                <Users className="w-5 h-5 mx-auto mb-1 text-orange-500" />
+                <Users className="w-5 h-5 mx-auto mb-1 text-[#1E293B]" />
                 <p className="text-xs text-muted-foreground">Capacity</p>
                 <p className="font-semibold text-sm">
                   {tent.minCapacity}-{tent.maxCapacity}
                 </p>
               </div>
               <div className="bg-muted/50 rounded-lg p-3 text-center">
-                <Tent className="w-5 h-5 mx-auto mb-1 text-orange-500" />
+                <Tent className="w-5 h-5 mx-auto mb-1 text-[#1E293B]" />
                 <p className="text-xs text-muted-foreground">Total Tents</p>
                 <p className="font-semibold text-sm">{tent.totaltents}</p>
               </div>
               <div className="bg-muted/50 rounded-lg p-3 text-center">
-                <Calendar className="w-5 h-5 mx-auto mb-1 text-orange-500" />
+                <Calendar className="w-5 h-5 mx-auto mb-1 text-[#1E293B]" />
                 <p className="text-xs text-muted-foreground">Availability</p>
                 <p className="font-semibold text-sm">
                   {tent.isAvailable ? (
@@ -251,7 +251,7 @@ const TentDetailsDrawer = ({ tent, open, onOpenChange, onBookNow }) => {
             {/* Pricing Section */}
             <div>
               <h4 className="font-semibold mb-3 flex items-center gap-2">
-                <IndianRupee className="w-4 h-4 text-orange-500" />
+                <IndianRupee className="w-4 h-4 text-[#1E293B]" />
                 Pricing
               </h4>
               <div className="grid grid-cols-2 gap-3">
@@ -259,16 +259,16 @@ const TentDetailsDrawer = ({ tent, open, onOpenChange, onBookNow }) => {
                   <p className="text-xs text-muted-foreground mb-1">
                     Weekday Price
                   </p>
-                  <p className="text-lg font-bold text-foreground">
+                  <p className="text-lg font-semibold text-foreground">
                     ₹{tent.pricing.weekdayPrice.toLocaleString()}
                   </p>
                   <p className="text-xs text-muted-foreground">per night</p>
                 </div>
-                <div className="border rounded-lg p-3 bg-orange-500/5 border-orange-500/20">
+                <div className="border rounded-lg p-3 bg-slate-50 border-slate-200">
                   <p className="text-xs text-muted-foreground mb-1">
                     Weekend Price
                   </p>
-                  <p className="text-lg font-bold text-orange-500">
+                  <p className="text-lg font-semibold text-[#1E293B]">
                     ₹{tent.pricing.weekendPrice.toLocaleString()}
                   </p>
                   <p className="text-xs text-muted-foreground">per night</p>

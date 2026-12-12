@@ -156,25 +156,25 @@ export default function ContactForm() {
         {/* Left Column (5 cols): Direct Contact Channels & Concierge Card */}
         <div className="lg:col-span-5 space-y-5">
           {/* Concierge Assurance Card */}
-          <div className="p-6 sm:p-7 rounded-3xl bg-[#13141f] text-white relative overflow-hidden shadow-xl border border-neutral-800">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#ff6900]/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="p-6 sm:p-7 rounded-3xl bg-slate-50 text-slate-900 relative overflow-hidden shadow-xs border border-slate-200">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-slate-200/40 rounded-full blur-3xl pointer-events-none" />
             
             <div className="relative z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-orange-300 text-xs font-bold tracking-wide backdrop-blur-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#1E293B] text-xs font-semibold tracking-wide shadow-2xs">
+                <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>24/7 Dedicated Concierge Desk</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold leading-tight">
+              <h3 className="text-xl sm:text-2xl font-semibold leading-tight">
                 We’re Here to Perfect Your Staycation
               </h3>
 
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Whether you need help booking a private pool villa, organizing lakeside barbecue feasts, or requesting custom celebrations, our dedicated team is at your service.
               </p>
 
-              <div className="pt-2 flex items-center gap-2 text-xs text-neutral-400">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="pt-2 flex items-center gap-2 text-xs text-slate-500">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>Average response time under 15 minutes</span>
               </div>
             </div>
@@ -187,12 +187,12 @@ export default function ContactForm() {
               href="tel:+918669186483"
               className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-neutral-200 hover:border-neutral-900 transition-all group shadow-2xs"
             >
-              <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] group-hover:bg-[#ff6900] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#1E293B] group-hover:bg-[#1E293B] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-xs text-neutral-500 font-medium">Direct Helpline</p>
-                <p className="text-sm font-bold text-neutral-900 mt-0.5 group-hover:text-[#ff6900] transition-colors">
+                <p className="text-sm font-semibold text-neutral-900 mt-0.5 group-hover:text-[#1E293B] transition-colors">
                   +91 8669186483
                 </p>
                 <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-0.5">
@@ -213,7 +213,7 @@ export default function ContactForm() {
               </div>
               <div>
                 <p className="text-xs text-neutral-500 font-medium">Instant WhatsApp</p>
-                <p className="text-sm font-bold text-neutral-900 mt-0.5 group-hover:text-emerald-600 transition-colors">
+                <p className="text-sm font-semibold text-neutral-900 mt-0.5 group-hover:text-emerald-600 transition-colors">
                   Chat on WhatsApp
                 </p>
                 <span className="text-[11px] text-neutral-500 font-medium flex items-center gap-1 mt-0.5">
@@ -227,12 +227,12 @@ export default function ContactForm() {
               href="mailto:info@thevillacamp.com"
               className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-neutral-200 hover:border-neutral-900 transition-all group shadow-2xs"
             >
-              <div className="w-10 h-10 rounded-xl bg-neutral-100 text-neutral-700 group-hover:bg-neutral-900 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 text-neutral-700 group-hover:bg-[#1E293B] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-xs text-neutral-500 font-medium">Email Inquiries</p>
-                <p className="text-sm font-bold text-neutral-900 mt-0.5 group-hover:text-neutral-950 transition-colors">
+                <p className="text-sm font-semibold text-neutral-900 mt-0.5 group-hover:text-neutral-950 transition-colors">
                   info@thevillacamp.com
                 </p>
                 <span className="text-[11px] text-neutral-500 font-medium mt-0.5 block">
@@ -259,7 +259,7 @@ export default function ContactForm() {
 
             {/* Official Social Media Channels */}
             <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-2xs">
-              <p className="text-xs font-bold text-neutral-900 uppercase tracking-wider mb-1">
+              <p className="text-xs font-semibold text-neutral-900 uppercase tracking-wider mb-1">
                 Official Channels
               </p>
               <p className="text-xs text-neutral-500 mb-3">
@@ -313,11 +313,11 @@ export default function ContactForm() {
             <div>
               <div className="mb-6">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff6900]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E293B]">
                     Direct Support Helpdesk
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
                   Send Us a Message
                 </h2>
                 <p className="text-xs sm:text-sm text-neutral-500 mt-1">
@@ -335,7 +335,7 @@ export default function ContactForm() {
                 {/* Name & Phone Grid */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-neutral-800 mb-1.5">
+                    <label className="block text-xs font-semibold text-neutral-800 mb-1.5">
                       Your Full Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -349,11 +349,11 @@ export default function ContactForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-neutral-800 mb-1.5">
+                    <label className="block text-xs font-semibold text-neutral-800 mb-1.5">
                       Mobile Number <span className="text-red-500">*</span>
                     </label>
                     <div className="flex items-center rounded-xl border border-neutral-300 bg-white focus-within:border-neutral-900 focus-within:ring-1 focus-within:ring-neutral-900 transition-all overflow-hidden">
-                      <span className="px-3 py-2.5 bg-neutral-50 border-r border-neutral-200 text-xs font-bold text-neutral-700 select-none">
+                      <span className="px-3 py-2.5 bg-neutral-50 border-r border-neutral-200 text-xs font-semibold text-neutral-700 select-none">
                         🇮🇳 +91
                       </span>
                       <input
@@ -372,7 +372,7 @@ export default function ContactForm() {
                 {/* Email & Category Grid */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-neutral-800 mb-1.5">
+                    <label className="block text-xs font-semibold text-neutral-800 mb-1.5">
                       Email Address <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -386,7 +386,7 @@ export default function ContactForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-neutral-800 mb-1.5">
+                    <label className="block text-xs font-semibold text-neutral-800 mb-1.5">
                       Inquiry Category <span className="text-red-500">*</span>
                     </label>
                     <select
@@ -406,7 +406,7 @@ export default function ContactForm() {
 
                 {/* Subject */}
                 <div>
-                  <label className="block text-xs font-bold text-neutral-800 mb-1.5">
+                  <label className="block text-xs font-semibold text-neutral-800 mb-1.5">
                     Subject <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -421,7 +421,7 @@ export default function ContactForm() {
 
                 {/* Detailed Description */}
                 <div>
-                  <label className="block text-xs font-bold text-neutral-800 mb-1.5">
+                  <label className="block text-xs font-semibold text-neutral-800 mb-1.5">
                     Your Message / Question <span className="text-red-500">*</span>
                   </label>
                   <textarea
@@ -466,10 +466,10 @@ export default function ContactForm() {
               </div>
 
               <div className="space-y-2">
-                <span className="inline-block px-3 py-1 rounded-full bg-orange-100 text-[#ff6900] text-xs font-bold tracking-wider uppercase">
+                <span className="inline-block px-3 py-1 rounded-full bg-slate-100 text-[#1E293B] text-xs font-semibold tracking-wider uppercase">
                   Ticket #{submittedTicket.ticketId}
                 </span>
-                <h3 className="text-2xl font-extrabold text-neutral-900">
+                <h3 className="text-2xl font-semibold text-neutral-900">
                   Inquiry Logged Successfully!
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
@@ -481,7 +481,7 @@ export default function ContactForm() {
               <div className="p-4 sm:p-5 rounded-2xl bg-neutral-50 border border-neutral-200 text-left space-y-2 max-w-md mx-auto text-xs">
                 <div className="flex justify-between py-1 border-b border-neutral-200">
                   <span className="text-neutral-500">Ticket ID</span>
-                  <span className="font-mono font-bold text-neutral-900">{submittedTicket.ticketId}</span>
+                  <span className="font-mono font-semibold text-neutral-900">{submittedTicket.ticketId}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-neutral-200">
                   <span className="text-neutral-500">Category</span>
@@ -503,7 +503,7 @@ export default function ContactForm() {
                   href={`https://wa.me/918669186483?text=Hi%20ThevillaCamp%20Team%2C%20I%20just%20submitted%20support%20ticket%20${submittedTicket.ticketId}%20regarding%20${encodeURIComponent(formData.subject)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto flex-1 h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                  className="w-full sm:w-auto flex-1 h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Chat on WhatsApp</span>

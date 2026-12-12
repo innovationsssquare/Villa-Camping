@@ -68,8 +68,8 @@ function ReviewFormBody({
   return (
     <div className="space-y-6">
       {/* 1. Interactive Star Rating Card */}
-      <div className="flex flex-col items-center justify-center p-5 bg-gradient-to-b from-amber-50/70 to-orange-50/40 rounded-2xl border border-amber-200/60 shadow-2xs">
-        <p className="text-[11px] font-extrabold text-amber-900/80 uppercase tracking-widest mb-2.5">
+      <div className="flex flex-col items-center justify-center p-5 bg-gradient-to-b from-amber-50/70 to-amber-50/40 rounded-2xl border border-amber-200/60 shadow-2xs">
+        <p className="text-[11px] font-semibold text-amber-900/80 uppercase tracking-widest mb-2.5">
           Overall Guest Rating
         </p>
         <div className="flex items-center justify-center gap-2">
@@ -97,14 +97,14 @@ function ReviewFormBody({
             );
           })}
         </div>
-        <p className="text-xs font-bold text-amber-950 mt-2.5 h-4 transition-all">
+        <p className="text-xs font-semibold text-amber-950 mt-2.5 h-4 transition-all">
           {activeRating ? RATING_LABELS[activeRating] : "Tap a star to rate your stay"}
         </p>
       </div>
 
       {/* 2. Highlight Categories */}
       <div className="space-y-2.5">
-        <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block">
+        <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block">
           What did you like most? <span className="text-neutral-400 font-normal">(Optional)</span>
         </label>
         <div className="flex flex-wrap gap-2">
@@ -118,7 +118,7 @@ function ReviewFormBody({
                 className={cn(
                   "cursor-pointer px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-all border flex items-center gap-1.5",
                   isSelected
-                    ? "bg-[#ff6900] text-white border-[#ff6900] shadow-2xs"
+                    ? "bg-[#1E293B] text-white border-[#1E293B] shadow-2xs"
                     : "bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100 hover:border-neutral-300"
                 )}
               >
@@ -133,7 +133,7 @@ function ReviewFormBody({
       {/* 3. Detailed Review Textarea */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block">
+          <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block">
             Your Experience &amp; Feedback
           </label>
           <span className="text-[11px] font-medium text-neutral-400">
@@ -142,7 +142,7 @@ function ReviewFormBody({
         </div>
         <Textarea
           placeholder="Share your stay experience, cleanliness, staff hospitality, and anything future guests should know..."
-          className="min-h-[120px] rounded-xl border-neutral-200 focus-visible:ring-[#ff6900] focus-visible:border-[#ff6900] resize-none text-sm leading-relaxed"
+          className="min-h-[120px] rounded-xl border-neutral-200 focus-visible:ring-[#1E293B] focus-visible:border-[#1E293B] resize-none text-sm leading-relaxed"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
         />
@@ -151,7 +151,7 @@ function ReviewFormBody({
       {/* 4. Photos Upload */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block">
+          <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block">
             Add Photos <span className="text-neutral-400 font-normal">(Optional, max 5)</span>
           </label>
           <span className="text-[11px] text-neutral-400 font-medium">
@@ -181,8 +181,8 @@ function ReviewFormBody({
           ))}
 
           {images.length < 5 && (
-            <label className="w-20 h-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-neutral-300 hover:border-[#ff6900] hover:bg-orange-50/40 transition-all cursor-pointer bg-neutral-50/80">
-              <Camera className="w-5 h-5 text-neutral-500 group-hover:text-[#ff6900]" />
+            <label className="w-20 h-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-neutral-300 hover:border-[#1E293B] hover:bg-slate-100 transition-all cursor-pointer bg-neutral-50/80">
+              <Camera className="w-5 h-5 text-neutral-500 group-hover:text-[#1E293B]" />
               <span className="text-[10px] text-neutral-600 font-semibold mt-1">
                 Add Photo
               </span>
@@ -423,11 +423,11 @@ export function ReviewDrawer({ isOpen, onClose, booking, initialRating = 0, onSu
           <ScrollArea className="px-4 h-[88vh] pb-24">
             <div className="mx-auto w-full max-w-lg flex flex-col h-full pt-3">
               <DrawerHeader className="shrink-0 text-center px-0 pb-3">
-                <div className="flex items-center justify-center gap-1.5 text-[#ff6900] font-bold text-xs tracking-wider uppercase mb-1">
+                <div className="flex items-center justify-center gap-1.5 text-[#1E293B] font-semibold text-xs tracking-wider uppercase mb-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Verified Stay Review</span>
                 </div>
-                <DrawerTitle className="text-xl font-black text-neutral-900">
+                <DrawerTitle className="text-xl font-semibold text-neutral-900">
                   Write a Review
                 </DrawerTitle>
                 <DrawerDescription className="text-xs text-neutral-500 mt-0.5">
@@ -444,7 +444,7 @@ export function ReviewDrawer({ isOpen, onClose, booking, initialRating = 0, onSu
                   <Button
                     type="button"
                     variant="flat"
-                    className="flex-1 h-12 rounded-xl font-bold text-neutral-700 bg-neutral-100 hover:bg-neutral-200"
+                    className="flex-1 h-12 rounded-xl font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200"
                     onPress={() => {
                       onClose();
                       resetForm();
@@ -454,7 +454,7 @@ export function ReviewDrawer({ isOpen, onClose, booking, initialRating = 0, onSu
                   </Button>
                   <Button
                     type="button"
-                    className="flex-1 h-12 rounded-xl font-extrabold text-sm bg-[#ff6900] hover:bg-[#e05d00] text-white shadow-md shadow-orange-500/20"
+                    className="flex-1 h-12 rounded-xl font-semibold text-sm bg-[#1E293B] hover:bg-[#0F172A] text-white shadow-md shadow-slate-900/15"
                     onPress={handleSubmit}
                     disabled={rating === 0 || loading}
                   >
@@ -486,15 +486,15 @@ export function ReviewDrawer({ isOpen, onClose, booking, initialRating = 0, onSu
         {/* Header */}
         <div className="px-6 pt-6 pb-4 border-b border-neutral-150 shrink-0">
           <DialogHeader className="text-left">
-            <div className="flex items-center gap-1.5 text-[#ff6900] font-bold text-xs tracking-wider uppercase mb-1">
-              <Sparkles className="w-4 h-4 text-[#ff6900]" />
+            <div className="flex items-center gap-1.5 text-[#1E293B] font-semibold text-xs tracking-wider uppercase mb-1">
+              <Sparkles className="w-4 h-4 text-[#1E293B]" />
               <span>Verified Stay Review</span>
             </div>
-            <DialogTitle className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">
+            <DialogTitle className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
               Rate &amp; Review Your Stay
             </DialogTitle>
             <DialogDescription className="text-xs text-neutral-500 mt-1">
-              Share your feedback for <span className="font-bold text-neutral-800">{propertyName}</span>
+              Share your feedback for <span className="font-semibold text-neutral-800">{propertyName}</span>
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -513,7 +513,7 @@ export function ReviewDrawer({ isOpen, onClose, booking, initialRating = 0, onSu
               onClose();
               resetForm();
             }}
-            className="px-5 h-11 rounded-xl text-neutral-700 font-bold hover:bg-neutral-200 transition-all cursor-pointer"
+            className="px-5 h-11 rounded-xl text-neutral-700 font-semibold hover:bg-neutral-200 transition-all cursor-pointer"
           >
             Cancel
           </Button>
@@ -521,7 +521,7 @@ export function ReviewDrawer({ isOpen, onClose, booking, initialRating = 0, onSu
             type="button"
             onPress={handleSubmit}
             disabled={rating === 0 || loading}
-            className="px-6 h-11 rounded-xl font-extrabold text-sm bg-[#ff6900] hover:bg-[#e05d00] text-white shadow-md shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-50"
+            className="px-6 h-11 rounded-xl font-semibold text-sm bg-[#1E293B] hover:bg-[#0F172A] text-white shadow-md shadow-slate-900/15 transition-all cursor-pointer disabled:opacity-50"
           >
             {loading ? <ButtonLoader /> : "Submit Review"}
           </Button>

@@ -273,8 +273,8 @@ const MapView = ({
       {loading && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-white/40 backdrop-blur-xs rounded-3xl">
           <div className="flex flex-col items-center gap-2.5 bg-white/95 px-5 py-3.5 rounded-2xl shadow-lg border border-neutral-200">
-            <div className="h-7 w-7 rounded-full border-3 border-orange-200 border-t-[#ff6900] animate-spin" />
-            <p className="text-xs font-bold text-neutral-800">
+            <div className="h-7 w-7 rounded-full border-3 border-slate-200 border-t-[#1E293B] animate-spin" />
+            <p className="text-xs font-semibold text-neutral-800">
               Searching map stays...
             </p>
           </div>

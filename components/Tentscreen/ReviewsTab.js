@@ -42,7 +42,7 @@ const ReviewsTab = ({ Reviews }) => {
   return (
     <div className="p-3 space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4 border-l-3 border-orange-500 pl-2">
+        <h3 className="text-lg font-semibold mb-4 border-l-3 border-[#1E293B] pl-2">
           Guest Reviews
         </h3>
 
@@ -56,7 +56,7 @@ const ReviewsTab = ({ Reviews }) => {
               />
             ))}
           </div>
-          <div className="text-xl font-bold mb-1">
+          <div className="text-xl font-semibold mb-1">
             5<span className="text-lg text-villa-text-light">/5</span>
           </div>
           <div className="bg-villa-orange/10 inline-block px-3 py-1 rounded-full mb-2">
@@ -80,7 +80,7 @@ const ReviewsTab = ({ Reviews }) => {
                       className="bg-villa-grey/30 p-4 rounded-lg"
                     >
                       <div className="flex items-start space-x-3">
-                        <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center text-white font-medium">
+                        <div className="w-10 h-10 bg-[#1E293B] rounded-full flex items-center justify-center text-white font-medium">
                           {(review?.userId?.fullName || review?.name || review?.userName || "Guest")?.charAt(0)?.toUpperCase() || "G"}
                         </div>
                         <div className="flex-1">
@@ -189,7 +189,7 @@ const ReviewsTab = ({ Reviews }) => {
           {sortedReviews.map((review) => (
             <div key={review._id} className="bg-villa-grey/30 p-4 rounded-lg">
               <div className="flex items-start space-x-3">
-                <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center text-white font-medium">
+                <div className="w-10 h-10 bg-[#1E293B] rounded-full flex items-center justify-center text-white font-medium">
                   {(review?.userId?.fullName || review?.name || review?.userName || "Guest")?.charAt(0)?.toUpperCase() || "G"}
                 </div>
                 <div className="flex-1">

@@ -634,16 +634,16 @@ export default function VillaReel({ villas: rawVillas = [] }) {
           aria-label="Back"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-          <span className="text-xs font-bold hidden sm:inline">Back</span>
+          <span className="text-xs font-semibold hidden sm:inline">Back</span>
         </button>
 
         {/* Center: Live Shorts Badge */}
         <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-white shadow-xs">
           <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6900] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff6900]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
           </span>
-          <span className="text-xs font-extrabold tracking-wide uppercase">
+          <span className="text-xs font-semibold tracking-wide uppercase">
             Shorts
           </span>
         </div>
@@ -658,12 +658,12 @@ export default function VillaReel({ villas: rawVillas = [] }) {
           {isMuted ? (
             <>
               <VolumeX className="w-4 h-4 text-white" />
-              <span className="text-[11px] font-bold hidden sm:inline">Muted</span>
+              <span className="text-[11px] font-semibold hidden sm:inline">Muted</span>
             </>
           ) : (
             <>
-              <Volume2 className="w-4 h-4 text-[#ff6900]" />
-              <span className="text-[11px] font-bold hidden sm:inline">Sound On</span>
+              <Volume2 className="w-4 h-4 text-white" />
+              <span className="text-[11px] font-semibold hidden sm:inline">Sound On</span>
             </>
           )}
         </button>
@@ -721,7 +721,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
           {/* Center Heart Burst Animation on Double Tap */}
           {showHeartBurst && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30 animate-in zoom-in-50 fade-in duration-300">
-              <div className="w-24 h-24 rounded-full bg-[#ff6900]/90 backdrop-blur-md flex items-center justify-center shadow-2xl scale-125 animate-bounce">
+              <div className="w-24 h-24 rounded-full bg-slate-900/90 border border-white/25 backdrop-blur-md flex items-center justify-center shadow-2xl scale-125 animate-bounce">
                 <Heart className="w-14 h-14 fill-white text-white drop-shadow-md" />
               </div>
             </div>
@@ -754,12 +754,12 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                   {isMuted ? (
                     <>
                       <VolumeX className="w-4 h-4 text-white" />
-                      <span className="text-xs font-bold tracking-wide">Unmute Sound</span>
+                      <span className="text-xs font-semibold tracking-wide">Unmute Sound</span>
                     </>
                   ) : (
                     <>
-                      <Volume2 className="w-4 h-4 text-[#ff6900]" />
-                      <span className="text-xs font-bold tracking-wide">Mute Sound</span>
+                      <Volume2 className="w-4 h-4 text-white" />
+                      <span className="text-xs font-semibold tracking-wide">Mute Sound</span>
                     </>
                   )}
                 </button>
@@ -779,7 +779,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
 
           {/* Link Copied Notification */}
           {copiedToast && (
-            <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 bg-black/90 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-full border border-white/20 shadow-xl flex items-center gap-2 animate-in fade-in slide-in-from-top-3">
+            <div className="absolute top-16 left-1/2 -translate-x-1/2 z-40 bg-black/90 backdrop-blur-md text-white text-xs font-semibold px-4 py-2 rounded-full border border-white/20 shadow-xl flex items-center gap-2 animate-in fade-in slide-in-from-top-3">
               <Check className="w-4 h-4 text-emerald-400" />
               <span>Link copied to clipboard!</span>
             </div>
@@ -794,14 +794,14 @@ export default function VillaReel({ villas: rawVillas = [] }) {
               {/* Location Tag, Rating & Yield Promotion Badge */}
               <div className="flex items-center gap-2 flex-wrap">
                 {(currentVilla.badge || currentVilla.reelBadge || currentVilla.customBadge) && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-[#ff6900] text-white text-xs font-black shadow-xs border border-white/20 uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-xs border border-white/25 uppercase tracking-wider">
                     <Sparkles className="w-3 h-3 fill-white text-white" />
                     <span>{currentVilla.badge || currentVilla.reelBadge || currentVilla.customBadge}</span>
                   </span>
                 )}
 
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold border border-white/10">
-                  <MapPin className="w-3 h-3 text-[#ff6900]" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold border border-white/10">
+                  <MapPin className="w-3 h-3 text-white" />
                   <span>{currentVilla.location || "Maharashtra"}</span>
                 </span>
 
@@ -814,7 +814,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
 
               {/* Title & Tagline */}
               <div className="space-y-0.5">
-                <h2 className="text-lg sm:text-xl font-extrabold text-white leading-snug drop-shadow-md truncate">
+                <h2 className="text-lg sm:text-xl font-semibold text-white leading-snug drop-shadow-md truncate">
                   {currentVilla.name}
                 </h2>
                 <p className="text-xs text-white/80 font-medium line-clamp-1">
@@ -828,7 +828,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                 <div className="flex flex-col">
                   <span className="text-xs text-white/70 font-medium">Starts from</span>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-xl sm:text-2xl font-black text-white leading-none">
+                    <span className="text-xl sm:text-2xl font-semibold text-white leading-none">
                       {formatRupee(currentVilla.price)}
                     </span>
                     <span className="text-xs text-white/80 font-normal">/ night</span>
@@ -849,10 +849,10 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                 className="group relative h-1.5 sm:h-1 hover:h-2 w-full bg-white/20 rounded-full cursor-pointer transition-all backdrop-blur-xs flex items-center touch-manipulation"
               >
                 <div
-                  className="h-full bg-gradient-to-r from-[#ff6900] via-orange-400 to-amber-300 rounded-full relative transition-all duration-100"
+                  className="h-full bg-gradient-to-r from-white via-slate-200 to-white rounded-full relative transition-all duration-100"
                   style={{ width: `${progress}%` }}
                 >
-                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-md border border-[#ff6900] scale-0 group-hover:scale-100 transition-transform" />
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-md border border-white/80 scale-0 group-hover:scale-100 transition-transform" />
                 </div>
               </div>
             </div>
@@ -873,7 +873,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                   onClick={handleToggleWishlist}
                   className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full backdrop-blur-md flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg active:scale-90 ${
                     isCurrentLiked
-                      ? "bg-[#ff6900] text-white"
+                      ? "bg-rose-500 text-white"
                       : "bg-black/60 hover:bg-black/80 text-white border border-white/20 hover:border-white/40"
                   }`}
                   aria-label="Wishlist"
@@ -884,7 +884,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                     }`}
                   />
                 </button>
-                <span className="text-[10px] sm:text-xs font-bold text-white drop-shadow-xs">
+                <span className="text-[10px] sm:text-xs font-semibold text-white drop-shadow-xs">
                   {isCurrentLiked ? "Saved" : "Save"}
                 </span>
               </div>
@@ -899,7 +899,7 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                 >
                   <Share2 className="w-5 h-5" />
                 </button>
-                <span className="text-[10px] sm:text-xs font-bold text-white drop-shadow-xs">
+                <span className="text-[10px] sm:text-xs font-semibold text-white drop-shadow-xs">
                   Share
                 </span>
               </div>
@@ -912,9 +912,9 @@ export default function VillaReel({ villas: rawVillas = [] }) {
                   className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white border border-white/20 hover:border-white/40 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg active:scale-90"
                   aria-label="Details"
                 >
-                  <Compass className="w-5 h-5 text-[#ff6900]" />
+                  <Compass className="w-5 h-5 text-white" />
                 </button>
-                <span className="text-[10px] sm:text-xs font-bold text-white drop-shadow-xs">
+                <span className="text-[10px] sm:text-xs font-semibold text-white drop-shadow-xs">
                   Stay
                 </span>
               </div>

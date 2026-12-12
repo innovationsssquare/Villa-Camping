@@ -42,10 +42,10 @@ export default function PropertyEventSection({
       <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
-            <h2 className="text-base sm:text-lg font-bold text-neutral-900">
+            <h2 className="text-base sm:text-lg font-semibold text-neutral-900">
               Special Events & Experiences
             </h2>
           </div>
@@ -53,7 +53,7 @@ export default function PropertyEventSection({
             Add an exclusive property experience to your stay
           </p>
         </div>
-        <Badge className="bg-orange-50 text-[#ff6900] border-orange-200 font-bold px-3 py-1 rounded-full text-xs shrink-0">
+        <Badge className="bg-slate-50 text-[#1E293B] border-slate-200 font-semibold px-3 py-1 rounded-full text-xs shrink-0">
           {events.length} Available
         </Badge>
       </div>
@@ -73,7 +73,7 @@ export default function PropertyEventSection({
               key={event._id}
               className={`rounded-2xl border transition-all overflow-hidden ${
                 isSelected
-                  ? "border-[#ff6900] bg-orange-50/20 shadow-sm"
+                  ? "border-[#1E293B] bg-slate-50/20 shadow-sm"
                   : "border-neutral-200/90 bg-white hover:border-neutral-300"
               }`}
             >
@@ -90,28 +90,28 @@ export default function PropertyEventSection({
                       />
                     </div>
                   ) : (
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-orange-50 flex items-center justify-center shrink-0 text-[#ff6900]">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-50 flex items-center justify-center shrink-0 text-[#1E293B]">
                       <Sparkles className="w-7 h-7" />
                     </div>
                   )}
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-600">
+                      <span className="text-[10px] uppercase font-semibold tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-600">
                         {event.eventType ? event.eventType.replace("_", " ") : "Special Event"}
                       </span>
                       {isFree ? (
-                        <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                        <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                           Included Free
                         </span>
                       ) : (
-                        <span className="text-[11px] font-bold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[11px] font-semibold text-neutral-900 bg-neutral-100 px-2 py-0.5 rounded-full">
                           {formatRupee(unitPrice)} / guest
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-sm font-bold text-neutral-900 truncate">
+                    <h3 className="text-sm font-semibold text-neutral-900 truncate">
                       {event.title}
                     </h3>
 
@@ -136,9 +136,9 @@ export default function PropertyEventSection({
                     variant="outline"
                     size="sm"
                     onClick={() => onOpenDetails(event)}
-                    className="rounded-xl border-neutral-200 text-xs font-bold px-3 hover:bg-neutral-100 text-neutral-700 flex items-center gap-1"
+                    className="rounded-xl border-neutral-200 text-xs font-semibold px-3 hover:bg-neutral-100 text-neutral-700 flex items-center gap-1"
                   >
-                    <Info className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <Info className="w-3.5 h-3.5 text-[#1E293B]" />
                     Details
                   </Button>
 
@@ -146,10 +146,10 @@ export default function PropertyEventSection({
                     type="button"
                     size="sm"
                     onClick={() => onToggleSelect(event._id)}
-                    className={`rounded-xl text-xs font-bold px-4 transition-all ${
+                    className={`rounded-xl text-xs font-semibold px-4 transition-all ${
                       isSelected
-                        ? "bg-[#ff6900] hover:bg-[#e05d00] text-white shadow-xs"
-                        : "bg-neutral-900 hover:bg-black text-white"
+                        ? "bg-[#1E293B] hover:bg-[#0F172A] text-white shadow-xs"
+                        : "bg-slate-900 hover:bg-slate-800 text-white"
                     }`}
                   >
                     {isSelected ? (
@@ -165,7 +165,7 @@ export default function PropertyEventSection({
 
               {/* Extra Bar if Selected */}
               {isSelected && (
-                <div className="bg-orange-50/70 border-t border-orange-100 px-4 py-3 flex items-center justify-between flex-wrap gap-2 text-xs">
+                <div className="bg-slate-50/70 border-t border-slate-200 px-4 py-3 flex items-center justify-between flex-wrap gap-2 text-xs">
                   <div className="flex items-center gap-3">
                     <span className="font-semibold text-neutral-800">
                       {isFree ? "Experience included at no extra cost" : "Select attending guests:"}
@@ -180,7 +180,7 @@ export default function PropertyEventSection({
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="font-bold text-neutral-900 text-xs px-1">
+                        <span className="font-semibold text-neutral-900 text-xs px-1">
                           {attendees}
                         </span>
                         <button
@@ -200,7 +200,7 @@ export default function PropertyEventSection({
 
                   <div className="flex items-center gap-3">
                     {!isFree && (
-                      <span className="font-bold text-[#ff6900] text-xs">
+                      <span className="font-semibold text-[#1E293B] text-xs">
                         +{formatRupee(totalEventCharge)} added to total
                       </span>
                     )}

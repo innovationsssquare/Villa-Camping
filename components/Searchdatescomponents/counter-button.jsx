@@ -27,7 +27,7 @@ export function CounterButton({
         <Minus className="w-3.5 h-3.5 stroke-[2.5]" />
       </button>
 
-      <span className="w-6 text-center font-bold text-base text-neutral-900 tabular-nums">
+      <span className="w-6 text-center font-semibold text-base text-neutral-900 tabular-nums">
         {value}
       </span>
 

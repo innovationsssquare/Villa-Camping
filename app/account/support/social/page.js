@@ -65,7 +65,7 @@ const Page = () => {
             <ChevronLeft className="h-5 w-5 text-neutral-700" />
           </Button>
           <div>
-            <CardTitle className="text-lg font-bold text-neutral-900">Official Social Media</CardTitle>
+            <CardTitle className="text-lg font-semibold text-neutral-900">Official Social Media</CardTitle>
             <p className="text-xs text-neutral-500 mt-0.5">
               Follow and connect with TheVillaCamp across our official platforms
             </p>
@@ -88,7 +88,7 @@ const Page = () => {
                       <Icon className={`h-5 w-5 ${channel.iconColor}`} />
                     </div>
                     <div>
-                      <div className="font-bold text-sm text-neutral-900 group-hover:text-black">
+                      <div className="font-semibold text-sm text-neutral-900 group-hover:text-[#0F172A]">
                         {channel.name}
                       </div>
                       <div className="text-xs text-neutral-500 font-medium">

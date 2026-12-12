@@ -44,11 +44,11 @@ export default function PropertySeoSummary({ property, categoryLabel = "Villa" }
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500"
         >
-          <Link href="/" className="hover:text-[#ff6900] transition-colors">
+          <Link href="/" className="hover:text-[#1E293B] transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href={hub.href} className="hover:text-[#ff6900] transition-colors">
+          <Link href={hub.href} className="hover:text-[#1E293B] transition-colors">
             {hub.label}
           </Link>
           {categoryLabel === "Villa" && isLonavala && (
@@ -56,7 +56,7 @@ export default function PropertySeoSummary({ property, categoryLabel = "Villa" }
               <span>/</span>
               <Link
                 href="/villas-in-lonavala"
-                className="hover:text-[#ff6900] transition-colors"
+                className="hover:text-[#1E293B] transition-colors"
               >
                 Villas in Lonavala
               </Link>
@@ -67,7 +67,7 @@ export default function PropertySeoSummary({ property, categoryLabel = "Villa" }
               <span>/</span>
               <Link
                 href={facts.budgetRoute}
-                className="hover:text-[#ff6900] transition-colors"
+                className="hover:text-[#1E293B] transition-colors"
               >
                 {facts.budgetPhrase}
               </Link>
@@ -80,12 +80,12 @@ export default function PropertySeoSummary({ property, categoryLabel = "Villa" }
         {/* Rich SSR Summary */}
         <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 sm:p-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base sm:text-lg font-bold text-neutral-900">
+            <h2 className="text-base sm:text-lg font-semibold text-neutral-900">
               {facts.name} — {facts.bhkLabel ? `${facts.bhkLabel} ` : ""}
               {categoryLabel} in {facts.locationText}
             </h2>
             {facts.effectivePrice && (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#ff6900] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E293B] bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
                 Starting ₹{Number(facts.effectivePrice).toLocaleString("en-IN")}/night
               </span>
             )}
@@ -102,51 +102,51 @@ export default function PropertySeoSummary({ property, categoryLabel = "Villa" }
 
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-neutral-700">
             <span className="inline-flex items-center gap-1 font-semibold text-neutral-800 mr-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
               Explore Similar Stays:
             </span>
             <Link
               href={hub.href}
-              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-orange-50 hover:text-[#ff6900] border border-neutral-200 transition-colors"
+              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-slate-100 hover:text-[#1E293B] border border-neutral-200 transition-colors"
             >
               {hub.label}
             </Link>
             <Link
               href="/villas-in-lonavala"
-              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-orange-50 hover:text-[#ff6900] border border-neutral-200 transition-colors"
+              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-slate-100 hover:text-[#1E293B] border border-neutral-200 transition-colors"
             >
               Villas in Lonavala
             </Link>
             {facts.budgetRoute && (
               <Link
                 href={facts.budgetRoute}
-                className="px-3 py-1 rounded-full bg-orange-50 text-[#ff6900] hover:bg-[#ff6900] hover:text-white border border-orange-200 transition-colors font-semibold"
+                className="px-3 py-1 rounded-full bg-slate-100 text-[#1E293B] hover:bg-[#1E293B] hover:text-white border border-slate-200 transition-colors font-semibold"
               >
                 Lonavala Villas {facts.budgetPhrase}
               </Link>
             )}
             <Link
               href="/villas-in-lonavala/under-5k"
-              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-orange-50 hover:text-[#ff6900] border border-neutral-200 transition-colors"
+              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-slate-100 hover:text-[#1E293B] border border-neutral-200 transition-colors"
             >
               Under ₹5K
             </Link>
             <Link
               href="/villas-in-lonavala/under-10k"
-              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-orange-50 hover:text-[#ff6900] border border-neutral-200 transition-colors"
+              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-slate-100 hover:text-[#1E293B] border border-neutral-200 transition-colors"
             >
               Under ₹10K
             </Link>
             <Link
               href="/villas-in-lonavala/under-15k"
-              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-orange-50 hover:text-[#ff6900] border border-neutral-200 transition-colors"
+              className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-slate-100 hover:text-[#1E293B] border border-neutral-200 transition-colors"
             >
               Under ₹15K
             </Link>
             {facts.area && (
               <Link
                 href={`/villas-in-lonavala?search=${encodeURIComponent(facts.area)}`}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-neutral-100 hover:bg-orange-50 hover:text-[#ff6900] border border-neutral-200 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-neutral-100 hover:bg-slate-100 hover:text-[#1E293B] border border-neutral-200 transition-colors"
               >
                 <MapPin className="w-3 h-3" />
                 Stays in {facts.area}

@@ -89,17 +89,17 @@ export default function RecentlyVisited() {
         {/* Section Header - Centered with AvailableThisWeekend Styling */}
         <div className="relative text-center max-w-2xl mx-auto mb-4 sm:mb-6 px-2">
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6900] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-2xs">
-            <History className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff6900]" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-2xs">
+            <History className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#1E293B]" />
             <span>Browsing History</span>
-            <span className="w-1 h-1 rounded-full bg-orange-300 mx-0.5" />
+            <span className="w-1 h-1 rounded-full bg-slate-400 mx-0.5" />
             <span className="text-neutral-600 font-normal">Pick Up Where You Left Off</span>
           </div>
 
           {/* Heading */}
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-neutral-900 tracking-tight leading-snug">
+          <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-neutral-900 tracking-tight leading-snug">
             Recently Visited{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-[#ea580c]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1E293B] to-[#475569]">
               Properties
             </span>
           </h2>

@@ -55,25 +55,22 @@ Thank you.`;
       {/* =========================================================================
           HERO BANNER (Matches ThevillaCamp Luxury Theme)
          ========================================================================= */}
-      <section className="relative overflow-hidden bg-neutral-950 text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 mx-3 sm:mx-6 rounded-3xl mb-12 shadow-xl">
-        <div className="absolute top-0 right-1/3 w-80 h-80 bg-[#ff6900]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -left-10 bottom-0 w-60 h-60 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
-
+      <section className="relative overflow-hidden bg-slate-50 border border-slate-200 text-slate-900 py-14 sm:py-20 px-4 sm:px-6 lg:px-8 mx-3 sm:mx-6 rounded-3xl mb-12 shadow-2xs">
         <div className="relative max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-orange-400 backdrop-blur-md">
-            <UserX className="w-3.5 h-3.5 text-[#ff6900]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#1E293B]">
+            <UserX className="w-3.5 h-3.5 text-[#1E293B]" />
             <span>Data Autonomy & User Rights</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900">
             Delete Account & Personal Data
           </h1>
 
-          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-neutral-300 leading-relaxed">
+          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-slate-600 leading-relaxed">
             We value your privacy and give you full control over your personal records. If you wish to permanently delete your ThevillaCamp guest account, property host profile, or app data, you can submit a deletion request anytime.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-[11px] sm:text-xs text-neutral-400">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-[11px] sm:text-xs text-slate-500">
             <span>• Applies to ThevillaCamp Web, Guest App & Host App</span>
             <span>• Compliant with Google Play & App Store Policies</span>
             <span>• Governed under Indian DPDP Act</span>
@@ -85,23 +82,23 @@ Thank you.`;
         {/* =========================================================================
             PRIMARY ACTION CARD: REACH OUT TO SUPPORT
            ========================================================================= */}
-        <div className="relative overflow-hidden bg-white rounded-3xl border-2 border-orange-200/80 p-6 sm:p-10 shadow-lg">
-          <div className="absolute -right-16 -top-16 w-52 h-52 bg-orange-100/50 rounded-full blur-2xl pointer-events-none" />
+        <div className="relative overflow-hidden bg-white rounded-3xl border-2 border-slate-200/80 p-6 sm:p-10 shadow-lg">
+          <div className="absolute -right-16 -top-16 w-52 h-52 bg-slate-100/50 rounded-full blur-2xl pointer-events-none" />
 
           <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-xs font-bold text-[#ff6900]">
-                <Mail className="w-3.5 h-3.5 text-[#ff6900]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-[#1E293B]">
+                <Mail className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>Direct Deletion Channel</span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-extrabold text-neutral-900 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
                 Request Account Deletion via Email
               </h2>
 
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
                 To protect against unauthorized account deletion, please email our dedicated privacy team at{" "}
-                <span className="font-semibold text-neutral-900 underline decoration-[#ff6900] underline-offset-4">
+                <span className="font-semibold text-neutral-900 underline decoration-[#1E293B] underline-offset-4">
                   {SUPPORT_EMAIL}
                 </span>{" "}
                 from your registered email address or provide your registered phone number.
@@ -113,7 +110,7 @@ Thank you.`;
                   Processed within 7 business days
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-neutral-600">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#ff6900]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#1E293B]" />
                   Identity verification required
                 </span>
               </div>
@@ -123,7 +120,7 @@ Thank you.`;
             <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
               <a
                 href={mailtoLink}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#ff6900] hover:bg-[#e05d00] text-white font-bold text-sm transition-all shadow-md hover:shadow-orange-500/25 active:scale-95 text-center"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-sm transition-all shadow-md hover:shadow-slate-900/10 active:scale-95 text-center"
               >
                 <Mail className="w-4 h-4" />
                 <span>Send Deletion Email</span>
@@ -137,7 +134,7 @@ Thank you.`;
                 {copied ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-600" />
-                    <span className="text-emerald-700 font-bold">Email Copied!</span>
+                    <span className="text-emerald-700 font-semibold">Email Copied!</span>
                   </>
                 ) : (
                   <>
@@ -155,7 +152,7 @@ Thank you.`;
            ========================================================================= */}
         <div className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-8 shadow-xs">
           <div className="text-center max-w-xl mx-auto mb-8">
-            <h3 className="text-lg sm:text-xl font-bold text-neutral-900">
+            <h3 className="text-lg sm:text-xl font-semibold text-neutral-900">
               How the Account Deletion Process Works
             </h3>
             <p className="text-xs text-neutral-500 mt-1">
@@ -165,10 +162,10 @@ Thank you.`;
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-neutral-50 p-5 rounded-2xl border border-neutral-200/80 flex flex-col items-start">
-              <div className="w-9 h-9 rounded-xl bg-orange-100 border border-orange-200 text-[#ff6900] flex items-center justify-center font-extrabold text-sm mb-3">
+              <div className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-[#1E293B] flex items-center justify-center font-semibold text-sm mb-3">
                 1
               </div>
-              <h4 className="text-sm font-bold text-neutral-900 mb-1">
+              <h4 className="text-sm font-semibold text-neutral-900 mb-1">
                 Submit Request
               </h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -178,10 +175,10 @@ Thank you.`;
             </div>
 
             <div className="bg-neutral-50 p-5 rounded-2xl border border-neutral-200/80 flex flex-col items-start">
-              <div className="w-9 h-9 rounded-xl bg-orange-100 border border-orange-200 text-[#ff6900] flex items-center justify-center font-extrabold text-sm mb-3">
+              <div className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-[#1E293B] flex items-center justify-center font-semibold text-sm mb-3">
                 2
               </div>
-              <h4 className="text-sm font-bold text-neutral-900 mb-1">
+              <h4 className="text-sm font-semibold text-neutral-900 mb-1">
                 Ownership Verification
               </h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -190,10 +187,10 @@ Thank you.`;
             </div>
 
             <div className="bg-neutral-50 p-5 rounded-2xl border border-neutral-200/80 flex flex-col items-start">
-              <div className="w-9 h-9 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center font-extrabold text-sm mb-3">
+              <div className="w-9 h-9 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center font-semibold text-sm mb-3">
                 3
               </div>
-              <h4 className="text-sm font-bold text-neutral-900 mb-1">
+              <h4 className="text-sm font-semibold text-neutral-900 mb-1">
                 Permanent Purge
               </h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -213,7 +210,7 @@ Thank you.`;
               <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center">
                 <Trash2 className="w-4 h-4 text-red-600" />
               </div>
-              <h3 className="text-base font-bold text-neutral-900">
+              <h3 className="text-base font-semibold text-neutral-900">
                 Data Permanently Deleted
               </h3>
             </div>
@@ -247,7 +244,7 @@ Thank you.`;
               <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center">
                 <Lock className="w-4 h-4 text-amber-600" />
               </div>
-              <h3 className="text-base font-bold text-neutral-900">
+              <h3 className="text-base font-semibold text-neutral-900">
                 Statutory Retention (Legal Basis)
               </h3>
             </div>
@@ -283,7 +280,7 @@ Thank you.`;
         <div className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-neutral-900">
+              <h3 className="text-sm sm:text-base font-semibold text-neutral-900">
                 Suggested Email Template
               </h3>
               <p className="text-xs text-neutral-500">
@@ -304,7 +301,7 @@ Thank you.`;
             </button>
           </div>
 
-          <pre className="bg-neutral-900 text-neutral-200 p-4 sm:p-5 rounded-2xl text-xs font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed border border-neutral-800">
+          <pre className="bg-slate-50 text-slate-800 p-4 sm:p-5 rounded-2xl text-xs font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed border border-slate-200">
             {EMAIL_BODY}
           </pre>
         </div>
@@ -314,15 +311,15 @@ Thank you.`;
            ========================================================================= */}
         <div className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-2 mb-6">
-            <HelpCircle className="w-5 h-5 text-[#ff6900]" />
-            <h3 className="text-lg font-bold text-neutral-900">
+            <HelpCircle className="w-5 h-5 text-[#1E293B]" />
+            <h3 className="text-lg font-semibold text-neutral-900">
               Frequently Asked Questions
             </h3>
           </div>
 
           <div className="space-y-4">
             <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80">
-              <h4 className="text-xs sm:text-sm font-bold text-neutral-900 mb-1">
+              <h4 className="text-xs sm:text-sm font-semibold text-neutral-900 mb-1">
                 Can I reactivate or undo account deletion later?
               </h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -331,7 +328,7 @@ Thank you.`;
             </div>
 
             <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80">
-              <h4 className="text-xs sm:text-sm font-bold text-neutral-900 mb-1">
+              <h4 className="text-xs sm:text-sm font-semibold text-neutral-900 mb-1">
                 What if I am a property owner or host on ThevillaCamp?
               </h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -340,7 +337,7 @@ Thank you.`;
             </div>
 
             <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80">
-              <h4 className="text-xs sm:text-sm font-bold text-neutral-900 mb-1">
+              <h4 className="text-xs sm:text-sm font-semibold text-neutral-900 mb-1">
                 How do I know my account is deleted?
               </h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
@@ -355,28 +352,28 @@ Thank you.`;
            ========================================================================= */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-neutral-100 border border-neutral-200/80 text-xs text-neutral-600">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#ff6900] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#1E293B] shrink-0" />
             <span>ThevillaCamp • Committed to user privacy & transparency</span>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/privacy-policy"
-              className="font-semibold text-neutral-800 hover:text-[#ff6900] transition-colors"
+              className="font-semibold text-neutral-800 hover:text-[#1E293B] transition-colors"
             >
               Privacy Policy
             </Link>
             <span>•</span>
             <Link
               href="/terms-of-service"
-              className="font-semibold text-neutral-800 hover:text-[#ff6900] transition-colors"
+              className="font-semibold text-neutral-800 hover:text-[#1E293B] transition-colors"
             >
               Terms of Service
             </Link>
             <span>•</span>
             <Link
               href="/cancellation-policy"
-              className="font-semibold text-neutral-800 hover:text-[#ff6900] transition-colors"
+              className="font-semibold text-neutral-800 hover:text-[#1E293B] transition-colors"
             >
               Cancellations
             </Link>

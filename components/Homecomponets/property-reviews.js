@@ -40,11 +40,11 @@ import { CarouselIndicator } from "../Availableweekend/carousel-indicators";
 import { cn } from "@/lib/utils";
 
 const AVATAR_COLORS = [
-  "bg-gradient-to-tr from-[#ff6900] to-amber-500 text-white",
+  "bg-gradient-to-tr from-[#1E293B] to-[#334155] text-white",
   "bg-gradient-to-tr from-blue-600 to-indigo-500 text-white",
   "bg-gradient-to-tr from-emerald-600 to-teal-500 text-white",
   "bg-gradient-to-tr from-purple-600 to-pink-500 text-white",
-  "bg-gradient-to-tr from-amber-600 to-orange-500 text-white",
+  "bg-gradient-to-tr from-[#0F172A] to-[#475569] text-white",
 ];
 
 const getAvatarColor = (name = "") => {
@@ -111,7 +111,7 @@ function MinimalGuestReviewCard({
   return (
     <div
       onClick={onClick}
-      className="group relative flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-2.5 sm:p-4 hover:border-[#ff6900]/40 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-200 h-[205px] sm:h-[240px] select-none cursor-pointer"
+      className="group relative flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-2.5 sm:p-4 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5 transition-all duration-200 h-[205px] sm:h-[240px] select-none cursor-pointer"
     >
       <div>
         {/* Top Row: User Avatar + Name + Subtitle (photos count / verified) */}
@@ -131,7 +131,7 @@ function MinimalGuestReviewCard({
             ) : (
               <div
                 className={cn(
-                  "w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-sm shadow-2xs shrink-0 border border-white/40",
+                  "w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-semibold text-[10px] sm:text-sm shadow-2xs shrink-0 border border-white/40",
                   avatarBg
                 )}
               >
@@ -139,7 +139,7 @@ function MinimalGuestReviewCard({
               </div>
             )}
             <div className="min-w-0">
-              <h4 className="font-bold text-[11px] sm:text-sm text-neutral-900 truncate leading-tight">
+              <h4 className="font-semibold text-[11px] sm:text-sm text-neutral-900 truncate leading-tight">
                 {username}
               </h4>
               <p className="text-[9px] sm:text-[11px] text-neutral-500 truncate mt-0.5">
@@ -178,7 +178,7 @@ function MinimalGuestReviewCard({
         {/* Review Comment (Clean 2 lines with "... More") */}
         <p className="text-neutral-700 text-[10.5px] sm:text-xs leading-relaxed line-clamp-2 font-normal">
           {review || "A truly memorable getaway! The property was spotless and hospitality was exceptional."}
-          <span className="text-[#ff6900] font-semibold ml-1 inline-block">
+          <span className="text-[#1E293B] font-semibold ml-1 inline-block">
             ... More
           </span>
         </p>
@@ -202,7 +202,7 @@ function MinimalGuestReviewCard({
                     className="object-cover"
                   />
                   {isLast && (
-                    <div className="absolute inset-0 bg-black/65 backdrop-blur-2xs flex items-center justify-center text-white font-bold text-[9px] sm:text-[11px]">
+                    <div className="absolute inset-0 bg-black/65 backdrop-blur-2xs flex items-center justify-center text-white font-semibold text-[9px] sm:text-[11px]">
                       +{remainingCount}
                     </div>
                   )}
@@ -216,13 +216,13 @@ function MinimalGuestReviewCard({
       {/* Bottom Row: Property Name */}
       <div className="flex items-center justify-between gap-1.5 pt-1.5 sm:pt-2 border-t border-neutral-100 mt-1.5">
         <div className="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-xs text-neutral-600 bg-neutral-50 px-2 py-1 rounded-lg sm:rounded-xl border border-neutral-100 flex-1 min-w-0">
-          <Home className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#ff6900] shrink-0" />
+          <Home className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#1E293B] shrink-0" />
           <span className="font-semibold text-neutral-900 truncate">
             {propertyName}
           </span>
         </div>
 
-        <div className="text-[9px] sm:text-[10px] font-bold text-emerald-600 shrink-0">
+        <div className="text-[9px] sm:text-[10px] font-semibold text-emerald-600 shrink-0">
           ★ 5.0
         </div>
       </div>
@@ -276,7 +276,7 @@ function ReviewDetailContent({ review, activePhotoIndex, setActivePhotoIndex, on
           ) : (
             <div
               className={cn(
-                "w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm shadow-sm shrink-0 border border-white/40",
+                "w-11 h-11 rounded-full flex items-center justify-center font-semibold text-sm shadow-sm shrink-0 border border-white/40",
                 avatarBg
               )}
             >
@@ -286,7 +286,7 @@ function ReviewDetailContent({ review, activePhotoIndex, setActivePhotoIndex, on
 
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-bold text-sm sm:text-base text-neutral-900 leading-tight">
+              <h3 className="font-semibold text-sm sm:text-base text-neutral-900 leading-tight">
                 {review.username}
               </h3>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">
@@ -310,15 +310,15 @@ function ReviewDetailContent({ review, activePhotoIndex, setActivePhotoIndex, on
 
         {/* Stay Name Badge */}
         <div className="hidden sm:inline-flex items-center gap-1.5 text-xs text-neutral-700 bg-neutral-100 px-3 py-1.5 rounded-xl border border-neutral-200 shrink-0">
-          <Home className="w-3.5 h-3.5 text-[#ff6900]" />
-          <span className="font-bold text-neutral-900">{review.propertyName}</span>
+          <Home className="w-3.5 h-3.5 text-[#1E293B]" />
+          <span className="font-semibold text-neutral-900">{review.propertyName}</span>
         </div>
       </div>
 
       {/* Mobile Stay Name Badge */}
       <div className="sm:hidden flex items-center gap-1.5 text-xs text-neutral-700 bg-neutral-100 px-2.5 py-1.5 rounded-xl border border-neutral-200 mt-2.5 shrink-0 self-start">
-        <Home className="w-3 h-3 text-[#ff6900]" />
-        <span className="font-bold text-neutral-900">{review.propertyName}</span>
+        <Home className="w-3 h-3 text-[#1E293B]" />
+        <span className="font-semibold text-neutral-900">{review.propertyName}</span>
       </div>
 
       {/* Review Text Body */}
@@ -344,7 +344,7 @@ function ReviewDetailContent({ review, activePhotoIndex, setActivePhotoIndex, on
 
             {/* Photo Counter Pill */}
             <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-white text-[10px] font-semibold border border-white/20">
-              <Camera className="w-3 h-3 text-[#ff6900]" />
+              <Camera className="w-3 h-3 text-white" />
               <span>
                 {activePhotoIndex + 1} / {imagesList.length}
               </span>
@@ -384,7 +384,7 @@ function ReviewDetailContent({ review, activePhotoIndex, setActivePhotoIndex, on
                   className={cn(
                     "relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer",
                     activePhotoIndex === idx
-                      ? "border-[#ff6900] ring-2 ring-orange-200 scale-102"
+                      ? "border-[#1E293B] ring-2 ring-slate-200 scale-102"
                       : "border-neutral-200 opacity-70 hover:opacity-100"
                   )}
                 >
@@ -466,20 +466,20 @@ export default function PropertyReviews() {
         {/* Section Header */}
         <div className="relative text-center max-w-2xl mx-auto mb-3 sm:mb-6 md:mb-8 px-2">
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6900] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-2xs">
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff6900]" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-2xs">
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#1E293B]" />
             <span>Verified Guest Reviews</span>
-            <span className="w-1 h-1 rounded-full bg-orange-300 mx-0.5" />
-            <span className="text-neutral-700 font-bold">★ 5.0 Rating</span>
+            <span className="w-1 h-1 rounded-full bg-slate-400 mx-0.5" />
+            <span className="text-neutral-700 font-semibold">★ 5.0 Rating</span>
             <span className="text-neutral-500 font-normal hidden xs:inline">
               • Real Guest Photos
             </span>
           </div>
 
           {/* Heading */}
-          <h2 className="text-base sm:text-2xl md:text-3xl font-extrabold text-neutral-900 tracking-tight leading-snug">
+          <h2 className="text-base sm:text-2xl md:text-3xl font-semibold text-neutral-900 tracking-tight leading-snug">
             Loved by{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-[#ea580c]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1E293B] to-[#475569]">
               Our Guests
             </span>
           </h2>
@@ -511,7 +511,7 @@ export default function PropertyReviews() {
             <button
               type="button"
               onClick={() => dispatch(fetchReviewHighlights())}
-              className="mt-3 inline-flex items-center gap-1 text-xs text-[#ff6900] font-semibold hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-xs text-[#1E293B] font-semibold hover:underline"
             >
               <RefreshCcw className="w-3 h-3" /> Retry
             </button>

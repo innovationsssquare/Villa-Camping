@@ -217,7 +217,7 @@ export default function PropertyContentSections() {
       {/* 1. HIGHLIGHTS SECTION */}
       <section id="highlightss" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Campsite Highlights
           </h2>
           <p className="text-sm text-gray-500">
@@ -242,10 +242,10 @@ export default function PropertyContentSections() {
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-3.5 text-white">
-                  <span className="text-[10px] font-extrabold tracking-wider uppercase opacity-90 text-orange-400">
+                  <span className="text-[10px] font-semibold tracking-wider uppercase opacity-90 text-slate-200">
                     {exp.title}
                   </span>
-                  <span className="text-sm font-black tracking-tight leading-tight">
+                  <span className="text-sm font-semibold tracking-tight leading-tight">
                     {exp.subtitle}
                   </span>
                 </div>
@@ -257,7 +257,7 @@ export default function PropertyContentSections() {
         {/* About This Campsite Description */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-neutral-150 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-semibold text-gray-900">
               About {camping?.name || "This Campsite"}
             </h3>
             {isSafeHttpUrl(camping?.brochure) && (
@@ -265,7 +265,7 @@ export default function PropertyContentSections() {
                 href={camping.brochure.trim()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff6900] hover:text-[#e05d00] bg-orange-50 px-3 py-1.5 rounded-xl border border-orange-200/60 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] hover:text-[#0F172A] bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/60 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Brochure</span>
@@ -286,7 +286,7 @@ export default function PropertyContentSections() {
               <button
                 type="button"
                 onClick={() => setExpandedDescription(!expandedDescription)}
-                className="mt-2 text-xs font-bold text-[#ff6900] hover:text-[#e05d00] transition-colors cursor-pointer"
+                className="mt-2 text-xs font-semibold text-[#1E293B] hover:text-[#0F172A] transition-colors cursor-pointer"
               >
                 {expandedDescription ? "Show less" : "Read more..."}
               </button>
@@ -296,16 +296,16 @@ export default function PropertyContentSections() {
           {/* Highlights Chips */}
           {camping?.highlights?.thingsToDo?.length > 0 && (
             <div className="pt-3 border-t border-neutral-100">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-2">
                 Things To Do
               </span>
               <div className="flex flex-wrap gap-2">
                 {camping.highlights.thingsToDo.map((item, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50/70 border border-orange-200/80 text-orange-950 font-medium text-xs shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50/70 border border-slate-200/80 text-slate-900 font-medium text-xs shadow-2xs"
                   >
-                    <Sparkles className="w-3 h-3 text-[#ff6900]" />
+                    <Sparkles className="w-3 h-3 text-[#1E293B]" />
                     {item}
                   </span>
                 ))}
@@ -318,7 +318,7 @@ export default function PropertyContentSections() {
       {/* 2. MEALS & CAMPFIRE DINING SECTION */}
       <section id="mealss" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Meals & Campfire Dining
           </h2>
           <p className="text-sm text-gray-500">
@@ -329,13 +329,13 @@ export default function PropertyContentSections() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Evening Snacks */}
           <div className="bg-white rounded-2xl p-5 border border-neutral-150 shadow-xs flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
               <Coffee className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold text-gray-900">Evening Snacks & Tea</h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                <h4 className="text-sm font-semibold text-gray-900">Evening Snacks & Tea</h4>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                   5:00 PM – 6:30 PM
                 </span>
               </div>
@@ -347,13 +347,13 @@ export default function PropertyContentSections() {
 
           {/* Live Barbecue */}
           <div className="bg-white rounded-2xl p-5 border border-neutral-150 shadow-xs flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
               <Flame className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold text-gray-900">Live Campfire Barbecue</h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                <h4 className="text-sm font-semibold text-gray-900">Live Campfire Barbecue</h4>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                   7:30 PM – 9:00 PM
                 </span>
               </div>
@@ -367,13 +367,13 @@ export default function PropertyContentSections() {
 
           {/* Dinner */}
           <div className="bg-white rounded-2xl p-5 border border-neutral-150 shadow-xs flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
               <Utensils className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold text-gray-900">Unlimited Dinner Buffet</h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                <h4 className="text-sm font-semibold text-gray-900">Unlimited Dinner Buffet</h4>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                   9:00 PM – 10:30 PM
                 </span>
               </div>
@@ -387,13 +387,13 @@ export default function PropertyContentSections() {
 
           {/* Breakfast */}
           <div className="bg-white rounded-2xl p-5 border border-neutral-150 shadow-xs flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
               <CookingPot className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold text-gray-900">Next Day Breakfast</h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                <h4 className="text-sm font-semibold text-gray-900">Next Day Breakfast</h4>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                   8:30 AM – 10:00 AM
                 </span>
               </div>
@@ -406,33 +406,33 @@ export default function PropertyContentSections() {
 
         {/* Things to Carry Checklist */}
         <div className="bg-neutral-50/80 rounded-2xl p-5 border border-neutral-200/80">
-          <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+          <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             Recommended Things to Carry
           </h4>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs text-gray-700">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
               <span>Torch / Flashlight</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
               <span>Personal Medicines</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
               <span>Comfortable Footwear</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
               <span>Extra Warm Clothes</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
               <span>Portable Power Bank</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
               <span>Valid Government Photo ID</span>
             </div>
           </div>
@@ -443,7 +443,7 @@ export default function PropertyContentSections() {
       <section id="amenitiess" className="scroll-mt-32 space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">
               Amenities & Facilities
             </h2>
             <p className="text-sm text-gray-500">
@@ -453,7 +453,7 @@ export default function PropertyContentSections() {
           <Button
             variant="outline"
             onClick={() => setShowAllAmenitiesDialog(true)}
-            className="rounded-xl border-neutral-300 font-semibold text-xs hover:border-[#ff6900] hover:text-[#ff6900] transition-colors"
+            className="rounded-xl border-neutral-300 font-semibold text-xs hover:border-[#1E293B] hover:text-[#1E293B] transition-colors"
           >
             View All ({amenities.length})
           </Button>
@@ -463,9 +463,9 @@ export default function PropertyContentSections() {
           {amenities.slice(0, 12).map((amenity, index) => (
             <div
               key={index}
-              className="flex items-center gap-3 p-3.5 bg-white rounded-2xl border border-neutral-150 shadow-2xs hover:border-orange-200 transition-colors"
+              className="flex items-center gap-3 p-3.5 bg-white rounded-2xl border border-neutral-150 shadow-2xs hover:border-slate-200 transition-colors"
             >
-              <div className="w-9 h-9 rounded-xl bg-orange-50/80 text-[#ff6900] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-slate-50/80 text-[#1E293B] flex items-center justify-center shrink-0">
                 <CustomAmenityIcon name={amenity} className="w-4.5 h-4.5" />
               </div>
               <span className="text-xs font-semibold text-gray-800 truncate">
@@ -479,7 +479,7 @@ export default function PropertyContentSections() {
       {/* 4. SPACES & AVAILABLE TENTS SECTION */}
       <section id="spacess" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Available Tents & Accommodations
           </h2>
           <p className="text-sm text-gray-500">
@@ -510,8 +510,8 @@ export default function PropertyContentSections() {
                         unoptimized
                         className="object-cover"
                       />
-                      <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-bold text-gray-900 shadow-xs border border-black/5 flex items-center gap-1.5">
-                        <Tent className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-semibold text-gray-900 shadow-xs border border-black/5 flex items-center gap-1.5">
+                        <Tent className="w-3.5 h-3.5 text-[#1E293B]" />
                         <span>{tent.tentType}</span>
                       </div>
                       <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-semibold text-white shadow-xs">
@@ -523,16 +523,16 @@ export default function PropertyContentSections() {
                     <div className="p-5 space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
-                          <h3 className="text-base font-bold text-gray-900">
+                          <h3 className="text-base font-semibold text-gray-900">
                             {tent.tentType} Tent
                           </h3>
                           <span className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
-                            <Users className="w-3 h-3 text-[#ff6900]" />
+                            <Users className="w-3 h-3 text-[#1E293B]" />
                             <span>Up to {tent.maxCapacity} Guests</span>
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-base font-extrabold text-gray-900 block">
+                          <span className="text-base font-semibold text-gray-900 block">
                             ₹{tentPrice.toLocaleString()}
                           </span>
                           <span className="text-[10.5px] text-gray-500">
@@ -553,7 +553,7 @@ export default function PropertyContentSections() {
                             </span>
                           ))}
                           {tent.amenities.length > 4 && (
-                            <span className="text-[11px] font-semibold text-[#ff6900] px-1 py-1">
+                            <span className="text-[11px] font-semibold text-[#1E293B] px-1 py-1">
                               +{tent.amenities.length - 4} more
                             </span>
                           )}
@@ -570,7 +570,7 @@ export default function PropertyContentSections() {
                         setSelectedTent(tent);
                         setDrawerOpen(true);
                       }}
-                      className="flex-1 rounded-xl text-xs font-semibold hover:border-[#ff6900] hover:text-[#ff6900]"
+                      className="flex-1 rounded-xl text-xs font-semibold hover:border-[#1E293B] hover:text-[#1E293B]"
                     >
                       View Details
                     </Button>
@@ -581,7 +581,7 @@ export default function PropertyContentSections() {
                           targetWidget.scrollIntoView({ behavior: "smooth" });
                         }
                       }}
-                      className="flex-1 bg-[#ff6900] hover:bg-[#e05d00] text-white rounded-xl text-xs font-bold shadow-xs shadow-orange-500/20"
+                      className="flex-1 bg-[#1E293B] hover:bg-[#0F172A] text-white rounded-xl text-xs font-semibold shadow-xs shadow-slate-900/15"
                     >
                       {currentSelectedQty > 0 ? `${currentSelectedQty} Selected` : "Select Tent"}
                     </Button>
@@ -600,7 +600,7 @@ export default function PropertyContentSections() {
       {/* 5. LOCATION SECTION */}
       <section id="locationn" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Location & Getting There
           </h2>
           <p className="text-sm text-gray-500">
@@ -615,7 +615,7 @@ export default function PropertyContentSections() {
           </div>
           <div className="p-5 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block">
+              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
                 Campsite Address
               </span>
               <p className="text-sm font-semibold text-gray-800 mt-0.5">
@@ -629,7 +629,7 @@ export default function PropertyContentSections() {
                 const query = `${camping?.name || "Camping"}, ${camping?.address?.city || ""}`;
                 window.open(`https://maps.google.com/?q=${encodeURIComponent(query)}`, "_blank");
               }}
-              className="rounded-xl text-xs font-bold border-neutral-300 hover:border-[#ff6900] hover:text-[#ff6900] shrink-0"
+              className="rounded-xl text-xs font-semibold border-neutral-300 hover:border-[#1E293B] hover:text-[#1E293B] shrink-0"
             >
               Open in Google Maps
             </Button>
@@ -639,7 +639,7 @@ export default function PropertyContentSections() {
         {/* Nearby Attractions */}
         {camping?.nearbyattractions && camping.nearbyattractions.length > 0 && (
           <div className="bg-white rounded-3xl p-6 border border-neutral-150 shadow-xs space-y-3">
-            <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+            <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">
               Nearby Attractions & Points of Interest
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -648,9 +648,9 @@ export default function PropertyContentSections() {
                   key={idx}
                   className="flex items-center gap-2.5 p-3 rounded-xl bg-neutral-50 border border-neutral-200/70"
                 >
-                  <MapPin className="w-4 h-4 text-[#ff6900] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#1E293B] shrink-0" />
                   <div className="min-w-0">
-                    <span className="text-xs font-bold text-gray-800 truncate block">
+                    <span className="text-xs font-semibold text-gray-800 truncate block">
                       {item.nearbylocation}
                     </span>
                     <span className="text-[11px] text-gray-500">
@@ -667,7 +667,7 @@ export default function PropertyContentSections() {
       {/* 6. REVIEWS SECTION */}
       <section id="reviewss" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Guest Reviews & Ratings
           </h2>
           <p className="text-sm text-gray-500">
@@ -678,7 +678,7 @@ export default function PropertyContentSections() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-neutral-150 shadow-xs flex flex-col sm:flex-row items-center gap-6">
           <div className="text-center sm:text-left shrink-0">
             <div className="flex items-baseline justify-center sm:justify-start gap-1">
-              <span className="text-4xl font-extrabold text-gray-900">
+              <span className="text-4xl font-semibold text-gray-900">
                 {camping?.averageRating || "4.8"}
               </span>
               <span className="text-gray-400 text-lg font-medium">/ 5</span>
@@ -698,19 +698,19 @@ export default function PropertyContentSections() {
           <div className="flex-1 grid grid-cols-2 gap-3 text-xs text-gray-700 w-full">
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-150 flex items-center justify-between">
               <span className="font-medium">Cleanliness & Hygiene</span>
-              <span className="font-bold text-gray-900">4.9 ★</span>
+              <span className="font-semibold text-gray-900">4.9 ★</span>
             </div>
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-150 flex items-center justify-between">
               <span className="font-medium">Food & Barbecue</span>
-              <span className="font-bold text-gray-900">4.8 ★</span>
+              <span className="font-semibold text-gray-900">4.8 ★</span>
             </div>
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-150 flex items-center justify-between">
               <span className="font-medium">Hospitality & Staff</span>
-              <span className="font-bold text-gray-900">4.9 ★</span>
+              <span className="font-semibold text-gray-900">4.9 ★</span>
             </div>
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-150 flex items-center justify-between">
               <span className="font-medium">Campsite Ambience</span>
-              <span className="font-bold text-gray-900">5.0 ★</span>
+              <span className="font-semibold text-gray-900">5.0 ★</span>
             </div>
           </div>
         </div>
@@ -725,11 +725,11 @@ export default function PropertyContentSections() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-orange-100 text-[#ff6900] font-bold text-xs flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-slate-100 text-[#1E293B] font-semibold text-xs flex items-center justify-center">
                       {(rev?.name || rev?.user?.name || "G")[0].toUpperCase()}
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-gray-900 block">
+                      <span className="text-xs font-semibold text-gray-900 block">
                         {rev?.name || rev?.user?.name || "Verified Camper"}
                       </span>
                       <span className="text-[10px] text-gray-400">
@@ -739,7 +739,7 @@ export default function PropertyContentSections() {
                   </div>
                   <div className="flex items-center gap-0.5 text-amber-400">
                     <Star className="w-3.5 h-3.5 fill-current" />
-                    <span className="text-xs font-bold text-gray-900 ml-1">
+                    <span className="text-xs font-semibold text-gray-900 ml-1">
                       {rev?.rating || 5}
                     </span>
                   </div>
@@ -760,7 +760,7 @@ export default function PropertyContentSections() {
       {/* 7. EXPERIENCES SECTION */}
       <section id="experiencess" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Outdoor Experiences & Activities
           </h2>
           <p className="text-sm text-gray-500">
@@ -770,10 +770,10 @@ export default function PropertyContentSections() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           <div className="p-4 bg-white rounded-2xl border border-neutral-150 shadow-2xs space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center">
               <Flame className="w-5 h-5" />
             </div>
-            <h4 className="text-sm font-bold text-gray-900">Evening Bonfire</h4>
+            <h4 className="text-sm font-semibold text-gray-900">Evening Bonfire</h4>
             <p className="text-xs text-gray-500">
               Gather around the warm fire with acoustic tunes under starry skies.
             </p>
@@ -783,7 +783,7 @@ export default function PropertyContentSections() {
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <Waves className="w-5 h-5" />
             </div>
-            <h4 className="text-sm font-bold text-gray-900">Kayaking & Boating</h4>
+            <h4 className="text-sm font-semibold text-gray-900">Kayaking & Boating</h4>
             <p className="text-xs text-gray-500">
               Paddle through serene waters with safety jackets and instructors.
             </p>
@@ -793,7 +793,7 @@ export default function PropertyContentSections() {
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <Footprints className="w-5 h-5" />
             </div>
-            <h4 className="text-sm font-bold text-gray-900">Nature Trekking</h4>
+            <h4 className="text-sm font-semibold text-gray-900">Nature Trekking</h4>
             <p className="text-xs text-gray-500">
               Guided morning hike across scenic ridgelines and sunrise viewpoints.
             </p>
@@ -803,17 +803,17 @@ export default function PropertyContentSections() {
             <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5" />
             </div>
-            <h4 className="text-sm font-bold text-gray-900">Night Stargazing</h4>
+            <h4 className="text-sm font-semibold text-gray-900">Night Stargazing</h4>
             <p className="text-xs text-gray-500">
               Crystal-clear rural skies perfect for constellation and star observation.
             </p>
           </div>
 
           <div className="p-4 bg-white rounded-2xl border border-neutral-150 shadow-2xs space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center">
               <Music className="w-5 h-5" />
             </div>
-            <h4 className="text-sm font-bold text-gray-900">Music & Board Games</h4>
+            <h4 className="text-sm font-semibold text-gray-900">Music & Board Games</h4>
             <p className="text-xs text-gray-500">
               Carrom, chess, badminton, and chill outdoor seating zones.
             </p>
@@ -823,7 +823,7 @@ export default function PropertyContentSections() {
             <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
               <UtensilsCrossed className="w-5 h-5" />
             </div>
-            <h4 className="text-sm font-bold text-gray-900">DIY Barbecue Grill</h4>
+            <h4 className="text-sm font-semibold text-gray-900">DIY Barbecue Grill</h4>
             <p className="text-xs text-gray-500">
               Try your hand at grilling marinated skewers over charcoal embers.
             </p>
@@ -834,7 +834,7 @@ export default function PropertyContentSections() {
       {/* 8. FAQs SECTION */}
       <section id="faqss" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Frequently Asked Questions
           </h2>
           <p className="text-sm text-gray-500">
@@ -850,7 +850,7 @@ export default function PropertyContentSections() {
                 value={`faq-${index}`}
                 className="bg-white border border-neutral-200/80 rounded-2xl px-5 shadow-2xs"
               >
-                <AccordionTrigger className="font-bold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
+                <AccordionTrigger className="font-semibold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -864,7 +864,7 @@ export default function PropertyContentSections() {
                 value="faq-1"
                 className="bg-white border border-neutral-200/80 rounded-2xl px-5 shadow-2xs"
               >
-                <AccordionTrigger className="font-bold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
+                <AccordionTrigger className="font-semibold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
                   What are the check-in and check-out timings?
                 </AccordionTrigger>
                 <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -875,7 +875,7 @@ export default function PropertyContentSections() {
                 value="faq-2"
                 className="bg-white border border-neutral-200/80 rounded-2xl px-5 shadow-2xs"
               >
-                <AccordionTrigger className="font-bold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
+                <AccordionTrigger className="font-semibold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
                   Are washrooms and charging points clean & available?
                 </AccordionTrigger>
                 <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -886,7 +886,7 @@ export default function PropertyContentSections() {
                 value="faq-3"
                 className="bg-white border border-neutral-200/80 rounded-2xl px-5 shadow-2xs"
               >
-                <AccordionTrigger className="font-bold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
+                <AccordionTrigger className="font-semibold hover:no-underline text-xs sm:text-sm text-gray-900 py-3.5 text-left">
                   Is it safe for families and couples?
                 </AccordionTrigger>
                 <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -901,7 +901,7 @@ export default function PropertyContentSections() {
       {/* 9. REFUND POLICY & HOUSE RULES SECTION */}
       <section id="refund-policyy" className="scroll-mt-32 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
             Cancellation & Campsite Policies
           </h2>
           <p className="text-sm text-gray-500">
@@ -912,25 +912,25 @@ export default function PropertyContentSections() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-neutral-150 shadow-xs space-y-6">
           {/* Visual Step-by-Step Cancellation Timeline */}
           <div>
-            <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#ff6900]" />
+            <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-[#1E293B]" />
               Cancellation Policy Timeline
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                <span className="text-xs font-black block">100% Refund</span>
+                <span className="text-xs font-semibold block">100% Refund</span>
                 <p className="text-[11px] text-emerald-800 mt-1">
                   Up to 7 days before check-in time
                 </p>
               </div>
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
-                <span className="text-xs font-black block">50% Refund</span>
-                <p className="text-[11px] text-amber-800 mt-1">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900">
+                <span className="text-xs font-semibold block">50% Refund</span>
+                <p className="text-[11px] text-slate-600 mt-1">
                   Between 7 days and 48 hours before check-in
                 </p>
               </div>
               <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950">
-                <span className="text-xs font-black block">No Refund</span>
+                <span className="text-xs font-semibold block">No Refund</span>
                 <p className="text-[11px] text-rose-800 mt-1">
                   Within 48 hours of check-in or no-show
                 </p>
@@ -941,27 +941,27 @@ export default function PropertyContentSections() {
           {/* Timings */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-neutral-100">
             <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-neutral-50 border border-neutral-150">
-              <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#ff6900] flex items-center justify-center font-bold text-xs">
+              <div className="w-8 h-8 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center font-semibold text-xs">
                 IN
               </div>
               <div>
-                <span className="text-[11px] text-gray-400 uppercase font-bold block">
+                <span className="text-[11px] text-gray-400 uppercase font-semibold block">
                   Check-in Time
                 </span>
-                <span className="text-xs font-bold text-gray-900">
+                <span className="text-xs font-semibold text-gray-900">
                   {camping?.checkInTime || "4:00 PM"} onwards
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-neutral-50 border border-neutral-150">
-              <div className="w-8 h-8 rounded-xl bg-orange-100 text-[#ff6900] flex items-center justify-center font-bold text-xs">
+              <div className="w-8 h-8 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center font-semibold text-xs">
                 OUT
               </div>
               <div>
-                <span className="text-[11px] text-gray-400 uppercase font-bold block">
+                <span className="text-[11px] text-gray-400 uppercase font-semibold block">
                   Check-out Time
                 </span>
-                <span className="text-xs font-bold text-gray-900">
+                <span className="text-xs font-semibold text-gray-900">
                   By {camping?.checkOutTime || "11:00 AM"}
                 </span>
               </div>
@@ -971,13 +971,13 @@ export default function PropertyContentSections() {
           {/* Rules List */}
           {camping?.CampingRules && camping.CampingRules.length > 0 && (
             <div className="pt-4 border-t border-neutral-100">
-              <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-2">
                 Campsite Rules
               </h4>
               <ul className="space-y-1.5 text-xs text-gray-600">
                 {camping.CampingRules.map((rule, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-[#ff6900] font-bold">•</span>
+                    <span className="text-[#1E293B] font-semibold">•</span>
                     <span>{rule}</span>
                   </li>
                 ))}
@@ -991,7 +991,7 @@ export default function PropertyContentSections() {
       {nearbyCampings.length > 0 && (
         <section className="pt-8 border-t border-neutral-200/80 space-y-4">
           <div>
-            <h3 className="text-xl font-bold text-gray-900">
+            <h3 className="text-xl font-semibold text-gray-900">
               Similar Camping Stays in {camping?.address?.city || "Pawana"}
             </h3>
             <p className="text-xs text-gray-500">
@@ -1023,7 +1023,7 @@ export default function PropertyContentSections() {
       >
         <DialogContent className="max-w-2xl max-h-[85vh] bg-white rounded-3xl p-6 overflow-hidden flex flex-col">
           <DialogHeader className="border-b border-neutral-100 pb-3">
-            <DialogTitle className="text-lg font-bold text-gray-900">
+            <DialogTitle className="text-lg font-semibold text-gray-900">
               All Amenities & Inclusions ({amenities.length})
             </DialogTitle>
             <div className="relative mt-2">
@@ -1033,7 +1033,7 @@ export default function PropertyContentSections() {
                 placeholder="Search amenities..."
                 value={amenitySearchQuery}
                 onChange={(e) => setAmenitySearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-neutral-100 border-none focus:outline-none focus:ring-2 focus:ring-[#ff6900]"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-neutral-100 border-none focus:outline-none focus:ring-2 focus:ring-[#1E293B]"
               />
             </div>
           </DialogHeader>
@@ -1043,7 +1043,7 @@ export default function PropertyContentSections() {
               {Object.keys(filteredCategorized).length > 0 ? (
                 Object.entries(filteredCategorized).map(([category, items]) => (
                   <div key={category} className="space-y-3">
-                    <h4 className="text-xs font-bold text-[#ff6900] uppercase tracking-wider">
+                    <h4 className="text-xs font-semibold text-[#1E293B] uppercase tracking-wider">
                       {category}
                     </h4>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -1052,7 +1052,7 @@ export default function PropertyContentSections() {
                           key={idx}
                           className="flex items-center gap-2.5 p-2.5 rounded-xl bg-neutral-50 border border-neutral-150"
                         >
-                          <CustomAmenityIcon name={item} className="w-4 h-4 text-[#ff6900] shrink-0" />
+                          <CustomAmenityIcon name={item} className="w-4 h-4 text-[#1E293B] shrink-0" />
                           <span className="text-xs text-gray-800 font-medium truncate">
                             {item}
                           </span>

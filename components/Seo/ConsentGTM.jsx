@@ -69,15 +69,15 @@ export default function ConsentGTM({ gtmId, measurementId }) {
 
       {!consent && !dismissed && (
         <div className="fixed bottom-20 left-3 right-3 sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-md z-[9990] animate-in fade-in slide-in-from-bottom-5 duration-500">
-          <div className="relative bg-neutral-950/95 text-white backdrop-blur-md rounded-2xl sm:rounded-3xl border border-white/15 p-4 sm:p-5 shadow-2xl space-y-3.5">
+          <div className="relative bg-white/95 text-slate-900 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-2xl space-y-3.5">
             {/* Top row with icon & close */}
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-[#ff6900] shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[#1E293B] shrink-0">
                   <Cookie className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white tracking-tight">
+                  <h4 className="text-sm font-semibold text-slate-900 tracking-tight">
                     Cookie &amp; Privacy Preferences
                   </h4>
                   <div className="flex items-center gap-1.5 text-[10px] text-emerald-400">
@@ -105,7 +105,7 @@ export default function ConsentGTM({ gtmId, measurementId }) {
             <div className="pt-1 flex flex-wrap sm:flex-nowrap items-center gap-2">
               <button
                 onClick={accept}
-                className="flex-1 h-9 px-4 rounded-xl bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.99] text-white font-bold text-xs flex items-center justify-center shadow-md transition-all cursor-pointer"
+                className="flex-1 h-9 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-xs flex items-center justify-center shadow-md transition-all cursor-pointer"
               >
                 Accept All
               </button>

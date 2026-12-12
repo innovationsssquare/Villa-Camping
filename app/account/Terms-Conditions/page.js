@@ -27,13 +27,13 @@ const TermsConditions = () => {
               <ChevronLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-base font-bold text-neutral-900">Terms & Conditions</h1>
+              <h1 className="text-base font-semibold text-neutral-900">Terms & Conditions</h1>
               <p className="text-[11px] text-neutral-500">Booking & Stay Guidelines</p>
             </div>
           </div>
           <Link
             href="/terms-of-service"
-            className="text-[11px] font-semibold text-[#ff6900] hover:underline flex items-center gap-0.5"
+            className="text-[11px] font-semibold text-[#1E293B] hover:underline flex items-center gap-0.5"
           >
             Full Version <ArrowUpRight className="w-3 h-3" />
           </Link>
@@ -41,15 +41,15 @@ const TermsConditions = () => {
 
         <div className="p-4 sm:p-6 space-y-5">
           {/* Agreement Overview Card */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-800 text-white shadow-xs space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-orange-400 text-[10px] font-bold">
-              <Scale className="w-3.5 h-3.5 text-[#ff6900]" />
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 shadow-2xs space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[#1E293B] text-[10px] font-semibold">
+              <Scale className="w-3.5 h-3.5 text-[#1E293B]" />
               <span>Platform Agreement</span>
             </div>
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="text-lg font-semibold text-slate-900">
               Guest Guidelines & Stay Terms
             </h2>
-            <p className="text-xs text-neutral-300 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Last updated: September 2025. By confirming any reservation with ThevillaCamp, you agree to these standard house rules and platform policies.
             </p>
           </div>
@@ -57,13 +57,13 @@ const TermsConditions = () => {
           {/* Quick Pillars */}
           <div className="grid grid-cols-2 gap-2.5">
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200/70 text-xs">
-              <Home className="w-4 h-4 text-[#ff6900] mb-1" />
-              <p className="font-bold text-neutral-900">Verified Stays</p>
+              <Home className="w-4 h-4 text-[#1E293B] mb-1" />
+              <p className="font-semibold text-neutral-900">Verified Stays</p>
               <p className="text-[11px] text-neutral-500">Audited quality</p>
             </div>
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200/70 text-xs">
               <CreditCard className="w-4 h-4 text-emerald-600 mb-1" />
-              <p className="font-bold text-neutral-900">Secure Payments</p>
+              <p className="font-semibold text-neutral-900">Secure Payments</p>
               <p className="text-[11px] text-neutral-500">No hidden costs</p>
             </div>
           </div>
@@ -116,13 +116,13 @@ const TermsConditions = () => {
 
           {/* Contact Card */}
           <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-xs text-neutral-800 space-y-2">
-            <h3 className="font-bold text-neutral-900">Questions Regarding Terms?</h3>
+            <h3 className="font-semibold text-neutral-900">Questions Regarding Terms?</h3>
             <p className="text-neutral-600">
               Our team is happy to clarify any property policies or booking guidelines before your arrival.
             </p>
             <Link
               href="/account/support"
-              className="inline-flex items-center text-[#ff6900] font-semibold hover:underline"
+              className="inline-flex items-center text-[#1E293B] font-semibold hover:underline"
             >
               Contact Support Team →
             </Link>

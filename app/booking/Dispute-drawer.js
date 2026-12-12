@@ -67,7 +67,7 @@ function DisputeFormBody({
     <div className="space-y-5">
       {/* 1. Category Selector */}
       <div>
-        <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block mb-2">
+        <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block mb-2">
           What is the issue related to?
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -79,7 +79,7 @@ function DisputeFormBody({
               className={cn(
                 "p-2.5 rounded-xl border text-xs font-semibold text-left transition-all cursor-pointer",
                 category === cat.id
-                  ? "bg-orange-50 border-[#ff6900] text-[#ff6900] shadow-xs"
+                  ? "bg-slate-50 border-[#1E293B] text-[#1E293B] shadow-xs"
                   : "bg-neutral-50 border-neutral-200 text-neutral-700 hover:bg-neutral-100"
               )}
             >
@@ -92,7 +92,7 @@ function DisputeFormBody({
       {/* 2. Disputed Amount & Priority Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block mb-1.5">
+          <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block mb-1.5">
             Disputed Amount (₹)
           </label>
           <div className="relative">
@@ -102,7 +102,7 @@ function DisputeFormBody({
               value={disputedAmount}
               onChange={(e) => setDisputedAmount(e.target.value)}
               placeholder="Amount to refund/claim"
-              className="pl-9 h-11 text-sm font-bold border-neutral-300 rounded-xl"
+              className="pl-9 h-11 text-sm font-semibold border-neutral-300 rounded-xl"
             />
           </div>
           <p className="text-[11px] text-neutral-500 mt-1">
@@ -111,7 +111,7 @@ function DisputeFormBody({
         </div>
 
         <div>
-          <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block mb-1.5">
+          <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block mb-1.5">
             Urgency / Priority
           </label>
           <div className="grid grid-cols-4 gap-1.5">
@@ -121,7 +121,7 @@ function DisputeFormBody({
                 type="button"
                 onClick={() => setPriority(p.id)}
                 className={cn(
-                  "py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer",
+                  "py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer",
                   priority === p.id
                     ? p.activeClass
                     : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100"
@@ -136,7 +136,7 @@ function DisputeFormBody({
 
       {/* 3. Summary / Title */}
       <div>
-        <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block mb-1.5">
+        <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block mb-1.5">
           Summary / Headline
         </label>
         <Input
@@ -149,7 +149,7 @@ function DisputeFormBody({
 
       {/* 4. Detailed Description */}
       <div>
-        <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block mb-1.5">
+        <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block mb-1.5">
           Detailed Explanation
         </label>
         <Textarea
@@ -164,7 +164,7 @@ function DisputeFormBody({
       {/* 5. Photo Evidence Upload */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label className="text-xs font-bold text-neutral-800 uppercase tracking-wider block">
+          <label className="text-xs font-semibold text-neutral-800 uppercase tracking-wider block">
             Upload Evidence Photos <span className="text-neutral-400 font-normal">(Optional, max 4)</span>
           </label>
           <span className="text-[11px] text-neutral-400 font-medium">
@@ -194,7 +194,7 @@ function DisputeFormBody({
           ))}
 
           {images.length < 4 && (
-            <label className="w-20 h-20 border-2 border-dashed border-neutral-300 hover:border-[#ff6900] rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all bg-neutral-50 hover:bg-orange-50/40">
+            <label className="w-20 h-20 border-2 border-dashed border-neutral-300 hover:border-[#1E293B] rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all bg-neutral-50 hover:bg-slate-50">
               <Camera className="w-5 h-5 text-neutral-500" />
               <span className="text-[10px] text-neutral-600 font-semibold mt-1">Add Photo</span>
               <input
@@ -450,15 +450,15 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
           <ScrollArea className="px-4 h-[88vh] pb-24">
             <div className="mx-auto w-full max-w-xl flex flex-col h-full pt-3">
               <DrawerHeader className="shrink-0 text-left px-0 pb-3">
-                <div className="flex items-center gap-1.5 text-rose-600 font-bold text-xs tracking-wider uppercase">
+                <div className="flex items-center gap-1.5 text-rose-600 font-semibold text-xs tracking-wider uppercase">
                   <ShieldAlert className="w-4 h-4" />
                   <span>Guest Protection &amp; Resolution</span>
                 </div>
-                <DrawerTitle className="text-xl font-black text-neutral-900 mt-1">
+                <DrawerTitle className="text-xl font-semibold text-neutral-900 mt-1">
                   Report an Issue or Concern
                 </DrawerTitle>
                 <DrawerDescription className="text-neutral-500 text-xs mt-0.5">
-                  Booking: <span className="font-mono font-bold text-neutral-800">{booking?._id?.slice(-8).toUpperCase()}</span> • {hotelName}
+                  Booking: <span className="font-mono font-semibold text-neutral-800">{booking?._id?.slice(-8).toUpperCase()}</span> • {hotelName}
                 </DrawerDescription>
               </DrawerHeader>
 
@@ -471,7 +471,7 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
                   <Button
                     type="button"
                     variant="flat"
-                    className="flex-1 h-12 rounded-xl font-bold text-neutral-700 bg-neutral-100 hover:bg-neutral-200"
+                    className="flex-1 h-12 rounded-xl font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200"
                     onPress={onClose}
                   >
                     Cancel
@@ -480,7 +480,7 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
                     type="button"
                     disabled={loading}
                     onPress={handleSubmit}
-                    className="flex-1 h-12 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-md shadow-rose-600/20"
+                    className="flex-1 h-12 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-md shadow-rose-600/20"
                   >
                     {loading ? <ButtonLoader /> : "Submit Concern"}
                   </Button>
@@ -511,15 +511,15 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
         {/* Header */}
         <div className="px-6 pt-6 pb-4 border-b border-neutral-150 shrink-0">
           <DialogHeader className="text-left">
-            <div className="flex items-center gap-1.5 text-rose-600 font-bold text-xs tracking-wider uppercase mb-1">
+            <div className="flex items-center gap-1.5 text-rose-600 font-semibold text-xs tracking-wider uppercase mb-1">
               <ShieldAlert className="w-4 h-4 text-rose-600" />
               <span>Guest Protection &amp; Resolution</span>
             </div>
-            <DialogTitle className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">
+            <DialogTitle className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
               Report an Issue or Concern
             </DialogTitle>
             <DialogDescription className="text-xs text-neutral-500 mt-1">
-              Booking: <span className="font-mono font-bold text-neutral-800">#{booking?._id?.slice(-8).toUpperCase()}</span> • {hotelName}
+              Booking: <span className="font-mono font-semibold text-neutral-800">#{booking?._id?.slice(-8).toUpperCase()}</span> • {hotelName}
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -535,7 +535,7 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
             type="button"
             variant="flat"
             onPress={onClose}
-            className="px-5 h-11 rounded-xl text-neutral-700 font-bold hover:bg-neutral-200 transition-all cursor-pointer"
+            className="px-5 h-11 rounded-xl text-neutral-700 font-semibold hover:bg-neutral-200 transition-all cursor-pointer"
           >
             Cancel
           </Button>
@@ -543,7 +543,7 @@ export function DisputeDrawer({ isOpen, onClose, booking, onSuccess }) {
             type="button"
             disabled={loading}
             onPress={handleSubmit}
-            className="px-6 h-11 rounded-xl font-extrabold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 transition-all cursor-pointer disabled:opacity-50"
+            className="px-6 h-11 rounded-xl font-semibold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 transition-all cursor-pointer disabled:opacity-50"
           >
             {loading ? <ButtonLoader /> : "Submit Concern"}
           </Button>

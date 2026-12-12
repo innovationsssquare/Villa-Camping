@@ -47,7 +47,7 @@ export default function NearbyStaysEmptyCard({
         </div>
 
         {/* Heading */}
-        <h4 className="text-base sm:text-lg font-bold text-neutral-900 tracking-tight">
+        <h4 className="text-base sm:text-lg font-semibold text-neutral-900 tracking-tight">
           No other {pluralType} found in {locationName} yet
         </h4>
 
@@ -62,7 +62,7 @@ export default function NearbyStaysEmptyCard({
         <div className="mt-5 flex items-center justify-center gap-3 flex-wrap">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#E04812] text-white text-xs sm:text-sm font-semibold active:scale-95 transition-all duration-200"
+            className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-semibold active:scale-95 transition-all duration-200"
           >
             <Home className="w-3.5 h-3.5" />
             <span>Explore All Stays</span>

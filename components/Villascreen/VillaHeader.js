@@ -68,12 +68,12 @@ const VillaHeader = () => {
           isIconOnly
           variant="light"
           onPress={() => router.back()}
-          className="p-1.5 -ml-1 text-gray-700 hover:text-[#ff6900] rounded-full"
+          className="p-1.5 -ml-1 text-gray-700 hover:text-[#1E293B] rounded-full"
         >
           <ArrowLeft className="w-5 h-5" />
         </Button>
         <div className="ml-1.5 flex items-center truncate">
-          <span className="text-sm font-bold text-gray-900 truncate">
+          <span className="text-sm font-semibold text-gray-900 truncate">
             {villa?.name}
           </span>
           <span className="text-xs text-gray-400 mx-1">•</span>
@@ -89,7 +89,7 @@ const VillaHeader = () => {
           variant="light"
           onPress={handleShare}
           aria-label="Share property"
-          className="p-1.5 text-gray-600 hover:text-[#ff6900] rounded-full transition-colors"
+          className="p-1.5 text-gray-600 hover:text-[#1E293B] rounded-full transition-colors"
         >
           {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Share className="w-4 h-4" />}
         </Button>
@@ -97,10 +97,10 @@ const VillaHeader = () => {
           onPress={() => router.push("/notifications")}
           isIconOnly
           variant="light"
-          className="p-1.5 relative text-gray-600 hover:text-[#ff6900] rounded-full"
+          className="p-1.5 relative text-gray-600 hover:text-[#1E293B] rounded-full"
         >
           <Bell className="w-4 h-4" />
-          <div className="absolute top-1 right-1 w-2 h-2 bg-[#ff6900] ring-2 ring-white rounded-full"></div>
+          <div className="absolute top-1 right-1 w-2 h-2 bg-[#1E293B] ring-2 ring-white rounded-full"></div>
         </Button>
         <Button
           onPress={() => router.push("/account")}
@@ -109,7 +109,7 @@ const VillaHeader = () => {
           variant="light"
           className="p-1"
         >
-          <div className="w-7 h-7 bg-gradient-to-br from-[#ff8533] to-[#ff6900] rounded-full flex items-center justify-center shadow-xs">
+          <div className="w-7 h-7 bg-gradient-to-br from-[#334155] to-[#1E293B] rounded-full flex items-center justify-center shadow-xs">
             <User className="w-3.5 h-3.5 text-white" />
           </div>
         </Button>

@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Carousel,
   CarouselContent,
@@ -10,218 +12,242 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Weekendcard from "./Weekendcard";
-import { cn } from "@/lib/utils";
-import { useDispatch, useSelector } from "react-redux";
+import { Getropertiesbyweekend } from "@/lib/API/properties/Property";
+import { KNOWN_CATEGORY_IDS, matchCategory } from "@/lib/categoryUtils";
 import { fetchAllCategories } from "@/Redux/Slices/categorySlice";
-import { fetchPropertiesByWeekend } from "@/Redux/Slices/propertiesSlice";
+import {
+  setSelectedCategory,
+  setSelectedCategoryname,
+} from "@/Redux/Slices/bookingSlice";
 import { PropertySkeleton } from "./Property-skeleton";
-import { Skeleton } from "@/components/ui/skeleton";
-import { CarouselIndicator } from "./carousel-indicators";
+
+const BASE_WEEKEND_SECTIONS = [
+  {
+    key: "villa",
+    slug: "villa",
+    fallbackId: KNOWN_CATEGORY_IDS.VILLA,
+    fallbackName: "Villa",
+    title: "Villas available this weekend",
+  },
+  {
+    key: "camping",
+    slug: "camping",
+    fallbackId: KNOWN_CATEGORY_IDS.CAMPING,
+    fallbackName: "Camping",
+    title: "Camping available this weekend",
+  },
+  {
+    key: "cottage",
+    slug: "cottage",
+    fallbackId: KNOWN_CATEGORY_IDS.COTTAGE,
+    fallbackName: "Cottage",
+    title: "Cottages available this weekend",
+  },
+  {
+    key: "hotel",
+    slug: "hotel",
+    fallbackId: KNOWN_CATEGORY_IDS.HOTEL,
+    fallbackName: "Hotel",
+    title: "Hotels available this weekend",
+  },
+];
+
+const CARD_ITEM_CLASSES =
+  "pl-3 sm:pl-4 basis-[45%] sm:basis-[235px] md:basis-[256px] lg:basis-[276px] xl:basis-[288px] shrink-0";
+
+function CategoryWeekendCarousel({
+  section,
+  items,
+  isLoading,
+  onExploreCategory,
+}) {
+  return (
+    <div className="w-full">
+      {/* Left-aligned Category Heading + Right Circular Arrow (Airbnb style) */}
+      <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
+        <button
+          type="button"
+          onClick={() => onExploreCategory(section)}
+          className="text-left group cursor-pointer"
+        >
+          <h2 className="text-[17px] sm:text-xl md:text-[22px] font-semibold text-neutral-900 tracking-tight leading-snug group-hover:text-slate-700 transition-colors">
+            {section.title}
+          </h2>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onExploreCategory(section)}
+          aria-label={`View all ${section.title}`}
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200/80 flex items-center justify-center text-slate-900 shrink-0 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      {isLoading ? (
+        <div className="flex gap-3 sm:gap-4 overflow-hidden w-full py-1">
+          {[...Array(5)].map((_, i) => (
+            <div
+              key={i}
+              className="basis-[45%] sm:basis-[235px] md:basis-[256px] lg:basis-[276px] xl:basis-[288px] shrink-0"
+            >
+              <PropertySkeleton />
+            </div>
+          ))}
+        </div>
+      ) : items.length > 0 ? (
+        <div className="relative py-1">
+          <Carousel className="w-full" opts={{ align: "start", dragFree: true }}>
+            <CarouselContent className="-ml-3 sm:-ml-4">
+              {items.map((property) => (
+                <CarouselItem key={property._id} className={CARD_ITEM_CLASSES}>
+                  <Weekendcard property={property} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex -left-4 bg-white border border-neutral-200 text-neutral-800 hover:text-black shadow-md hover:scale-105" />
+            <CarouselNext className="hidden sm:flex -right-4 bg-white border border-neutral-200 text-neutral-800 hover:text-black shadow-md hover:scale-105" />
+          </Carousel>
+        </div>
+      ) : (
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-5">
+          <p className="text-xs sm:text-sm font-medium text-neutral-600">
+            All {section.categoryName} stays are booked for this weekend.
+          </p>
+          <button
+            type="button"
+            onClick={() => onExploreCategory(section)}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-900 hover:underline shrink-0 cursor-pointer"
+          >
+            <span>Explore all</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function AvailableThisWeekend() {
   const dispatch = useDispatch();
-
+  const router = useRouter();
   const { categories, loading, isLoaded } = useSelector((state) => state.category);
-  const { weekendData, weekendLoading } = useSelector(
-    (state) => state.properties
+  const { checkin, checkout, selectedGuest } = useSelector(
+    (state) => state.booking || {}
   );
 
-  const [activeWeekendCategory, setActiveWeekendCategory] = useState(null);
-  const [activeCategoryName, setActiveCategoryName] = useState("");
-  const [api, setApi] = useState();
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(0);
+  const [sectionState, setSectionState] = useState(() => {
+    const initial = {};
+    for (const sec of BASE_WEEKEND_SECTIONS) {
+      initial[sec.key] = { data: [], loading: true };
+    }
+    return initial;
+  });
+  const completedFetchKeyRef = useRef("");
 
-  useEffect(() => {
-    if (!api) return;
-
-    const updateSnapshot = () => {
-      setCount(api.scrollSnapList().length);
-      setCurrent(api.selectedScrollSnap() + 1);
-    };
-
-    updateSnapshot();
-    api.on("select", updateSnapshot);
-    api.on("reInit", updateSnapshot);
-
-    return () => {
-      api.off("select", updateSnapshot);
-      api.off("reInit", updateSnapshot);
-    };
-  }, [api, weekendData]);
-
-  const handleDotClick = (index) => {
-    api?.scrollTo(index);
-  };
-
-  // Track if weekend API was ever triggered
-  const hasRequestedWeekend = useRef(false);
-
-  // Fetch categories once
   useEffect(() => {
     if (!isLoaded && !loading) {
       dispatch(fetchAllCategories());
     }
   }, [isLoaded, loading, dispatch]);
 
-  // When categories load, initially default to the Villa category
+  const sections = useMemo(() => {
+    return BASE_WEEKEND_SECTIONS.map((base) => {
+      const matched = matchCategory(base.slug, categories);
+      return {
+        ...base,
+        categoryId: matched?._id || base.fallbackId,
+        categoryName: matched?.name || matched?.categoryname || base.fallbackName,
+      };
+    });
+  }, [categories]);
+
+  const sectionFetchKey = useMemo(
+    () => sections.map((s) => `${s.key}:${s.categoryId}`).join("|"),
+    [sections]
+  );
+
   useEffect(() => {
-    if (!categories || categories.length === 0 || activeWeekendCategory) return;
+    if (completedFetchKeyRef.current === sectionFetchKey) return;
 
-    // Initially activate the Villa category
-    const villaCategory =
-      categories.find(
-        (cat) =>
-          cat.name?.trim().toLowerCase() === "villa" ||
-          cat.slug?.trim().toLowerCase() === "villa"
-      ) || categories[0];
+    let isMounted = true;
 
-    if (villaCategory) {
-      setActiveWeekendCategory(villaCategory._id);
-      setActiveCategoryName(villaCategory.name);
-      hasRequestedWeekend.current = true;
-      dispatch(fetchPropertiesByWeekend({ categoryId: villaCategory._id }));
+    const loadAllWeekendCategories = async () => {
+      const results = await Promise.allSettled(
+        sections.map(async (sec) => {
+          const response = await Getropertiesbyweekend({
+            categoryId: sec.categoryId,
+          });
+          const list = Array.isArray(response?.data)
+            ? response.data
+            : Array.isArray(response)
+            ? response
+            : [];
+          return { key: sec.key, data: list };
+        })
+      );
+
+      if (!isMounted) return;
+      completedFetchKeyRef.current = sectionFetchKey;
+
+      setSectionState((prev) => {
+        const next = { ...prev };
+        results.forEach((result, idx) => {
+          const key = sections[idx].key;
+          if (result.status === "fulfilled") {
+            next[key] = { data: result.value.data, loading: false };
+          } else {
+            next[key] = { data: [], loading: false };
+          }
+        });
+        return next;
+      });
+    };
+
+    loadAllWeekendCategories();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [sectionFetchKey, sections]);
+
+  const handleExploreCategory = (section) => {
+    if (section.categoryId) {
+      dispatch(setSelectedCategory(section.categoryId));
+      dispatch(setSelectedCategoryname(section.categoryName));
     }
-  }, [categories, activeWeekendCategory, dispatch]);
-
-  const handleSelectCategory = (categoryId, categoryName = "") => {
-    setActiveWeekendCategory(categoryId);
-    setActiveCategoryName(categoryName);
-    hasRequestedWeekend.current = true;
-    dispatch(
-      fetchPropertiesByWeekend({
-        categoryId,
-      })
-    );
+    const params = new URLSearchParams();
+    if (checkin) params.set("checkin", checkin);
+    if (checkout) params.set("checkout", checkout);
+    if (selectedGuest?.adults) {
+      params.set("adults", selectedGuest.adults.toString());
+    }
+    if (selectedGuest?.childrenn) {
+      params.set("children", selectedGuest.childrenn.toString());
+    }
+    const qs = params.toString();
+    router.push(`/category/${section.slug}${qs ? `?${qs}` : ""}`);
   };
 
   return (
-    <section className="w-full py-2 sm:py-10 md:py-4 bg-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-
-        {/* Section Header - Centered with App-style Typography */}
-        <div className="relative text-center max-w-2xl mx-auto mb-4 sm:mb-6 px-2">
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6900] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-2xs">
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff6900]" />
-            <span>Weekend Escapes</span>
-            <span className="w-1 h-1 rounded-full bg-orange-300 mx-0.5" />
-            <span className="text-neutral-600 font-normal">Instant Confirmation</span>
-          </div>
-
-          {/* Heading */}
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-neutral-900 tracking-tight leading-snug">
-            Available This{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-[#ea580c]">
-              Weekend
-            </span>
-          </h2>
-          <p className="text-[11px] sm:text-xs md:text-sm text-neutral-500 mt-1 leading-relaxed max-w-md mx-auto">
-            Handpicked verified stays ready for your upcoming spontaneous getaway.
-          </p>
-        </div>
-
-        {/* Category Tabs - Centered with #ff6900 Theme */}
-        <div className="flex justify-center sm:justify-center items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 mb-4 sm:mb-6">
-          {loading ? (
-            <div className="flex gap-2 justify-center mx-auto">
-              {[...Array(4)].map((_, i) => (
-                <Skeleton key={i} className="h-8 w-20 sm:w-24 rounded-full" />
-              ))}
-            </div>
-          ) : (
-            categories?.map((category) => {
-              const isVilla =
-                category.name?.trim().toLowerCase() === "villa" ||
-                category.slug?.trim().toLowerCase() === "villa";
-              const isActive = activeWeekendCategory
-                ? activeWeekendCategory === category._id
-                : isVilla;
-              return (
-                <button
-                  key={category._id}
-                  type="button"
-                  onClick={() => handleSelectCategory(category._id, category.name)}
-                  className={cn(
-                    "whitespace-nowrap rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 shrink-0 cursor-pointer",
-                    isActive
-                      ? "bg-[#ff6900] text-white shadow-sm shadow-orange-500/20 scale-[1.02]"
-                      : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 border border-neutral-200/60"
-                  )}
-                >
-                  {category.name}
-                </button>
-              );
-            })
-          )}
-        </div>
-
-        {/* Loading Skeleton (Horizontal Carousel Layout for both Mobile and Desktop) */}
-        {weekendLoading && (
-          <div className="flex gap-3 sm:gap-3.5 overflow-hidden w-full py-2">
-            {[...Array(6)].map((_, i) => (
-              <div
-                key={i}
-                className="basis-[42%] sm:basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
-              >
-                <PropertySkeleton />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Properties Carousel (Shows 2 full cards + 3rd card horizontal scroll indicator on mobile) */}
-        {!weekendLoading && weekendData.length > 0 && (
-          <div className="relative py-2">
-            <Carousel
-              setApi={(api) => {
-                setApi(api);
-              }}
-              className="w-full"
-              opts={{ align: "start", dragFree: true }}
-            >
-              <CarouselContent className="-ml-3 sm:-ml-3.5">
-                {weekendData.map((property) => (
-                  <CarouselItem
-                    key={property._id}
-                    className="pl-3 sm:pl-3.5 basis-[42%] sm:basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
-                  >
-                    <Weekendcard property={property} />
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="hidden sm:flex -left-4 sm:-left-5 bg-white border border-neutral-200 text-neutral-700 hover:text-black shadow-md hover:scale-105" />
-              <CarouselNext className="hidden sm:flex -right-4 sm:-right-5 bg-white border border-neutral-200 text-neutral-700 hover:text-black shadow-md hover:scale-105" />
-            </Carousel>
-
-            {/* Bottom Indicator for both Mobile and Desktop */}
-            <CarouselIndicator
-              current={current}
-              count={count}
-              variant="pills"
-              onDotClick={handleDotClick}
-              className="mt-3"
+    <section className="w-full py-4 sm:py-6 md:py-8 bg-white">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-7 sm:space-y-9">
+        {sections.map((section) => {
+          const current = sectionState[section.key] || { data: [], loading: true };
+          return (
+            <CategoryWeekendCarousel
+              key={section.key}
+              section={section}
+              items={current.data}
+              isLoading={current.loading}
+              onExploreCategory={handleExploreCategory}
             />
-          </div>
-        )}
-
-        {/* Empty State */}
-        {!weekendLoading &&
-          hasRequestedWeekend.current &&
-          weekendData.length === 0 && (
-            <div className="text-center text-neutral-500 py-10 px-4">
-              <p className="text-base font-semibold text-neutral-800">
-                Fully Booked This Weekend
-              </p>
-              <p className="text-xs sm:text-sm mt-1 text-neutral-500 max-w-sm mx-auto">
-                All properties {activeCategoryName ? `in ${activeCategoryName}` : ""} are currently booked for this weekend. Try selecting a different category above.
-              </p>
-            </div>
-          )}
+          );
+        })}
       </div>
     </section>
   );
 }
 
 export default AvailableThisWeekend;
-

@@ -42,7 +42,7 @@ export function GuestSelector({
           <Minus className="w-3.5 h-3.5" />
         </button>
 
-        <span className="w-6 text-center text-sm font-bold text-neutral-900 select-none">
+        <span className="w-6 text-center text-sm font-semibold text-slate-900 select-none">
           {count}
         </span>
 
@@ -105,7 +105,7 @@ export function GuestSelector({
       {(onClose || onSearch) && (
         <div className="pt-3.5 mt-2 border-t border-neutral-150 flex items-center justify-between gap-3">
           <div className="flex flex-col min-w-0">
-            <span className="text-xs font-bold text-neutral-800 truncate">
+            <span className="text-xs font-semibold text-slate-800 truncate">
               {totalGuests} {totalGuests === 1 ? "Guest" : "Guests"}
               {pets > 0 ? `, ${pets} ${pets === 1 ? "Pet" : "Pets"}` : ""}
             </span>
@@ -117,7 +117,7 @@ export function GuestSelector({
           <button
             type="button"
             onClick={handleAction}
-            className="bg-[#ff6900] hover:bg-[#e05d00] active:scale-95 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer transition-all shadow-md shadow-orange-500/20 shrink-0"
+            className="bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer transition-all shadow-sm shrink-0"
           >
             {onSearch && <Search className="w-3.5 h-3.5 stroke-[2.5]" />}
             <span>{submitLabel || (onSearch ? "Apply & Search" : "Apply")}</span>

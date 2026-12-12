@@ -211,14 +211,14 @@ function AuthFormContent({
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/40 to-black/85 flex flex-col justify-between p-3 sm:p-3.5 text-right items-end">
           {/* Brand Tag Top Right */}
           <div className="flex items-center gap-1">
-            <span className="text-[9px] sm:text-[10px] font-black tracking-widest text-white uppercase drop-shadow-md">
+            <span className="text-[9px] sm:text-[10px] font-semibold tracking-widest text-white uppercase drop-shadow-md">
               THEVILLA CAMP
             </span>
           </div>
 
           {/* Luxury Promotional Copy */}
           <div className="space-y-0.5">
-            <h3 className="text-xs sm:text-sm font-extrabold text-white leading-tight drop-shadow-md">
+            <h3 className="text-xs sm:text-sm font-semibold text-white leading-tight drop-shadow-md">
               Book a Room.<br />Enjoy A Villa Getaway
             </h3>
             <p className="text-[9px] sm:text-[10px] text-white/90 font-medium drop-shadow-sm">
@@ -237,7 +237,7 @@ function AuthFormContent({
       {!otpSent ? (
         /* Phone Number Entry Step */
         <div className="space-y-3 pt-1">
-          <h4 className="text-sm sm:text-base font-bold text-neutral-900 tracking-tight">
+          <h4 className="text-sm sm:text-base font-semibold text-neutral-900 tracking-tight">
             Login/Signup
           </h4>
 
@@ -273,7 +273,7 @@ function AuthFormContent({
             type="button"
             onClick={handleSendOTP}
             disabled={otpLoading || cleanPhoneNumber(phone).length !== 10}
-            className="w-full h-11 sm:h-12 mt-3.5 bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-orange-500/20 cursor-pointer"
+            className="w-full h-11 sm:h-12 mt-3.5 bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-slate-900/10 cursor-pointer"
           >
             {otpLoading ? (
               <Loader2 className="h-4 w-4 animate-spin text-white" />
@@ -287,7 +287,7 @@ function AuthFormContent({
         <div className="space-y-3 pt-1">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="text-base font-bold text-neutral-900 tracking-tight">
+              <h4 className="text-base font-semibold text-neutral-900 tracking-tight">
                 Verify WhatsApp Code
               </h4>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -300,7 +300,7 @@ function AuthFormContent({
                 setOtpSent(false);
                 setOtp("");
               }}
-              className="text-xs font-semibold text-[#ff6900] hover:underline px-2.5 py-1 rounded-md hover:bg-orange-50 transition-colors cursor-pointer"
+              className="text-xs font-semibold text-[#1E293B] hover:underline px-2.5 py-1 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
             >
               Change
             </button>
@@ -319,7 +319,7 @@ function AuthFormContent({
             type="button"
             onClick={() => handleVerifyOTP()}
             disabled={otpLoading || otp.length < 6}
-            className="w-full h-11 sm:h-12 mt-2 bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-orange-500/20 cursor-pointer"
+            className="w-full h-11 sm:h-12 mt-2 bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-slate-900/10 cursor-pointer"
           >
             {otpLoading ? (
               <Loader2 className="h-4 w-4 animate-spin text-white" />
@@ -340,7 +340,7 @@ function AuthFormContent({
                 type="button"
                 onClick={handleSendOTP}
                 disabled={otpLoading}
-                className="text-[#ff6900] hover:underline font-semibold cursor-pointer"
+                className="text-[#1E293B] hover:underline font-semibold cursor-pointer"
               >
                 Resend WhatsApp Code
               </button>
@@ -357,7 +357,7 @@ function AuthFormContent({
             href="/terms-of-service"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-neutral-800 hover:text-[#ff6900] font-semibold underline underline-offset-2 transition-colors"
+            className="text-neutral-800 hover:text-[#1E293B] font-semibold underline underline-offset-2 transition-colors"
           >
             Terms &amp; Conditions
           </a>{" "}
@@ -366,7 +366,7 @@ function AuthFormContent({
             href="/privacy-policy"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-neutral-800 hover:text-[#ff6900] font-semibold underline underline-offset-2 transition-colors"
+            className="text-neutral-800 hover:text-[#1E293B] font-semibold underline underline-offset-2 transition-colors"
           >
             Privacy Policy
           </a>
@@ -583,7 +583,7 @@ const ResponsiveAuthModal = ({
           hideCloseButton
           classNames={{
             base: "max-w-md mx-auto bg-white rounded-t-[32px] p-0 m-0 border-none shadow-2xl overflow-hidden max-h-[90vh] pb-2",
-            backdrop: "bg-black/60 backdrop-blur-xs z-[9998]",
+            backdrop: "bg-slate-900/45 backdrop-blur-xs z-[9998]",
             wrapper: "z-[9999]",
           }}
         >
@@ -605,7 +605,7 @@ const ResponsiveAuthModal = ({
 
                 {/* Title Header with lateral padding to prevent text collision with close button */}
                 <DrawerHeader className="relative flex flex-col items-center justify-center text-center pt-0.5 pb-0.5 px-10 shrink-0">
-                  <h3 className="text-lg sm:text-xl font-extrabold text-neutral-900 tracking-tight leading-snug">
+                  <h3 className="text-lg sm:text-xl font-semibold text-neutral-900 tracking-tight leading-snug">
                     Welcome to ThevillaCamp
                   </h3>
                 </DrawerHeader>
@@ -674,13 +674,13 @@ const ResponsiveAuthModal = ({
             <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/35 to-transparent flex flex-col justify-start items-center p-5 text-center">
               {/* Brand Tag */}
               <div className="flex items-center gap-1.5 mb-2.5">
-                <span className="text-[10px] font-black tracking-[0.2em] text-white uppercase drop-shadow-md">
+                <span className="text-[10px] font-semibold tracking-[0.2em] text-white uppercase drop-shadow-md">
                   THEVILLA CAMP
                 </span>
               </div>
 
               {/* Headline */}
-              <h3 className="text-xl sm:text-[22px] font-serif font-bold text-white leading-tight drop-shadow-md mb-1.5">
+              <h3 className="text-xl sm:text-[22px] font-serif font-semibold text-white leading-tight drop-shadow-md mb-1.5">
                 Book a Villa.<br />Enjoy A Villa Getaway
               </h3>
 
@@ -720,7 +720,7 @@ const ResponsiveAuthModal = ({
                     <p className="text-sm font-semibold text-neutral-800 mb-1">
                       Login/Signup
                     </p>
-                    <h2 className="text-2xl sm:text-[26px] font-bold text-neutral-950 tracking-tight leading-snug">
+                    <h2 className="text-2xl sm:text-[26px] font-semibold text-neutral-950 tracking-tight leading-snug">
                       Welcome to ThevillaCamp
                     </h2>
                   </div>
@@ -757,7 +757,7 @@ const ResponsiveAuthModal = ({
                     type="button"
                     onClick={handleSendOTP}
                     disabled={otpLoading || cleanPhoneNumber(phone).length !== 10}
-                    className="w-full h-12 mt-2 bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-orange-500/20 cursor-pointer"
+                    className="w-full h-12 mt-2 bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-slate-900/10 cursor-pointer"
                   >
                     {otpLoading ? (
                       <Loader2 className="h-4 w-4 animate-spin text-white" />
@@ -774,7 +774,7 @@ const ResponsiveAuthModal = ({
                       Verification
                     </p>
                     <div className="flex items-center justify-between">
-                      <h2 className="text-xl sm:text-2xl font-bold text-neutral-950 tracking-tight">
+                      <h2 className="text-xl sm:text-2xl font-semibold text-neutral-950 tracking-tight">
                         Verify WhatsApp Code
                       </h2>
                       <button
@@ -783,7 +783,7 @@ const ResponsiveAuthModal = ({
                           setOtpSent(false);
                           setOtp("");
                         }}
-                        className="text-xs font-semibold text-[#ff6900] hover:underline px-2 py-1 rounded-md hover:bg-orange-50 transition-colors cursor-pointer"
+                        className="text-xs font-semibold text-[#1E293B] hover:underline px-2 py-1 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
                       >
                         Change
                       </button>
@@ -806,7 +806,7 @@ const ResponsiveAuthModal = ({
                     type="button"
                     onClick={() => handleVerifyOTP()}
                     disabled={otpLoading || otp.length < 6}
-                    className="w-full h-12 bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-orange-500/20 cursor-pointer"
+                    className="w-full h-12 bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed shadow-md shadow-slate-900/10 cursor-pointer"
                   >
                     {otpLoading ? (
                       <Loader2 className="h-4 w-4 animate-spin text-white" />
@@ -826,7 +826,7 @@ const ResponsiveAuthModal = ({
                         type="button"
                         onClick={handleSendOTP}
                         disabled={otpLoading}
-                        className="text-[#ff6900] hover:underline font-semibold cursor-pointer"
+                        className="text-[#1E293B] hover:underline font-semibold cursor-pointer"
                       >
                         Resend WhatsApp Code
                       </button>
@@ -845,7 +845,7 @@ const ResponsiveAuthModal = ({
                   href="/terms-of-service"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#ff6900] hover:underline font-medium"
+                  className="text-[#1E293B] hover:underline font-medium"
                 >
                   Terms &amp; Conditions
                 </a>{" "}
@@ -854,7 +854,7 @@ const ResponsiveAuthModal = ({
                   href="/privacy-policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#ff6900] hover:underline font-medium"
+                  className="text-[#1E293B] hover:underline font-medium"
                 >
                   Privacy Policy
                 </a>

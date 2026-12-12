@@ -181,7 +181,7 @@ export function WhyChooseUs() {
         <motion.div
           style={{ y: ambientBlobY }}
           aria-hidden="true"
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] sm:w-[780px] h-[360px] bg-gradient-to-tr from-orange-400/12 via-amber-300/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10"
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] sm:w-[780px] h-[360px] bg-gradient-to-tr from-slate-300/15 via-slate-200/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10"
         />
 
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -199,18 +199,18 @@ export function WhyChooseUs() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, delay: 0.05 }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6900] text-[10px] sm:text-xs font-semibold mb-2 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] text-[10px] sm:text-xs font-semibold mb-2 shadow-2xs"
             >
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff6900] animate-pulse" />
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#1E293B] animate-pulse" />
               <span>The Villa Camp Difference</span>
-              <span className="w-1 h-1 rounded-full bg-orange-300 mx-0.5" />
+              <span className="w-1 h-1 rounded-full bg-slate-400 mx-0.5" />
               <span className="text-neutral-600 font-normal">Why Guests Choose Us</span>
             </motion.div>
 
             {/* Heading */}
-            <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-neutral-900 tracking-tight leading-snug">
+            <h2 className="text-xl sm:text-3xl md:text-4xl font-semibold text-neutral-900 tracking-tight leading-snug">
               Why Choose{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-[#ea580c]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1E293B] to-[#0F172A]">
                 The Villa Camp
               </span>
             </h2>
@@ -244,7 +244,7 @@ export function WhyChooseUs() {
                       <motion.span
                         layoutId="whyMobileActivePill"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#ff6900] to-[#ea580c] shadow-sm shadow-orange-500/25 z-0"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] shadow-sm shadow-slate-900/15 z-0"
                       />
                     )}
                     <Icon className="w-3.5 h-3.5 shrink-0 relative z-10" />
@@ -287,10 +287,10 @@ export function WhyChooseUs() {
 
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
                     <span className="bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-white text-[10px] font-semibold flex items-center gap-1 border border-white/20">
-                      <Sparkles className="w-3 h-3 text-[#ff6900]" />
+                      <Sparkles className="w-3 h-3 text-white" />
                       {currentFeature.visualBadge}
                     </span>
-                    <span className="bg-white/95 px-2 py-0.5 rounded-full text-[10px] font-bold text-neutral-900 flex items-center gap-1">
+                    <span className="bg-white/95 px-2 py-0.5 rounded-full text-[10px] font-semibold text-neutral-900 flex items-center gap-1">
                       <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
                       4.9 / 5.0
                     </span>
@@ -298,14 +298,14 @@ export function WhyChooseUs() {
 
                   <div className="absolute bottom-3 left-3 right-3 z-10 bg-white/95 backdrop-blur-md rounded-xl p-3 border border-white/40 shadow-md">
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-[10px] font-bold text-[#ff6900] uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-[#1E293B] uppercase tracking-wider">
                         {currentFeature.index} • {currentFeature.tag}
                       </span>
                       <span className="text-[9px] text-neutral-400 font-medium">
                         Swipe card
                       </span>
                     </div>
-                    <h3 className="text-sm font-extrabold text-neutral-900 leading-tight">
+                    <h3 className="text-sm font-semibold text-neutral-900 leading-tight">
                       {currentFeature.title}
                     </h3>
                     <p className="text-[11px] text-neutral-600 line-clamp-2 mt-0.5">
@@ -334,7 +334,7 @@ export function WhyChooseUs() {
               >
                 <motion.div
                   style={{ scaleY: timelineScaleY, originY: 0 }}
-                  className="w-full h-full bg-gradient-to-b from-[#ff6900] via-amber-400 to-[#ea580c] rounded-full"
+                  className="w-full h-full bg-gradient-to-b from-[#1E293B] via-[#334155] to-[#0F172A] rounded-full"
                 />
               </div>
 
@@ -371,7 +371,7 @@ export function WhyChooseUs() {
                         className={cn(
                           "hidden lg:block absolute -left-[23px] top-6 w-3 h-3 rounded-full border-2 transition-all duration-300 z-10",
                           isOpen
-                            ? "bg-[#ff6900] border-orange-200 scale-125 shadow-sm shadow-orange-500/40"
+                            ? "bg-[#1E293B] border-slate-200 scale-125 shadow-sm shadow-slate-900/20"
                             : "bg-white border-neutral-300"
                         )}
                       />
@@ -381,14 +381,14 @@ export function WhyChooseUs() {
                         className={cn(
                           "relative rounded-2xl border transition-all duration-300 overflow-hidden bg-white shadow-2xs",
                           isOpen
-                            ? "border-[#ff6900]/60 shadow-md shadow-orange-500/10 bg-orange-50/15"
+                            ? "border-slate-300 shadow-md shadow-slate-900/5 bg-slate-50/70"
                             : "border-neutral-200/90 hover:border-neutral-300 hover:shadow-xs"
                         )}
                       >
                         <AccordionTrigger
                           className={cn(
                             "py-3.5 px-3.5 sm:px-4 hover:no-underline cursor-pointer group flex items-center justify-between gap-3 text-left",
-                            isOpen ? "bg-orange-50/35" : ""
+                            isOpen ? "bg-slate-100/80" : ""
                           )}
                         >
                           <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
@@ -402,8 +402,8 @@ export function WhyChooseUs() {
                               className={cn(
                                 "w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-colors duration-300 shrink-0",
                                 isOpen
-                                  ? "bg-gradient-to-br from-[#ff6900] to-[#ea580c] text-white shadow-sm shadow-orange-500/30"
-                                  : "bg-orange-50 text-[#ff6900] border border-orange-200/60 group-hover:bg-orange-100/70"
+                                  ? "bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-white shadow-sm shadow-slate-900/15"
+                                  : "bg-slate-100 text-[#1E293B] border border-slate-200 group-hover:bg-slate-200"
                               )}
                             >
                               <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -412,14 +412,14 @@ export function WhyChooseUs() {
                             {/* Title & Tag */}
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5 mb-0.5">
-                                <span className="text-[9px] sm:text-[10px] font-bold text-neutral-400 font-mono">
+                                <span className="text-[9px] sm:text-[10px] font-semibold text-neutral-400 font-mono">
                                   {feature.index}
                                 </span>
                                 <span
                                   className={cn(
                                     "text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.2 rounded-full border transition-colors",
                                     isOpen
-                                      ? "bg-orange-100 text-[#ff6900] border-orange-200"
+                                      ? "bg-slate-100 text-[#1E293B] border-slate-200"
                                       : "bg-neutral-100 text-neutral-500 border-neutral-200"
                                   )}
                                 >
@@ -428,9 +428,9 @@ export function WhyChooseUs() {
                               </div>
                               <h3
                                 className={cn(
-                                  "text-xs sm:text-sm md:text-base font-bold truncate transition-colors",
+                                  "text-xs sm:text-sm md:text-base font-semibold truncate transition-colors",
                                   isOpen
-                                    ? "text-[#ff6900]"
+                                    ? "text-[#1E293B]"
                                     : "text-neutral-900 group-hover:text-neutral-800"
                                 )}
                               >
@@ -461,7 +461,7 @@ export function WhyChooseUs() {
                                   transition={{ duration: 0.25, delay: i * 0.06 }}
                                   className="flex items-center gap-2"
                                 >
-                                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#ff6900] shrink-0" />
+                                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1E293B] shrink-0" />
                                   <span className="text-[10px] sm:text-xs text-neutral-700 font-medium">
                                     {h}
                                   </span>
@@ -482,7 +482,7 @@ export function WhyChooseUs() {
                               ease: "linear",
                             }}
                             style={{ originX: 0 }}
-                            className="hidden lg:block h-[2.5px] w-full bg-gradient-to-r from-[#ff6900] via-amber-400 to-[#ea580c]"
+                            className="hidden lg:block h-[2.5px] w-full bg-gradient-to-r from-[#1E293B] via-[#334155] to-[#0F172A]"
                           />
                         )}
                       </AccordionItem>
@@ -497,7 +497,7 @@ export function WhyChooseUs() {
               style={{ y: visualParallaxY, scale: visualParallaxScale }}
               className="hidden lg:block lg:w-5/12 sticky top-24"
             >
-              <div className="relative h-[495px] w-full rounded-3xl overflow-hidden border border-neutral-200/90 shadow-xl shadow-orange-500/5 bg-neutral-900 group">
+              <div className="relative h-[495px] w-full rounded-3xl overflow-hidden border border-neutral-200/90 shadow-xl shadow-slate-900/5 bg-neutral-900 group">
                 {/* Animated Crossfade + Gentle Ken Burns Zoom */}
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -533,7 +533,7 @@ export function WhyChooseUs() {
                       transition={{ duration: 0.25 }}
                       className="bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs font-semibold flex items-center gap-1.5 border border-white/20 shadow-sm"
                     >
-                      <Sparkles className="w-3 h-3 text-[#ff6900]" />
+                      <Sparkles className="w-3 h-3 text-white" />
                       <span>{currentFeature.visualBadge}</span>
                     </motion.div>
                   </AnimatePresence>
@@ -552,7 +552,7 @@ export function WhyChooseUs() {
                       )}
                     </button>
 
-                    <div className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 border border-black/5 text-xs font-bold text-neutral-900">
+                    <div className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 border border-black/5 text-xs font-semibold text-neutral-900">
                       <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                       <span>4.9 / 5.0</span>
                     </div>
@@ -571,10 +571,10 @@ export function WhyChooseUs() {
                     >
                       <div className="flex items-center justify-between gap-2 mb-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold text-[#ff6900] uppercase tracking-wider bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/60">
+                          <span className="text-[10px] font-semibold text-[#1E293B] uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
                             {currentFeature.tag}
                           </span>
-                          <span className="text-[10px] font-mono text-neutral-400 font-bold">
+                          <span className="text-[10px] font-mono text-neutral-400 font-semibold">
                             FEATURE {currentFeature.index}
                           </span>
                         </div>
@@ -583,7 +583,7 @@ export function WhyChooseUs() {
                         </span>
                       </div>
 
-                      <h4 className="text-sm font-extrabold text-neutral-900 mb-1 leading-tight">
+                      <h4 className="text-sm font-semibold text-neutral-900 mb-1 leading-tight">
                         {currentFeature.title}
                       </h4>
 
@@ -604,7 +604,7 @@ export function WhyChooseUs() {
                         type="button"
                         onClick={() => handleSelectIndex(activeIndex - 1, true)}
                         aria-label="Previous pillar"
-                        className="w-6 h-6 rounded-full border border-neutral-200 hover:border-[#ff6900] hover:text-[#ff6900] flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-6 h-6 rounded-full border border-neutral-200 hover:border-[#1E293B] hover:text-[#1E293B] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
                       </button>
@@ -619,7 +619,7 @@ export function WhyChooseUs() {
                             className={cn(
                               "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
                               idx === activeIndex
-                                ? "w-4 bg-[#ff6900]"
+                                ? "w-4 bg-[#1E293B]"
                                 : "w-1.5 bg-neutral-300 hover:bg-neutral-400"
                             )}
                           />
@@ -630,7 +630,7 @@ export function WhyChooseUs() {
                         type="button"
                         onClick={() => handleSelectIndex(activeIndex + 1, true)}
                         aria-label="Next pillar"
-                        className="w-6 h-6 rounded-full border border-neutral-200 hover:border-[#ff6900] hover:text-[#ff6900] flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-6 h-6 rounded-full border border-neutral-200 hover:border-[#1E293B] hover:text-[#1E293B] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <ChevronRight className="w-3.5 h-3.5" />
                       </button>
@@ -649,20 +649,20 @@ export function WhyChooseUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 sm:mt-12 md:mt-16 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-orange-50/90 via-amber-50/40 to-orange-50/90 border border-orange-200/80 p-4 sm:p-6 md:p-8 shadow-2xs"
+            className="mt-8 sm:mt-12 md:mt-16 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-slate-50 via-white to-slate-50 border border-slate-200 p-4 sm:p-6 md:p-8 shadow-2xs"
           >
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-orange-200/60">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-200">
               {/* Stat 1 */}
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
                 className="flex flex-col items-center pt-2 md:pt-0"
               >
-                <div className="flex items-center gap-0.5 text-[#ff6900] font-black text-xl sm:text-2xl md:text-3xl tracking-tight">
-                  <NumberTicker value={500} className="text-[#ff6900] font-black" />
+                <div className="flex items-center gap-0.5 text-[#1E293B] font-semibold text-xl sm:text-2xl md:text-3xl tracking-tight">
+                  <NumberTicker value={500} className="text-[#1E293B] font-semibold" />
                   <span>+</span>
                 </div>
-                <div className="text-neutral-900 font-bold text-xs sm:text-sm mt-0.5">
+                <div className="text-neutral-900 font-semibold text-xs sm:text-sm mt-0.5">
                   Verified Stays
                 </div>
                 <p className="text-neutral-500 text-[10px] sm:text-[11px] hidden sm:block">
@@ -676,11 +676,11 @@ export function WhyChooseUs() {
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
                 className="flex flex-col items-center pt-2 md:pt-0 md:pl-4"
               >
-                <div className="flex items-center gap-0.5 text-[#ff6900] font-black text-xl sm:text-2xl md:text-3xl tracking-tight">
-                  <NumberTicker value={15000} className="text-[#ff6900] font-black" />
+                <div className="flex items-center gap-0.5 text-[#1E293B] font-semibold text-xl sm:text-2xl md:text-3xl tracking-tight">
+                  <NumberTicker value={15000} className="text-[#1E293B] font-semibold" />
                   <span>+</span>
                 </div>
-                <div className="text-neutral-900 font-bold text-xs sm:text-sm mt-0.5">
+                <div className="text-neutral-900 font-semibold text-xs sm:text-sm mt-0.5">
                   Happy Travelers
                 </div>
                 <p className="text-neutral-500 text-[10px] sm:text-[11px] hidden sm:block">
@@ -694,15 +694,15 @@ export function WhyChooseUs() {
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
                 className="flex flex-col items-center pt-3 md:pt-0 md:pl-4"
               >
-                <div className="flex items-center gap-1 text-[#ff6900] font-black text-xl sm:text-2xl md:text-3xl tracking-tight">
+                <div className="flex items-center gap-1 text-[#1E293B] font-semibold text-xl sm:text-2xl md:text-3xl tracking-tight">
                   <NumberTicker
                     value={4.9}
                     decimalPlaces={1}
-                    className="text-[#ff6900] font-black"
+                    className="text-[#1E293B] font-semibold"
                   />
                   <span className="text-amber-500 text-lg sm:text-xl">★</span>
                 </div>
-                <div className="text-neutral-900 font-bold text-xs sm:text-sm mt-0.5">
+                <div className="text-neutral-900 font-semibold text-xs sm:text-sm mt-0.5">
                   Average Rating
                 </div>
                 <p className="text-neutral-500 text-[10px] sm:text-[11px] hidden sm:block">
@@ -716,12 +716,12 @@ export function WhyChooseUs() {
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
                 className="flex flex-col items-center pt-3 md:pt-0 md:pl-4"
               >
-                <div className="flex items-center gap-0.5 text-[#ff6900] font-black text-xl sm:text-2xl md:text-3xl tracking-tight">
-                  <NumberTicker value={24} className="text-[#ff6900] font-black" />
+                <div className="flex items-center gap-0.5 text-[#1E293B] font-semibold text-xl sm:text-2xl md:text-3xl tracking-tight">
+                  <NumberTicker value={24} className="text-[#1E293B] font-semibold" />
                   <span>/</span>
-                  <NumberTicker value={7} className="text-[#ff6900] font-black" />
+                  <NumberTicker value={7} className="text-[#1E293B] font-semibold" />
                 </div>
-                <div className="text-neutral-900 font-bold text-xs sm:text-sm mt-0.5">
+                <div className="text-neutral-900 font-semibold text-xs sm:text-sm mt-0.5">
                   On-Ground Care
                 </div>
                 <p className="text-neutral-500 text-[10px] sm:text-[11px] hidden sm:block">

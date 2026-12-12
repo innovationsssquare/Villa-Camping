@@ -43,7 +43,7 @@ export function ContactListingSection() {
           <div className="flex flex-col justify-center">
             <div className="space-y-8">
               <div>
-                <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4 leading-tight">
+                <h2 className="text-4xl sm:text-5xl font-semibold text-foreground mb-4 leading-tight">
                   List your property with us
                 </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
@@ -54,7 +54,7 @@ export function ContactListingSection() {
               <div className="space-y-6">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-black">
+                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-slate-900">
                       <Mail className="w-6 h-6 text-white" />
                     </div>
                   </div>
@@ -66,7 +66,7 @@ export function ContactListingSection() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-black">
+                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-slate-900">
                       <Phone className="w-6 h-6 text-white" />
                     </div>
                   </div>
@@ -78,7 +78,7 @@ export function ContactListingSection() {
 
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-black">
+                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-slate-900">
                       <MapPin className="w-6 h-6 text-white" />
                     </div>
                   </div>
@@ -93,7 +93,7 @@ export function ContactListingSection() {
 
           {/* Right Form */}
           <div className="bg-background rounded-2xl p-8 sm:p-10 shadow-lg">
-            <h3 className="text-2xl font-bold text-foreground mb-8">Get in touch</h3>
+            <h3 className="text-2xl font-semibold text-foreground mb-8">Get in touch</h3>
             
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-2 gap-4">
@@ -199,7 +199,7 @@ export function ContactListingSection() {
 
               <Button
                 type="submit"
-                className="w-full bg-black hover:bg-black/90 text-white rounded-lg h-12 font-semibold"
+                className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-lg h-12 font-semibold"
               >
                 Send Inquiry
                 <Send className="w-4 h-4 ml-2" />

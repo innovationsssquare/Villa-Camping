@@ -30,15 +30,15 @@ export const addToast = (props = {}) => {
 
   const defaultClassNames = {
     base: isDestructive
-      ? "bg-white dark:bg-[#18181B] text-neutral-900 dark:text-neutral-100 shadow-2xl border-2 border-rose-500/50 rounded-2xl opacity-100"
-      : "bg-white dark:bg-[#18181B] text-neutral-900 dark:text-neutral-100 shadow-2xl border border-neutral-200 dark:border-neutral-800 rounded-2xl opacity-100",
+      ? "bg-white text-slate-900 shadow-2xl border-2 border-rose-500/50 rounded-2xl opacity-100"
+      : "bg-white text-slate-900 shadow-2xl border border-slate-200 rounded-2xl opacity-100",
     title: isDestructive
-      ? "text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 tracking-tight leading-snug"
-      : "text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 tracking-tight leading-snug",
-    description: "text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-300 leading-normal mt-0.5",
+      ? "text-xs sm:text-sm font-semibold text-rose-600 tracking-tight leading-snug"
+      : "text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-snug",
+    description: "text-[11px] sm:text-xs text-slate-600 leading-normal mt-0.5",
     icon: isDestructive
       ? "w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-rose-500"
-      : "w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[#ff6900]",
+      : "w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[#1E293B]",
   };
 
   if (typeof props === "string") {

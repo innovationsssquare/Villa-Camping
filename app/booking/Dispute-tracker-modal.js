@@ -55,8 +55,8 @@ const STATUS_CONFIG = {
   },
   AWAITING_EVIDENCE: {
     label: "Awaiting Additional Info",
-    color: "bg-orange-50 text-orange-800 border-orange-200",
-    dotColor: "bg-orange-500",
+    color: "bg-amber-50 text-amber-800 border-amber-200",
+    dotColor: "bg-amber-500",
     description: "Additional details or counter-evidence are being gathered to reach a resolution.",
     stepIndex: 2,
   },
@@ -121,15 +121,15 @@ function DisputeTrackerBody({ dispute }) {
       <div className="p-4 rounded-2xl bg-gradient-to-r from-neutral-50 to-neutral-100/70 border border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-mono font-bold text-neutral-500">
+            <span className="text-xs font-mono font-semibold text-neutral-500">
               #{disputeCode}
             </span>
-            <Badge className={cn("text-[10px] font-bold border px-2 py-0.5", config.color)}>
+            <Badge className={cn("text-[10px] font-semibold border px-2 py-0.5", config.color)}>
               <span className={cn("w-1.5 h-1.5 rounded-full mr-1.5 animate-pulse", config.dotColor)} />
               {config.label}
             </Badge>
           </div>
-          <h4 className="text-sm font-extrabold text-neutral-900 leading-tight">
+          <h4 className="text-sm font-semibold text-neutral-900 leading-tight">
             {dispute.title || "Guest Concern"}
           </h4>
           <p className="text-[11px] text-neutral-500 mt-0.5">
@@ -138,10 +138,10 @@ function DisputeTrackerBody({ dispute }) {
         </div>
 
         <div className="text-left sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-neutral-200/80">
-          <span className="text-[10px] uppercase tracking-wider font-bold text-neutral-400 block">
+          <span className="text-[10px] uppercase tracking-wider font-semibold text-neutral-400 block">
             Claimed Amount
           </span>
-          <span className="text-base sm:text-lg font-black text-rose-600">
+          <span className="text-base sm:text-lg font-semibold text-rose-600">
             ₹{Number(dispute.disputedAmount || 0).toLocaleString("en-IN")}
           </span>
         </div>
@@ -149,7 +149,7 @@ function DisputeTrackerBody({ dispute }) {
 
       {/* 2. Visual 3-Stage Progress Stepper */}
       <div className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 bg-white shadow-xs">
-        <p className="text-[10px] font-extrabold uppercase tracking-widest text-neutral-400 mb-4">
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-4">
           Resolution Lifecycle
         </p>
 
@@ -157,7 +157,7 @@ function DisputeTrackerBody({ dispute }) {
           {/* Connecting Line */}
           <div className="absolute top-4 left-4 right-4 h-0.5 bg-neutral-200 -z-0" />
           <div
-            className="absolute top-4 left-4 h-0.5 bg-[#ff6900] transition-all duration-500 -z-0"
+            className="absolute top-4 left-4 h-0.5 bg-[#1E293B] transition-all duration-500 -z-0"
             style={{
               width: currentStep === 1 ? "0%" : currentStep === 2 ? "50%" : "100%",
             }}
@@ -169,15 +169,15 @@ function DisputeTrackerBody({ dispute }) {
             <div className="flex flex-col items-center text-center">
               <div
                 className={cn(
-                  "w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border-2 shadow-xs transition-all",
+                  "w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs border-2 shadow-xs transition-all",
                   currentStep >= 1
-                    ? "bg-[#ff6900] text-white border-[#ff6900]"
+                    ? "bg-[#1E293B] text-white border-[#1E293B]"
                     : "bg-white text-neutral-400 border-neutral-300"
                 )}
               >
                 {currentStep > 1 ? <CheckCircle2 className="w-4 h-4" /> : "1"}
               </div>
-              <span className="text-xs font-bold text-neutral-900 mt-2">Filed</span>
+              <span className="text-xs font-semibold text-neutral-900 mt-2">Filed</span>
               <span className="text-[10px] text-neutral-400">Concern Logged</span>
             </div>
 
@@ -185,9 +185,9 @@ function DisputeTrackerBody({ dispute }) {
             <div className="flex flex-col items-center text-center">
               <div
                 className={cn(
-                  "w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border-2 shadow-xs transition-all",
+                  "w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs border-2 shadow-xs transition-all",
                   currentStep > 2
-                    ? "bg-[#ff6900] text-white border-[#ff6900]"
+                    ? "bg-[#1E293B] text-white border-[#1E293B]"
                     : currentStep === 2
                     ? "bg-blue-600 text-white border-blue-600 ring-4 ring-blue-100"
                     : "bg-white text-neutral-400 border-neutral-300"
@@ -201,7 +201,7 @@ function DisputeTrackerBody({ dispute }) {
                   "2"
                 )}
               </div>
-              <span className="text-xs font-bold text-neutral-900 mt-2">Investigation</span>
+              <span className="text-xs font-semibold text-neutral-900 mt-2">Investigation</span>
               <span className="text-[10px] text-neutral-400">Host &amp; Support Review</span>
             </div>
 
@@ -209,7 +209,7 @@ function DisputeTrackerBody({ dispute }) {
             <div className="flex flex-col items-center text-center">
               <div
                 className={cn(
-                  "w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border-2 shadow-xs transition-all",
+                  "w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs border-2 shadow-xs transition-all",
                   currentStep === 3
                     ? "bg-emerald-600 text-white border-emerald-600 ring-4 ring-emerald-100"
                     : "bg-white text-neutral-400 border-neutral-300"
@@ -217,7 +217,7 @@ function DisputeTrackerBody({ dispute }) {
               >
                 {currentStep === 3 ? <CheckCircle2 className="w-4 h-4" /> : "3"}
               </div>
-              <span className="text-xs font-bold text-neutral-900 mt-2">Resolution</span>
+              <span className="text-xs font-semibold text-neutral-900 mt-2">Resolution</span>
               <span className="text-[10px] text-neutral-400">
                 {refundAmount > 0 ? "Refund Settled" : "Completed"}
               </span>
@@ -226,8 +226,8 @@ function DisputeTrackerBody({ dispute }) {
         </div>
 
         {/* Current Step Description Callout */}
-        <div className="mt-5 p-3 rounded-xl bg-orange-50/70 border border-orange-200/60 text-xs text-orange-950 flex items-start gap-2">
-          <AlertCircle className="w-4 h-4 text-[#ff6900] shrink-0 mt-0.5" />
+        <div className="mt-5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-[#1E293B] shrink-0 mt-0.5" />
           <span>{config.description}</span>
         </div>
       </div>
@@ -236,11 +236,11 @@ function DisputeTrackerBody({ dispute }) {
       {refundAmount > 0 && (
         <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 shadow-2xs space-y-1.5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 text-emerald-800 font-semibold text-xs uppercase tracking-wider">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               <span>Refund Processed</span>
             </div>
-            <span className="text-base font-black text-emerald-700">
+            <span className="text-base font-semibold text-emerald-700">
               ₹{refundAmount.toLocaleString("en-IN")}
             </span>
           </div>
@@ -257,7 +257,7 @@ function DisputeTrackerBody({ dispute }) {
 
       {/* 4. Claim Summary & Evidence */}
       <div className="p-4 rounded-2xl border border-neutral-200 bg-white space-y-3">
-        <h5 className="text-xs font-bold text-neutral-800 uppercase tracking-wider">
+        <h5 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider">
           Claim Details
         </h5>
 
@@ -269,7 +269,7 @@ function DisputeTrackerBody({ dispute }) {
         {/* Uploaded Evidence Gallery */}
         {evidencePhotos.length > 0 && (
           <div>
-            <span className="text-[11px] font-bold text-neutral-700 block mb-2">
+            <span className="text-[11px] font-semibold text-neutral-700 block mb-2">
               Uploaded Evidence Photos ({evidencePhotos.length})
             </span>
             <div className="flex flex-wrap gap-2">
@@ -281,7 +281,7 @@ function DisputeTrackerBody({ dispute }) {
                     key={idx}
                     type="button"
                     onClick={() => setSelectedImage(imgUrl)}
-                    className="relative w-16 h-16 rounded-xl overflow-hidden border border-neutral-200 hover:border-[#ff6900] shadow-2xs hover:scale-105 transition-all cursor-pointer group"
+                    className="relative w-16 h-16 rounded-xl overflow-hidden border border-neutral-200 hover:border-[#1E293B] shadow-2xs hover:scale-105 transition-all cursor-pointer group"
                     title="Click to expand"
                   >
                     <img
@@ -302,7 +302,7 @@ function DisputeTrackerBody({ dispute }) {
 
       {/* 5. Activity Timeline / Audit Trail */}
       <div className="p-4 rounded-2xl border border-neutral-200 bg-white space-y-3">
-        <h5 className="text-xs font-bold text-neutral-800 uppercase tracking-wider flex items-center gap-1.5">
+        <h5 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5 text-neutral-400" />
           <span>Activity Log</span>
         </h5>
@@ -311,9 +311,9 @@ function DisputeTrackerBody({ dispute }) {
           {timelineEvents.map((evt, idx) => (
             <div key={idx} className="relative pl-4 text-xs">
               {/* Dot */}
-              <div className="absolute -left-[9px] top-1 w-2.5 h-2.5 rounded-full bg-[#ff6900] ring-2 ring-white" />
+              <div className="absolute -left-[9px] top-1 w-2.5 h-2.5 rounded-full bg-[#1E293B] ring-2 ring-white" />
               <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-neutral-900">
+                <span className="font-semibold text-neutral-900">
                   {evt.status ? evt.status.replace(/_/g, " ") : "Update"}
                 </span>
                 <span className="text-[10px] text-neutral-400 font-mono shrink-0">
@@ -380,11 +380,11 @@ export function DisputeTrackerModal({ isOpen, onClose, dispute }) {
           <ScrollArea className="px-4 h-[88vh] pb-24">
             <div className="mx-auto w-full max-w-xl flex flex-col h-full pt-3">
               <DrawerHeader className="shrink-0 text-left px-0 pb-3">
-                <div className="flex items-center gap-1.5 text-[#ff6900] font-bold text-xs tracking-wider uppercase">
+                <div className="flex items-center gap-1.5 text-[#1E293B] font-semibold text-xs tracking-wider uppercase">
                   <ShieldCheck className="w-4 h-4" />
                   <span>Case Tracking</span>
                 </div>
-                <DrawerTitle className="text-xl font-black text-neutral-900 mt-0.5">
+                <DrawerTitle className="text-xl font-semibold text-neutral-900 mt-0.5">
                   Track Claim #{disputeCode}
                 </DrawerTitle>
                 <DrawerDescription className="text-neutral-500 text-xs mt-0.5">
@@ -400,7 +400,7 @@ export function DisputeTrackerModal({ isOpen, onClose, dispute }) {
                 <Button
                   type="button"
                   variant="flat"
-                  className="w-full h-12 rounded-xl font-bold text-neutral-700 bg-neutral-100 hover:bg-neutral-200"
+                  className="w-full h-12 rounded-xl font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200"
                   onPress={onClose}
                 >
                   Close Tracker
@@ -420,11 +420,11 @@ export function DisputeTrackerModal({ isOpen, onClose, dispute }) {
         {/* Header */}
         <div className="px-6 pt-6 pb-4 border-b border-neutral-150 shrink-0">
           <DialogHeader className="text-left">
-            <div className="flex items-center gap-1.5 text-[#ff6900] font-bold text-xs tracking-wider uppercase mb-1">
-              <ShieldCheck className="w-4 h-4 text-[#ff6900]" />
+            <div className="flex items-center gap-1.5 text-[#1E293B] font-semibold text-xs tracking-wider uppercase mb-1">
+              <ShieldCheck className="w-4 h-4 text-[#1E293B]" />
               <span>Case Resolution Tracking</span>
             </div>
-            <DialogTitle className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight">
+            <DialogTitle className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight">
               Dispute Status: #{disputeCode}
             </DialogTitle>
             <DialogDescription className="text-xs text-neutral-500 mt-0.5">
@@ -444,7 +444,7 @@ export function DisputeTrackerModal({ isOpen, onClose, dispute }) {
             type="button"
             variant="flat"
             onPress={onClose}
-            className="px-6 h-11 rounded-xl text-neutral-700 font-bold hover:bg-neutral-200 transition-all cursor-pointer"
+            className="px-6 h-11 rounded-xl text-neutral-700 font-semibold hover:bg-neutral-200 transition-all cursor-pointer"
           >
             Close Tracker
           </Button>

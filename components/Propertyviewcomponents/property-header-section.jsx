@@ -35,11 +35,11 @@ export default function PropertyHeaderSection() {
     <div id="overview" className="bg-white rounded-3xl p-6 sm:p-8 border border-neutral-150 shadow-xs relative">
       {/* Property Title & Location */}
       <div className="mb-5">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 mb-2.5 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-gray-900 mb-2.5 tracking-tight">
           {villa?.name} {villa?.address?.addressLine ? `- ${villa.address.addressLine}` : ""}
         </h1>
         <div className="flex items-center gap-2 text-gray-600">
-          <FaMapMarkerAlt className="w-4 h-4 text-[#ff6900] flex-shrink-0" />
+          <FaMapMarkerAlt className="w-4 h-4 text-[#1E293B] flex-shrink-0" />
           <span className="text-sm font-medium text-gray-700">
             {villa?.address?.area ? `${villa.address.area}, ` : ""}{villa?.address?.city || "Destination"}
           </span>
@@ -51,23 +51,23 @@ export default function PropertyHeaderSection() {
         <div className="flex items-center gap-4 flex-wrap">
           <Badge
             variant="secondary"
-            className="bg-amber-50/80 text-amber-900 border border-amber-200/70 px-3.5 py-1.5 rounded-full font-semibold shadow-xs"
+            className="bg-slate-100 text-[#1E293B] border border-slate-200 px-3.5 py-1.5 rounded-full font-semibold shadow-xs"
           >
-            <FaAward className="w-4 h-4 mr-1.5 text-amber-600" />
+            <FaAward className="w-4 h-4 mr-1.5 text-[#1E293B]" />
             Like a 5⭐ Hotel
           </Badge>
 
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 bg-neutral-50 px-3 py-1 rounded-full border border-neutral-200/80">
               <FaStar className="w-4 h-4 text-amber-400" />
-              <span className="font-bold text-base text-gray-900">
+              <span className="font-semibold text-base text-gray-900">
                 {rating}
               </span>
               <span className="text-gray-400 text-xs">/5</span>
             </div>
             <Button
               variant="link"
-              className="text-gray-700 hover:text-[#ff6900] p-0 h-auto font-medium text-sm transition-colors underline-offset-4 hover:underline"
+              className="text-gray-700 hover:text-[#1E293B] p-0 h-auto font-medium text-sm transition-colors underline-offset-4 hover:underline"
             >
               {reviewCount} Verified Reviews
             </Button>
@@ -100,7 +100,7 @@ export default function PropertyHeaderSection() {
           variant="secondary"
           className="bg-neutral-100/90 text-gray-800 border border-neutral-200/60 px-4 py-2 rounded-full font-medium"
         >
-          <FaUsers className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+          <FaUsers className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
           Up to {villa?.maxCapacity || 10} Guests
         </Badge>
         {villa?.tents && villa.tents.length > 0 ? (
@@ -108,7 +108,7 @@ export default function PropertyHeaderSection() {
             variant="secondary"
             className="bg-neutral-100/90 text-gray-800 border border-neutral-200/60 px-4 py-2 rounded-full font-medium"
           >
-            <Tent className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+            <Tent className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
             {villa.tents.length} {villa.tents.length === 1 ? "Tent Type" : "Tent Types"} ({villa.tents.reduce((s, t) => s + (t.totaltents || 1), 0)} Total Tents)
           </Badge>
         ) : villa?.cottages && villa.cottages.length > 0 ? (
@@ -116,7 +116,7 @@ export default function PropertyHeaderSection() {
             variant="secondary"
             className="bg-neutral-100/90 text-gray-800 border border-neutral-200/60 px-4 py-2 rounded-full font-medium"
           >
-            <Home className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+            <Home className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
             {villa.cottages.length} {villa.cottages.length === 1 ? "Cottage Type" : "Cottage Types"} ({villa.cottages.reduce((s, c) => s + (c.totaltents || c.totalCottages || 1), 0)} Total Cottages)
           </Badge>
         ) : villa?.rooms && villa.rooms.length > 0 ? (
@@ -124,7 +124,7 @@ export default function PropertyHeaderSection() {
             variant="secondary"
             className="bg-neutral-100/90 text-gray-800 border border-neutral-200/60 px-4 py-2 rounded-full font-medium"
           >
-            <Hotel className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+            <Hotel className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
             {villa.rooms.length} {villa.rooms.length === 1 ? "Room Type" : "Room Types"} ({villa.rooms.reduce((s, r) => s + (r.totaltents || r.totalRooms || 1), 0)} Total Rooms)
           </Badge>
         ) : villa?.bhkType ? (
@@ -132,7 +132,7 @@ export default function PropertyHeaderSection() {
             variant="secondary"
             className="bg-neutral-100/90 text-gray-800 border border-neutral-200/60 px-4 py-2 rounded-full font-medium"
           >
-            <FaHome className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+            <FaHome className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
             {villa.bhkType}
           </Badge>
         ) : null}
@@ -142,7 +142,7 @@ export default function PropertyHeaderSection() {
             variant="secondary"
             className="bg-neutral-100/90 text-gray-800 border border-neutral-200/60 px-4 py-2 rounded-full font-medium"
           >
-            <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+            <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
             {amenity}
           </Badge>
         ))}
@@ -154,16 +154,16 @@ export default function PropertyHeaderSection() {
           <Badge
             key={index}
             variant="outline"
-            className="bg-neutral-50 border border-neutral-200/80 text-gray-800 px-3.5 py-2 rounded-xl hover:border-orange-200 hover:bg-orange-50/40 transition-all font-normal text-xs"
+            className="bg-neutral-50 border border-neutral-200/80 text-gray-800 px-3.5 py-2 rounded-xl hover:border-slate-300 hover:bg-slate-100 transition-all font-normal text-xs"
           >
-            <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+            <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
             {amenity}
           </Badge>
         ))}
         {remainingCount > 0 && (
           <Button
             variant="link"
-            className="text-[#ff6900] hover:text-[#e05d00] p-0 h-auto font-semibold text-sm transition-colors ml-2"
+            className="text-[#1E293B] hover:text-[#0F172A] p-0 h-auto font-semibold text-sm transition-colors ml-2"
             onClick={() => setShowAllAmenities(!showAllAmenities)}
           >
             {showAllAmenities

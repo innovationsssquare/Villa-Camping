@@ -221,7 +221,7 @@ const AllTabsContent = ({ refs = {} }) => {
         className="p-3.5 space-y-4 scroll-mt-16"
       >
         <div>
-          <h3 className="text-base font-bold mb-2 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-2 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Campsite Highlights
           </h3>
           <p className="text-xs text-gray-500 mb-3">
@@ -246,10 +246,10 @@ const AllTabsContent = ({ refs = {} }) => {
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-2.5 text-white">
-                      <span className="text-[9px] font-extrabold tracking-wider uppercase text-orange-400">
+                      <span className="text-[9px] font-semibold tracking-wider uppercase text-slate-200">
                         {exp.title}
                       </span>
-                      <span className="text-xs font-black tracking-tight leading-tight">
+                      <span className="text-xs font-semibold tracking-tight leading-tight">
                         {exp.subtitle}
                       </span>
                     </div>
@@ -261,7 +261,7 @@ const AllTabsContent = ({ refs = {} }) => {
 
           {/* About Campsite Description Card */}
           <div className="bg-white rounded-2xl p-4 border border-neutral-200/90 shadow-2xs space-y-2.5 mt-3">
-            <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+            <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">
               About This Campsite
             </h4>
             <div className="relative">
@@ -277,7 +277,7 @@ const AllTabsContent = ({ refs = {} }) => {
                 <button
                   type="button"
                   onClick={() => setExpandedDescription(!expandedDescription)}
-                  className="mt-1 text-xs font-bold text-[#ff6900] hover:text-[#e05d00] cursor-pointer"
+                  className="mt-1 text-xs font-semibold text-[#1E293B] hover:text-[#0F172A] cursor-pointer"
                 >
                   {expandedDescription ? "Show less" : "Read more..."}
                 </button>
@@ -287,16 +287,16 @@ const AllTabsContent = ({ refs = {} }) => {
             {/* Things to do chips */}
             {camping?.highlights?.thingsToDo?.length > 0 && (
               <div className="pt-2.5 border-t border-neutral-100">
-                <span className="text-[10.5px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">
+                <span className="text-[10.5px] font-semibold text-gray-500 uppercase tracking-wider block mb-1.5">
                   Things to do
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {camping.highlights.thingsToDo.map((item, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-50 text-orange-950 font-medium text-[11px] border border-orange-200/60"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-50 text-slate-900 font-medium text-[11px] border border-slate-200/60"
                     >
-                      <Sparkles className="w-2.5 h-2.5 text-[#ff6900]" />
+                      <Sparkles className="w-2.5 h-2.5 text-[#1E293B]" />
                       {item}
                     </span>
                   ))}
@@ -317,28 +317,28 @@ const AllTabsContent = ({ refs = {} }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Rules & Refund Policy
           </h3>
 
           <div className="bg-white rounded-2xl p-4 border border-neutral-200/90 shadow-2xs space-y-4">
             {/* Visual Step-by-Step Cancellation Timeline */}
             <div>
-              <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#ff6900]" />
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#1E293B]" />
                 Cancellation Timeline
               </h4>
               <div className="space-y-2">
                 <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-950">
-                  <span className="font-bold">100% Refund</span>
+                  <span className="font-semibold">100% Refund</span>
                   <span className="text-[11px] text-emerald-800">Up to 7 days before check-in</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs text-amber-950">
-                  <span className="font-bold">50% Refund</span>
-                  <span className="text-[11px] text-amber-800">7 days to 48 hrs before check-in</span>
+                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs text-slate-900">
+                  <span className="font-semibold">50% Refund</span>
+                  <span className="text-[11px] text-slate-600">7 days to 48 hrs before check-in</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between text-xs text-rose-950">
-                  <span className="font-bold">No Refund</span>
+                  <span className="font-semibold">No Refund</span>
                   <span className="text-[11px] text-rose-800">Within 48 hrs of check-in</span>
                 </div>
               </div>
@@ -347,25 +347,25 @@ const AllTabsContent = ({ refs = {} }) => {
             {/* Check-in / Out Timings */}
             <div className="grid grid-cols-2 gap-2 pt-2 border-t border-neutral-100">
               <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-150">
-                <span className="text-[10px] text-gray-400 font-bold uppercase block">Check-in</span>
-                <span className="text-xs font-bold text-gray-900">{camping?.checkInTime || "4:00 PM"}</span>
+                <span className="text-[10px] text-gray-400 font-semibold uppercase block">Check-in</span>
+                <span className="text-xs font-semibold text-gray-900">{camping?.checkInTime || "4:00 PM"}</span>
               </div>
               <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-150">
-                <span className="text-[10px] text-gray-400 font-bold uppercase block">Check-out</span>
-                <span className="text-xs font-bold text-gray-900">{camping?.checkOutTime || "11:00 AM"}</span>
+                <span className="text-[10px] text-gray-400 font-semibold uppercase block">Check-out</span>
+                <span className="text-xs font-semibold text-gray-900">{camping?.checkOutTime || "11:00 AM"}</span>
               </div>
             </div>
 
             {/* Camping Rules */}
             {camping?.CampingRules && camping.CampingRules.length > 0 && (
               <div className="pt-2 border-t border-neutral-100">
-                <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-2">
+                <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-2">
                   Campsite Guidelines
                 </h4>
                 <ul className="space-y-1.5 text-xs text-gray-600">
                   {camping.CampingRules.map((rule, idx) => (
                     <li key={idx} className="flex items-start gap-1.5">
-                      <span className="text-[#ff6900] font-bold">•</span>
+                      <span className="text-[#1E293B] font-semibold">•</span>
                       <span>{rule}</span>
                     </li>
                   ))}
@@ -383,7 +383,7 @@ const AllTabsContent = ({ refs = {} }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-1 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-1 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Available Tents
           </h3>
           <p className="text-xs text-gray-500 mb-3 pl-3">
@@ -420,8 +420,8 @@ const AllTabsContent = ({ refs = {} }) => {
                               unoptimized
                               className="object-cover"
                             />
-                            <div className="absolute top-1.5 left-1.5 bg-white/95 backdrop-blur-xs px-1.5 py-0.5 rounded-full text-[9px] font-bold text-gray-900 shadow-xs border border-black/5 flex items-center gap-1">
-                              <Tent className="w-2.5 h-2.5 text-[#ff6900]" />
+                            <div className="absolute top-1.5 left-1.5 bg-white/95 backdrop-blur-xs px-1.5 py-0.5 rounded-full text-[9px] font-semibold text-gray-900 shadow-xs border border-black/5 flex items-center gap-1">
+                              <Tent className="w-2.5 h-2.5 text-[#1E293B]" />
                               <span className="truncate max-w-[75px]">{tent.tentType}</span>
                             </div>
                             <div className="absolute bottom-1.5 right-1.5 bg-black/60 backdrop-blur-xs px-1.5 py-0.5 rounded-full text-[9px] font-semibold text-white">
@@ -430,15 +430,15 @@ const AllTabsContent = ({ refs = {} }) => {
                           </div>
 
                           <div className="p-2 space-y-1">
-                            <h4 className="text-xs font-bold text-gray-900 truncate">
+                            <h4 className="text-xs font-semibold text-gray-900 truncate">
                               {tent.tentType} Tent
                             </h4>
                             <div className="flex items-center gap-1 text-[10px] text-gray-500">
-                              <Users className="w-3 h-3 text-[#ff6900] shrink-0" />
+                              <Users className="w-3 h-3 text-[#1E293B] shrink-0" />
                               <span className="truncate">Up to {tent.maxCapacity || 2} Guests</span>
                             </div>
                             <div className="pt-0.5 flex items-baseline gap-1">
-                              <span className="text-xs sm:text-sm font-extrabold text-gray-900">
+                              <span className="text-xs sm:text-sm font-semibold text-gray-900">
                                 ₹{tentPrice.toLocaleString()}
                               </span>
                               <span className="text-[9px] text-gray-400 font-normal">/ night</span>
@@ -463,7 +463,7 @@ const AllTabsContent = ({ refs = {} }) => {
                               onClick={() => {
                                 setShowTentSelectionDrawer(true);
                               }}
-                              className="w-full py-1 text-[10px] font-bold text-white bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] active:scale-95 rounded-lg shadow-xs transition-all text-center truncate px-0.5 cursor-pointer"
+                              className="w-full py-1 text-[10px] font-semibold text-white bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] active:scale-95 rounded-lg shadow-xs transition-all text-center truncate px-0.5 cursor-pointer"
                             >
                               {currentSelectedQty > 0 ? `${currentSelectedQty} Selected` : "Select"}
                             </button>
@@ -498,13 +498,13 @@ const AllTabsContent = ({ refs = {} }) => {
       >
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-base font-bold border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+            <h3 className="text-base font-semibold border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
               Amenities & Inclusions
             </h3>
             <button
               type="button"
               onClick={() => setShowAllAmenitiesDrawer(true)}
-              className="text-xs font-bold text-[#ff6900] hover:text-[#e05d00] cursor-pointer"
+              className="text-xs font-semibold text-[#1E293B] hover:text-[#0F172A] cursor-pointer"
             >
               View All ({amenities.length})
             </button>
@@ -516,7 +516,7 @@ const AllTabsContent = ({ refs = {} }) => {
                 key={index}
                 className="flex items-center gap-2.5 p-2.5 bg-white rounded-xl border border-neutral-200/80 shadow-2xs"
               >
-                <div className="w-7 h-7 rounded-lg bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                   <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-xs font-semibold text-gray-800 truncate">
@@ -535,7 +535,7 @@ const AllTabsContent = ({ refs = {} }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-1 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-1 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Meals & Campfire Dining
           </h3>
           <p className="text-xs text-gray-500 mb-3 pl-3">
@@ -545,13 +545,13 @@ const AllTabsContent = ({ refs = {} }) => {
           <div className="space-y-2.5">
             {/* Evening Snacks */}
             <div className="bg-white rounded-xl p-3 border border-neutral-200/80 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                 <Coffee className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-gray-900">Evening Snacks & Tea</h4>
-                  <span className="text-[9.5px] font-bold text-orange-800 bg-orange-100 px-1.5 py-0.5 rounded-full">
+                  <h4 className="text-xs font-semibold text-gray-900">Evening Snacks & Tea</h4>
+                  <span className="text-[9.5px] font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded-full">
                     5:00 PM – 6:30 PM
                   </span>
                 </div>
@@ -563,13 +563,13 @@ const AllTabsContent = ({ refs = {} }) => {
 
             {/* Barbecue */}
             <div className="bg-white rounded-xl p-3 border border-neutral-200/80 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                 <Flame className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-gray-900">Live Campfire Barbecue</h4>
-                  <span className="text-[9.5px] font-bold text-orange-800 bg-orange-100 px-1.5 py-0.5 rounded-full">
+                  <h4 className="text-xs font-semibold text-gray-900">Live Campfire Barbecue</h4>
+                  <span className="text-[9.5px] font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded-full">
                     7:30 PM – 9:00 PM
                   </span>
                 </div>
@@ -581,13 +581,13 @@ const AllTabsContent = ({ refs = {} }) => {
 
             {/* Dinner */}
             <div className="bg-white rounded-xl p-3 border border-neutral-200/80 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                 <Utensils className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-gray-900">Unlimited Dinner Buffet</h4>
-                  <span className="text-[9.5px] font-bold text-orange-800 bg-orange-100 px-1.5 py-0.5 rounded-full">
+                  <h4 className="text-xs font-semibold text-gray-900">Unlimited Dinner Buffet</h4>
+                  <span className="text-[9.5px] font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded-full">
                     9:00 PM – 10:30 PM
                   </span>
                 </div>
@@ -599,13 +599,13 @@ const AllTabsContent = ({ refs = {} }) => {
 
             {/* Breakfast */}
             <div className="bg-white rounded-xl p-3 border border-neutral-200/80 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                 <CookingPot className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-gray-900">Next Day Breakfast</h4>
-                  <span className="text-[9.5px] font-bold text-orange-800 bg-orange-100 px-1.5 py-0.5 rounded-full">
+                  <h4 className="text-xs font-semibold text-gray-900">Next Day Breakfast</h4>
+                  <span className="text-[9.5px] font-semibold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded-full">
                     8:30 AM – 10:00 AM
                   </span>
                 </div>
@@ -618,33 +618,33 @@ const AllTabsContent = ({ refs = {} }) => {
 
           {/* Things to Carry Checklist */}
           <div className="bg-neutral-50 rounded-2xl p-3.5 border border-neutral-200/80 mt-3">
-            <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
               Things to Carry
             </h4>
             <div className="grid grid-cols-2 gap-2 text-[11px] text-gray-700">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                 <span>Torch / Flashlight</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                 <span>Personal Medicines</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                 <span>Comfortable Footwear</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                 <span>Warm Clothes (Winter)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                 <span>Power Bank</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                 <span>Government ID</span>
               </div>
             </div>
@@ -659,7 +659,7 @@ const AllTabsContent = ({ refs = {} }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Location & Getting There
           </h3>
 
@@ -669,7 +669,7 @@ const AllTabsContent = ({ refs = {} }) => {
             </div>
             <div className="p-3.5 space-y-2.5">
               <div>
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Address</span>
+                <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider block">Address</span>
                 <p className="text-xs font-semibold text-gray-800 mt-0.5">
                   {camping?.address?.addressLine}, {camping?.address?.area}, {camping?.address?.city}
                 </p>
@@ -677,14 +677,14 @@ const AllTabsContent = ({ refs = {} }) => {
 
               {camping?.nearbyattractions && camping.nearbyattractions.length > 0 && (
                 <div className="pt-2 border-t border-neutral-100">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1.5">
+                  <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider block mb-1.5">
                     Nearby Attractions
                   </span>
                   <div className="space-y-1.5">
                     {camping.nearbyattractions.map((loc, index) => (
                       <div key={index} className="flex items-center justify-between text-xs text-gray-700">
                         <span className="flex items-center gap-1.5">
-                          <MapPin className="w-3 h-3 text-[#ff6900]" />
+                          <MapPin className="w-3 h-3 text-[#1E293B]" />
                           <span>{loc?.nearbylocation}</span>
                         </span>
                         <span className="text-gray-400 font-medium">{loc?.distance} km</span>
@@ -714,7 +714,7 @@ const AllTabsContent = ({ refs = {} }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Frequently Asked Questions
           </h3>
 
@@ -726,7 +726,7 @@ const AllTabsContent = ({ refs = {} }) => {
                   value={`faq-${index}`}
                   className="bg-white border border-neutral-200/80 rounded-xl px-4 py-0 shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-xs text-gray-900 py-3 text-left">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-xs text-gray-900 py-3 text-left">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-xs text-gray-600 leading-relaxed pb-3">
@@ -740,7 +740,7 @@ const AllTabsContent = ({ refs = {} }) => {
                   value="faq-1"
                   className="bg-white border border-neutral-200/80 rounded-xl px-4 shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-xs text-gray-900 py-3 text-left">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-xs text-gray-900 py-3 text-left">
                     What are the check-in and check-out timings?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs text-gray-600 leading-relaxed pb-3">
@@ -751,7 +751,7 @@ const AllTabsContent = ({ refs = {} }) => {
                   value="faq-2"
                   className="bg-white border border-neutral-200/80 rounded-xl px-4 shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-xs text-gray-900 py-3 text-left">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-xs text-gray-900 py-3 text-left">
                     Are clean washrooms available?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs text-gray-600 leading-relaxed pb-3">
@@ -766,7 +766,7 @@ const AllTabsContent = ({ refs = {} }) => {
         {/* Explore Your Stay Accordion */}
         {camping?.exploreStay && camping.exploreStay.length > 0 && (
           <div className="space-y-2 pt-2">
-            <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+            <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">
               Explore Your Stay
             </h4>
             <Accordion type="single" collapsible className="space-y-2">
@@ -790,8 +790,8 @@ const AllTabsContent = ({ refs = {} }) => {
 
         {/* 10. NEARBY CAMPINGS CAROUSEL OR EMPTY CARD */}
         <div className="mt-6 pt-5 border-t border-neutral-200/80">
-          <div className="mb-3 border-l-4 border-[#ff6900] pl-2.5">
-            <h3 className="text-base font-bold text-gray-900">
+          <div className="mb-3 border-l-4 border-[#1E293B] pl-2.5">
+            <h3 className="text-base font-semibold text-gray-900">
               Nearby Stays in {camping?.address?.city || "Pawana"}
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">
@@ -854,7 +854,7 @@ const AllTabsContent = ({ refs = {} }) => {
         <DrawerContent className="max-h-[85vh] h-[85vh] bg-white rounded-t-[28px] p-5 flex flex-col focus:outline-none">
           <div className="w-12 h-1.5 bg-neutral-300 rounded-full mx-auto mb-3 shrink-0" />
           <DrawerHeader className="p-0 border-b border-neutral-150 pb-3">
-            <DrawerTitle className="text-base font-bold text-gray-900">
+            <DrawerTitle className="text-base font-semibold text-gray-900">
               All Amenities ({amenities.length})
             </DrawerTitle>
             <div className="relative mt-2.5">
@@ -864,7 +864,7 @@ const AllTabsContent = ({ refs = {} }) => {
                 placeholder="Search amenities..."
                 value={amenitySearchQuery}
                 onChange={(e) => setAmenitySearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-neutral-100 border-none focus:outline-none focus:ring-1 focus:ring-[#ff6900]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-neutral-100 border-none focus:outline-none focus:ring-1 focus:ring-[#1E293B]"
               />
             </div>
           </DrawerHeader>
@@ -873,7 +873,7 @@ const AllTabsContent = ({ refs = {} }) => {
             {Object.keys(filteredCategorized).length > 0 ? (
               Object.entries(filteredCategorized).map(([category, items]) => (
                 <div key={category} className="space-y-2">
-                  <h4 className="text-[11px] font-bold text-[#ff6900] uppercase tracking-wider">
+                  <h4 className="text-[11px] font-semibold text-[#1E293B] uppercase tracking-wider">
                     {category}
                   </h4>
                   <div className="grid grid-cols-2 gap-2">
@@ -882,7 +882,7 @@ const AllTabsContent = ({ refs = {} }) => {
                         key={idx}
                         className="flex items-center gap-2 p-2 rounded-xl bg-neutral-50 border border-neutral-150"
                       >
-                        <CustomAmenityIcon name={item} className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <CustomAmenityIcon name={item} className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                         <span className="text-[11px] text-gray-800 font-medium truncate">
                           {item}
                         </span>

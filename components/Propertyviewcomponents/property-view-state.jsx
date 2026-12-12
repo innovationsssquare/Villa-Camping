@@ -42,7 +42,7 @@ export default function PropertyViewState({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#ff6900] hover:bg-[#e05d00] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               Try Again
             </button>

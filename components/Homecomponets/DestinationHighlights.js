@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Sparkles } from "lucide-react";
+import { ArrowRight, MapPin, Sparkles } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -17,7 +17,6 @@ import {
   setselectedLocationId,
 } from "@/Redux/Slices/propertiesSlice";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CarouselIndicator } from "../Availableweekend/carousel-indicators";
 import { serializeJsonLd } from "@/lib/lonavalaSeo";
 
 // Curated Airbnb-style punchy taglines for destinations
@@ -167,15 +166,7 @@ function buildDestinationJsonLd(destinations) {
   };
 }
 
-function DestinationCard({ destination, defaultImage, priority = false }) {
-  const dispatch = useDispatch();
-
-  const handleDestinationClick = () => {
-    if (destination?._id && !destination._id.startsWith("dest-")) {
-      dispatch(setselectedLocationId(destination._id));
-    }
-  };
-
+function getDestinationMeta(destination, defaultImage) {
   const imageSrc = destination?.coverImage || defaultImage;
   const subtitle = getSubtitle(destination);
   const targetUrl =
@@ -195,13 +186,28 @@ function DestinationCard({ destination, defaultImage, priority = false }) {
       ? "Popular"
       : "Explore";
 
+  return { imageSrc, subtitle, targetUrl, propertyCount, badgeText };
+}
+
+function DestinationCard({ destination, defaultImage, priority = false }) {
+  const dispatch = useDispatch();
+
+  const handleDestinationClick = () => {
+    if (destination?._id && !destination._id.startsWith("dest-")) {
+      dispatch(setselectedLocationId(destination._id));
+    }
+  };
+
+  const { imageSrc, subtitle, targetUrl, propertyCount, badgeText } =
+    getDestinationMeta(destination, defaultImage);
+
   return (
     <Link
       href={targetUrl}
       onClick={handleDestinationClick}
       title={`Book luxury villas and stays in ${destination?.name || "Maharashtra"}`}
       aria-label={`Explore stays in ${destination?.name || "Maharashtra"} - ${subtitle}`}
-      className="group cursor-pointer select-none flex flex-col w-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ff6900] rounded-[24px]"
+      className="group cursor-pointer select-none flex flex-col w-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#1E293B] rounded-[24px]"
     >
       <article
         itemScope
@@ -232,7 +238,7 @@ function DestinationCard({ destination, defaultImage, priority = false }) {
               {propertyCount > 0 ? (
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               ) : (
-                <Sparkles className="w-2.5 h-2.5 text-orange-300" />
+                <Sparkles className="w-2.5 h-2.5 text-slate-300" />
               )}
               <span>{badgeText}</span>
             </span>
@@ -243,9 +249,12 @@ function DestinationCard({ destination, defaultImage, priority = false }) {
         <div className="mt-2 sm:mt-2.5 px-0.5">
           <h3
             itemProp="name"
-            className="font-semibold text-neutral-900 text-[13px] sm:text-[14px] md:text-base leading-snug truncate group-hover:text-[#ff6900] transition-colors"
+            className="font-semibold text-neutral-900 text-[13px] sm:text-[14px] md:text-base leading-snug flex items-center gap-1 group-hover:text-[#1E293B] transition-colors"
           >
-            {destination?.name}
+            <span aria-hidden="true" className="text-xs sm:text-sm leading-none shrink-0">
+              📍
+            </span>
+            <span className="truncate">{destination?.name}</span>
           </h3>
           <p
             itemProp="description"
@@ -255,6 +264,57 @@ function DestinationCard({ destination, defaultImage, priority = false }) {
           </p>
         </div>
       </article>
+    </Link>
+  );
+}
+
+function MobileDestinationCircle({ destination, defaultImage }) {
+  const dispatch = useDispatch();
+
+  const handleDestinationClick = () => {
+    if (destination?._id && !destination._id.startsWith("dest-")) {
+      dispatch(setselectedLocationId(destination._id));
+    }
+  };
+
+  const { imageSrc, subtitle, targetUrl, badgeText } = getDestinationMeta(
+    destination,
+    defaultImage
+  );
+
+  return (
+    <Link
+      href={targetUrl}
+      onClick={handleDestinationClick}
+      aria-label={`Explore stays in ${destination?.name || "Maharashtra"} - ${subtitle}`}
+      className="flex flex-col items-center shrink-0 w-[84px] cursor-pointer select-none active:scale-95 transition-transform"
+    >
+      {/* Outer Ring matching Explore by Categories */}
+      <div className="w-[76px] h-[76px] rounded-full p-[3px] bg-white border-[2px] border-slate-200 hover:border-[#1E293B] flex items-center justify-center relative shadow-xs transition-colors">
+        <div className="w-full h-full rounded-full overflow-hidden bg-neutral-100 relative">
+          <Image
+            src={imageSrc}
+            alt={destination?.name || "Destination"}
+            fill
+            unoptimized
+            sizes="76px"
+            className="object-cover"
+          />
+        </div>
+        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-[8.5px] font-semibold bg-white text-slate-700 border border-slate-200 shadow-2xs whitespace-nowrap">
+          {badgeText}
+        </span>
+      </div>
+
+      <span className="mt-2.5 flex items-center justify-center gap-1 w-full text-[11.5px] font-semibold text-neutral-800 leading-[14px]">
+        <span aria-hidden="true" className="text-[11px] leading-none shrink-0">
+          📍
+        </span>
+        <span className="truncate">{destination?.name}</span>
+      </span>
+      <span className="text-[10px] text-neutral-500 text-center leading-tight truncate mt-0.5 w-full">
+        {subtitle}
+      </span>
     </Link>
   );
 }
@@ -277,37 +337,11 @@ export function DestinationHighlights() {
     (state) => state.properties
   );
 
-  const [api, setApi] = useState();
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(0);
-
   useEffect(() => {
     if (!destinationFetched && !destinationLoading) {
       dispatch(fetchdestination());
     }
   }, [dispatch, destinationFetched, destinationLoading]);
-
-  useEffect(() => {
-    if (!api) return;
-
-    const updateSnapshot = () => {
-      setCount(api.scrollSnapList().length);
-      setCurrent(api.selectedScrollSnap() + 1);
-    };
-
-    updateSnapshot();
-    api.on("select", updateSnapshot);
-    api.on("reInit", updateSnapshot);
-
-    return () => {
-      api.off("select", updateSnapshot);
-      api.off("reInit", updateSnapshot);
-    };
-  }, [api, destinationData]);
-
-  const handleDotClick = (index) => {
-    api?.scrollTo(index);
-  };
 
   const displayList = useMemo(() => {
     return Array.isArray(destinationData) && destinationData.length > 0
@@ -320,22 +354,13 @@ export function DestinationHighlights() {
     return buildDestinationJsonLd(displayList);
   }, [displayList]);
 
-  // Dynamic dynamic keyword snippet for SEO header
-  const dynamicLocationsSnippet = useMemo(() => {
-    if (Array.isArray(destinationData) && destinationData.length > 0) {
-      const topNames = destinationData.slice(0, 3).map((d) => d.name);
-      return `${topNames.join(", ")}, and scenic Maharashtra hill stations.`;
-    }
-    return "Lonavala, Pawna Lake, and scenic Maharashtra hill stations.";
-  }, [destinationData]);
-
   const loading =
     destinationLoading && (!destinationData || destinationData.length === 0);
 
   return (
     <section
       aria-labelledby="destination-highlights-heading"
-      className="w-full py-2 sm:py-10 md:py-4 bg-white"
+      className="w-full py-4 sm:py-6 md:py-8 bg-white"
     >
       {/* 🚀 Dynamic SEO Structured Data (JSON-LD ItemList & TouristDestination Schema) */}
       <script
@@ -356,95 +381,123 @@ export function DestinationHighlights() {
       </div>
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        {/* Section Header - Centered with Unified App Theme */}
-        <div className="relative text-center max-w-2xl mx-auto mb-4 sm:mb-6 md:mb-8 px-2">
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6900] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-2xs">
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff6900]" />
-            <span>Top Getaways</span>
-            <span className="w-1 h-1 rounded-full bg-orange-300 mx-0.5" />
-            <span className="text-neutral-600 font-normal">Explore Locations</span>
-          </div>
-
-          {/* Heading with Unified Brand Orange Accent */}
+        {/* Airbnb-style Section Header: Left Title + Right View Map CTA */}
+        <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
           <h2
             id="destination-highlights-heading"
-            className="text-lg sm:text-2xl md:text-3xl font-extrabold text-neutral-900 tracking-tight leading-snug"
+            className="text-[17px] sm:text-xl md:text-[22px] font-semibold text-neutral-900 tracking-tight leading-snug"
           >
-            Choose Your{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-[#ea580c]">
-              Destination
-            </span>
+            Choose Your Destination
           </h2>
-          <p className="text-[11px] sm:text-xs md:text-sm text-neutral-500 mt-1 leading-relaxed max-w-md mx-auto">
-            Discover the perfect escape across {dynamicLocationsSnippet}
-          </p>
+
+          <Link
+            href="/search-your-gateway"
+            aria-label="View destinations on map"
+            className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200/80 px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <MapPin className="w-3.5 h-3.5 text-slate-900" />
+            <span>View Map</span>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-700" />
+          </Link>
         </div>
 
-        {/* Carousel & Cards Container */}
-        {loading ? (
-          <div className="flex gap-3 sm:gap-3.5 overflow-hidden w-full py-1">
-            {[...Array(6)].map((_, i) => (
-              <div
-                key={i}
-                className="basis-[42%] sm:basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
-              >
-                <DestinationSkeleton />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="relative py-1">
+        {/* MOBILE VIEW ONLY: Rounded Story Circles matching Explore by Categories */}
+        <div className="block sm:hidden w-full">
+          {loading ? (
+            <div className="flex items-start gap-3 px-1 py-1.5 overflow-hidden">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="flex flex-col items-center shrink-0 w-[84px]">
+                  <Skeleton className="w-[76px] h-[76px] rounded-full" />
+                  <Skeleton className="w-14 h-3 rounded mt-2.5" />
+                  <Skeleton className="w-10 h-2.5 rounded mt-1" />
+                </div>
+              ))}
+            </div>
+          ) : (
             <Carousel
-              setApi={(api) => setApi(api)}
               opts={{
                 align: "start",
                 dragFree: true,
               }}
               className="w-full"
             >
-              <CarouselContent className="-ml-3 sm:-ml-3.5">
+              <CarouselContent className="-ml-2.5 py-2">
                 {displayList.map((destination, index) => {
                   const fallbackImg =
                     FALLBACK_DESTINATIONS[index % FALLBACK_DESTINATIONS.length]
                       .coverImage;
-
                   return (
                     <CarouselItem
-                      key={destination._id || `dest-${index}`}
-                      className="pl-3 sm:pl-3.5 basis-[42%] sm:basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
+                      key={destination._id || `m-dest-${index}`}
+                      className="pl-2.5 basis-auto shrink-0"
                     >
-                      <DestinationCard
+                      <MobileDestinationCircle
                         destination={destination}
                         defaultImage={fallbackImg}
-                        priority={index < 2}
                       />
                     </CarouselItem>
                   );
                 })}
               </CarouselContent>
-
-              {/* Desktop Carousel Navigation Controls with Accessible Labels */}
-              <CarouselPrevious
-                aria-label="Previous holiday destinations"
-                className="hidden md:flex -left-4 sm:-left-5 bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-md text-neutral-800 hover:text-black hover:scale-105 active:scale-95 transition-all"
-              />
-              <CarouselNext
-                aria-label="Next holiday destinations"
-                className="hidden md:flex -right-4 sm:-right-5 bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-md text-neutral-800 hover:text-black hover:scale-105 active:scale-95 transition-all"
-              />
             </Carousel>
+          )}
+        </div>
 
-            {/* Bottom Carousel Indicator Pills */}
-            <CarouselIndicator
-              current={current}
-              count={count}
-              variant="pills"
-              onDotClick={handleDotClick}
-              className="mt-3 sm:mt-4"
-            />
-          </div>
-        )}
+        {/* DESKTOP VIEW ONLY: Square Rounded Card Carousel */}
+        <div className="hidden sm:block w-full">
+          {loading ? (
+            <div className="flex gap-3 sm:gap-3.5 overflow-hidden w-full py-1">
+              {[...Array(6)].map((_, i) => (
+                <div
+                  key={i}
+                  className="basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
+                >
+                  <DestinationSkeleton />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="relative py-1">
+              <Carousel
+                opts={{
+                  align: "start",
+                  dragFree: true,
+                }}
+                className="w-full"
+              >
+                <CarouselContent className="-ml-3.5">
+                  {displayList.map((destination, index) => {
+                    const fallbackImg =
+                      FALLBACK_DESTINATIONS[index % FALLBACK_DESTINATIONS.length]
+                        .coverImage;
+
+                    return (
+                      <CarouselItem
+                        key={destination._id || `dest-${index}`}
+                        className="pl-3.5 basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
+                      >
+                        <DestinationCard
+                          destination={destination}
+                          defaultImage={fallbackImg}
+                          priority={index < 2}
+                        />
+                      </CarouselItem>
+                    );
+                  })}
+                </CarouselContent>
+
+                <CarouselPrevious
+                  aria-label="Previous holiday destinations"
+                  className="hidden md:flex -left-4 bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-md text-neutral-800 hover:text-black hover:scale-105 active:scale-95 transition-all"
+                />
+                <CarouselNext
+                  aria-label="Next holiday destinations"
+                  className="hidden md:flex -right-4 bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-md text-neutral-800 hover:text-black hover:scale-105 active:scale-95 transition-all"
+                />
+              </Carousel>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

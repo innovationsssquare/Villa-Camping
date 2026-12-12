@@ -851,7 +851,7 @@ export default function StickyBookingWidget() {
             </span>
             <div className="flex items-center space-x-1 text-xs bg-neutral-50 px-2 py-0.5 rounded-full border border-neutral-200/80">
               <Star className="w-3.5 h-3.5 fill-current text-amber-400" />
-              <span className="font-bold text-xs text-gray-900">{rating}</span>
+              <span className="font-semibold text-xs text-gray-900">{rating}</span>
               <span className="text-gray-400 text-[10px]">/5</span>
             </div>
           </div>
@@ -859,7 +859,7 @@ export default function StickyBookingWidget() {
           {/* Pricing Header */}
           <div>
             <div className="flex items-baseline space-x-2">
-              <span className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
+              <span className="text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight">
                 {isCamping && totalSelectedTentsCount === 0 && !areDatesSelected
                   ? `Starts from ₹${lowestTentPrice.toLocaleString("en-IN")}`
                   : isCottage && totalSelectedCottagesCount === 0 && !areDatesSelected
@@ -883,22 +883,22 @@ export default function StickyBookingWidget() {
               </span>
             </div>
             {isCamping && totalSelectedTentsCount === 0 && (
-              <p className="text-[11px] text-[#ff6900] font-medium mt-0.5">
+              <p className="text-[11px] text-[#1E293B] font-medium mt-0.5">
                 Choose your tents & dates to calculate booking total
               </p>
             )}
             {isCottage && totalSelectedCottagesCount === 0 && (
-              <p className="text-[11px] text-[#ff6900] font-medium mt-0.5">
+              <p className="text-[11px] text-[#1E293B] font-medium mt-0.5">
                 Choose your cottages & dates to calculate booking total
               </p>
             )}
             {isHotel && totalSelectedRoomsCount === 0 && (
-              <p className="text-[11px] text-[#ff6900] font-medium mt-0.5">
+              <p className="text-[11px] text-[#1E293B] font-medium mt-0.5">
                 Choose your rooms & dates to calculate booking total
               </p>
             )}
             {!isSubtypeProperty && !areDatesSelected && (
-              <p className="text-[11px] text-amber-600 font-medium mt-0.5">
+              <p className="text-[11px] text-[#1E293B] font-medium mt-0.5">
                 Select stay dates to calculate total stay price
               </p>
             )}
@@ -910,17 +910,17 @@ export default function StickyBookingWidget() {
             {isCamping && (
               <div
                 onClick={() => setTentModalOpen(true)}
-                className={`p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-orange-50/50 ${
-                  totalSelectedTentsCount === 0 ? "bg-orange-50/20" : "bg-white"
+                className={`p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-slate-50/50 ${
+                  totalSelectedTentsCount === 0 ? "bg-slate-50/20" : "bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block">
                       Tents Accommodation {totalSelectedTentsCount === 0 && <span className="text-red-500">*</span>}
                     </span>
                     <div className="flex items-center space-x-2 mt-0.5">
-                      <Tent className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <Tent className="w-3.5 h-3.5 text-[#1E293B]" />
                       <span className="text-xs sm:text-sm font-semibold text-gray-900">
                         {totalSelectedTentsCount > 0
                           ? `${totalSelectedTentsCount} ${totalSelectedTentsCount === 1 ? "Tent" : "Tents"} (${totalSelectedTentGuests} Max Guests)`
@@ -928,7 +928,7 @@ export default function StickyBookingWidget() {
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#ff6900] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/60">
+                  <span className="text-xs font-semibold text-[#1E293B] bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/60">
                     {totalSelectedTentsCount > 0 ? "Change" : "Select"}
                   </span>
                 </div>
@@ -939,17 +939,17 @@ export default function StickyBookingWidget() {
             {isCottage && (
               <div
                 onClick={() => setCottageModalOpen(true)}
-                className={`p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-orange-50/50 ${
-                  totalSelectedCottagesCount === 0 ? "bg-orange-50/20" : "bg-white"
+                className={`p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-slate-50/50 ${
+                  totalSelectedCottagesCount === 0 ? "bg-slate-50/20" : "bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block">
                       Cottage Accommodation {totalSelectedCottagesCount === 0 && <span className="text-red-500">*</span>}
                     </span>
                     <div className="flex items-center space-x-2 mt-0.5">
-                      <Trees className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <Trees className="w-3.5 h-3.5 text-[#1E293B]" />
                       <span className="text-xs sm:text-sm font-semibold text-gray-900">
                         {totalSelectedCottagesCount > 0
                           ? `${totalSelectedCottagesCount} ${totalSelectedCottagesCount === 1 ? "Cottage" : "Cottages"} (${totalSelectedCottageGuests} Max Guests)`
@@ -957,7 +957,7 @@ export default function StickyBookingWidget() {
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#ff6900] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/60">
+                  <span className="text-xs font-semibold text-[#1E293B] bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/60">
                     {totalSelectedCottagesCount > 0 ? "Change" : "Select"}
                   </span>
                 </div>
@@ -968,17 +968,17 @@ export default function StickyBookingWidget() {
             {isHotel && (
               <div
                 onClick={() => setRoomModalOpen(true)}
-                className={`p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-orange-50/50 ${
-                  totalSelectedRoomsCount === 0 ? "bg-orange-50/20" : "bg-white"
+                className={`p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-slate-50/50 ${
+                  totalSelectedRoomsCount === 0 ? "bg-slate-50/20" : "bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block">
                       Room Accommodation {totalSelectedRoomsCount === 0 && <span className="text-red-500">*</span>}
                     </span>
                     <div className="flex items-center space-x-2 mt-0.5">
-                      <Bed className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <Bed className="w-3.5 h-3.5 text-[#1E293B]" />
                       <span className="text-xs sm:text-sm font-semibold text-gray-900">
                         {totalSelectedRoomsCount > 0
                           ? `${totalSelectedRoomsCount} ${totalSelectedRoomsCount === 1 ? "Room" : "Rooms"} (${totalSelectedRoomGuests} Max Guests)`
@@ -986,7 +986,7 @@ export default function StickyBookingWidget() {
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#ff6900] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/60">
+                  <span className="text-xs font-semibold text-[#1E293B] bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/60">
                     {totalSelectedRoomsCount > 0 ? "Change" : "Select"}
                   </span>
                 </div>
@@ -1003,16 +1003,16 @@ export default function StickyBookingWidget() {
                     }
                   }}
                   className={`p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-neutral-50/80 ${
-                    !areDatesSelected ? "bg-amber-50/30" : ""
+                    !areDatesSelected ? "bg-slate-50" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                      <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block">
                         Dates {!areDatesSelected && <span className="text-red-500">*</span>}
                       </span>
                       <div className="flex items-center space-x-2 mt-0.5">
-                        <CalendarIcon className="w-3.5 h-3.5 text-[#ff6900]" />
+                        <CalendarIcon className="w-3.5 h-3.5 text-[#1E293B]" />
                         <span className="text-xs sm:text-sm font-semibold text-gray-900">
                           {checkin ? (
                             <>
@@ -1020,7 +1020,7 @@ export default function StickyBookingWidget() {
                               {checkout ? (
                                 <> → {format(new Date(checkout), "MMM dd, yyyy")}</>
                               ) : (
-                                <span className="text-amber-600"> → Select check-out</span>
+                                <span className="text-[#1E293B]"> → Select check-out</span>
                               )}
                             </>
                           ) : (
@@ -1066,11 +1066,11 @@ export default function StickyBookingWidget() {
                 <div className="p-2.5 sm:p-3 cursor-pointer transition-colors hover:bg-neutral-50/80">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                      <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block">
                         Guests
                       </span>
                       <div className="flex items-center space-x-2 mt-0.5">
-                        <Users className="w-3.5 h-3.5 text-[#ff6900]" />
+                        <Users className="w-3.5 h-3.5 text-[#1E293B]" />
                         <span className="text-xs sm:text-sm font-semibold text-gray-900">
                           {selectedGuest?.adults || 1} Adults, {selectedGuest?.childrenn || 0} Children
                           {selectedGuest?.pets > 0 ? `, ${selectedGuest.pets} Pet${selectedGuest.pets > 1 ? "s" : ""}` : ""}
@@ -1106,7 +1106,7 @@ export default function StickyBookingWidget() {
               <div className="flex items-center justify-between px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs">
                 <div className="flex items-center space-x-2 min-w-0">
                   <Tag className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span className="font-bold text-emerald-950 truncate">{appliedCoupon.code}</span>
+                  <span className="font-semibold text-emerald-950 truncate">{appliedCoupon.code}</span>
                   <span className="text-emerald-700 font-semibold text-[11px]">
                     (-₹{discountAmount.toLocaleString("en-IN")} applied)
                   </span>
@@ -1120,12 +1120,12 @@ export default function StickyBookingWidget() {
                 </button>
               </div>
             ) : (
-              <div className="flex items-center justify-between px-3 py-2 bg-gradient-to-r from-orange-50 to-amber-50/60 border border-orange-200/70 rounded-xl">
+              <div className="flex items-center justify-between px-3 py-2 bg-gradient-to-r from-slate-50 to-slate-100/80 border border-slate-200/70 rounded-xl">
                 <div className="flex items-center space-x-2 min-w-0">
-                  <Gift className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                  <Gift className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                   <span className="text-xs font-semibold text-gray-800 truncate">Coupons & Offers</span>
                   {couponsList && couponsList.length > 0 && (
-                    <span className="text-[10px] font-bold bg-[#ff6900]/10 text-[#ff6900] px-1.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold bg-[#1E293B]/10 text-[#1E293B] px-1.5 py-0.5 rounded-full">
                       {couponsList[0].type === "percentage"
                         ? `Up to ${couponsList[0].discount}% OFF`
                         : `Flat ₹${couponsList[0].discount} OFF`}
@@ -1136,7 +1136,7 @@ export default function StickyBookingWidget() {
                   <SheetTrigger asChild>
                     <button
                       type="button"
-                      className="text-xs font-bold text-[#ff6900] hover:text-[#e05d00] flex items-center gap-0.5 cursor-pointer ml-2"
+                      className="text-xs font-semibold text-[#1E293B] hover:text-[#0F172A] flex items-center gap-0.5 cursor-pointer ml-2"
                     >
                       <span>View ({couponsList?.length || 0})</span>
                       <ChevronRight className="w-3 h-3" />
@@ -1144,8 +1144,8 @@ export default function StickyBookingWidget() {
                   </SheetTrigger>
                   <SheetContent side="right" className="w-full sm:max-w-md p-0 bg-white">
                     <SheetHeader className="p-6 border-b border-gray-100">
-                      <SheetTitle className="text-xl font-bold text-gray-900 flex items-center space-x-2">
-                        <Gift className="w-5 h-5 text-[#ff6900]" />
+                      <SheetTitle className="text-xl font-semibold text-gray-900 flex items-center space-x-2">
+                        <Gift className="w-5 h-5 text-[#1E293B]" />
                         <span>Available Coupons</span>
                       </SheetTitle>
                     </SheetHeader>
@@ -1161,7 +1161,7 @@ export default function StickyBookingWidget() {
                         <Button
                           onClick={() => applyCoupon(couponCode)}
                           disabled={isApplyingCoupon || !couponCode.trim()}
-                          className="bg-[#ff6900] hover:bg-[#e05d00] text-white font-bold px-5"
+                          className="bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold px-5"
                         >
                           {isApplyingCoupon ? "Applying..." : "Apply"}
                         </Button>
@@ -1176,7 +1176,7 @@ export default function StickyBookingWidget() {
 
                       <ScrollArea className="h-[calc(100vh-260px)] pr-2">
                         <div className="space-y-4">
-                          <h4 className="font-bold text-sm text-gray-900">Coupons for you</h4>
+                          <h4 className="font-semibold text-sm text-gray-900">Coupons for you</h4>
                           <div className="space-y-3">
                             {couponsList && couponsList.length > 0 ? (
                               couponsList.map((coupon) => (
@@ -1185,13 +1185,13 @@ export default function StickyBookingWidget() {
                                   className={`p-4 border transition-all duration-200 ${
                                     appliedCoupon?.code === coupon.code
                                       ? "border-emerald-300 bg-emerald-50/50 shadow-xs"
-                                      : "border-gray-200 hover:border-orange-200 hover:bg-orange-50/20 shadow-xs"
+                                      : "border-gray-200 hover:border-slate-200 hover:bg-slate-50/20 shadow-xs"
                                   }`}
                                 >
                                   <div className="space-y-2">
                                     <div className="flex items-center justify-between">
-                                      <h5 className="font-bold text-sm text-gray-900">{coupon.title}</h5>
-                                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                                      <h5 className="font-semibold text-sm text-gray-900">{coupon.title}</h5>
+                                      <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                                         {coupon.type === "percentage"
                                           ? `${coupon.discount}% OFF`
                                           : `₹${coupon.discount} OFF`}
@@ -1199,15 +1199,15 @@ export default function StickyBookingWidget() {
                                     </div>
                                     <p className="text-xs text-gray-600">{coupon.description}</p>
                                     <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                                      <span className="font-mono text-xs font-bold bg-neutral-100 text-neutral-800 px-2.5 py-1 rounded-md border border-neutral-200">
+                                      <span className="font-mono text-xs font-semibold bg-neutral-100 text-neutral-800 px-2.5 py-1 rounded-md border border-neutral-200">
                                         {coupon.code}
                                       </span>
                                       <Button
                                         size="sm"
-                                        className={`px-5 py-2 rounded-xl font-bold text-xs transition-all duration-200 ${
+                                        className={`px-5 py-2 rounded-xl font-semibold text-xs transition-all duration-200 ${
                                           appliedCoupon?.code === coupon.code
                                             ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
-                                            : "bg-[#ff6900] hover:bg-[#e05d00] text-white shadow-xs hover:shadow-md"
+                                            : "bg-[#1E293B] hover:bg-[#0F172A] text-white shadow-xs hover:shadow-md"
                                         }`}
                                         onClick={() => applyCouponFromSheet(coupon)}
                                         disabled={appliedCoupon?.code === coupon.code}
@@ -1239,15 +1239,15 @@ export default function StickyBookingWidget() {
               <span className="font-medium">
                 Base price {areDatesSelected ? (nights === 1 ? "(1 night)" : `(${nights} nights)`) : "(1 night)"}
               </span>
-              <span className="font-bold text-gray-900">₹{baseAmount.toLocaleString("en-IN")}</span>
+              <span className="font-semibold text-gray-900">₹{baseAmount.toLocaleString("en-IN")}</span>
             </div>
             <div className="flex justify-between items-center text-gray-600">
               <span className="font-medium">Service fee</span>
-              <span className="font-bold text-emerald-600">Free</span>
+              <span className="font-semibold text-emerald-600">Free</span>
             </div>
             <div className="flex justify-between items-center text-gray-600">
               <span className="font-medium">Cleaning fee</span>
-              <span className="font-bold text-emerald-600">Free</span>
+              <span className="font-semibold text-emerald-600">Free</span>
             </div>
             {appliedCoupon && discountAmount > 0 && (
               <div className="flex justify-between items-center text-emerald-600 font-semibold">
@@ -1257,7 +1257,7 @@ export default function StickyBookingWidget() {
             )}
             <div className="flex justify-between items-center text-gray-600">
               <span className="font-medium">Taxes & GST (18%)</span>
-              <span className="font-bold text-gray-900">₹{taxAmount.toLocaleString("en-IN")}</span>
+              <span className="font-semibold text-gray-900">₹{taxAmount.toLocaleString("en-IN")}</span>
             </div>
           </div>
         </div>
@@ -1276,7 +1276,7 @@ export default function StickyBookingWidget() {
                   });
                 }
               }}
-              className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 mb-2.5 bg-gradient-to-r from-orange-50 to-amber-50 hover:from-orange-100/70 hover:to-amber-100/70 text-[#ff6900] text-[11px] font-bold rounded-xl border border-orange-200/80 transition-all cursor-pointer shadow-2xs"
+              className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 mb-2.5 bg-gradient-to-r from-slate-50 to-slate-50 hover:from-slate-100 hover:to-slate-100 text-[#1E293B] text-[11px] font-semibold rounded-xl border border-slate-200/80 transition-all cursor-pointer shadow-2xs"
             >
               <span>View coupons & calculation</span>
               <ChevronDown className="w-3 h-3 animate-bounce" />
@@ -1286,7 +1286,7 @@ export default function StickyBookingWidget() {
           {/* Total Row with Price Breakdown Link */}
           <div className="flex justify-between items-baseline mb-2.5">
             <div>
-              <span className="font-bold text-gray-900 text-sm block">
+              <span className="font-semibold text-gray-900 text-sm block">
                 {areDatesSelected
                   ? nights === 1
                     ? "Total (1 night)"
@@ -1306,14 +1306,14 @@ export default function StickyBookingWidget() {
                       });
                     }
                   }}
-                  className="font-medium text-[#ff6900] hover:underline cursor-pointer flex items-center gap-0.5"
+                  className="font-medium text-[#1E293B] hover:underline cursor-pointer flex items-center gap-0.5"
                 >
                   <Receipt className="w-3 h-3 inline" />
                   <span>Price details</span>
                 </button>
               </div>
             </div>
-            <span className="font-black text-xl text-[#ff6900] tracking-tight">
+            <span className="font-semibold text-xl text-[#1E293B] tracking-tight">
               ₹{finalTotal.toLocaleString("en-IN")}
             </span>
           </div>
@@ -1334,8 +1334,8 @@ export default function StickyBookingWidget() {
             </div>
           )}
           {availabilityError && (
-            <div className="mb-2.5 p-2 bg-amber-50 border border-amber-200 rounded-xl flex items-center space-x-2 text-amber-800 text-xs">
-              <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-amber-600" />
+            <div className="mb-2.5 p-2 bg-slate-50 border border-slate-200 rounded-xl flex items-center space-x-2 text-[#1E293B] text-xs">
+              <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-[#1E293B]" />
               <span className="text-[11px] leading-tight">{availabilityError}</span>
             </div>
           )}
@@ -1528,15 +1528,15 @@ export default function StickyBookingWidget() {
               router.push("/checkout");
             }}
             disabled={isOverCapacity || availabilityChecking || allUnitsSoldOut}
-            className={`w-full text-white font-bold py-3.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md ${
+            className={`w-full text-white font-semibold py-3.5 rounded-xl transition-all duration-300 text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md ${
               allUnitsSoldOut
                 ? "bg-red-600/90 cursor-not-allowed opacity-80 shadow-none hover:bg-red-600/90"
                 : !areDatesSelected ||
                 (isCamping && totalSelectedTentsCount === 0) ||
                 (isCottage && totalSelectedCottagesCount === 0) ||
                 (isHotel && totalSelectedRoomsCount === 0)
-                ? "bg-neutral-900 hover:bg-black shadow-neutral-800/20"
-                : "bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.01] active:scale-[0.99]"
+                ? "bg-[#1E293B] hover:bg-[#0F172A] shadow-neutral-800/20"
+                : "bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] shadow-slate-900/15 hover:shadow-slate-900/25 hover:scale-[1.01] active:scale-[0.99]"
             }`}
           >
             {availabilityChecking ? (

@@ -254,11 +254,11 @@ export default function TentSelectionDrawer({
         {/* Header */}
         <div className="px-5 pb-3 border-b border-gray-100 flex items-center justify-between">
           <div>
-            <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff6900] uppercase tracking-wider">
+            <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E293B] uppercase tracking-wider">
               <Tent className="w-3 h-3" />
               <span>Choose Accommodation</span>
             </div>
-            <DrawerTitle className="text-xl font-bold text-gray-900">
+            <DrawerTitle className="text-xl font-semibold text-gray-900">
               Select Tents
             </DrawerTitle>
             <p className="text-xs text-gray-500">
@@ -284,9 +284,9 @@ export default function TentSelectionDrawer({
 
         {/* Capacity Indicator */}
         <div className="px-5 pt-3">
-          <div className="p-2.5 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center justify-between text-xs">
+          <div className="p-2.5 rounded-xl bg-slate-50/70 border border-slate-200 flex items-center justify-between text-xs">
             <div className="flex items-center gap-1.5 font-medium text-gray-700">
-              <Users className="w-3.5 h-3.5 text-[#ff6900]" />
+              <Users className="w-3.5 h-3.5 text-[#1E293B]" />
               <span>
                 Capacity: <strong>{totalCapacity}</strong> / {totalGuests} guests
               </span>
@@ -297,7 +297,7 @@ export default function TentSelectionDrawer({
                   <CheckCircle2 className="w-3 h-3" /> Ready
                 </span>
               ) : (
-                <span className="text-amber-600 font-medium text-[11px]">
+                <span className="text-[#1E293B] font-medium text-[11px]">
                   Need {Math.max(0, totalGuests - totalCapacity)} more
                 </span>
               )}
@@ -326,7 +326,7 @@ export default function TentSelectionDrawer({
                   key={tent._id || tent.tentType}
                   className={`p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                     qty > 0
-                      ? "border-[#ff6900] bg-orange-50/20 shadow-2xs"
+                      ? "border-[#1E293B] bg-slate-50/20 shadow-2xs"
                       : !isAvailable
                       ? "border-red-100 bg-red-50/30 opacity-75"
                       : "border-gray-200 bg-white"
@@ -338,11 +338,11 @@ export default function TentSelectionDrawer({
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <h4 className="font-bold text-gray-900 text-sm truncate">
+                      <h4 className="font-semibold text-gray-900 text-sm truncate">
                         {tent.tentType}
                       </h4>
                       {!isAvailable && (
-                        <span className="text-[10px] px-1.5 py-0.5 font-bold uppercase rounded bg-red-100 text-red-600 border border-red-200">
+                        <span className="text-[10px] px-1.5 py-0.5 font-semibold uppercase rounded bg-red-100 text-red-600 border border-red-200">
                           Sold Out
                         </span>
                       )}
@@ -351,7 +351,7 @@ export default function TentSelectionDrawer({
                       Up to {tent.maxCapacity || 2} Guests
                     </div>
                     <div className="mt-0.5 flex items-baseline gap-1 text-xs">
-                      <span className="font-bold text-gray-900">
+                      <span className="font-semibold text-gray-900">
                         {formatRupee(availability.weekdayPrice)}
                       </span>
                       <span className="text-[10px] text-gray-400">/ night</span>
@@ -381,11 +381,11 @@ export default function TentSelectionDrawer({
                         )
                       }
                       disabled={qty <= 0}
-                      className="w-8 h-8 flex items-center justify-center text-gray-600 active:bg-orange-100 disabled:opacity-25"
+                      className="w-8 h-8 flex items-center justify-center text-gray-600 active:bg-slate-200 disabled:opacity-25"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
-                    <span className="w-7 text-center font-bold text-xs text-gray-900">
+                    <span className="w-7 text-center font-semibold text-xs text-gray-900">
                       {qty}
                     </span>
                     <button
@@ -398,7 +398,7 @@ export default function TentSelectionDrawer({
                         )
                       }
                       disabled={!isAvailable || qty >= availability.available}
-                      className="w-8 h-8 flex items-center justify-center text-gray-600 active:bg-orange-100 disabled:opacity-25"
+                      className="w-8 h-8 flex items-center justify-center text-gray-600 active:bg-slate-200 disabled:opacity-25"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
@@ -420,7 +420,7 @@ export default function TentSelectionDrawer({
         {/* Fixed Footer */}
         <div className="p-4 border-t border-gray-100 bg-white flex items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-bold text-gray-900">
+            <div className="text-xs font-semibold text-gray-900">
               {totalSelectedTents} {totalSelectedTents === 1 ? "Tent" : "Tents"}
             </div>
             <div className="text-[11px] text-gray-500">
@@ -431,7 +431,7 @@ export default function TentSelectionDrawer({
             type="button"
             onClick={applySelection}
             disabled={totalSelectedTents === 0 || allTentsSoldOut}
-            className="rounded-xl bg-[#ff6900] hover:bg-[#e05d00] disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-xs font-semibold px-6 h-11 shadow-md cursor-pointer"
+            className="rounded-xl bg-[#1E293B] hover:bg-[#0F172A] disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-xs font-semibold px-6 h-11 shadow-md cursor-pointer"
           >
             {allTentsSoldOut ? "Sold Out" : "Apply Tents"}
           </Button>

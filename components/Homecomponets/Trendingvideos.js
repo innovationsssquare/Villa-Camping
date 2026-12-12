@@ -21,7 +21,6 @@ import {
 import { TrendingVideoSkeleton } from "./TrendingVideoSkeleton";
 import { fetchTrendingReels } from "@/Redux/Slices/propertiesSlice";
 import VideoModal from "./VideoModel";
-import { CarouselIndicator } from "../Availableweekend/carousel-indicators";
 
 function VideoCard({ video, onPlay }) {
   const authorInitial = video.author ? video.author.trim().charAt(0).toUpperCase() : "V";
@@ -32,7 +31,7 @@ function VideoCard({ video, onPlay }) {
   return (
     <div
       onClick={() => onPlay(video)}
-      className="group relative flex flex-col aspect-[9/15] sm:aspect-[9/16] rounded-2xl overflow-hidden border border-neutral-200/90 bg-neutral-900 hover:border-[#ff6900]/70 hover:shadow-xl hover:shadow-orange-500/15 transition-all duration-300 cursor-pointer select-none"
+      className="group relative flex flex-col aspect-[9/15] sm:aspect-[9/16] rounded-2xl overflow-hidden border border-neutral-200/90 bg-neutral-900 hover:border-slate-400 hover:shadow-xl hover:shadow-slate-900/10 transition-all duration-300 cursor-pointer select-none"
     >
       {/* Background Poster Image */}
       <Image
@@ -51,38 +50,38 @@ function VideoCard({ video, onPlay }) {
       <div className="absolute top-2 left-2 right-2 flex items-center justify-between z-10 gap-1">
         {/* Dynamic Yield / Promotion Badge or Views Pill */}
         {video.badge ? (
-          <div className="bg-gradient-to-r from-amber-500 to-[#ff6900] text-white text-[8px] sm:text-[9px] font-black px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/20 shadow-xs uppercase tracking-wider">
+          <div className="bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white text-[8px] sm:text-[9px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/20 shadow-xs uppercase tracking-wider">
             <Sparkles className="w-2.5 h-2.5 fill-white text-white" />
             <span>{video.badge}</span>
           </div>
         ) : (
           <div className="bg-black/60 backdrop-blur-md text-white text-[9px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/15 shadow-2xs">
-            <Eye className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#ff6900]" />
+            <Eye className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
             <span>{video.views || "1K Views"}</span>
           </div>
         )}
 
         {/* Property Type Badge */}
-        <span className="bg-[#ff6900] text-white text-[8px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs uppercase tracking-wider shrink-0">
+        <span className="bg-[#1E293B] text-white text-[8px] sm:text-[9px] font-semibold px-1.5 py-0.5 rounded-full shadow-2xs uppercase tracking-wider shrink-0">
           {propertyTypeLabel}
         </span>
       </div>
 
       {/* Center Play Icon with Glassmorphism Effect */}
       <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center text-white shadow-lg group-hover:scale-115 group-hover:bg-[#ff6900] group-hover:border-[#ff6900] transition-all duration-300">
+        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/25 backdrop-blur-md border border-white/50 flex items-center justify-center text-white shadow-lg group-hover:scale-115 group-hover:bg-[#1E293B] group-hover:border-[#1E293B] transition-all duration-300">
           <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-white text-white translate-x-0.5" />
         </div>
       </div>
 
       {/* Bottom Video & Creator Details */}
       <div className="absolute bottom-2.5 left-2.5 right-2.5 z-10 flex flex-col gap-1">
-        <h3 className="text-white font-bold text-[11px] sm:text-xs md:text-sm line-clamp-2 leading-tight drop-shadow-sm group-hover:text-orange-200 transition-colors">
+        <h3 className="text-white font-semibold text-[11px] sm:text-xs md:text-sm line-clamp-2 leading-tight drop-shadow-sm group-hover:text-slate-200 transition-colors">
           {video.title}
         </h3>
 
         <div className="flex items-center gap-1.5 pt-0.5">
-          <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-tr from-[#ff6900] to-amber-400 text-white flex items-center justify-center text-[8px] sm:text-[9px] font-bold border border-white/40 shadow-xs shrink-0">
+          <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-tr from-[#1E293B] to-[#475569] text-white flex items-center justify-center text-[8px] sm:text-[9px] font-semibold border border-white/40 shadow-xs shrink-0">
             {authorInitial}
           </div>
           <span className="text-[10px] sm:text-[11px] text-white/90 font-medium truncate drop-shadow-xs">
@@ -102,9 +101,6 @@ export default function TrendingVideos() {
   );
   const wishlistIds = useSelector((state) => state.wishlist?.ids || []);
 
-  const [api, setApi] = useState();
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
 
   // Airbnb & Booking.com style personalization: gently prioritize user's saved wishlist stays
@@ -129,66 +125,25 @@ export default function TrendingVideos() {
     dispatch(fetchTrendingReels());
   }, [dispatch]);
 
-  useEffect(() => {
-    if (!api) return;
-
-    const updateSnapshot = () => {
-      setCount(api.scrollSnapList().length);
-      setCurrent(api.selectedScrollSnap() + 1);
-    };
-
-    updateSnapshot();
-    api.on("select", updateSnapshot);
-    api.on("reInit", updateSnapshot);
-
-    return () => {
-      api.off("select", updateSnapshot);
-      api.off("reInit", updateSnapshot);
-    };
-  }, [api, personalizedReels]);
-
-  const handleDotClick = (index) => {
-    api?.scrollTo(index);
-  };
-
   return (
-    <section className="w-full py-2 sm:py-10 md:py-4 bg-white">
+    <section className="w-full py-4 sm:py-6 md:py-8 bg-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        {/* Section Header - Centered with App-style Typography */}
-        <div className="relative text-center max-w-2xl mx-auto mb-4 sm:mb-6 md:mb-8 px-2">
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6900] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2 shadow-2xs">
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff6900]" />
-            <span>Curated Shorts</span>
-            <span className="w-1 h-1 rounded-full bg-orange-300 mx-0.5" />
-            <span className="text-neutral-600 font-normal">Real Guest Moments</span>
-          </div>
-
-          {/* Heading */}
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-neutral-900 tracking-tight leading-snug">
-            Trending{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-[#ea580c]">
-              Videos & Shorts
-            </span>
+        {/* Airbnb-style Section Header: Left Title + Right View Shorts CTA */}
+        <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
+          <h2 className="text-[17px] sm:text-xl md:text-[22px] font-semibold text-neutral-900 tracking-tight leading-snug">
+            Trending Videos &amp; Shorts
           </h2>
-          <p className="text-[11px] sm:text-xs md:text-sm text-neutral-500 mt-1 leading-relaxed max-w-md mx-auto">
-            Experience the vibe before you book. Browse real stays captured by guests and creators.
-          </p>
 
-          {/* Centered Action Button */}
-          <div className="mt-2.5 sm:mt-3 flex justify-center">
-            <button
-              type="button"
-              onClick={() => router.push("/shorts")}
-              className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-orange-50 hover:bg-orange-100/80 border border-orange-200 text-[#ff6900] text-[11px] sm:text-xs font-semibold transition-all hover:scale-105 active:scale-95 shadow-2xs group cursor-pointer"
-            >
-              <div className="w-4 h-4 rounded-full bg-[#ff6900] flex items-center justify-center text-white">
-                <Play className="w-2 h-2 fill-white text-white translate-x-0.5" />
-              </div>
-              <span>Watch All Shorts</span>
-              <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => router.push("/shorts")}
+            aria-label="View shorts"
+            className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200/80 px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-900 shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer group"
+          >
+            <Play className="w-3.5 h-3.5 fill-slate-900 text-slate-900" />
+            <span>View Shorts</span>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-700 transition-transform group-hover:translate-x-0.5" />
+          </button>
         </div>
 
         {/* Loading Skeleton (Horizontal Carousel Layout for both Mobile and Desktop) */}
@@ -214,7 +169,7 @@ export default function TrendingVideos() {
             <button
               type="button"
               onClick={() => dispatch(fetchTrendingReels())}
-              className="mt-3 inline-flex items-center gap-1 text-xs text-[#ff6900] font-semibold hover:underline"
+              className="mt-3 inline-flex items-center gap-1 text-xs text-[#1E293B] font-semibold hover:underline"
             >
               <RefreshCcw className="w-3 h-3" /> Retry
             </button>
@@ -223,9 +178,8 @@ export default function TrendingVideos() {
 
         {/* Trending Videos Carousel */}
         {!reelloading && personalizedReels && personalizedReels.length > 0 && (
-          <div className="relative py-2">
+          <div className="relative py-1">
             <Carousel
-              setApi={(api) => setApi(api)}
               opts={{
                 align: "start",
                 dragFree: true,
@@ -245,15 +199,6 @@ export default function TrendingVideos() {
               <CarouselPrevious className="hidden sm:flex -left-4 sm:-left-5 bg-white border border-neutral-200 text-neutral-700 hover:text-black shadow-md hover:scale-105" />
               <CarouselNext className="hidden sm:flex -right-4 sm:-right-5 bg-white border border-neutral-200 text-neutral-700 hover:text-black shadow-md hover:scale-105" />
             </Carousel>
-
-            {/* Bottom Carousel Indicator for both Mobile and Desktop */}
-            <CarouselIndicator
-              current={current}
-              count={count}
-              variant="pills"
-              onDotClick={handleDotClick}
-              className="mt-3"
-            />
           </div>
         )}
       </div>

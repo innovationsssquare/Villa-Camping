@@ -135,7 +135,7 @@ export default function GuestSelectionDrawer({
         <div className="p-6 pt-0">
           <button
             onClick={handleDone}
-            className="w-full bg-black text-white py-4 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+            className="w-full bg-slate-900 text-white py-4 rounded-lg font-medium hover:bg-slate-800 transition-colors"
           >
             DONE
           </button>

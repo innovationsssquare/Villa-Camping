@@ -186,7 +186,7 @@ export default function BecomeHostPage() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-white text-neutral-900 selection:bg-[#ff6900] selection:text-white">
+    <div className="w-full min-h-screen bg-white text-neutral-900 selection:bg-[#1E293B] selection:text-white">
       {/* =====================================================================
           1. 📱 MOBILE VIEW ONLY (block md:hidden): Matches Homepage Hero
           ===================================================================== */}
@@ -210,12 +210,12 @@ export default function BecomeHostPage() {
           {/* Center: Bold White Headline & Translucent Tag */}
           <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pt-14 pb-14">
             <div className="flex flex-col items-center max-w-sm">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-[1.22] drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-[1.22] drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
                 Turn Your Villa Into High Yield
               </h1>
 
               <div className="mt-3.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-white/70 bg-black/30 backdrop-blur-md text-white text-xs font-semibold tracking-wide shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+                <Sparkles className="w-3.5 h-3.5 text-white" />
                 <span>Host Partnership • 24h Payouts</span>
               </div>
             </div>
@@ -232,10 +232,10 @@ export default function BecomeHostPage() {
               className="w-full bg-[#f8f9fc] hover:bg-[#ebf0f7] border border-neutral-200/60 rounded-2xl px-3.5 py-3 flex items-center justify-between cursor-pointer transition-all active:scale-[0.99] shadow-2xs text-left"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <MapPin className="w-5 h-5 text-[#ff6900] shrink-0" />
+                <MapPin className="w-5 h-5 text-[#1E293B] shrink-0" />
                 <div className="flex flex-col min-w-0">
                   <span className="text-[10px] text-neutral-500 font-medium">Villa Location</span>
-                  <span className="text-xs sm:text-sm font-bold text-neutral-800 truncate">
+                  <span className="text-xs sm:text-sm font-semibold text-neutral-800 truncate">
                     {selectedLocation}
                   </span>
                 </div>
@@ -252,12 +252,12 @@ export default function BecomeHostPage() {
                 className="bg-[#f8f9fc] hover:bg-[#ebf0f7] border border-neutral-200/60 rounded-2xl px-3 py-2.5 flex items-center justify-between cursor-pointer transition-all active:scale-[0.99] min-w-0 shadow-2xs text-left"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-6 h-6 rounded-full bg-orange-100/80 flex items-center justify-center text-[#ff6900] shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-slate-100/80 flex items-center justify-center text-[#1E293B] shrink-0">
                     <Building2 className="w-3.5 h-3.5" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] text-neutral-500 font-medium">Bedrooms</span>
-                    <span className="text-[11px] font-bold text-neutral-900 truncate">
+                    <span className="text-[11px] font-semibold text-neutral-900 truncate">
                       {selectedBhk}
                     </span>
                   </div>
@@ -272,7 +272,7 @@ export default function BecomeHostPage() {
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="text-[10px] text-neutral-500 font-medium">Est. Monthly</span>
-                  <span className="text-[11px] font-bold text-emerald-600 truncate">
+                  <span className="text-[11px] font-semibold text-emerald-600 truncate">
                     {currentEstimate.monthly.split(" - ")[0]}...
                   </span>
                 </div>
@@ -283,7 +283,7 @@ export default function BecomeHostPage() {
             <button
               type="button"
               onClick={() => scrollToSection("inquiry-form-section")}
-              className="mt-3.5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ff6900] via-[#ff7a1a] to-[#ea580c] hover:from-[#f97316] hover:to-[#c2410c] active:scale-[0.98] text-white font-bold text-sm shadow-[0_8px_24px_rgba(255,105,0,0.36)] flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="mt-3.5 w-full py-3.5 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.98] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               <Sparkles className="w-4 h-4 stroke-[2.5]" />
               <span>List Your Property</span>
@@ -302,8 +302,8 @@ export default function BecomeHostPage() {
             <DrawerHeader className="text-left px-5 pt-2 pb-3 border-b border-neutral-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <DrawerTitle className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-[#ff6900]" />
+                  <DrawerTitle className="text-lg font-semibold text-neutral-900 flex items-center gap-2">
+                    <MapPin className="w-5 h-5 text-[#1E293B]" />
                     <span>Select Villa Destination</span>
                   </DrawerTitle>
                   <div className="text-xs text-neutral-500 font-medium mt-0.5">
@@ -328,12 +328,12 @@ export default function BecomeHostPage() {
                       setSelectedLocation(loc);
                       setIsLocationDrawerOpen(false);
                     }}
-                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#ff6900]"
+                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#1E293B]"
                   >
-                    <span className={cn("text-sm", isSelected ? "font-bold text-[#ff6900]" : "font-medium text-neutral-800")}>
+                    <span className={cn("text-sm", isSelected ? "font-semibold text-[#1E293B]" : "font-medium text-neutral-800")}>
                       {loc}
                     </span>
-                    {isSelected && <Check className="w-4 h-4 text-[#ff6900]" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#1E293B]" />}
                   </button>
                 );
               })}
@@ -348,8 +348,8 @@ export default function BecomeHostPage() {
             <DrawerHeader className="text-left px-5 pt-2 pb-3 border-b border-neutral-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <DrawerTitle className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-[#ff6900]" />
+                  <DrawerTitle className="text-lg font-semibold text-neutral-900 flex items-center gap-2">
+                    <Building2 className="w-5 h-5 text-[#1E293B]" />
                     <span>Select Villa Configuration</span>
                   </DrawerTitle>
                   <div className="text-xs text-neutral-500 font-medium mt-0.5">
@@ -374,12 +374,12 @@ export default function BecomeHostPage() {
                       setSelectedBhk(bhk);
                       setIsBhkDrawerOpen(false);
                     }}
-                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#ff6900]"
+                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#1E293B]"
                   >
-                    <span className={cn("text-sm", isSelected ? "font-bold text-[#ff6900]" : "font-medium text-neutral-800")}>
+                    <span className={cn("text-sm", isSelected ? "font-semibold text-[#1E293B]" : "font-medium text-neutral-800")}>
                       {bhk}
                     </span>
-                    {isSelected && <Check className="w-4 h-4 text-[#ff6900]" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#1E293B]" />}
                   </button>
                 );
               })}
@@ -405,7 +405,7 @@ export default function BecomeHostPage() {
           {/* Subtle Vignette & Gradient Overlays matching Homepage Hero */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/65 pointer-events-none z-[1]" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent pointer-events-none z-[1]" />
-          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#ff6900]/15 rounded-full blur-3xl pointer-events-none z-[1]" />
+          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-slate-400/15 rounded-full blur-3xl pointer-events-none z-[1]" />
         </div>
 
         {/* Hero Content Overlay (pt-32 accounts for transparent header, matches Hero.js) */}
@@ -413,14 +413,14 @@ export default function BecomeHostPage() {
           <div className="max-w-3xl flex flex-col">
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center self-start gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white text-xs font-semibold mb-4 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff6900] animate-pulse shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-white animate-pulse shrink-0" />
               <span>The Villa Camp Host Partnership</span>
               <span className="w-1 h-1 rounded-full bg-white/60 mx-0.5" />
               <span className="text-white/80 font-normal">Western India&apos;s Luxury Network</span>
             </div>
 
             {/* Main Headline (matches Hero.js typography scale) */}
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.14] drop-shadow-lg">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-semibold text-white tracking-tight leading-[1.14] drop-shadow-lg">
               Turn Your Luxury Villa Into a High-Yield Asset
             </h1>
 
@@ -434,7 +434,7 @@ export default function BecomeHostPage() {
               <button
                 type="button"
                 onClick={() => scrollToSection("inquiry-form-section")}
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#ff6900] to-[#ea580c] hover:from-[#f97316] hover:to-[#c2410c] text-white font-semibold text-sm shadow-[0_6px_20px_rgba(255,105,0,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-sm border border-white/20 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>List Your Property</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -445,7 +445,7 @@ export default function BecomeHostPage() {
                 onClick={() => scrollToSection("yield-estimator")}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-medium text-sm shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
-                <TrendingUp className="w-3.5 h-3.5 text-[#ff6900]" />
+                <TrendingUp className="w-3.5 h-3.5 text-white" />
                 <span>Estimate Your Earnings</span>
               </button>
             </div>
@@ -453,7 +453,7 @@ export default function BecomeHostPage() {
             {/* Quick Interactive Host Destination Chips matching Homepage Hero */}
             <div className="flex flex-wrap items-center gap-2 mt-7 py-0.5">
               <span className="text-white/70 text-xs font-semibold uppercase tracking-wider mr-0.5 flex items-center gap-1 shrink-0">
-                <Compass className="w-3 h-3 text-[#ff6900]" />
+                <Compass className="w-3 h-3 text-white" />
                 Top:
               </span>
               {[
@@ -492,11 +492,11 @@ export default function BecomeHostPage() {
           <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between gap-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#ff6900]/20 border border-[#ff6900]/40 flex items-center justify-center text-[#ff6900] shrink-0">
+                <div className="w-7 h-7 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white shrink-0">
                   <Banknote className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">
+                  <div className="text-white text-xs font-semibold leading-tight">
                     ₹4.5L – ₹8.5L Yield
                   </div>
                   <div className="text-white/60 text-[10px]">
@@ -510,7 +510,7 @@ export default function BecomeHostPage() {
                   <ShieldCheck className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">
+                  <div className="text-white text-xs font-semibold leading-tight">
                     100% Verified Guests
                   </div>
                   <div className="text-white/60 text-[10px]">
@@ -520,11 +520,11 @@ export default function BecomeHostPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center text-yellow-400 shrink-0">
+                <div className="w-7 h-7 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white shrink-0">
                   <TrendingUp className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">
+                  <div className="text-white text-xs font-semibold leading-tight">
                     ₹0 Listing Fee
                   </div>
                   <div className="text-white/60 text-[10px]">
@@ -538,7 +538,7 @@ export default function BecomeHostPage() {
                   <Clock className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">
+                  <div className="text-white text-xs font-semibold leading-tight">
                     48 Hours Live
                   </div>
                   <div className="text-white/60 text-[10px]">
@@ -561,10 +561,10 @@ export default function BecomeHostPage() {
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900] block mb-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B] block mb-2">
               Transparent Profitability
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-neutral-900 tracking-tight">
               Estimate Your Villa&apos;s Monthly Revenue
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500 mt-2">
@@ -592,7 +592,7 @@ export default function BecomeHostPage() {
                       }}
                       className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${
                         selectedLocation === loc
-                          ? "bg-[#ff6900] text-white border-[#ff6900] shadow-md shadow-[#ff6900]/20"
+                          ? "bg-[#1E293B] text-white border-[#1E293B] shadow-md shadow-[#1E293B]/20"
                           : "bg-neutral-50 border-neutral-200 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100"
                       }`}
                     >
@@ -618,7 +618,7 @@ export default function BecomeHostPage() {
                       }}
                       className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${
                         selectedBhk === bhk
-                          ? "bg-neutral-900 text-white border-neutral-900 shadow-md"
+                          ? "bg-[#1E293B] text-white border-[#1E293B] shadow-md"
                           : "bg-neutral-50 border-neutral-200 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100"
                       }`}
                     >
@@ -629,8 +629,8 @@ export default function BecomeHostPage() {
               </div>
 
               {/* Highlights Note */}
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-orange-50/70 border border-orange-200/70 text-xs text-neutral-700">
-                <ShieldCheck className="w-4 h-4 text-[#ff6900] shrink-0" />
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 text-xs text-neutral-700">
+                <ShieldCheck className="w-4 h-4 text-[#1E293B] shrink-0" />
                 <span>
                   Includes professional housekeeping supervision, dynamic pricing algorithms, and 24/7 guest concierge.
                 </span>
@@ -638,36 +638,36 @@ export default function BecomeHostPage() {
             </div>
 
             {/* Right Result Card (5 cols) */}
-            <div className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-950 text-white border border-neutral-800 shadow-xl relative overflow-hidden flex flex-col justify-between h-full">
+            <div className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-sm relative overflow-hidden flex flex-col justify-between h-full">
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-                  <span className="text-xs text-neutral-400 font-medium">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                  <span className="text-xs text-slate-500 font-medium">
                     {selectedLocation} • {selectedBhk}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                     <TrendingUp className="w-3 h-3" /> Live Demand
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-xs text-neutral-400 font-medium block">
+                  <span className="text-xs text-slate-500 font-medium block">
                     Estimated Monthly Yield (Gross)
                   </span>
-                  <div className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-[#ff6900] mt-1">
+                  <div className="text-2xl sm:text-3xl font-semibold text-[#0F172A] mt-1">
                     {currentEstimate.monthly}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="p-3 rounded-xl bg-neutral-900/90 border border-neutral-800/80">
-                    <span className="text-[11px] text-neutral-400 block">Avg. Weekend ADR</span>
-                    <span className="text-sm font-bold text-white mt-0.5 block">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span className="text-[11px] text-slate-500 block">Avg. Weekend ADR</span>
+                    <span className="text-sm font-semibold text-slate-900 mt-0.5 block">
                       {currentEstimate.weekendAdr}
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-neutral-900/90 border border-neutral-800/80">
-                    <span className="text-[11px] text-neutral-400 block">Target Occupancy</span>
-                    <span className="text-sm font-bold text-emerald-400 mt-0.5 block">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span className="text-[11px] text-slate-500 block">Target Occupancy</span>
+                    <span className="text-sm font-semibold text-emerald-700 mt-0.5 block">
                       {currentEstimate.occupancy}
                     </span>
                   </div>
@@ -677,7 +677,7 @@ export default function BecomeHostPage() {
               <div className="pt-6">
                 <Button
                   onClick={() => scrollToSection("inquiry-form-section")}
-                  className="w-full h-11 bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-bold rounded-xl shadow-lg shadow-[#ff6900]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full h-11 bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold rounded-xl shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>Lock In These Rates for Your Stay</span>
                   <ChevronRight className="w-4 h-4" />
@@ -694,10 +694,10 @@ export default function BecomeHostPage() {
       <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900] block mb-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B] block mb-2">
               Total Owner Protection
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-neutral-900 tracking-tight">
               Why Premier Estate Owners Partner With Us
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500 mt-2">
@@ -712,7 +712,7 @@ export default function BecomeHostPage() {
                 <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-neutral-900 mb-2">100% Guest KYC Audits</h3>
+                <h3 className="text-base font-semibold text-neutral-900 mb-2">100% Guest KYC Audits</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Every booking undergoes mandatory government photo ID checks and screening against
                   unauthorized parties.
@@ -730,7 +730,7 @@ export default function BecomeHostPage() {
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <Camera className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-neutral-900 mb-2">Free HDR & Drone Shoot</h3>
+                <h3 className="text-base font-semibold text-neutral-900 mb-2">Free HDR & Drone Shoot</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Complimentary architectural photography and 4K aerial drone coverage worth
                   ₹25,000 at zero cost to you.
@@ -745,16 +745,16 @@ export default function BecomeHostPage() {
             {/* Card 3 */}
             <div className="p-6 rounded-2xl bg-white border border-neutral-200 hover:border-neutral-300 hover:shadow-xl hover:shadow-neutral-900/5 transition-all group flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-100 text-[#ff6900] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 text-[#1E293B] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <Banknote className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-neutral-900 mb-2">24h Automated Payouts</h3>
+                <h3 className="text-base font-semibold text-neutral-900 mb-2">24h Automated Payouts</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Direct bank settlements via RazorpayX within 24 hours of guest check-in. Never
                   chase payment balances.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center gap-1.5 text-[11px] font-semibold text-[#ff6900]">
+              <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center gap-1.5 text-[11px] font-semibold text-[#1E293B]">
                 <Check className="w-3.5 h-3.5" />
                 <span>Instant Bank Credit</span>
               </div>
@@ -766,7 +766,7 @@ export default function BecomeHostPage() {
                 <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-100 text-purple-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <Users className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-neutral-900 mb-2">Regional Field Managers</h3>
+                <h3 className="text-base font-semibold text-neutral-900 mb-2">Regional Field Managers</h3>
                 <p className="text-xs text-neutral-600 leading-relaxed">
                   Dedicated on-ground villa supervisors in Lonavala and Alibaug inspecting upkeep and
                   assisting caretaking staff.
@@ -787,18 +787,18 @@ export default function BecomeHostPage() {
       <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-y border-neutral-200">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900] block mb-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B] block mb-2">
               Swift 48-Hour Turnaround
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-neutral-900 tracking-tight">
               From Inquiry to First Booking in 3 Steps
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
             <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm hover:shadow-md transition-shadow relative">
-              <span className="text-3xl font-black text-neutral-300 block mb-3">01</span>
-              <h4 className="text-base font-bold text-neutral-900 mb-1.5">Submit Property Details</h4>
+              <span className="text-3xl font-semibold text-neutral-300 block mb-3">01</span>
+              <h4 className="text-base font-semibold text-neutral-900 mb-1.5">Submit Property Details</h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 Fill out our simple 2-minute inquiry form below. Tell us your villa location,
                 amenities, and room layout.
@@ -806,8 +806,8 @@ export default function BecomeHostPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm hover:shadow-md transition-shadow relative">
-              <span className="text-3xl font-black text-neutral-300 block mb-3">02</span>
-              <h4 className="text-base font-bold text-neutral-900 mb-1.5">Site Audit & Free Shoot</h4>
+              <span className="text-3xl font-semibold text-neutral-300 block mb-3">02</span>
+              <h4 className="text-base font-semibold text-neutral-900 mb-1.5">Site Audit & Free Shoot</h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 Our regional manager visits for a rapid quality audit and conducts our complimentary
                 drone & HDR photoshoot.
@@ -815,8 +815,8 @@ export default function BecomeHostPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm hover:shadow-md transition-shadow relative">
-              <span className="text-3xl font-black text-[#ff6900] block mb-3">03</span>
-              <h4 className="text-base font-bold text-neutral-900 mb-1.5">Go Live & Earn</h4>
+              <span className="text-3xl font-semibold text-[#1E293B] block mb-3">03</span>
+              <h4 className="text-base font-semibold text-neutral-900 mb-1.5">Go Live & Earn</h4>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 Your luxury property is launched across high-intent travelers. Track bookings and
                 automated payouts on your Owner App.
@@ -834,20 +834,20 @@ export default function BecomeHostPage() {
         className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden"
       >
         {/* Background mesh glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#ff6900]/5 rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#1E293B]/5 rounded-full blur-[160px] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Description (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-xs font-bold text-[#ff6900]">
-                <Smartphone className="w-3.5 h-3.5 text-[#ff6900]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-[#1E293B]">
+                <Smartphone className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>The Villa Camp • Owner App</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 tracking-tight leading-tight">
                 Your Complete Villa Empire{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-amber-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0F172A] to-[#334155]">
                   in the Palm of Your Hand
                 </span>
               </h2>
@@ -894,7 +894,7 @@ export default function BecomeHostPage() {
               {/* Badges & QR Code */}
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 {/* App Store Badge */}
-                <div className="px-4 py-2.5 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white flex items-center gap-3 transition-colors cursor-pointer shadow-md">
+                <div className="px-4 py-2.5 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] text-white flex items-center gap-3 transition-colors cursor-pointer shadow-sm">
                   <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24">
                     <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.85-.92.04-2.02.62-2.66 1.37-.56.65-.87 1.7-.74 2.72 1.03.08 2.07-.49 2.48-1.24z" />
                   </svg>
@@ -902,7 +902,7 @@ export default function BecomeHostPage() {
                     <span className="text-[10px] text-neutral-400 uppercase tracking-wider block">
                       Download on
                     </span>
-                    <span className="text-xs font-bold text-white block">Apple App Store</span>
+                    <span className="text-xs font-semibold text-white block">Apple App Store</span>
                   </div>
                 </div>
 
@@ -912,7 +912,7 @@ export default function BecomeHostPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Download Villacamp Hosts on Google Play Store"
-                  className="px-4 py-2.5 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white flex items-center gap-3 transition-colors cursor-pointer shadow-md"
+                  className="px-4 py-2.5 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] text-white flex items-center gap-3 transition-colors cursor-pointer shadow-sm"
                 >
                   <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24">
                     <path d="M3.609 1.814L13.793 12 3.61 22.186c-.28-.27-.44-.657-.44-1.096V2.91c0-.44.16-.827.439-1.096zm11.238 11.239l2.096-2.096-10.45-6.033 8.354 8.129zm2.096-4.108l2.25 1.3c.75.433.75 1.134 0 1.567l-2.25 1.3-2.096-2.096 2.096-2.071zm-4.192-2.071L4.397 21.314l10.45-6.033-2.096-2.096z" />
@@ -921,7 +921,7 @@ export default function BecomeHostPage() {
                     <span className="text-[10px] text-neutral-400 uppercase tracking-wider block">
                       Get it on
                     </span>
-                    <span className="text-xs font-bold text-white block">Google Play Store</span>
+                    <span className="text-xs font-semibold text-white block">Google Play Store</span>
                   </div>
                 </a>
 
@@ -930,9 +930,9 @@ export default function BecomeHostPage() {
                   href={HOST_APP_PLAY_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-xs font-semibold text-[#ff6900] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-[#1E293B] transition-colors cursor-pointer"
                 >
-                  <Download className="w-4 h-4 text-[#ff6900]" />
+                  <Download className="w-4 h-4 text-[#1E293B]" />
                   <span>Download Host App</span>
                 </a>
               </div>
@@ -948,14 +948,14 @@ export default function BecomeHostPage() {
                 </div>
 
                 {/* Inner Screen Surface */}
-                <div className="w-full h-full bg-neutral-950 text-white flex flex-col justify-between pt-9 pb-4 px-4 overflow-hidden select-none">
+                <div className="w-full h-full bg-slate-50 text-slate-900 flex flex-col justify-between pt-9 pb-4 px-4 overflow-hidden select-none">
                   {/* Status Bar */}
-                  <div className="flex items-center justify-between text-[11px] text-neutral-400 px-2 font-medium">
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 px-2 font-medium">
                     <span>9:41</span>
                     <div className="flex items-center gap-1.5">
                       <span className="text-[10px]">5G</span>
-                      <div className="w-4 h-2 border border-neutral-400 rounded-sm p-0.5">
-                        <div className="w-full h-full bg-emerald-400 rounded-2xs" />
+                      <div className="w-4 h-2 border border-slate-400 rounded-sm p-0.5">
+                        <div className="w-full h-full bg-emerald-500 rounded-2xs" />
                       </div>
                     </div>
                   </div>
@@ -963,28 +963,28 @@ export default function BecomeHostPage() {
                   {/* App Header */}
                   <div className="mt-3 flex items-center justify-between px-1">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 tracking-wider">
+                      <span className="text-[10px] uppercase font-semibold text-slate-500 tracking-wider">
                         Host Dashboard
                       </span>
-                      <h4 className="text-sm font-extrabold text-white flex items-center gap-1">
+                      <h4 className="text-sm font-semibold text-slate-900 flex items-center gap-1">
                         <span>Villa Solitude, Lonavala</span>
-                        <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
                       </h4>
                     </div>
-                    <div className="w-8 h-8 rounded-full bg-[#ff6900]/20 border border-[#ff6900]/40 flex items-center justify-center text-[#ff6900] text-xs font-bold">
+                    <div className="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center text-[#1E293B] text-xs font-semibold">
                       TC
                     </div>
                   </div>
 
                   {/* Monthly Revenue Card */}
-                  <div className="mt-3 p-3.5 rounded-2xl bg-gradient-to-br from-[#ff6900] to-amber-600 text-white shadow-lg shadow-[#ff6900]/20">
+                  <div className="mt-3 p-3.5 rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-white shadow-sm">
                     <span className="text-[10px] uppercase tracking-wider text-white/80 block">
                       August Gross Earnings
                     </span>
-                    <div className="text-2xl font-black mt-0.5">₹4,82,500</div>
+                    <div className="text-2xl font-semibold mt-0.5">₹4,82,500</div>
                     <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/20 text-[10px] text-white/90">
                       <span>16 Confirmed Nights</span>
-                      <span className="bg-black/20 px-2 py-0.5 rounded-full font-semibold">
+                      <span className="bg-white/15 px-2 py-0.5 rounded-full font-semibold">
                         +24.8% vs July
                       </span>
                     </div>
@@ -992,56 +992,56 @@ export default function BecomeHostPage() {
 
                   {/* Quick Action Pills inside app */}
                   <div className="grid grid-cols-4 gap-1.5 mt-3">
-                    <div className="p-2 rounded-xl bg-neutral-900 text-center border border-neutral-800">
-                      <Calendar className="w-3.5 h-3.5 text-[#ff6900] mx-auto mb-1" />
-                      <span className="text-[9px] text-neutral-300 block font-medium">Calendar</span>
+                    <div className="p-2 rounded-xl bg-white text-center border border-slate-200">
+                      <Calendar className="w-3.5 h-3.5 text-[#1E293B] mx-auto mb-1" />
+                      <span className="text-[9px] text-slate-600 block font-medium">Calendar</span>
                     </div>
-                    <div className="p-2 rounded-xl bg-neutral-900 text-center border border-neutral-800">
-                      <Banknote className="w-3.5 h-3.5 text-emerald-400 mx-auto mb-1" />
-                      <span className="text-[9px] text-neutral-300 block font-medium">Payouts</span>
+                    <div className="p-2 rounded-xl bg-white text-center border border-slate-200">
+                      <Banknote className="w-3.5 h-3.5 text-emerald-600 mx-auto mb-1" />
+                      <span className="text-[9px] text-slate-600 block font-medium">Payouts</span>
                     </div>
-                    <div className="p-2 rounded-xl bg-neutral-900 text-center border border-neutral-800">
-                      <Users className="w-3.5 h-3.5 text-blue-400 mx-auto mb-1" />
-                      <span className="text-[9px] text-neutral-300 block font-medium">Guests</span>
+                    <div className="p-2 rounded-xl bg-white text-center border border-slate-200">
+                      <Users className="w-3.5 h-3.5 text-[#1E293B] mx-auto mb-1" />
+                      <span className="text-[9px] text-slate-600 block font-medium">Guests</span>
                     </div>
-                    <div className="p-2 rounded-xl bg-neutral-900 text-center border border-neutral-800">
-                      <TrendingUp className="w-3.5 h-3.5 text-amber-400 mx-auto mb-1" />
-                      <span className="text-[9px] text-neutral-300 block font-medium">Rates</span>
+                    <div className="p-2 rounded-xl bg-white text-center border border-slate-200">
+                      <TrendingUp className="w-3.5 h-3.5 text-[#1E293B] mx-auto mb-1" />
+                      <span className="text-[9px] text-slate-600 block font-medium">Rates</span>
                     </div>
                   </div>
 
                   {/* Active Reservation Notification Inside Phone */}
-                  <div className="mt-3 p-3 rounded-xl bg-neutral-900/90 border border-neutral-800/80">
+                  <div className="mt-3 p-3 rounded-xl bg-white border border-slate-200">
                     <div className="flex items-center justify-between text-[10px] mb-1">
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
+                      <span className="text-emerald-700 font-semibold flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" /> Check-in Tomorrow
                       </span>
-                      <span className="text-neutral-400">₹54,000 Payout</span>
+                      <span className="text-slate-500">₹54,000 Payout</span>
                     </div>
-                    <div className="text-xs font-bold text-white">Rohan Sharma &amp; Family</div>
-                    <div className="text-[10px] text-neutral-400 mt-0.5">
+                    <div className="text-xs font-semibold text-slate-900">Rohan Sharma &amp; Family</div>
+                    <div className="text-[10px] text-slate-500 mt-0.5">
                       6 Guests • 2 Nights • Govt KYC Verified
                     </div>
                   </div>
 
                   {/* 1-Tap Lock Feature Inside Phone */}
-                  <div className="mt-2.5 p-2.5 rounded-xl bg-neutral-900/50 border border-neutral-800/50 flex items-center justify-between">
+                  <div className="mt-2.5 p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Lock className="w-3.5 h-3.5 text-orange-400" />
-                      <span className="text-[10px] text-neutral-300 font-medium">
+                      <Lock className="w-3.5 h-3.5 text-slate-600" />
+                      <span className="text-[10px] text-slate-700 font-medium">
                         Personal Stay Lock
                       </span>
                     </div>
-                    <div className="w-8 h-4 bg-[#ff6900] rounded-full p-0.5 flex justify-end">
+                    <div className="w-8 h-4 bg-[#1E293B] rounded-full p-0.5 flex justify-end">
                       <div className="w-3 h-3 bg-white rounded-full" />
                     </div>
                   </div>
 
                   {/* Bottom App Navigation Bar */}
-                  <div className="mt-auto pt-2 border-t border-neutral-800/80 flex items-center justify-around text-neutral-500">
-                    <div className="text-center text-[#ff6900]">
-                      <div className="w-1.5 h-1.5 bg-[#ff6900] rounded-full mx-auto mb-1" />
-                      <span className="text-[9px] font-bold">Home</span>
+                  <div className="mt-auto pt-2 border-t border-slate-200 flex items-center justify-around text-slate-500">
+                    <div className="text-center text-[#1E293B]">
+                      <div className="w-1.5 h-1.5 bg-[#1E293B] rounded-full mx-auto mb-1" />
+                      <span className="text-[9px] font-semibold">Home</span>
                     </div>
                     <div className="text-center">
                       <Calendar className="w-3.5 h-3.5 mx-auto mb-0.5" />
@@ -1074,21 +1074,21 @@ export default function BecomeHostPage() {
         className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-t border-neutral-200 text-neutral-900 relative overflow-hidden"
       >
         {/* Ambient Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ff6900]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-amber-300/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#1E293B]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-80 h-80 bg-slate-200/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Content Column (6 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-xs font-bold text-[#ff6900]">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-[#1E293B]">
+                <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>Partner with ThevillaCamp</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-neutral-900 leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 leading-tight">
                 List your property with{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6900] to-amber-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0F172A] to-[#334155]">
                   complete peace of mind
                 </span>
               </h2>
@@ -1105,7 +1105,7 @@ export default function BecomeHostPage() {
                     <Users className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-neutral-900">Strict Guest Verification</h4>
+                    <h4 className="text-sm font-semibold text-neutral-900">Strict Guest Verification</h4>
                     <p className="text-xs text-neutral-600 mt-0.5">
                       Government ID audits, party policy enforcement, and group profiling before every check-in.
                     </p>
@@ -1117,7 +1117,7 @@ export default function BecomeHostPage() {
                     <Camera className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-neutral-900">Free Professional Photoshoot &amp; Setup</h4>
+                    <h4 className="text-sm font-semibold text-neutral-900">Free Professional Photoshoot &amp; Setup</h4>
                     <p className="text-xs text-neutral-600 mt-0.5">
                       High-definition architectural photography and HDR drone shots included at zero upfront cost.
                     </p>
@@ -1131,7 +1131,7 @@ export default function BecomeHostPage() {
                   href="tel:+918669186483"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-900 font-semibold shadow-xs transition-colors cursor-pointer"
                 >
-                  <Phone className="w-4 h-4 text-[#ff6900]" />
+                  <Phone className="w-4 h-4 text-[#1E293B]" />
                   <span>Call Hotline: +91 86691 86483</span>
                 </a>
 
@@ -1150,10 +1150,10 @@ export default function BecomeHostPage() {
             {/* Right Column: Lead Capture Card (6 cols) */}
             <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 text-neutral-900 shadow-xl border border-neutral-200">
               <div className="mb-6">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#ff6900] block mb-1">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E293B] block mb-1">
                   48-Hour Onboarding
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black tracking-tight text-neutral-900">
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900">
                   Get Started as a Host
                 </h3>
                 <p className="text-xs text-neutral-500 mt-1">
@@ -1166,7 +1166,7 @@ export default function BecomeHostPage() {
                   <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="text-lg font-bold text-neutral-900">Submission Received!</h4>
+                  <h4 className="text-lg font-semibold text-neutral-900">Submission Received!</h4>
                   <p className="text-xs text-neutral-500 max-w-xs mx-auto">
                     Thank you, <strong className="text-neutral-800">{formData.fullName}</strong>. Our
                     regional team will contact you at{" "}
@@ -1176,7 +1176,7 @@ export default function BecomeHostPage() {
                     variant="outline"
                     size="sm"
                     onClick={() => setIsSubmitted(false)}
-                    className="rounded-full text-xs font-semibold text-[#ff6900] border-orange-200 hover:bg-orange-50 mt-3 cursor-pointer"
+                    className="rounded-full text-xs font-semibold text-[#1E293B] border-slate-200 hover:bg-slate-50 mt-3 cursor-pointer"
                   >
                     Submit Another Property
                   </Button>
@@ -1185,7 +1185,7 @@ export default function BecomeHostPage() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Property Type Radio Pills */}
                   <div>
-                    <label className="block text-xs font-bold text-neutral-700 mb-1.5">
+                    <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
                       What type of stay do you own?
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -1196,7 +1196,7 @@ export default function BecomeHostPage() {
                           onClick={() => setFormData({ ...formData, propertyType: type })}
                           className={`py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${
                             formData.propertyType === type
-                              ? "border-[#ff6900] bg-orange-50/80 text-[#ff6900] font-bold shadow-2xs"
+                              ? "border-[#1E293B] bg-slate-50/80 text-[#1E293B] font-semibold shadow-2xs"
                               : "border-neutral-200 bg-neutral-50/60 text-neutral-700 hover:bg-neutral-100"
                           }`}
                         >
@@ -1208,7 +1208,7 @@ export default function BecomeHostPage() {
 
                   {/* Name */}
                   <div>
-                    <label className="block text-xs font-bold text-neutral-700 mb-1">
+                    <label className="block text-xs font-semibold text-neutral-700 mb-1">
                       Your Full Name
                     </label>
                     <input
@@ -1219,13 +1219,13 @@ export default function BecomeHostPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, fullName: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30 focus:border-[#ff6900] transition-all text-neutral-900"
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30 focus:border-[#1E293B] transition-all text-neutral-900"
                     />
                   </div>
 
                   {/* Phone */}
                   <div>
-                    <label className="block text-xs font-bold text-neutral-700 mb-1">
+                    <label className="block text-xs font-semibold text-neutral-700 mb-1">
                       Phone / WhatsApp Number
                     </label>
                     <input
@@ -1236,14 +1236,14 @@ export default function BecomeHostPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30 focus:border-[#ff6900] transition-all text-neutral-900"
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30 focus:border-[#1E293B] transition-all text-neutral-900"
                     />
                   </div>
 
                   {/* Location & Configuration Grid */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-neutral-700 mb-1">
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1">
                         Location / Area
                       </label>
                       <select
@@ -1251,7 +1251,7 @@ export default function BecomeHostPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, location: e.target.value })
                         }
-                        className="w-full px-3 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30"
+                        className="w-full px-3 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30"
                       >
                         <option value="Lonavala">Lonavala</option>
                         <option value="Pawana Lake">Pawana Lake</option>
@@ -1264,7 +1264,7 @@ export default function BecomeHostPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-neutral-700 mb-1">
+                      <label className="block text-xs font-semibold text-neutral-700 mb-1">
                         Configuration
                       </label>
                       <select
@@ -1272,7 +1272,7 @@ export default function BecomeHostPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, bedrooms: e.target.value })
                         }
-                        className="w-full px-3 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30"
+                        className="w-full px-3 py-2.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50/60 text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30"
                       >
                         <option value="1-2 BHK">1 - 2 BHK</option>
                         <option value="3 BHK">3 BHK</option>
@@ -1293,7 +1293,7 @@ export default function BecomeHostPage() {
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-3 cursor-pointer disabled:opacity-60"
+                    className="w-full h-11 bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-3 cursor-pointer disabled:opacity-60"
                   >
                     {loading ? (
                       <>
@@ -1324,10 +1324,10 @@ export default function BecomeHostPage() {
       <section className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-neutral-200">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900] block mb-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B] block mb-2">
               Got Questions?
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-neutral-900 tracking-tight">
               Frequently Asked Questions
             </h2>
           </div>
@@ -1345,10 +1345,10 @@ export default function BecomeHostPage() {
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <span className="font-bold text-sm sm:text-base text-neutral-900">{faq.q}</span>
+                    <span className="font-semibold text-sm sm:text-base text-neutral-900">{faq.q}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#ff6900]" : ""
+                        isOpen ? "rotate-180 text-[#1E293B]" : ""
                       }`}
                     />
                   </button>

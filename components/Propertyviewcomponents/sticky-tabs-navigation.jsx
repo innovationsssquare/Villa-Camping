@@ -223,7 +223,7 @@ export default function StickyTabsNavigation({ onTabChange, hasEvents: hasEvents
                 return (
                   <div
                     key={tab.id}
-                    className="relative inline-flex p-[1.5px] rounded-full bg-gradient-to-r from-[#ff6900] via-rose-500 to-amber-400 shadow-sm animate-pulse hover:animate-none transition-all"
+                    className="relative inline-flex p-[1.5px] rounded-full bg-gradient-to-r from-slate-300 via-slate-400 to-slate-300 shadow-sm animate-pulse hover:animate-none transition-all"
                   >
                     <button
                       ref={(el) => {
@@ -231,23 +231,23 @@ export default function StickyTabsNavigation({ onTabChange, hasEvents: hasEvents
                       }}
                       type="button"
                       onClick={() => scrollToSection(tab.id)}
-                      className={`relative px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold whitespace-nowrap rounded-full cursor-pointer flex items-center gap-1.5 transition-all ${
+                      className={`relative px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap rounded-full cursor-pointer flex items-center gap-1.5 transition-all ${
                         isActive
-                          ? "bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white shadow-xs"
-                          : "bg-white text-neutral-900 hover:text-[#ff6900]"
+                          ? "bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white shadow-xs"
+                          : "bg-white text-neutral-900 hover:text-[#1E293B]"
                       }`}
                     >
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff6900]"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1E293B]"></span>
                       </span>
-                      <Sparkles className={`w-3.5 h-3.5 ${isActive ? "text-amber-200" : "text-[#ff6900]"}`} />
+                      <Sparkles className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-[#1E293B]"}`} />
                       <span>{tab.label}</span>
                       <span
-                        className={`text-[9px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded-full ${
+                        className={`text-[9px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded-full ${
                           isActive
                             ? "bg-white/25 text-white"
-                            : "bg-gradient-to-r from-orange-500 to-rose-500 text-white"
+                            : "bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white"
                         }`}
                       >
                         {activeEvents.length > 1 ? `${activeEvents.length} Live` : "Live"}
@@ -267,7 +267,7 @@ export default function StickyTabsNavigation({ onTabChange, hasEvents: hasEvents
                   onClick={() => scrollToSection(tab.id)}
                   className={`relative px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors rounded-full cursor-pointer flex items-center gap-1.5 ${
                     isActive
-                      ? "text-[#ff6900] bg-orange-50/60 font-bold"
+                      ? "text-[#1E293B] bg-slate-100 font-semibold"
                       : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                   }`}
                 >
@@ -282,7 +282,7 @@ export default function StickyTabsNavigation({ onTabChange, hasEvents: hasEvents
 
           {/* Smooth orange indicator underline */}
           <div
-            className="absolute bottom-0 h-0.5 bg-[#ff6900] transition-all duration-300 ease-out rounded-full"
+            className="absolute bottom-0 h-0.5 bg-[#1E293B] transition-all duration-300 ease-out rounded-full"
             style={{
               left: `${indicatorStyle.left}px`,
               width: `${indicatorStyle.width}px`,

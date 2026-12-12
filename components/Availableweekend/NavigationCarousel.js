@@ -42,7 +42,7 @@ const defaultTabs = [
   {
     id: "newly",
     label: "Newly Launched",
-    icon: <Sparkles className="w-4 h-4 text-amber-500" />,
+    icon: <Sparkles className="w-4 h-4 text-[#1E293B]" />,
   },
   {
     id: "featured",
@@ -149,7 +149,7 @@ export const NavigationCarousel = ({
                   className={cn(
                     "flex-shrink-0 transition-all duration-200 cursor-pointer",
                     isActive
-                      ? "bg-[#ff6900] text-white shadow-xs font-bold border border-transparent"
+                      ? "bg-[#1E293B] text-white shadow-xs font-semibold border border-transparent"
                       : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 border border-neutral-200/80",
                     "rounded-xl px-3 py-1.5 h-auto",
                     tab.id === "map" && "relative overflow-hidden"

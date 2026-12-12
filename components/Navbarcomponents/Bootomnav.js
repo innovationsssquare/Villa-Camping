@@ -101,14 +101,14 @@ export function BottomNav() {
               onClick={() => handleItemClick(item)}
               className={cn(
                 "relative flex flex-col items-center justify-center flex-1 py-1.5 px-1 rounded-full text-xs transition-colors duration-200 cursor-pointer select-none",
-                isActive ? "text-[#ff6900] font-bold" : "text-neutral-500 hover:text-neutral-900"
+                isActive ? "text-[#1E293B] font-semibold" : "text-neutral-500 hover:text-neutral-900"
               )}
             >
               {/* Active pill indicator background */}
               {isActive && (
                 <motion.div
                   layoutId="bottomNavActivePill"
-                  className="absolute inset-0 rounded-full bg-orange-50/90 border border-orange-200/60 -z-10"
+                  className="absolute inset-0 rounded-full bg-slate-100 border border-slate-200 -z-10"
                   transition={{ type: "spring", stiffness: 450, damping: 32 }}
                 />
               )}
@@ -117,14 +117,14 @@ export function BottomNav() {
               <div
                 className={cn(
                   "relative flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-200",
-                  item.isSpecial && !isActive && "bg-neutral-900 text-white shadow-2xs",
-                  item.isSpecial && isActive && "bg-[#ff6900] text-white shadow-xs scale-105"
+                  item.isSpecial && !isActive && "bg-slate-900 text-white shadow-2xs",
+                  item.isSpecial && isActive && "bg-slate-900 text-white shadow-xs scale-105"
                 )}
               >
                 <Icon
                   className={cn(
                     "w-4.5 h-4.5 transition-transform",
-                    isActive && !item.isSpecial && "scale-110 text-[#ff6900]",
+                    isActive && !item.isSpecial && "scale-110 text-[#1E293B]",
                     item.isSpecial && "w-3.5 h-3.5 fill-current ml-0.5"
                   )}
                 />
@@ -134,7 +134,7 @@ export function BottomNav() {
               <span
                 className={cn(
                   "text-[10px] tracking-tight leading-tight mt-0.5 transition-colors font-medium",
-                  isActive ? "text-[#ff6900] font-bold" : "text-neutral-600"
+                  isActive ? "text-[#1E293B] font-semibold" : "text-neutral-600"
                 )}
               >
                 {item.label}

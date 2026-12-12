@@ -91,9 +91,9 @@ export const SearchBar = ({
   return (
     <div ref={searchRef} className="relative w-full">
       {/* Search Input Bar */}
-      <div className="flex items-center gap-2 px-3 py-2 md:py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-neutral-200/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all hover:border-[#ff6900]/40 focus-within:border-[#ff6900] focus-within:ring-2 focus-within:ring-[#ff6900]/20">
-        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 shrink-0">
-          <Search className="h-4 w-4 text-[#ff6900]" />
+      <div className="flex items-center gap-2 px-3 py-2 md:py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-neutral-200/90 shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all hover:border-slate-400 focus-within:border-[#1E293B] focus-within:ring-2 focus-within:ring-[#1E293B]/15">
+        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 shrink-0">
+          <Search className="h-4 w-4 text-[#1E293B]" />
         </div>
 
         <div className="flex-1 relative min-w-0">
@@ -132,7 +132,7 @@ export const SearchBar = ({
             <button
               type="button"
               onClick={onFilterClick}
-              className="p-2 bg-neutral-100 hover:bg-orange-50 text-neutral-700 hover:text-[#ff6900] active:scale-95 rounded-xl transition-all cursor-pointer flex items-center justify-center shrink-0 border border-transparent hover:border-orange-200"
+              className="p-2 bg-neutral-100 hover:bg-slate-200 text-neutral-700 hover:text-[#1E293B] active:scale-95 rounded-xl transition-all cursor-pointer flex items-center justify-center shrink-0 border border-transparent hover:border-slate-300"
               title="Filter Properties"
             >
               <SlidersHorizontal className="h-4 w-4" />
@@ -145,7 +145,7 @@ export const SearchBar = ({
       {showSuggestions && (
         <div className="absolute top-full left-0 right-0 mt-2 z-50 max-h-80 overflow-y-auto bg-white/98 backdrop-blur-md border border-neutral-200/90 shadow-[0_20px_45px_rgba(0,0,0,0.16)] rounded-2xl animate-in fade-in slide-in-from-top-2 duration-150 p-2">
           <div className="flex items-center justify-between px-3 py-2 border-b border-neutral-100 mb-1">
-            <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
               {searchQuery.trim() ? "Search Results" : "Destinations in Maharashtra"}
             </span>
 
@@ -175,14 +175,14 @@ export const SearchBar = ({
                     onClick={() => handleLocationClick(location)}
                     className={`w-full p-2.5 rounded-xl text-left transition-all flex items-center gap-3 cursor-pointer ${
                       isActive
-                        ? "bg-orange-50/90 border border-orange-200/90 text-neutral-900"
+                        ? "bg-slate-100 border border-slate-300 text-neutral-900"
                         : "hover:bg-neutral-50 text-neutral-800 border border-transparent"
                     }`}
                   >
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
                         isActive
-                          ? "bg-[#ff6900] text-white shadow-xs"
+                          ? "bg-[#1E293B] text-white shadow-xs"
                           : "bg-neutral-100 text-neutral-500"
                       }`}
                     >
@@ -191,11 +191,11 @@ export const SearchBar = ({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-sm truncate">
+                        <span className="font-semibold text-sm truncate">
                           {location.name}
                         </span>
                         {isActive && (
-                          <Check className="w-4 h-4 text-[#ff6900] shrink-0" />
+                          <Check className="w-4 h-4 text-[#1E293B] shrink-0" />
                         )}
                       </div>
 

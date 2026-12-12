@@ -85,8 +85,8 @@ export function VillaCampLoadingScreen({
   size = 140,
   fullScreen = true,
   className = "",
-  logoColor = "#111827",
-  accentColor = "#ff6900",
+  logoColor = "#0F172A",
+  accentColor = "#1E293B",
 }) {
   const containerClass = fullScreen
     ? `fixed inset-0 z-50 flex flex-col items-center justify-center bg-white ${className}`

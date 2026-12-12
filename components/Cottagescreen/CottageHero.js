@@ -50,19 +50,19 @@ const CottageHero = () => {
   return (
     <>
       <div className="relative">
-        <div className="relative h-64 bg-gray-50 overflow-hidden rounded-none">
+        <div className="relative h-72 bg-gray-50 overflow-hidden rounded-none">
           <Carousel setApi={setApi} className="w-full h-full">
             <CarouselContent>
               {images.map((image, index) => (
                 <CarouselItem key={index}>
                   <Image
                     src={image}
-                    height={256}
+                    height={288}
                     unoptimized
                     width={400}
                     priority={index === 0}
                     alt={`${cottage?.name} ${index + 1}`}
-                    className="w-full h-64 object-cover"
+                    className="w-full h-72 object-cover"
                   />
                 </CarouselItem>
               ))}
@@ -99,7 +99,7 @@ const CottageHero = () => {
           </button>
 
           {/* View Photos & Video Buttons */}
-          <div className="absolute bottom-6 right-3 flex items-center space-x-2 z-10">
+          <div className="absolute bottom-8 right-3 flex items-center space-x-2 z-10">
             <button
               type="button"
               onClick={() => openGallery(0)}
@@ -123,7 +123,7 @@ const CottageHero = () => {
           </div>
 
           {/* Slide Indicators */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-1.5 z-10">
+          <div className="absolute bottom-9 left-3 flex items-center space-x-1.5 z-10 pointer-events-none bg-black/30 backdrop-blur-xs px-2.5 py-1 rounded-full">
             {images.slice(0, 7).map((_, index) => (
               <div
                 key={index}

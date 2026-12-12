@@ -330,12 +330,12 @@ export default function PropertyCardnew({ property }) {
   };
 
   const greatForIcons = {
-    "Mountain View": <Mountain className="w-3.5 h-3.5 text-[#ff6900]" />,
-    "Ideal for Families": <FaChild className="w-3.5 h-3.5 text-[#ff6900]" />,
-    "Ideal for Groups": <FaPeopleGroup className="w-3.5 h-3.5 text-[#ff6900]" />,
-    Beachfront: <FaUmbrellaBeach className="w-3.5 h-3.5 text-[#ff6900]" />,
-    "Nature Retreat": <Trees className="w-3.5 h-3.5 text-[#ff6900]" />,
-    "Romantic Getaway": <Heart className="w-3.5 h-3.5 text-[#ff6900]" />,
+    "Mountain View": <Mountain className="w-3.5 h-3.5 text-[#1E293B]" />,
+    "Ideal for Families": <FaChild className="w-3.5 h-3.5 text-[#1E293B]" />,
+    "Ideal for Groups": <FaPeopleGroup className="w-3.5 h-3.5 text-[#1E293B]" />,
+    Beachfront: <FaUmbrellaBeach className="w-3.5 h-3.5 text-[#1E293B]" />,
+    "Nature Retreat": <Trees className="w-3.5 h-3.5 text-[#1E293B]" />,
+    "Romantic Getaway": <Heart className="w-3.5 h-3.5 text-[#1E293B]" />,
   };
 
   const isGuestFavourite =
@@ -360,7 +360,7 @@ export default function PropertyCardnew({ property }) {
   return (
     <div
       onClick={handleCardClick}
-      className="group relative bg-white rounded-2xl md:rounded-3xl border border-neutral-200/90 hover:border-[#ff6900]/40 shadow-xs hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden cursor-pointer select-none"
+      className="group relative bg-white rounded-2xl md:rounded-3xl border border-neutral-200/90 hover:border-slate-300 shadow-xs hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden cursor-pointer select-none"
     >
       {/* ========================================================================= */}
       {/* DESKTOP LAYOUT (Horizontal Flex)                                          */}
@@ -380,23 +380,23 @@ export default function PropertyCardnew({ property }) {
           {/* Top-Left: Promoted Spotlight, Most Booked, or Guest Favourite */}
           <div className="absolute top-3 left-3 z-10 flex flex-col gap-1 items-start">
             {isPromoted ? (
-              <div className="bg-gradient-to-r from-[#ff6900] to-[#ea580c] text-white px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 border border-white/20">
+              <div className="bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 border border-white/20">
                 <Sparkles className="w-3 h-3 text-white fill-white" />
-                <span className="text-[11px] font-bold tracking-tight">
+                <span className="text-[11px] font-semibold tracking-tight">
                   {promoBadge}
                 </span>
               </div>
             ) : isMostBooked ? (
-              <div className="bg-gradient-to-r from-red-600 to-amber-600 text-white px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 border border-white/20">
-                <Flame className="w-3 h-3 text-amber-200 fill-amber-200" />
-                <span className="text-[11px] font-bold tracking-tight">
+              <div className="bg-[#1E293B] text-white px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 border border-white/20">
+                <Flame className="w-3 h-3 text-white fill-white" />
+                <span className="text-[11px] font-semibold tracking-tight">
                   Most Booked
                 </span>
               </div>
             ) : isGuestFavourite ? (
               <div className="bg-white/95 backdrop-blur-md px-3 py-1 rounded-full shadow-xs border border-black/5 flex items-center gap-1.5">
                 <Star className="w-3 h-3 fill-amber-400 text-amber-400 shrink-0" />
-                <span className="text-[11px] font-bold text-neutral-900 tracking-tight">
+                <span className="text-[11px] font-semibold text-neutral-900 tracking-tight">
                   {property?.tags?.[0] || "Guest favourite"}
                 </span>
               </div>
@@ -414,7 +414,7 @@ export default function PropertyCardnew({ property }) {
               <Heart
                 className={`w-4 h-4 transition-colors ${
                   isLiked
-                    ? "fill-[#ff6900] text-[#ff6900]"
+                    ? "fill-rose-500 text-rose-500"
                     : "text-neutral-700 group-hover:text-black"
                 }`}
               />
@@ -501,7 +501,7 @@ export default function PropertyCardnew({ property }) {
             <div className="flex items-start justify-between gap-3 mb-2">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-base sm:text-lg lg:text-xl font-bold text-neutral-900 group-hover:text-[#ff6900] transition-colors truncate leading-tight">
+                  <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-neutral-900 group-hover:text-[#1E293B] transition-colors truncate leading-tight">
                     {property?.name}
                   </h3>
                   {property?.isapproved && (
@@ -514,7 +514,7 @@ export default function PropertyCardnew({ property }) {
 
                 {/* Location */}
                 <div className="flex items-center gap-1.5 text-xs text-neutral-500 truncate">
-                  <MapPin className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                   <span className="truncate">
                     {property?.address?.addressLine || ""}{" "}
                     {property?.address?.city ? `• ${property?.address?.city}` : ""}
@@ -523,9 +523,9 @@ export default function PropertyCardnew({ property }) {
               </div>
 
               {/* Rating Box */}
-              <div className="flex items-center gap-1 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200/80 shrink-0">
+              <div className="flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200 shrink-0">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
-                <span className="text-xs font-bold text-neutral-900 leading-none">
+                <span className="text-xs font-semibold text-neutral-900 leading-none">
                   {formattedRating}
                 </span>
                 <span className="text-[10px] text-neutral-500 font-medium">
@@ -538,13 +538,13 @@ export default function PropertyCardnew({ property }) {
             <div className="flex flex-wrap items-center gap-2 my-3">
               {property?.maxCapacity && (
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-100/90 text-neutral-700 text-xs font-medium">
-                  <Users className="w-3.5 h-3.5 text-[#ff6900]" />
+                  <Users className="w-3.5 h-3.5 text-[#1E293B]" />
                   <span>Upto {property.maxCapacity} Guests</span>
                 </div>
               )}
               {property?.baths != null && (
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-100/90 text-neutral-700 text-xs font-medium">
-                  <Bath className="w-3.5 h-3.5 text-[#ff6900]" />
+                  <Bath className="w-3.5 h-3.5 text-[#1E293B]" />
                   <span>{property.baths} {property.baths === 1 ? "Bath" : "Baths"}</span>
                 </div>
               )}
@@ -553,7 +553,7 @@ export default function PropertyCardnew({ property }) {
                 if (cat === "Camping") {
                   return (
                     <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-100/90 text-neutral-700 text-xs font-medium">
-                      <Tent className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <Tent className="w-3.5 h-3.5 text-[#1E293B]" />
                       <span>
                         {property?.subtype || (property?.totaltents ? `${property.totaltents} Available Tents` : "Campsite Stay")}
                       </span>
@@ -563,7 +563,7 @@ export default function PropertyCardnew({ property }) {
                 if (cat === "Cottage") {
                   return (
                     <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-100/90 text-neutral-700 text-xs font-medium">
-                      <Trees className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <Trees className="w-3.5 h-3.5 text-[#1E293B]" />
                       <span>
                         {property?.subtype || (property?.totalcottage ? `${property.totalcottage} Cottages` : "Cottage Stay")}
                       </span>
@@ -573,7 +573,7 @@ export default function PropertyCardnew({ property }) {
                 if (cat === "Hotel") {
                   return (
                     <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-100/90 text-neutral-700 text-xs font-medium">
-                      <Building2 className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <Building2 className="w-3.5 h-3.5 text-[#1E293B]" />
                       <span>
                         {property?.subtype || (Array.isArray(property?.rooms) ? `${property.rooms.length} Room Types` : "Hotel Stay")}
                       </span>
@@ -582,7 +582,7 @@ export default function PropertyCardnew({ property }) {
                 }
                 return (
                   <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-100/90 text-neutral-700 text-xs font-medium">
-                    <Home className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <Home className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span>
                       {property?.bhkType || property?.subtype || (property?.rooms ? `${property.rooms} Rooms` : "Entire Villa")}
                     </span>
@@ -600,9 +600,9 @@ export default function PropertyCardnew({ property }) {
                 {property.greatFor.slice(0, 3).map((item, index) => (
                   <div
                     key={index}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50/80 border border-orange-200/70 text-neutral-800 text-[11px] font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-semibold"
                   >
-                    {greatForIcons[item] || <Sun className="w-3 h-3 text-[#ff6900]" />}
+                    {greatForIcons[item] || <Sun className="w-3 h-3 text-[#1E293B]" />}
                     <span>{item}</span>
                   </div>
                 ))}
@@ -630,7 +630,7 @@ export default function PropertyCardnew({ property }) {
                     </div>
                   ))}
                   {extraAmenitiesCount > 0 && (
-                    <span className="text-[10px] font-bold text-[#ff6900] bg-orange-50 border border-orange-200/70 px-2 py-0.5 rounded-full shrink-0">
+                    <span className="text-[10px] font-semibold text-[#1E293B] bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-full shrink-0">
                       +{extraAmenitiesCount} more
                     </span>
                   )}
@@ -647,7 +647,7 @@ export default function PropertyCardnew({ property }) {
               <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block">
                 {nights === 1 ? "1 Night Stay" : `${nights} Nights Total`}
               </span>
-              <div className="text-2xl lg:text-3xl font-black text-neutral-900 tracking-tight mt-0.5">
+              <div className="text-2xl lg:text-3xl font-semibold text-neutral-900 tracking-tight mt-0.5">
                 {formatRupee(basePrice)}
               </div>
               <span className="text-[11px] text-neutral-500 font-medium block mt-0.5">
@@ -668,13 +668,13 @@ export default function PropertyCardnew({ property }) {
             <button
               type="button"
               onClick={handleCardClick}
-              className="w-full h-11 bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-11 bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>View Stay</span>
               <ChevronRight className="w-4 h-4 stroke-[2.5]" />
             </button>
 
-            <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-emerald-700 text-center">
+            <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold text-emerald-700 text-center">
               <Zap className="w-3 h-3 text-emerald-600 fill-emerald-600" />
               <span>Instant Confirmation</span>
             </div>
@@ -729,21 +729,21 @@ export default function PropertyCardnew({ property }) {
           {/* Top Left Badges: Promoted Spotlight, Most Booked, or Guest Favourite */}
           <div className="absolute top-3 left-3 flex flex-col gap-1 items-start z-10">
             {isPromoted ? (
-              <div className="bg-gradient-to-r from-[#ff6900] to-[#ea580c] text-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
+              <div className="bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
                 <Sparkles className="w-2.5 h-2.5 text-white fill-white" />
-                <span className="text-[10px] font-bold tracking-tight">
+                <span className="text-[10px] font-semibold tracking-tight">
                   {promoBadge}
                 </span>
               </div>
             ) : isMostBooked ? (
-              <div className="bg-gradient-to-r from-red-600 to-amber-600 text-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
-                <Flame className="w-2.5 h-2.5 text-amber-200 fill-amber-200" />
-                <span className="text-[10px] font-bold tracking-tight">
+              <div className="bg-[#1E293B] text-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
+                <Flame className="w-2.5 h-2.5 text-white fill-white" />
+                <span className="text-[10px] font-semibold tracking-tight">
                   Most Booked
                 </span>
               </div>
             ) : isGuestFavourite ? (
-              <div className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full font-bold text-[10px] shadow-xs flex items-center gap-1 border border-black/5">
+              <div className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full font-semibold text-[10px] shadow-xs flex items-center gap-1 border border-black/5">
                 <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                 <span>{property?.tags?.[0] || "Guest favourite"}</span>
               </div>
@@ -760,7 +760,7 @@ export default function PropertyCardnew({ property }) {
             >
               <Heart
                 className={`w-4 h-4 transition-colors ${
-                  isLiked ? "fill-[#ff6900] text-[#ff6900]" : "text-neutral-700"
+                  isLiked ? "fill-rose-500 text-rose-500" : "text-neutral-700"
                 }`}
               />
             </button>
@@ -794,7 +794,7 @@ export default function PropertyCardnew({ property }) {
           <div className="flex items-start justify-between mb-3 gap-2">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 mb-1">
-                <h3 className="text-base sm:text-lg font-bold text-neutral-900 group-hover:text-[#ff6900] transition-colors truncate">
+                <h3 className="text-base sm:text-lg font-semibold text-neutral-900 group-hover:text-[#1E293B] transition-colors truncate">
                   {property?.name}
                 </h3>
                 {property?.isapproved && (
@@ -805,7 +805,7 @@ export default function PropertyCardnew({ property }) {
                 )}
               </div>
               <div className="flex items-center gap-1 text-xs text-neutral-500 truncate">
-                <MapPin className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                 <span className="truncate">
                   {property?.address?.addressLine || ""}
                   {property?.address?.city ? `, ${property?.address?.city}` : ""}
@@ -813,9 +813,9 @@ export default function PropertyCardnew({ property }) {
               </div>
             </div>
             <div className="text-right shrink-0">
-              <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200/80">
+              <div className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                <span className="font-bold text-xs text-neutral-900">
+                <span className="font-semibold text-xs text-neutral-900">
                   {formattedRating} of 5
                 </span>
               </div>
@@ -826,13 +826,13 @@ export default function PropertyCardnew({ property }) {
           <div className="flex items-center gap-4 mb-3 text-xs text-neutral-600 font-medium">
             {property?.maxCapacity && (
               <span className="flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-[#ff6900]" />
+                <Users className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>Upto {property.maxCapacity} Guests</span>
               </span>
             )}
             {property?.baths != null && (
               <span className="flex items-center gap-1.5">
-                <Bath className="w-3.5 h-3.5 text-[#ff6900]" />
+                <Bath className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>{property.baths} {property.baths === 1 ? "Bath" : "Baths"}</span>
               </span>
             )}
@@ -848,10 +848,10 @@ export default function PropertyCardnew({ property }) {
                 {property.greatFor.slice(0, 2).map((item, index) => (
                   <div
                     key={index}
-                    className="bg-orange-50 text-neutral-800 border border-orange-200/80 px-2.5 py-0.5 rounded-full flex items-center gap-1 text-xs font-semibold"
+                    className="bg-slate-100 text-slate-800 border border-slate-200 px-2.5 py-0.5 rounded-full flex items-center gap-1 text-xs font-semibold"
                   >
                     {greatForIcons[item] || (
-                      <Sun className="w-3 h-3 text-[#ff6900]" />
+                      <Sun className="w-3 h-3 text-[#1E293B]" />
                     )}
                     <span>{item}</span>
                   </div>
@@ -891,7 +891,7 @@ export default function PropertyCardnew({ property }) {
                 </div>
               </div>
               <div className="flex flex-col justify-center items-end">
-                <div className="text-lg font-black text-neutral-900">
+                <div className="text-lg font-semibold text-neutral-900">
                   {formatRupee(property?.pricing?.weekdayPrice || basePrice)}
                 </div>
                 {property?.pricing?.weekendPrice > (property?.pricing?.weekdayPrice || 0) && (
@@ -908,7 +908,7 @@ export default function PropertyCardnew({ property }) {
                   e.stopPropagation();
                   handleCardClick();
                 }}
-                className="w-full h-11 bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-11 bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold text-sm rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Book Now →</span>
               </button>

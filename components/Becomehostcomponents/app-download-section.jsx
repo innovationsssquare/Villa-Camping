@@ -15,7 +15,7 @@ export function AppDownloadSection() {
                 <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
                   AVAILABLE NOW
                 </span>
-                <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4 leading-tight">
+                <h2 className="text-4xl sm:text-5xl font-semibold text-foreground mb-4 leading-tight">
                   Manage your hosting on the go
                 </h2>
               </div>

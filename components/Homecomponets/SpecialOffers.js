@@ -95,7 +95,7 @@ export function SpecialOffers() {
     <section id="offers" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4 tracking-tight">
             Special Offers & Packages
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -123,14 +123,14 @@ export function SpecialOffers() {
                       <div className="absolute top-4 left-4 bg-emerald-600 text-white px-3 py-1 rounded-full text-sm font-medium">
                         {offer.badge}
                       </div>
-                      <div className="absolute top-4 right-4 bg-amber-400 text-amber-900 px-3 py-2 rounded-xl font-bold">
+                      <div className="absolute top-4 right-4 bg-[#1E293B] text-white px-3 py-2 rounded-xl font-semibold">
                         {offer.discount}
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="p-6">
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">
+                      <h3 className="text-xl font-semibold text-gray-900 mb-2">
                         {offer.title}
                       </h3>
                       <p className="text-gray-600 mb-4 leading-relaxed">
@@ -205,17 +205,17 @@ export function SpecialOffers() {
         </div>
 
         {/* CTA Section */}
-        <div className="mt-16 text-center bg-gradient-to-r from-emerald-700 to-emerald-800 rounded-3xl p-8 md:p-12">
-          <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-4 tracking-tight">
+        <div className="mt-16 text-center bg-slate-50 border border-slate-200 rounded-3xl p-8 md:p-12">
+          <h3 className="text-2xl md:text-3xl font-semibold text-slate-900 mb-4 tracking-tight">
             Ready to Save on Your Next Getaway?
           </h3>
-          <p className="text-emerald-100 mb-6 max-w-2xl mx-auto">
+          <p className="text-slate-600 mb-6 max-w-2xl mx-auto">
            {` These offers won't last forever. Book now and create unforgettable memories 
             at unbeatable prices.`}
           </p>
           <Button 
             size="lg" 
-            className="bg-white text-emerald-800 hover:bg-gray-100 px-8 py-3"
+            className="bg-[#1E293B] text-white hover:bg-[#0F172A] px-8 py-3"
           >
             View All Offers
           </Button>

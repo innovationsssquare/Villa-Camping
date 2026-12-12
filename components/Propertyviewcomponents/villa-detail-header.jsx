@@ -95,9 +95,9 @@ export default function VillaDetailHeader() {
 
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
-      targetElement.classList.add("ring-2", "ring-[#ff6900]", "ring-offset-2");
+      targetElement.classList.add("ring-2", "ring-[#1E293B]", "ring-offset-2");
       setTimeout(() => {
-        targetElement.classList.remove("ring-2", "ring-[#ff6900]", "ring-offset-2");
+        targetElement.classList.remove("ring-2", "ring-[#1E293B]", "ring-offset-2");
       }, 1500);
     }
   };
@@ -152,7 +152,7 @@ export default function VillaDetailHeader() {
                     type="button"
                     className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-neutral-50 transition-colors text-left group cursor-pointer"
                   >
-                    <Home className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                    <Home className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                     <span className="text-xs font-semibold text-neutral-800 group-hover:text-neutral-950 truncate max-w-[130px] lg:max-w-[170px]">
                       {propertyDisplayName}
                     </span>
@@ -164,20 +164,20 @@ export default function VillaDetailHeader() {
                 >
                   <div className="space-y-3">
                     <div className="border-b border-neutral-100 pb-3">
-                      <div className="text-[11px] font-bold tracking-wider text-[#ff6900] uppercase">
+                      <div className="text-[11px] font-semibold tracking-wider text-[#1E293B] uppercase">
                         Current Stay
                       </div>
-                      <div className="text-sm font-bold text-neutral-900 mt-0.5">
+                      <div className="text-sm font-semibold text-neutral-900 mt-0.5">
                         {villa?.name || inferredCategoryLabel}
                       </div>
                       <div className="flex items-center gap-1 text-xs text-neutral-500 mt-0.5">
-                        <MapPin className="w-3 h-3 text-[#ff6900]" />
+                        <MapPin className="w-3 h-3 text-[#1E293B]" />
                         <span>
                           {villa?.address?.area ? `${villa.address.area}, ` : ""}
                           {villa?.address?.city || "Destination"}
                         </span>
                       </div>
-                      <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-md bg-orange-50 text-[#ff6900] text-[11px] font-semibold border border-orange-200/60">
+                      <div className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-md bg-slate-100 text-[#1E293B] text-[11px] font-semibold border border-slate-200">
                         <Sparkles className="w-3 h-3" />
                         <span>{inferredCategoryLabel}</span>
                         <span>•</span>
@@ -186,7 +186,7 @@ export default function VillaDetailHeader() {
                     </div>
 
                     <div>
-                      <div className="text-[11px] font-bold tracking-wider text-neutral-500 uppercase mb-2">
+                      <div className="text-[11px] font-semibold tracking-wider text-neutral-500 uppercase mb-2">
                         Explore Other Property Types
                       </div>
                       <div className="grid grid-cols-2 gap-2">
@@ -201,13 +201,13 @@ export default function VillaDetailHeader() {
                                 router.push(`/category/${type.slug}`);
                                 setPropertyPopoverOpen(false);
                               }}
-                              className="flex items-center gap-2 p-2 rounded-xl border border-neutral-200/80 hover:border-[#ff6900] hover:bg-orange-50/40 text-left transition-all group cursor-pointer"
+                              className="flex items-center gap-2 p-2 rounded-xl border border-neutral-200/80 hover:border-[#1E293B] hover:bg-slate-100 text-left transition-all group cursor-pointer"
                             >
-                              <div className="w-7 h-7 rounded-lg bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0 group-hover:bg-[#ff6900] group-hover:text-white transition-colors">
+                              <div className="w-7 h-7 rounded-lg bg-slate-100 text-[#1E293B] flex items-center justify-center shrink-0 group-hover:bg-[#1E293B] group-hover:text-white transition-colors">
                                 <Icon className="w-3.5 h-3.5" />
                               </div>
                               <div className="min-w-0">
-                                <div className="text-xs font-bold text-neutral-800 group-hover:text-[#ff6900] truncate">
+                                <div className="text-xs font-semibold text-neutral-800 group-hover:text-[#1E293B] truncate">
                                   {type.name}
                                 </div>
                               </div>
@@ -233,7 +233,7 @@ export default function VillaDetailHeader() {
                     }}
                     className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-neutral-50 transition-colors text-left group cursor-pointer"
                   >
-                    <CalendarIcon className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                    <CalendarIcon className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                     <span className="text-xs font-semibold text-neutral-800 group-hover:text-neutral-950 truncate max-w-[140px] lg:max-w-[180px]">
                       {getDateDisplayText()}
                     </span>
@@ -275,7 +275,7 @@ export default function VillaDetailHeader() {
                     type="button"
                     className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-neutral-50 transition-colors text-left group cursor-pointer"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                    <Users className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                     <span className="text-xs font-semibold text-neutral-800 group-hover:text-neutral-950 truncate max-w-[120px] lg:max-w-[150px]">
                       {getGuestDisplayText()}
                     </span>
@@ -309,7 +309,7 @@ export default function VillaDetailHeader() {
               <button
                 type="button"
                 onClick={handleSearchClick}
-                className="w-8 h-8 rounded-full bg-neutral-900 hover:bg-[#ff6900] text-white flex items-center justify-center shadow-xs shrink-0 ml-1 transition-all duration-200 hover:scale-105 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-slate-900 hover:bg-[#1E293B] text-white flex items-center justify-center shadow-xs shrink-0 ml-1 transition-all duration-200 hover:scale-105 cursor-pointer"
                 title="View booking & availability"
               >
                 <Search className="w-3.5 h-3.5 text-white" />
@@ -325,7 +325,7 @@ export default function VillaDetailHeader() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="font-semibold text-xs text-neutral-700 hover:text-[#ff6900] hover:bg-orange-50/60 rounded-full px-3.5 transition-colors"
+                className="font-semibold text-xs text-neutral-700 hover:text-[#1E293B] hover:bg-slate-100 rounded-full px-3.5 transition-colors"
               >
                 Become a host
               </Button>
@@ -336,7 +336,7 @@ export default function VillaDetailHeader() {
               variant="ghost"
               size="icon"
               onClick={() => router.push("/account")}
-              className="rounded-full hover:bg-orange-50/60 hover:text-[#ff6900] transition-colors w-9 h-9"
+              className="rounded-full hover:bg-slate-100 hover:text-[#1E293B] transition-colors w-9 h-9"
               title="My Account"
             >
               <Users className="w-4.5 h-4.5 text-neutral-700" />
@@ -347,7 +347,7 @@ export default function VillaDetailHeader() {
               <PopoverTrigger asChild>
                 <button
                   type="button"
-                  className="flex items-center gap-1.5 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold px-3.5 py-2 rounded-full transition-all shadow-xs cursor-pointer active:scale-95"
+                  className="flex items-center gap-1.5 bg-slate-900 hover:bg-neutral-800 text-white text-xs font-semibold px-3.5 py-2 rounded-full transition-all shadow-xs cursor-pointer active:scale-95"
                 >
                   <Phone className="w-3.5 h-3.5 text-white" />
                   <span>Get in touch</span>
@@ -360,7 +360,7 @@ export default function VillaDetailHeader() {
               >
                 <div className="space-y-3">
                   <div className="border-b border-neutral-100 pb-2.5">
-                    <div className="text-xs font-bold text-neutral-900">
+                    <div className="text-xs font-semibold text-neutral-900">
                       Need help booking this stay?
                     </div>
                     <p className="text-[11px] text-neutral-500 mt-0.5">
@@ -370,13 +370,13 @@ export default function VillaDetailHeader() {
 
                   <a
                     href="tel:+918669186483"
-                    className="flex items-center gap-3 p-2.5 rounded-xl border border-neutral-150 hover:border-[#ff6900] hover:bg-orange-50/40 transition-all group"
+                    className="flex items-center gap-3 p-2.5 rounded-xl border border-neutral-150 hover:border-[#1E293B] hover:bg-slate-100 transition-all group"
                   >
-                    <div className="w-8 h-8 rounded-full bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0 group-hover:bg-[#ff6900] group-hover:text-white transition-colors">
+                    <div className="w-8 h-8 rounded-full bg-slate-100 text-[#1E293B] flex items-center justify-center shrink-0 group-hover:bg-[#1E293B] group-hover:text-white transition-colors">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-neutral-900 group-hover:text-[#ff6900]">
+                      <div className="text-xs font-semibold text-neutral-900 group-hover:text-[#1E293B]">
                         Call Concierge
                       </div>
                       <div className="text-[11px] text-neutral-500 font-medium">
@@ -395,7 +395,7 @@ export default function VillaDetailHeader() {
                       <MessageCircle className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-neutral-900 group-hover:text-green-600">
+                      <div className="text-xs font-semibold text-neutral-900 group-hover:text-green-600">
                         Chat on WhatsApp
                       </div>
                       <div className="text-[11px] text-neutral-500 font-medium">
@@ -407,13 +407,13 @@ export default function VillaDetailHeader() {
                   <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs">
                     <Link
                       href="/become-host"
-                      className="text-neutral-600 hover:text-[#ff6900] font-semibold transition-colors"
+                      className="text-neutral-600 hover:text-[#1E293B] font-semibold transition-colors"
                     >
                       Host your property
                     </Link>
                     <Link
                       href="/account/support"
-                      className="text-[#ff6900] hover:underline font-semibold"
+                      className="text-[#1E293B] hover:underline font-semibold"
                     >
                       Help Center
                     </Link>

@@ -44,7 +44,7 @@ export default function PropertyHeaderSection() {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
           <div className="flex-1">
             <div className="mb-6">
-              <h1 className="text-3xl lg:text-3xl font-bold text-gray-900 mb-3 tracking-tight drop-shadow-lg">
+              <h1 className="text-3xl lg:text-3xl font-semibold text-gray-900 mb-3 tracking-tight drop-shadow-lg">
                 {cottage?.name} - {cottage?.address?.addressLine}
               </h1>
               <div className="flex items-center gap-2 text-gray-600">
@@ -68,7 +68,7 @@ export default function PropertyHeaderSection() {
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1">
                     <FaStar className="w-5 h-5 text-amber-400" />
-                    <span className="font-bold text-lg text-black drop-shadow">
+                    <span className="font-semibold text-lg text-black drop-shadow">
                       {cottage?.averageRating || "0"}
                     </span>
                     <span className="text-black/80">/5</span>
@@ -161,7 +161,7 @@ export default function PropertyHeaderSection() {
               <div className="text-center">
                 <div className="mb-4">
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-4xl font-bold text-gray-900">
+                    <span className="text-4xl font-semibold text-gray-900">
                       ₹{basePrice.toLocaleString("en-IN")}
                     </span>
                   </div>

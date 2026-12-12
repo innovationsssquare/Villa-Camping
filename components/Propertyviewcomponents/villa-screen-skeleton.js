@@ -254,7 +254,7 @@ function DesktopPropertySkeleton() {
                 </div>
 
                 {/* Reserve Action Button */}
-                <Skeleton className="h-12 w-full rounded-xl bg-gradient-to-r from-orange-400/80 to-[#e05d00]/80 shadow-md" />
+                <Skeleton className="h-12 w-full rounded-xl bg-gradient-to-r from-slate-300/80 to-slate-400/80 shadow-md" />
 
                 {/* Reassurance text */}
                 <Skeleton className="h-3 w-44 mx-auto rounded" />
@@ -392,7 +392,7 @@ function MobilePropertySkeleton() {
             </div>
             <Skeleton className="h-4 w-32 rounded" />
           </div>
-          <Skeleton className="h-11 sm:h-12 w-36 rounded-xl bg-gradient-to-r from-orange-400 to-[#e05d00] opacity-80" />
+          <Skeleton className="h-11 sm:h-12 w-36 rounded-xl bg-gradient-to-r from-slate-300 to-slate-400 opacity-80" />
         </div>
       </div>
     </div>

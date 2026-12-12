@@ -50,7 +50,7 @@ const EditProfileDialog = ({ open, onOpenChange, onSave, initialData }) => {
           {/* Profile Picture */}
           {/* <div className="flex flex-col items-center gap-4">
             <div className="relative">
-              <div className="w-24 h-24 bg-amber-300 rounded-full overflow-hidden">
+              <div className="w-24 h-24 bg-slate-100 rounded-full overflow-hidden">
                
               </div>
               <button
@@ -135,7 +135,7 @@ const EditProfileDialog = ({ open, onOpenChange, onSave, initialData }) => {
             >
               Cancel
             </Button>
-            <Button type="submit" className="bg-black flex-1 hover:bg-black"  disabled={isLoading}>
+            <Button type="submit" className="bg-slate-900 flex-1 hover:bg-slate-800"  disabled={isLoading}>
               {isLoading ? "Saving..." : "Save Changes"}
             </Button>
           </div>

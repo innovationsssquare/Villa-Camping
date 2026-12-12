@@ -94,8 +94,8 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
       });
       const el = document.getElementById("drawer-terms-container") || document.getElementById("drawer-terms");
       if (el) {
-        el.classList.add("ring-2", "ring-orange-500", "ring-offset-2");
-        setTimeout(() => el.classList.remove("ring-2", "ring-orange-500", "ring-offset-2"), 2500);
+        el.classList.add("ring-2", "ring-[#1E293B]", "ring-offset-2");
+        setTimeout(() => el.classList.remove("ring-2", "ring-[#1E293B]", "ring-offset-2"), 2500);
       }
       return;
     }
@@ -108,11 +108,11 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
       <DrawerContent className="max-h-[92vh] bg-white rounded-t-3xl border-t border-neutral-200">
         <DrawerHeader className="flex flex-row items-center justify-between px-5 py-3.5 border-b border-neutral-100">
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-[#ff6900]">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase text-[#1E293B]">
               <Shield className="w-3.5 h-3.5" />
               <span>Guest Details</span>
             </div>
-            <DrawerTitle className="text-base font-bold text-neutral-900 text-left mt-0.5">
+            <DrawerTitle className="text-base font-semibold text-neutral-900 text-left mt-0.5">
               Verify Contact Information
             </DrawerTitle>
           </div>
@@ -128,7 +128,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
           {/* Booking For */}
           <div>
-            <Label className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2 block">
+            <Label className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2 block">
               I am booking for:
             </Label>
             <RadioGroup
@@ -140,7 +140,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
                 <RadioGroupItem
                   value="myself"
                   id="mobile-myself"
-                  className="border-2 border-[#ff6900] text-[#ff6900]"
+                  className="border-2 border-[#1E293B] text-[#1E293B]"
                 />
                 <Label
                   htmlFor="mobile-myself"
@@ -153,7 +153,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
                 <RadioGroupItem
                   value="someone-else"
                   id="mobile-someone-else"
-                  className="border-2 border-neutral-300 text-[#ff6900]"
+                  className="border-2 border-neutral-300 text-[#1E293B]"
                 />
                 <Label
                   htmlFor="mobile-someone-else"
@@ -175,7 +175,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
                 <Input
                   value={customerDetails?.firstName || ""}
                   onChange={(e) => handleInputChange("firstName", e.target.value)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] pr-8"
+                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] pr-8"
                   placeholder="First name"
                 />
                 {validateField("firstName", customerDetails?.firstName) && (
@@ -194,7 +194,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
                 <Input
                   value={customerDetails?.lastName || ""}
                   onChange={(e) => handleInputChange("lastName", e.target.value)}
-                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] pr-8"
+                  className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] pr-8"
                   placeholder="Last name"
                 />
                 {validateField("lastName", customerDetails?.lastName) && (
@@ -218,7 +218,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
                   const val = e.target.value.replace("+91 ", "").replace(/\D/g, "");
                   if (val.length <= 10) handleInputChange("mobile", val);
                 }}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] pr-8"
+                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] pr-8"
                 placeholder="10-digit mobile number"
               />
               {validateField("mobile", customerDetails?.mobile) && (
@@ -238,7 +238,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
               <Input
                 value={customerDetails?.email || ""}
                 onChange={(e) => handleInputChange("email", e.target.value)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] pr-8"
+                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] pr-8"
                 placeholder="e.g. name@example.com"
                 type="email"
               />
@@ -259,7 +259,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
               <Input
                 value={customerDetails?.city || ""}
                 onChange={(e) => handleInputChange("city", e.target.value)}
-                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] pr-8"
+                className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200/90 rounded-xl text-neutral-900 text-sm focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] pr-8"
                 placeholder="e.g. Mumbai, Pune, Delhi"
               />
               {Boolean(customerDetails?.city?.trim() && customerDetails.city.trim().length >= 2) && (
@@ -277,14 +277,14 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
           className={`mx-4 mt-3 mb-1 p-3 rounded-2xl border transition-all duration-300 flex items-start gap-2.5 ${
             acceptedTerms
               ? "bg-emerald-50/50 border-emerald-300 text-neutral-900"
-              : "bg-orange-50/60 border-orange-300 text-neutral-900 shadow-xs"
+              : "bg-slate-50 border-slate-300 text-neutral-900 shadow-xs"
           }`}
         >
           <Checkbox
             id="drawer-terms"
             checked={Boolean(acceptedTerms)}
             onCheckedChange={(checked) => dispatch(setAcceptedTerms(Boolean(checked)))}
-            className="mt-0.5 h-4.5 w-4.5 border-neutral-400 data-[state=checked]:bg-[#ff6900] data-[state=checked]:border-[#ff6900]"
+            className="mt-0.5 h-4.5 w-4.5 border-neutral-400 data-[state=checked]:bg-[#1E293B] data-[state=checked]:border-[#1E293B]"
           />
           <label
             htmlFor="drawer-terms"
@@ -294,7 +294,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
             <Link
               href="/terms-of-service"
               target="_blank"
-              className="text-[#ff6900] hover:underline font-bold"
+              className="text-[#1E293B] hover:underline font-semibold"
             >
               Terms & Conditions
             </Link>
@@ -302,7 +302,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
             <Link
               href="/cancellation-policy"
               target="_blank"
-              className="text-[#ff6900] hover:underline font-bold"
+              className="text-[#1E293B] hover:underline font-semibold"
             >
               Cancellation Policy
             </Link>{" "}
@@ -316,7 +316,7 @@ export default function BookingDetailsDrawer({ isOpen, onClose, onPayNow }) {
             type="button"
             onClick={handlePayNow}
             disabled={!isFormValid()}
-            className="w-full h-12 bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-bold rounded-xl shadow-md shadow-orange-500/20 text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full h-12 bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold rounded-xl shadow-md shadow-slate-900/15 text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             Confirm & Proceed to Payment
           </Button>

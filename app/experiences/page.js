@@ -271,12 +271,12 @@ export default function ExperiencesPage() {
           {/* Center: Bold White Headline & Translucent Tag */}
           <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pt-14 pb-14">
             <div className="flex flex-col items-center max-w-sm">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-[1.22] drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-[1.22] drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
                 Curated Local Experiences
               </h1>
 
               <div className="mt-3.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-white/70 bg-black/30 backdrop-blur-md text-white text-xs font-semibold tracking-wide shadow-sm">
-                <Compass className="w-3.5 h-3.5 text-[#ff6900]" />
+                <Compass className="w-3.5 h-3.5 text-white" />
                 <span>Western Ghats Scenic Spots</span>
               </div>
             </div>
@@ -288,7 +288,7 @@ export default function ExperiencesPage() {
           <div className="bg-white rounded-[24px] p-3.5 sm:p-4 shadow-[0_4px_20px_rgba(0,0,0,0.06)] border border-neutral-200/80">
             {/* Box 1: Search input box */}
             <div className="w-full bg-[#f8f9fc] hover:bg-[#ebf0f7] border border-neutral-200/60 rounded-2xl px-3.5 py-3 flex items-center gap-2.5 transition-all shadow-2xs">
-              <Search className="w-4 h-4 text-[#ff6900] shrink-0" />
+              <Search className="w-4 h-4 text-[#1E293B] shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
@@ -316,12 +316,12 @@ export default function ExperiencesPage() {
                 className="bg-[#f8f9fc] hover:bg-[#ebf0f7] border border-neutral-200/60 rounded-2xl px-3 py-2.5 flex items-center justify-between cursor-pointer transition-all active:scale-[0.99] min-w-0 shadow-2xs text-left"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-6 h-6 rounded-full bg-orange-100/80 flex items-center justify-center text-[#ff6900] shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[#1E293B] shrink-0">
                     <Compass className="w-3.5 h-3.5" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] text-neutral-500 font-medium">Category</span>
-                    <span className="text-[11px] font-bold text-neutral-900 truncate">
+                    <span className="text-[11px] font-semibold text-neutral-900 truncate">
                       {activeCategory}
                     </span>
                   </div>
@@ -336,12 +336,12 @@ export default function ExperiencesPage() {
                 className="bg-[#f8f9fc] hover:bg-[#ebf0f7] border border-neutral-200/60 rounded-2xl px-3 py-2.5 flex items-center justify-between cursor-pointer transition-all active:scale-[0.99] min-w-0 shadow-2xs text-left"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-6 h-6 rounded-full bg-orange-100/80 flex items-center justify-center text-[#ff6900] shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[#1E293B] shrink-0">
                     <MapPin className="w-3.5 h-3.5" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] text-neutral-500 font-medium">Destination</span>
-                    <span className="text-[11px] font-bold text-neutral-900 truncate">
+                    <span className="text-[11px] font-semibold text-neutral-900 truncate">
                       {selectedLocation}
                     </span>
                   </div>
@@ -362,7 +362,7 @@ export default function ExperiencesPage() {
                     className={cn(
                       "whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer",
                       isActive
-                        ? "bg-[#ff6900] text-white shadow-xs"
+                        ? "bg-[#1E293B] text-white shadow-xs"
                         : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                     )}
                   >
@@ -379,7 +379,7 @@ export default function ExperiencesPage() {
                 const el = document.getElementById("all-experiences");
                 el?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="mt-3.5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ff6900] via-[#ff7a1a] to-[#ea580c] hover:from-[#f97316] hover:to-[#c2410c] active:scale-[0.98] text-white font-bold text-sm shadow-[0_8px_24px_rgba(255,105,0,0.36)] flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="mt-3.5 w-full py-3.5 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.98] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               <Search className="w-4 h-4 stroke-[2.5]" />
               <span>Explore {filteredExperiences.length} Experiences</span>
@@ -394,8 +394,8 @@ export default function ExperiencesPage() {
             <DrawerHeader className="text-left px-5 pt-2 pb-3 border-b border-neutral-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <DrawerTitle className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                    <Compass className="w-5 h-5 text-[#ff6900]" />
+                  <DrawerTitle className="text-lg font-semibold text-neutral-900 flex items-center gap-2">
+                    <Compass className="w-5 h-5 text-[#1E293B]" />
                     <span>Select Category</span>
                   </DrawerTitle>
                   <div className="text-xs text-neutral-500 font-medium mt-0.5">
@@ -420,12 +420,12 @@ export default function ExperiencesPage() {
                       setActiveCategory(cat);
                       setIsCategoryDrawerOpen(false);
                     }}
-                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#ff6900]"
+                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#1E293B]"
                   >
-                    <span className={cn("text-sm", isSelected ? "font-bold text-[#ff6900]" : "font-medium text-neutral-800")}>
+                    <span className={cn("text-sm", isSelected ? "font-semibold text-[#1E293B]" : "font-medium text-neutral-800")}>
                       {cat}
                     </span>
-                    {isSelected && <Check className="w-4 h-4 text-[#ff6900]" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#1E293B]" />}
                   </button>
                 );
               })}
@@ -440,8 +440,8 @@ export default function ExperiencesPage() {
             <DrawerHeader className="text-left px-5 pt-2 pb-3 border-b border-neutral-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <DrawerTitle className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-[#ff6900]" />
+                  <DrawerTitle className="text-lg font-semibold text-neutral-900 flex items-center gap-2">
+                    <MapPin className="w-5 h-5 text-[#1E293B]" />
                     <span>Select Destination Area</span>
                   </DrawerTitle>
                   <div className="text-xs text-neutral-500 font-medium mt-0.5">
@@ -466,15 +466,15 @@ export default function ExperiencesPage() {
                       setSelectedLocation(loc.name);
                       setIsLocationDrawerOpen(false);
                     }}
-                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#ff6900]"
+                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#1E293B]"
                   >
                     <div className="flex items-center gap-2">
-                      <span className={cn("text-sm", isSelected ? "font-bold text-[#ff6900]" : "font-medium text-neutral-800")}>
+                      <span className={cn("text-sm", isSelected ? "font-semibold text-[#1E293B]" : "font-medium text-neutral-800")}>
                         {loc.name}
                       </span>
                       <span className="text-xs text-neutral-400">({loc.count} spots)</span>
                     </div>
-                    {isSelected && <Check className="w-4 h-4 text-[#ff6900]" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#1E293B]" />}
                   </button>
                 );
               })}
@@ -500,7 +500,7 @@ export default function ExperiencesPage() {
           {/* Gradients matching homepage hero for rich contrast */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/75 pointer-events-none z-[1]" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent pointer-events-none z-[1]" />
-          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#ff6900]/15 rounded-full blur-3xl pointer-events-none z-[1]" />
+          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-slate-400/15 rounded-full blur-3xl pointer-events-none z-[1]" />
         </div>
 
         {/* Content Container (pt-28 md:pt-32 accounts for transparent header) */}
@@ -508,14 +508,14 @@ export default function ExperiencesPage() {
           <div className="max-w-3xl flex flex-col">
             {/* Transparent Blur Badge */}
             <div className="inline-flex items-center self-start gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white text-xs font-semibold mb-4 shadow-sm">
-              <Compass className="w-3.5 h-3.5 text-[#ff6900] animate-pulse shrink-0" />
+              <Compass className="w-3.5 h-3.5 text-white animate-pulse shrink-0" />
               <span>Curated Western Ghats Experiences</span>
               <span className="w-1 h-1 rounded-full bg-white/60 mx-0.5" />
               <span className="text-white/80 font-normal">Lonavala, Pawana &amp; Khandala</span>
             </div>
 
             {/* Main Headline: Bold White Text with Editorial Proportions */}
-            <h1 className="text-2xl md:text-4xl lg:text-[44px] font-black text-white tracking-tight leading-[1.18] drop-shadow-lg">
+            <h1 className="text-2xl md:text-4xl lg:text-[44px] font-semibold text-white tracking-tight leading-[1.18] drop-shadow-lg">
               Curated Local Experiences &amp; Scenic Spots
             </h1>
 
@@ -532,7 +532,7 @@ export default function ExperiencesPage() {
                   const el = document.getElementById("all-experiences");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#ff6900] to-[#ea580c] hover:from-[#f97316] hover:to-[#c2410c] text-white font-semibold text-sm shadow-[0_6px_20px_rgba(255,105,0,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-sm border border-white/20 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>Explore All Experiences</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -542,7 +542,7 @@ export default function ExperiencesPage() {
                 href="/category/all"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-medium text-sm shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#ff6900]" />
+                <MapPin className="w-3.5 h-3.5 text-white" />
                 <span>Browse Stays Near Spots</span>
               </Link>
             </div>
@@ -550,7 +550,7 @@ export default function ExperiencesPage() {
             {/* Quick Destination Filter Pills */}
             <div className="flex flex-wrap items-center gap-2 mt-7 py-0.5">
               <span className="text-white/70 text-xs font-semibold uppercase tracking-wider mr-1 flex items-center gap-1 shrink-0">
-                <Compass className="w-3.5 h-3.5 text-[#ff6900]" />
+                <Compass className="w-3.5 h-3.5 text-white" />
                 Explore by Area:
               </span>
               {POPULAR_LOCATIONS.map((loc) => {
@@ -567,7 +567,7 @@ export default function ExperiencesPage() {
                     className={cn(
                       "inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-xs",
                       isSelected
-                        ? "bg-[#ff6900] text-white shadow-md shadow-[#ff6900]/30 font-bold"
+                        ? "bg-white text-slate-900 shadow-md font-semibold"
                         : "bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white"
                     )}
                   >
@@ -583,11 +583,11 @@ export default function ExperiencesPage() {
           <div className="mt-10 pt-5 border-t border-white/15 flex items-center justify-between gap-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#ff6900]/20 border border-[#ff6900]/40 flex items-center justify-center text-[#ff6900] shrink-0">
+                <div className="w-7 h-7 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white shrink-0">
                   <Compass className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">Handpicked Sites</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Handpicked Sites</div>
                   <div className="text-white/60 text-[10px]">Treks, lakes &amp; forts</div>
                 </div>
               </div>
@@ -596,16 +596,16 @@ export default function ExperiencesPage() {
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">Verified Access</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Verified Access</div>
                   <div className="text-white/60 text-[10px]">Updated travel timings</div>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center text-yellow-400 shrink-0">
-                  <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
+                <div className="w-7 h-7 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white shrink-0">
+                  <Sparkles className="w-3.5 h-3.5 text-white" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">4.9 / 5 Guest Rating</div>
+                  <div className="text-white text-xs font-semibold leading-tight">4.9 / 5 Guest Rating</div>
                   <div className="text-white/60 text-[10px]">Scenic Western Ghats</div>
                 </div>
               </div>
@@ -614,7 +614,7 @@ export default function ExperiencesPage() {
                   <MapPin className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">Near Private Stays</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Near Private Stays</div>
                   <div className="text-white/60 text-[10px]">Short scenic drives</div>
                 </div>
               </div>
@@ -635,7 +635,7 @@ export default function ExperiencesPage() {
                 placeholder="Search Tiger Point, Pawana Lake, Lohagad Fort, Caves..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-2 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30 focus:border-[#ff6900] transition-all"
+                className="w-full pl-10 pr-9 py-2 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30 focus:border-[#1E293B] transition-all"
               />
               {searchQuery && (
                 <button
@@ -649,7 +649,7 @@ export default function ExperiencesPage() {
 
             <p className="text-xs text-neutral-500 font-medium">
               Showing{" "}
-              <span className="text-neutral-900 font-bold">
+              <span className="text-neutral-900 font-semibold">
                 {filteredExperiences.length}
               </span>{" "}
               handpicked spots
@@ -666,7 +666,7 @@ export default function ExperiencesPage() {
                   onClick={() => setActiveCategory(cat)}
                   className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#ff6900] text-white shadow-xs font-semibold"
+                      ? "bg-[#1E293B] text-white shadow-xs font-semibold"
                       : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200/80 hover:text-neutral-900"
                   }`}
                 >
@@ -681,7 +681,7 @@ export default function ExperiencesPage() {
         {filteredExperiences.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-2xl border border-neutral-200/80 p-8 space-y-3">
             <Compass className="w-10 h-10 text-neutral-300 mx-auto" />
-            <h3 className="text-base font-bold text-neutral-800">
+            <h3 className="text-base font-semibold text-neutral-800">
               No matching spots found
             </h3>
             <p className="text-xs text-neutral-500 max-w-sm mx-auto">
@@ -708,7 +708,7 @@ export default function ExperiencesPage() {
               return (
                 <div
                   key={spot.id}
-                  className="group flex flex-col bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-2xs hover:shadow-lg hover:border-orange-200 transition-all duration-300"
+                  className="group flex flex-col bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-2xs hover:shadow-lg hover:border-slate-200 transition-all duration-300"
                 >
                   {/* Image Container with Real Photograph */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
@@ -723,24 +723,24 @@ export default function ExperiencesPage() {
 
                     {/* Category Badge */}
                     <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-neutral-900 backdrop-blur-md shadow-2xs">
-                      <CategoryIcon className="w-3 h-3 text-[#ff6900]" />
+                      <CategoryIcon className="w-3 h-3 text-[#1E293B]" />
                       <span>{spot.category}</span>
                     </div>
 
                     {/* Rating Pill */}
                     <div className="absolute top-3 right-3">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-neutral-950/80 text-white backdrop-blur-md">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-950/80 text-white backdrop-blur-md">
                         ★ {spot.rating}
                       </span>
                     </div>
 
                     {/* Bottom Title Overlay */}
                     <div className="absolute bottom-3 left-3 right-3">
-                      <h2 className="text-base sm:text-lg font-bold text-white leading-snug drop-shadow-sm group-hover:text-orange-200 transition-colors">
+                      <h2 className="text-base sm:text-lg font-semibold text-white leading-snug drop-shadow-sm group-hover:text-slate-200 transition-colors">
                         {spot.title}
                       </h2>
                       <p className="text-[11px] text-neutral-200 flex items-center gap-1 mt-0.5">
-                        <MapPin className="w-3 h-3 text-orange-400 shrink-0" />
+                        <MapPin className="w-3 h-3 text-slate-200 shrink-0" />
                         <span className="truncate">{spot.location}</span>
                       </p>
                     </div>
@@ -755,18 +755,18 @@ export default function ExperiencesPage() {
                     {/* Meta Info Grid */}
                     <div className="grid grid-cols-2 gap-2 text-[11px] bg-neutral-50/80 p-2.5 rounded-xl border border-neutral-100">
                       <div className="flex items-center gap-1.5 text-neutral-700">
-                        <Calendar className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <Calendar className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                         <span className="truncate font-medium">{spot.bestTime}</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-neutral-700">
-                        <Clock className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <Clock className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                         <span className="truncate font-medium">{spot.duration}</span>
                       </div>
                     </div>
 
                     {/* Highlights List */}
                     <div className="space-y-1.5 pt-0.5">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
                         Key Highlights
                       </p>
                       <ul className="space-y-1">
@@ -775,7 +775,7 @@ export default function ExperiencesPage() {
                             key={i}
                             className="flex items-center gap-2 text-xs text-neutral-700"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900] shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B] shrink-0" />
                             <span className="truncate">{hl}</span>
                           </li>
                         ))}
@@ -786,7 +786,7 @@ export default function ExperiencesPage() {
                     <div className="pt-2">
                       <Link
                         href={spot.stayLink}
-                        className="inline-flex w-full items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-[#ff6900] text-white text-xs font-semibold shadow-2xs transition-colors group/btn"
+                        className="inline-flex w-full items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold shadow-2xs transition-colors group/btn"
                       >
                         <span>Find Stays Nearby</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
@@ -800,28 +800,28 @@ export default function ExperiencesPage() {
         )}
 
         {/* Local Concierge Assistance Callout */}
-        <section className="mt-12 md:mt-16 rounded-2xl md:rounded-3xl bg-neutral-950 text-white p-6 sm:p-10 relative overflow-hidden border border-neutral-800 shadow-lg">
+        <section className="mt-12 md:mt-16 rounded-2xl md:rounded-3xl bg-slate-50 text-slate-900 p-6 sm:p-10 relative overflow-hidden border border-slate-200 shadow-2xs">
           <div className="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-orange-400 text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#1E293B] text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Villa Concierge & Local Guides</span>
             </div>
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight leading-snug">
               Need custom guided treks or private transfers?
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
               Our local Villa Concierge team can organize certified guides for Lohagad & Rajmachi fort hikes, private SUV transfers between Mumbai or Pune, and sunset boat rentals at Pawana Lake for your stay.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 href="/category/all"
-                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-semibold shadow-xs transition-all"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold shadow-xs transition-all"
               >
                 Browse Stays Near These Spots
               </Link>
               <Link
                 href="/account/support"
-                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 backdrop-blur-md transition-all"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-300 transition-all"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
                 Contact Concierge

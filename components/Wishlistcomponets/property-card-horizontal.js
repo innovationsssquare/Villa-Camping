@@ -72,7 +72,7 @@ export function PropertyCardHorizontal({ property, onRemove }) {
 
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-1">
-            {property.bestRated && <Badge className="bg-yellow-500 text-white text-xs px-2 py-1">Best Rated</Badge>}
+            {property.bestRated && <Badge className="bg-[#1E293B] text-white text-xs px-2 py-1">Best Rated</Badge>}
             {property.popular && <Badge className="bg-blue-600 text-white text-xs px-2 py-1">Popular</Badge>}
             {property.seasonal && <Badge className="bg-green-600 text-white text-xs px-2 py-1">Seasonal</Badge>}
           </div>
@@ -132,7 +132,7 @@ export function PropertyCardHorizontal({ property, onRemove }) {
           {/* Price and Actions */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-xl md:text-2xl font-bold text-gray-900">₹{property.price.toLocaleString()}</span>
+              <span className="text-xl md:text-2xl font-semibold text-gray-900">₹{property.price.toLocaleString()}</span>
               {property.originalPrice && (
                 <span className="text-sm text-gray-500 line-through">₹{property.originalPrice.toLocaleString()}</span>
               )}

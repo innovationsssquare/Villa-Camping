@@ -55,10 +55,10 @@ const CottageDetails = () => {
     10;
 
   return (
-    <div className="p-3 space-y-3 w-full overflow-hidden">
+    <div className="relative z-10 -mt-6 rounded-t-3xl bg-white pt-5 px-4 pb-3 space-y-3 w-full overflow-hidden shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
       {/* Title and Location */}
       <div>
-        <h1 className="text-xl font-bold text-neutral-900">
+        <h1 className="text-xl font-semibold text-neutral-900">
           {cottage?.name} {cottage?.address?.addressLine ? `- ${cottage.address.addressLine}` : ""}
         </h1>
         <div className="flex justify-between items-center mt-0.5">
@@ -70,7 +70,7 @@ const CottageDetails = () => {
               href={cottage.brochure}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 flex justify-center items-center gap-1.5 text-[#ff6900] text-xs font-semibold bg-orange-50 border border-orange-200/80 hover:bg-orange-100 px-3 py-1.5 rounded-lg shadow-2xs transition-colors"
+              className="mt-1 flex justify-center items-center gap-1.5 text-[#1E293B] text-xs font-semibold bg-slate-50 border border-slate-200/80 hover:bg-slate-100 px-3 py-1.5 rounded-lg shadow-2xs transition-colors"
             >
               <FaFilePdf /> View Brochure
             </a>
@@ -80,18 +80,18 @@ const CottageDetails = () => {
 
       {/* Rating and Reviews */}
       <div className="flex items-center space-x-3">
-        <div className="bg-orange-50/80 border border-orange-200/70 px-2.5 py-0.5 rounded-full">
-          <span className="text-xs font-bold text-orange-800">Guest Favourite</span>
+        <div className="bg-slate-50/80 border border-slate-200/70 px-2.5 py-0.5 rounded-full">
+          <span className="text-xs font-semibold text-slate-800">Guest Favourite</span>
         </div>
         <div className="flex items-center space-x-1">
           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-          <span className="font-bold text-sm text-gray-900">{rating}</span>
+          <span className="font-semibold text-sm text-gray-900">{rating}</span>
           <span className="text-gray-400 text-xs">/ 5</span>
         </div>
         <Link
           href="#reviews"
           scroll={true}
-          className="text-[#ff6900] text-xs font-semibold underline underline-offset-2"
+          className="text-[#1E293B] text-xs font-semibold underline underline-offset-2"
         >
           {reviewCount} Reviews
         </Link>
@@ -100,16 +100,16 @@ const CottageDetails = () => {
       {/* Accommodation Details Badges */}
       <div className="flex items-center w-full space-x-2 text-xs">
         <div className="flex-1 flex items-center justify-center py-2 px-2 gap-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/60 font-medium text-gray-800">
-          <Users className="w-3.5 h-3.5 text-[#ff6900]" />
+          <Users className="w-3.5 h-3.5 text-[#1E293B]" />
           <span>Up to {totalMaxCapacity} Guests</span>
         </div>
         <div className="flex-1 flex items-center justify-center py-2 px-2 gap-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/60 font-medium text-gray-800">
-          <Home className="w-3.5 h-3.5 text-[#ff6900]" />
+          <Home className="w-3.5 h-3.5 text-[#1E293B]" />
           <span>{totalCottagesCount} Cottages</span>
         </div>
         {cottage?.baths > 0 && (
           <div className="flex-1 flex items-center justify-center py-2 px-2 gap-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/60 font-medium text-gray-800">
-            <Bath className="w-3.5 h-3.5 text-[#ff6900]" />
+            <Bath className="w-3.5 h-3.5 text-[#1E293B]" />
             <span>{cottage.baths} Baths</span>
           </div>
         )}
@@ -119,7 +119,7 @@ const CottageDetails = () => {
       {cottage?.greatFor?.length > 0 && (
         <div className="pt-1">
           <div className="flex flex-wrap gap-1.5 items-center">
-            <span className="text-xs font-bold text-gray-500 uppercase tracking-wider mr-1">Great for:</span>
+            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mr-1">Great for:</span>
             {cottage.greatFor.map((item, index) => (
               <span
                 key={index}
@@ -142,7 +142,7 @@ const CottageDetails = () => {
                 key={index}
                 className="flex flex-col items-center justify-center p-2 rounded-xl bg-neutral-50 border border-neutral-200/70 text-center"
               >
-                <CustomAmenityIcon name={amenity} className="w-5 h-5 text-[#ff6900] mb-1" />
+                <CustomAmenityIcon name={amenity} className="w-5 h-5 text-[#1E293B] mb-1" />
                 <span className="text-[10px] font-medium text-gray-700 truncate w-full">
                   {amenity}
                 </span>

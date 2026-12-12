@@ -54,11 +54,11 @@ export function GuestSelectionDrawer({ isOpen, onClose }) {
         <DrawerHeader className="text-left px-5 pt-2 pb-3 border-b border-neutral-150">
           <div className="flex items-center justify-between">
             <div>
-              <DrawerTitle className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#ff6900]" />
+              <DrawerTitle className="text-lg font-semibold text-neutral-900 flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#1E293B]" />
                 <span>Who's Coming?</span>
               </DrawerTitle>
-              <div className="text-xs text-[#ff6900] font-semibold mt-0.5">
+              <div className="text-xs text-[#1E293B] font-semibold mt-0.5">
                 {summaryPill}
               </div>
             </div>
@@ -74,7 +74,7 @@ export function GuestSelectionDrawer({ isOpen, onClose }) {
           {/* Adults */}
           <div className="flex items-center justify-between py-4">
             <div>
-              <div className="font-bold text-sm text-neutral-900">Adults</div>
+              <div className="font-semibold text-sm text-neutral-900">Adults</div>
               <div className="text-xs text-neutral-500 mt-0.5">
                 Ages 13 or above
               </div>
@@ -94,7 +94,7 @@ export function GuestSelectionDrawer({ isOpen, onClose }) {
           {/* Children */}
           <div className="flex items-center justify-between py-4">
             <div>
-              <div className="font-bold text-sm text-neutral-900">Children</div>
+              <div className="font-semibold text-sm text-neutral-900">Children</div>
               <div className="text-xs text-neutral-500 mt-0.5">
                 Ages 2–12 years
               </div>
@@ -114,7 +114,7 @@ export function GuestSelectionDrawer({ isOpen, onClose }) {
           {/* Infants */}
           <div className="flex items-center justify-between py-4">
             <div>
-              <div className="font-bold text-sm text-neutral-900">Infants</div>
+              <div className="font-semibold text-sm text-neutral-900">Infants</div>
               <div className="text-xs text-neutral-500 mt-0.5">
                 Under 2 years (doesn't count toward max)
               </div>
@@ -134,7 +134,7 @@ export function GuestSelectionDrawer({ isOpen, onClose }) {
           {/* Pets */}
           <div className="flex items-center justify-between py-4">
             <div>
-              <div className="font-bold text-sm text-neutral-900">Pets</div>
+              <div className="font-semibold text-sm text-neutral-900">Pets</div>
               <div className="text-xs text-neutral-500 mt-0.5">
                 Bringing a service animal or companion?
               </div>
@@ -156,7 +156,7 @@ export function GuestSelectionDrawer({ isOpen, onClose }) {
         <DrawerFooter className="px-5 py-3 border-t border-neutral-150 bg-white">
           <Button
             onClick={handleConfirm}
-            className="w-full py-3 h-12 text-sm font-bold bg-[#ff6900] hover:bg-[#e05d00] text-white rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer"
+            className="w-full py-3 h-12 text-sm font-semibold bg-[#1E293B] hover:bg-[#0F172A] text-white rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer"
           >
             Confirm Guests ({totalGuests})
           </Button>

@@ -161,7 +161,7 @@ export function ProfileSheet({ isTransparent = false }) {
             {currentUser?.profilePic ? (
               <AvatarImage src={currentUser.profilePic} alt={currentUser.fullName} />
             ) : null}
-            <AvatarFallback className="bg-neutral-900 text-[11px] font-medium text-white">
+            <AvatarFallback className="bg-slate-900 text-[11px] font-medium text-white">
               {isLoggedIn ? getUserInitials(currentUser?.fullName) : <User className="h-3.5 w-3.5 text-neutral-300" />}
             </AvatarFallback>
           </Avatar>
@@ -173,17 +173,17 @@ export function ProfileSheet({ isTransparent = false }) {
         <SheetHeader className="border-b border-neutral-100 p-6 bg-gradient-to-b from-neutral-50/80 to-white">
           {isLoggedIn ? (
             <div className="flex items-center gap-3.5">
-              <Avatar className="h-13 w-13 ring-2 ring-[#ff6900]/20 shadow-xs">
+              <Avatar className="h-13 w-13 ring-2 ring-[#1E293B]/15 shadow-xs">
                 {currentUser?.profilePic ? (
                   <AvatarImage src={currentUser.profilePic} alt={currentUser?.fullName} />
                 ) : null}
-                <AvatarFallback className="bg-gradient-to-br from-[#ff6900] to-[#e05d00] text-base font-bold text-white shadow-xs">
+                <AvatarFallback className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-base font-semibold text-white shadow-xs">
                   {getUserInitials(currentUser?.fullName)}
                 </AvatarFallback>
               </Avatar>
               <div className="text-left min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <SheetTitle className="text-base font-bold text-neutral-900 truncate">
+                  <SheetTitle className="text-base font-semibold text-neutral-900 truncate">
                     {currentUser?.fullName || "Member"}
                   </SheetTitle>
                   <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -198,12 +198,12 @@ export function ProfileSheet({ isTransparent = false }) {
           ) : (
             <div className="text-left">
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#ff6900] animate-pulse" />
-                <span className="text-[11px] font-bold tracking-wider uppercase text-[#ff6900]">
+                <span className="w-2 h-2 rounded-full bg-[#1E293B] animate-pulse" />
+                <span className="text-[11px] font-semibold tracking-wider uppercase text-[#1E293B]">
                   Welcome to ThevillaCamp
                 </span>
               </div>
-              <SheetTitle className="text-lg font-bold text-neutral-900">
+              <SheetTitle className="text-lg font-semibold text-neutral-900">
                 Sign in for the full luxury experience
               </SheetTitle>
               <SheetDescription className="text-xs text-neutral-500 mt-1 mb-3">
@@ -214,7 +214,7 @@ export function ProfileSheet({ isTransparent = false }) {
                   setOpen(false);
                   openAuthModal();
                 }}
-                className="w-full bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-semibold rounded-xl py-2.5 shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                className="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold rounded-xl py-2.5 shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
               >
                 <LogIn className="w-3.5 h-3.5" /> Sign In / Register
               </Button>
@@ -229,11 +229,11 @@ export function ProfileSheet({ isTransparent = false }) {
             <div className="grid grid-cols-2 gap-2.5 mb-6">
               <div
                 onClick={() => handleNavigate("/booking")}
-                className="cursor-pointer group rounded-xl p-3 bg-neutral-50 hover:bg-orange-50/60 border border-neutral-100 hover:border-orange-200/70 transition-all text-left"
+                className="cursor-pointer group rounded-xl p-3 bg-neutral-50 hover:bg-slate-100/80 border border-neutral-100 hover:border-slate-300 transition-all text-left"
               >
                 <div className="flex items-center justify-between mb-1">
-                  <CalendarCheck className="w-4 h-4 text-[#ff6900]" />
-                  <span className="text-xs font-bold text-neutral-900 bg-white px-2 py-0.5 rounded-full shadow-2xs border border-neutral-100">
+                  <CalendarCheck className="w-4 h-4 text-[#1E293B]" />
+                  <span className="text-xs font-semibold text-neutral-900 bg-white px-2 py-0.5 rounded-full shadow-2xs border border-neutral-100">
                     {bookingsCount}
                   </span>
                 </div>
@@ -243,11 +243,11 @@ export function ProfileSheet({ isTransparent = false }) {
 
               <div
                 onClick={() => handleNavigate("/wishlist")}
-                className="cursor-pointer group rounded-xl p-3 bg-neutral-50 hover:bg-orange-50/60 border border-neutral-100 hover:border-orange-200/70 transition-all text-left"
+                className="cursor-pointer group rounded-xl p-3 bg-neutral-50 hover:bg-slate-100/80 border border-neutral-100 hover:border-slate-300 transition-all text-left"
               >
                 <div className="flex items-center justify-between mb-1">
-                  <Heart className="w-4 h-4 text-[#ff6900]" />
-                  <span className="text-xs font-bold text-neutral-900 bg-white px-2 py-0.5 rounded-full shadow-2xs border border-neutral-100">
+                  <Heart className="w-4 h-4 text-[#1E293B]" />
+                  <span className="text-xs font-semibold text-neutral-900 bg-white px-2 py-0.5 rounded-full shadow-2xs border border-neutral-100">
                     {wishlistCount}
                   </span>
                 </div>
@@ -259,7 +259,7 @@ export function ProfileSheet({ isTransparent = false }) {
 
           {/* Primary Navigation Links */}
           <div className="space-y-1 mb-6">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2 px-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2 px-1">
               Explore & Book
             </p>
 
@@ -267,8 +267,8 @@ export function ProfileSheet({ isTransparent = false }) {
               onClick={() => handleNavigate("/booking")}
               className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all hover:bg-neutral-50 group cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-orange-50 flex items-center justify-center transition-colors">
-                <CalendarCheck className="h-4 w-4 text-neutral-700 group-hover:text-[#ff6900]" />
+              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-slate-100 flex items-center justify-center transition-colors">
+                <CalendarCheck className="h-4 w-4 text-neutral-700 group-hover:text-[#1E293B]" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -290,8 +290,8 @@ export function ProfileSheet({ isTransparent = false }) {
               onClick={() => handleNavigate("/wishlist")}
               className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all hover:bg-neutral-50 group cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-orange-50 flex items-center justify-center transition-colors">
-                <Heart className="h-4 w-4 text-neutral-700 group-hover:text-[#ff6900]" />
+              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-slate-100 flex items-center justify-center transition-colors">
+                <Heart className="h-4 w-4 text-neutral-700 group-hover:text-[#1E293B]" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -299,7 +299,7 @@ export function ProfileSheet({ isTransparent = false }) {
                     Wishlist
                   </p>
                   {wishlistCount > 0 && (
-                    <Badge className="bg-[#ff6900] text-white rounded-full text-[10px] px-1.5 py-0">
+                    <Badge className="bg-[#1E293B] text-white rounded-full text-[10px] px-1.5 py-0">
                       {wishlistCount}
                     </Badge>
                   )}
@@ -313,15 +313,15 @@ export function ProfileSheet({ isTransparent = false }) {
               onClick={() => handleNavigate("/experiences")}
               className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all hover:bg-neutral-50 group cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-orange-50 flex items-center justify-center transition-colors">
-                <Compass className="h-4 w-4 text-neutral-700 group-hover:text-[#ff6900]" />
+              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-slate-100 flex items-center justify-center transition-colors">
+                <Compass className="h-4 w-4 text-neutral-700 group-hover:text-[#1E293B]" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-neutral-800 group-hover:text-neutral-950">
                     Experiences
                   </p>
-                  <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded-full">
+                  <span className="text-[10px] font-semibold bg-slate-100 text-[#1E293B] border border-slate-200 px-1.5 py-0.2 rounded-full">
                     Lonavala
                   </span>
                 </div>
@@ -334,15 +334,15 @@ export function ProfileSheet({ isTransparent = false }) {
               onClick={() => handleNavigate("/services")}
               className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all hover:bg-neutral-50 group cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-orange-50 flex items-center justify-center transition-colors">
-                <Sparkles className="h-4 w-4 text-neutral-700 group-hover:text-[#ff6900]" />
+              <div className="w-8 h-8 rounded-lg bg-neutral-100 group-hover:bg-slate-100 flex items-center justify-center transition-colors">
+                <Sparkles className="h-4 w-4 text-neutral-700 group-hover:text-[#1E293B]" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-neutral-800 group-hover:text-neutral-950">
                     Concierge & Services
                   </p>
-                  <span className="text-[10px] font-semibold bg-orange-100 text-[#ff6900] px-1.5 py-0.2 rounded-full">
+                  <span className="text-[10px] font-semibold bg-slate-100 text-[#1E293B] px-1.5 py-0.2 rounded-full">
                     Coming Soon
                   </span>
                 </div>
@@ -357,30 +357,30 @@ export function ProfileSheet({ isTransparent = false }) {
           {/* Become a Host Card */}
           <div
             onClick={() => handleNavigate("/become-host")}
-            className="cursor-pointer mb-5 p-4 rounded-2xl bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-800 text-white shadow-sm hover:shadow-md transition-all group"
+            className="cursor-pointer mb-5 p-4 rounded-2xl bg-slate-50 hover:bg-slate-100/90 border border-slate-200 text-slate-900 shadow-xs hover:shadow-sm transition-all group"
           >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center">
-                  <HomeIcon className="w-4 h-4 text-[#ff6900]" />
+                <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center">
+                  <HomeIcon className="w-4 h-4 text-[#1E293B]" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Partner with Us
                 </span>
               </div>
-              <ArrowRight className="w-4 h-4 text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all" />
+              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" />
             </div>
-            <h4 className="text-sm font-bold text-white mb-1">
+            <h4 className="text-sm font-semibold text-slate-900 mb-1">
               Become a Villa or Camp Host
             </h4>
-            <p className="text-xs text-neutral-300 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               List your premium property with ThevillaCamp and welcome verified travelers across Maharashtra.
             </p>
           </div>
 
           {/* Support & Preferences */}
           <div className="space-y-1 mb-4">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2 px-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2 px-1">
               Assistance & Legal
             </p>
 
@@ -459,7 +459,7 @@ export function ProfileSheet({ isTransparent = false }) {
             <button
               type="button"
               onClick={() => handleNavigate("/account/support")}
-              className="text-[#ff6900] font-semibold hover:underline cursor-pointer"
+              className="text-[#1E293B] font-semibold hover:underline cursor-pointer"
             >
               Help & Support
             </button>

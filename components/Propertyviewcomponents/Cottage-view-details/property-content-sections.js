@@ -57,15 +57,15 @@ export default function PropertyContentSections() {
         id="highlightss"
         className="scroll-mt-32 min-h-[300px] transition-all duration-500 ease-out"
       >
-        <h2 className="text-2xl font-bold text-black mb-6 transition-all duration-300">
+        <h2 className="text-2xl font-semibold text-black mb-6 transition-all duration-300">
           Property Highlights
         </h2>
 
         {/* The StayVista Experience */}
         <div className="mb-8">
           <div className="flex items-center mb-6">
-            <div className="w-1 h-8 bg-black mr-4 transition-all duration-300"></div>
-            <h3 className="text-xl font-bold text-black transition-all duration-300">
+            <div className="w-1 h-8 bg-[#1E293B] mr-4 transition-all duration-300"></div>
+            <h3 className="text-xl font-semibold text-black transition-all duration-300">
               The VillaCamp Experience
             </h3>
           </div>
@@ -88,7 +88,7 @@ export default function PropertyContentSections() {
                     unoptimized
                   />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center transition-all duration-300 group-hover:bg-black/60">
-                    <h4 className="text-white font-bold text-center px-4 transition-all duration-300 group-hover:transform group-hover:scale-105 text-sm uppercase">
+                    <h4 className="text-white font-semibold text-center px-4 transition-all duration-300 group-hover:transform group-hover:scale-105 text-sm uppercase">
                       {titles[index] || ""}
                     </h4>
                   </div>
@@ -104,7 +104,7 @@ export default function PropertyContentSections() {
         id="refund-policyy"
         className="scroll-mt-32 min-h-[200px] transition-all duration-500 ease-out"
       >
-        <h2 className="text-2xl font-bold text-black mb-6 transition-all duration-300">
+        <h2 className="text-2xl font-semibold text-black mb-6 transition-all duration-300">
           Rules and Refund Policy
         </h2>
         <Card className="border-gray-200 border transition-all duration-300">
@@ -163,7 +163,7 @@ export default function PropertyContentSections() {
           id="tents-list"
           className="scroll-mt-32 min-h-[250px] transition-all duration-500 ease-out"
         >
-          <h2 className="text-2xl font-bold text-black mb-6">
+          <h2 className="text-2xl font-semibold text-black mb-6">
             Available Cottages
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -195,7 +195,7 @@ export default function PropertyContentSections() {
                 {/* Card Info */}
                 <CardContent className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <h3 className="text-lg font-bold text-black mb-2">
+                    <h3 className="text-lg font-semibold text-black mb-2">
                       {tent.cottageType}
                     </h3>
                     <div className="flex gap-4 text-sm text-gray-600 mb-3">
@@ -212,7 +212,7 @@ export default function PropertyContentSections() {
 
                   <div className="flex items-center justify-between pt-3 border-t border-gray-100">
                     <div>
-                      <p className="text-xl font-black text-black">
+                      <p className="text-xl font-semibold text-black">
                         ₹{calculateBasePriceForRange(checkInDate, checkOutDate, tent.pricing).toLocaleString("en-IN")}
                       </p>
                       <p className="text-xs text-gray-500">per night + taxes</p>
@@ -222,7 +222,7 @@ export default function PropertyContentSections() {
                         setSelectedCottage(tent);
                         setDrawerOpen(true);
                       }}
-                      className="bg-black hover:bg-gray-800 text-white rounded-lg flex items-center gap-1 px-4"
+                      className="bg-slate-900 hover:bg-slate-800 text-white rounded-lg flex items-center gap-1 px-4"
                       size="sm"
                     >
                       <Eye className="w-4 h-4" />
@@ -242,7 +242,7 @@ export default function PropertyContentSections() {
         className="scroll-mt-32 min-h-[300px] transition-all duration-500 ease-out"
       >
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-black transition-all duration-300">
+          <h2 className="text-2xl font-semibold text-black transition-all duration-300">
             Reviews
           </h2>
           <div className="flex items-center space-x-2 transition-all duration-300 hover:transform hover:scale-105">
@@ -318,7 +318,7 @@ export default function PropertyContentSections() {
         id="amenitiess"
         className="scroll-mt-32 min-h-[200px] transition-all duration-500 ease-out"
       >
-        <h2 className="text-2xl font-bold text-black mb-3 transition-all duration-300">
+        <h2 className="text-2xl font-semibold text-black mb-3 transition-all duration-300">
           Amenities
         </h2>
 
@@ -354,7 +354,7 @@ export default function PropertyContentSections() {
         id="locationn"
         className="scroll-mt-32 min-h-[400px] transition-all duration-500 ease-out"
       >
-        <h2 className="text-2xl font-bold text-black mb-6 transition-all duration-300">
+        <h2 className="text-2xl font-semibold text-black mb-6 transition-all duration-300">
           Location
         </h2>
         <Card className="border-gray-200 transition-all duration-300 hover:shadow-lg">
@@ -400,7 +400,7 @@ export default function PropertyContentSections() {
         id="faqss"
         className="scroll-mt-32 min-h-[200px] transition-all duration-500 ease-out"
       >
-        <h2 className="text-2xl font-bold text-black mb-6 transition-all duration-300">
+        <h2 className="text-2xl font-semibold text-black mb-6 transition-all duration-300">
           Explore Your Stay
         </h2>
         {cottage?.faqs?.length > 0 ? (

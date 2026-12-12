@@ -45,24 +45,24 @@ const StickyTabs = ({ tabs, activeTab, onTabChange, isSticky, hasEvents }) => {
             return (
               <div
                 key={tab.id}
-                className="relative inline-flex p-[1.5px] my-1 mr-1 rounded-full bg-gradient-to-r from-[#ff6900] via-rose-500 to-amber-400 animate-pulse hover:animate-none"
+                className="relative inline-flex p-[1.5px] my-1 mr-1 rounded-full bg-gradient-to-r from-slate-300 via-slate-400 to-slate-300 animate-pulse hover:animate-none"
               >
                 <button
                   ref={isSelected ? activeTabRef : null}
                   onClick={() => onTabChange(tab.id)}
                   className={cn(
-                    "px-3 py-1 text-xs font-bold whitespace-nowrap rounded-full transition-all flex items-center gap-1.5 cursor-pointer",
+                    "px-3 py-1 text-xs font-semibold whitespace-nowrap rounded-full transition-all flex items-center gap-1.5 cursor-pointer",
                     isSelected
-                      ? "bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white shadow-xs"
+                      ? "bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white shadow-xs"
                       : "bg-white text-gray-900"
                   )}
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff6900]"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1E293B]"></span>
                   </span>
                   <span>{tab.label}</span>
-                  <span className="text-[9px] uppercase px-1 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white font-extrabold">
+                  <span className="text-[9px] uppercase px-1 rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white font-semibold">
                     Live
                   </span>
                 </button>
@@ -78,7 +78,7 @@ const StickyTabs = ({ tabs, activeTab, onTabChange, isSticky, hasEvents }) => {
               className={cn(
                 "px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer",
                 isSelected
-                  ? "text-[#ff6900] border-[#ff6900]"
+                  ? "text-[#1E293B] border-[#1E293B]"
                   : "text-gray-500 border-transparent hover:text-gray-900"
               )}
             >

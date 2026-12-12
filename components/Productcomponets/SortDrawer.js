@@ -100,7 +100,7 @@ export function SortDrawer({ trigger }) {
             type="button"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-neutral-50 text-neutral-800 border border-neutral-200/90 shadow-2xs font-semibold text-xs cursor-pointer transition-all hover:border-neutral-400"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#ff6900]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#1E293B]" />
             <span>Filters</span>
           </button>
         )}
@@ -110,8 +110,8 @@ export function SortDrawer({ trigger }) {
         <DrawerHeader className="border-b border-neutral-150 pb-3 text-left px-5">
           <div className="flex items-center justify-between">
             <div>
-              <DrawerTitle className="text-base font-bold text-neutral-900 flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#ff6900]" />
+              <DrawerTitle className="text-base font-semibold text-neutral-900 flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4 text-[#1E293B]" />
                 <span>Filters & Sorting</span>
               </DrawerTitle>
               <DrawerDescription className="text-xs text-neutral-500 mt-0.5">
@@ -124,7 +124,7 @@ export function SortDrawer({ trigger }) {
                 dispatch(clearAllFilters());
                 setLocalSort("popular");
               }}
-              className="text-xs font-bold text-neutral-500 hover:text-[#ff6900] flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-xs font-semibold text-neutral-500 hover:text-[#1E293B] flex items-center gap-1 cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>
@@ -135,8 +135,8 @@ export function SortDrawer({ trigger }) {
         <ScrollArea className="h-[60vh] px-5 py-4 space-y-6">
           {/* 1. SORT BY */}
           <section className="mb-6">
-            <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#ff6900]" />
+            <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#1E293B]" />
               <span>Sort By</span>
             </h4>
             <div className="grid grid-cols-2 gap-2">
@@ -151,19 +151,19 @@ export function SortDrawer({ trigger }) {
                       dispatch(setSortBy(opt.value));
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${isSelected
-                        ? "bg-orange-50/70 border-[#ff6900] shadow-2xs"
+                        ? "bg-slate-100 border-[#1E293B] shadow-2xs"
                         : "bg-neutral-50 hover:bg-neutral-100/80 border-neutral-200/80"
                       }`}
                   >
                     <div className="flex items-center justify-between">
                       <span
-                        className={`text-xs font-bold ${isSelected ? "text-[#ff6900]" : "text-neutral-800"
+                        className={`text-xs font-semibold ${isSelected ? "text-[#1E293B]" : "text-neutral-800"
                           }`}
                       >
                         {opt.label}
                       </span>
                       {isSelected && (
-                        <Check className="w-3.5 h-3.5 text-[#ff6900] stroke-[3]" />
+                        <Check className="w-3.5 h-3.5 text-[#1E293B] stroke-[3]" />
                       )}
                     </div>
                     <p className="text-[10px] text-neutral-500 mt-0.5 line-clamp-1">
@@ -177,8 +177,8 @@ export function SortDrawer({ trigger }) {
 
           {/* 2. CATEGORY */}
           <section className="mb-6">
-            <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+            <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
               <span>Stay Category</span>
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -198,7 +198,7 @@ export function SortDrawer({ trigger }) {
                       dispatch(clearPropertyType());
                     }}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${isSelected
-                        ? "bg-[#ff6900] text-white border-[#ff6900] shadow-xs"
+                        ? "bg-[#1E293B] text-white border-[#1E293B] shadow-xs"
                         : "bg-neutral-100 hover:bg-neutral-200 text-neutral-700 border-neutral-200/80"
                       }`}
                   >
@@ -212,7 +212,7 @@ export function SortDrawer({ trigger }) {
           {/* 3. PROPERTY TYPE (SUBTYPE) */}
           {availableSubtypes.length > 0 && (
             <section className="mb-6">
-              <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider mb-2.5">
+              <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-2.5">
                 {activeCategory?.name || "Stay"} Type
               </h4>
               <div className="flex flex-wrap gap-2">
@@ -230,7 +230,7 @@ export function SortDrawer({ trigger }) {
                         }
                       }}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${isSelected
-                          ? "bg-orange-50 border-[#ff6900] text-[#ff6900] font-bold"
+                          ? "bg-slate-100 border-[#1E293B] text-[#1E293B] font-semibold"
                           : "bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200"
                         }`}
                     >
@@ -245,10 +245,10 @@ export function SortDrawer({ trigger }) {
           {/* 4. PRICE RANGE */}
           <section className="mb-4">
             <div className="flex items-baseline justify-between mb-2">
-              <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider">
+              <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider">
                 Price Range
               </h4>
-              <span className="text-xs font-bold text-[#ff6900]">
+              <span className="text-xs font-semibold text-[#1E293B]">
                 ₹{formatPrice(priceMin ?? 0)} – ₹{formatPrice(priceMax ?? 60000)}
               </span>
             </div>
@@ -268,7 +268,7 @@ export function SortDrawer({ trigger }) {
                     }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border cursor-pointer transition-colors ${
                       isActive
-                        ? "bg-orange-50 border-[#ff6900] text-[#ff6900] font-bold"
+                        ? "bg-slate-100 border-[#1E293B] text-[#1E293B] font-semibold"
                         : "bg-neutral-100 hover:bg-neutral-200 text-neutral-700 border-neutral-200"
                     }`}
                   >
@@ -297,7 +297,7 @@ export function SortDrawer({ trigger }) {
           <DrawerClose asChild>
             <button
               type="button"
-              className="w-full h-11 bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
+              className="w-full h-11 bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
             >
               Show Results
             </button>

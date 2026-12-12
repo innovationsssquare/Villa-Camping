@@ -276,14 +276,14 @@ export default function TentSelectionModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-2xl sm:max-w-2xl w-[94vw] sm:w-[90vw] md:w-full max-h-[85vh] sm:max-h-[88vh] flex flex-col gap-0 p-0 overflow-hidden rounded-2xl sm:rounded-3xl bg-white border border-gray-100 shadow-2xl z-[150] my-auto">
         {/* Header */}
-        <div className="bg-gradient-to-r from-orange-50 via-white to-amber-50/50 p-4 sm:p-5 border-b border-gray-100 relative flex-shrink-0">
+        <div className="bg-gradient-to-r from-slate-50 via-white to-slate-50 p-4 sm:p-5 border-b border-gray-100 relative flex-shrink-0">
           <div className="flex items-start justify-between pr-8">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff6900] text-[11px] sm:text-xs font-semibold tracking-wide uppercase">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-[#1E293B] text-[11px] sm:text-xs font-semibold tracking-wide uppercase">
                 <Tent className="w-3.5 h-3.5" />
                 <span>Campsite Accommodation</span>
               </div>
-              <DialogTitle className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+              <DialogTitle className="text-xl sm:text-2xl font-semibold text-gray-900 tracking-tight">
                 Select Your Tents
               </DialogTitle>
               <p className="text-xs text-gray-500">
@@ -295,7 +295,7 @@ export default function TentSelectionModal({
           {/* Capacity Progress Bar */}
           <div className="mt-3 p-2.5 sm:p-3 bg-white/80 backdrop-blur rounded-xl border border-gray-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#ff6900] flex-shrink-0" />
+              <Users className="w-4 h-4 text-[#1E293B] flex-shrink-0" />
               <span className="font-medium text-gray-700">
                 Capacity: <strong className="text-gray-900">{totalCapacity}</strong> / {totalGuests} guests needed
               </span>
@@ -306,7 +306,7 @@ export default function TentSelectionModal({
                   <CheckCircle2 className="w-3.5 h-3.5" /> Capacity Satisfied
                 </span>
               ) : (
-                <span className="text-amber-600 flex items-center gap-1">
+                <span className="text-[#1E293B] flex items-center gap-1">
                   <Info className="w-3.5 h-3.5" /> Need {Math.max(0, totalGuests - totalCapacity)} more capacity
                 </span>
               )}
@@ -343,7 +343,7 @@ export default function TentSelectionModal({
                   key={tent._id || tent.tentType}
                   className={`p-4 rounded-xl border transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
                     qty > 0
-                      ? "border-[#ff6900] bg-orange-50/20 shadow-sm"
+                      ? "border-[#1E293B] bg-slate-50/20 shadow-sm"
                       : !isAvailable
                       ? "border-red-100 bg-red-50/30 opacity-75"
                       : "border-gray-200 hover:border-gray-300 bg-white"
@@ -374,7 +374,7 @@ export default function TentSelectionModal({
 
                       {/* Pricing */}
                       <div className="mt-1 flex items-baseline gap-1.5 text-xs text-gray-600">
-                        <span className="text-base font-bold text-gray-900">
+                        <span className="text-base font-semibold text-gray-900">
                           {formatRupee(availability.weekdayPrice)}
                         </span>
                         <span className="text-gray-500 font-normal">
@@ -396,7 +396,7 @@ export default function TentSelectionModal({
                             ✓ {availability.available} units available
                           </span>
                         ) : (
-                          <span className="text-red-700 bg-red-100 px-2 py-0.5 rounded font-bold uppercase text-[10px]">
+                          <span className="text-red-700 bg-red-100 px-2 py-0.5 rounded font-semibold uppercase text-[10px]">
                             Sold Out for selected date
                           </span>
                         )}
@@ -417,11 +417,11 @@ export default function TentSelectionModal({
                           )
                         }
                         disabled={qty <= 0}
-                        className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-[#ff6900] hover:bg-orange-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-[#1E293B] hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-9 text-center font-bold text-sm text-gray-900">
+                      <span className="w-9 text-center font-semibold text-sm text-gray-900">
                         {qty}
                       </span>
                       <button
@@ -434,7 +434,7 @@ export default function TentSelectionModal({
                           )
                         }
                         disabled={!isAvailable || qty >= availability.available}
-                        className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-[#ff6900] hover:bg-orange-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-[#1E293B] hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -478,7 +478,7 @@ export default function TentSelectionModal({
               type="button"
               onClick={applySelection}
               disabled={totalSelectedTents === 0 || allTentsSoldOut}
-              className="rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c55000] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold px-5 h-9 shadow-md transition-all cursor-pointer flex-1 sm:flex-initial"
+              className="rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold px-5 h-9 shadow-md transition-all cursor-pointer flex-1 sm:flex-initial"
             >
               Confirm Selection
             </Button>

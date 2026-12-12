@@ -105,8 +105,8 @@ export const FilterDrawer = ({
           {/* 1. Header (Fixed, Does Not Scroll) */}
           <SheetHeader className="px-6 py-4 border-b border-neutral-200/90 shrink-0 bg-white z-10">
             <div className="flex items-center justify-between">
-              <SheetTitle className="text-left flex items-center gap-2 text-base md:text-lg font-bold text-neutral-900">
-                <div className="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center text-[#ff6900]">
+              <SheetTitle className="text-left flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900">
+                <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#1E293B]">
                   <SlidersHorizontal className="w-4 h-4" />
                 </div>
                 <span>Filters</span>
@@ -116,7 +116,7 @@ export const FilterDrawer = ({
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-xs font-bold text-neutral-500 hover:text-[#ff6900] flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
+                  className="text-xs font-semibold text-neutral-500 hover:text-[#1E293B] flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Clear All</span>
@@ -130,10 +130,10 @@ export const FilterDrawer = ({
             {/* 1. Price Range */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-bold text-sm text-neutral-900">
+                <h3 className="font-semibold text-sm text-neutral-900">
                   Price Range (per night)
                 </h3>
-                <span className="text-xs font-bold text-[#ff6900] bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
+                <span className="text-xs font-semibold text-[#1E293B] bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
                   {formatRupee(priceRange[0])} - {formatRupee(priceRange[1])}
                 </span>
               </div>
@@ -159,7 +159,7 @@ export const FilterDrawer = ({
 
             {/* 2. Property Types Tiles */}
             <div>
-              <h3 className="font-bold text-sm text-neutral-900 mb-3">
+              <h3 className="font-semibold text-sm text-neutral-900 mb-3">
                 Property Type
               </h3>
               <div className="grid grid-cols-2 gap-2.5">
@@ -174,26 +174,26 @@ export const FilterDrawer = ({
                       onClick={() => toggleType(type.id)}
                       className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center gap-3 relative ${
                         isSelected
-                          ? "border-[#ff6900] bg-orange-50/80 text-neutral-900 shadow-xs"
+                          ? "border-[#1E293B] bg-slate-50 text-neutral-900 shadow-xs"
                           : "border-neutral-200/90 hover:border-neutral-300 bg-white text-neutral-700"
                       }`}
                     >
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                           isSelected
-                            ? "bg-[#ff6900] text-white"
+                            ? "bg-[#1E293B] text-white"
                             : "bg-neutral-100 text-neutral-500"
                         }`}
                       >
                         <Icon className="w-4 h-4" />
                       </div>
 
-                      <span className="font-bold text-sm flex-1 truncate">
+                      <span className="font-semibold text-sm flex-1 truncate">
                         {type.label}
                       </span>
 
                       {isSelected && (
-                        <div className="w-5 h-5 rounded-full bg-[#ff6900] text-white flex items-center justify-center shrink-0">
+                        <div className="w-5 h-5 rounded-full bg-[#1E293B] text-white flex items-center justify-center shrink-0">
                           <Check className="w-3 h-3 stroke-[3]" />
                         </div>
                       )}
@@ -207,7 +207,7 @@ export const FilterDrawer = ({
 
             {/* 3. Rooms / Capacity */}
             <div>
-              <h3 className="font-bold text-sm text-neutral-900 mb-3">
+              <h3 className="font-semibold text-sm text-neutral-900 mb-3">
                 Bedrooms
               </h3>
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
@@ -218,9 +218,9 @@ export const FilterDrawer = ({
                       key={room}
                       type="button"
                       onClick={() => setSelectedRooms(room)}
-                      className={`h-9 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer capitalize ${
+                      className={`h-9 px-4 rounded-xl text-xs font-semibold transition-all cursor-pointer capitalize ${
                         isSelected
-                          ? "bg-[#ff6900] text-white shadow-xs"
+                          ? "bg-[#1E293B] text-white shadow-xs"
                           : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200/80"
                       }`}
                     >
@@ -235,7 +235,7 @@ export const FilterDrawer = ({
 
             {/* 4. Amenities Checklist Chips */}
             <div>
-              <h3 className="font-bold text-sm text-neutral-900 mb-3">
+              <h3 className="font-semibold text-sm text-neutral-900 mb-3">
                 Popular Amenities
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -248,7 +248,7 @@ export const FilterDrawer = ({
                       onClick={() => toggleAmenity(amenity)}
                       className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                         isSelected
-                          ? "bg-orange-50 border border-[#ff6900] text-[#ff6900] shadow-xs"
+                          ? "bg-slate-100 border border-[#1E293B] text-[#1E293B] shadow-xs"
                           : "bg-neutral-50 border border-neutral-200/80 text-neutral-700 hover:bg-neutral-100"
                       }`}
                     >
@@ -266,13 +266,13 @@ export const FilterDrawer = ({
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
-                className="flex-1 h-11 rounded-xl text-neutral-700 border-neutral-200 font-bold hover:bg-neutral-100 cursor-pointer"
+                className="flex-1 h-11 rounded-xl text-neutral-700 border-neutral-200 font-semibold hover:bg-neutral-100 cursor-pointer"
                 onClick={() => onOpenChange(false)}
               >
                 Cancel
               </Button>
               <Button
-                className="flex-1 h-11 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-bold shadow-xs hover:shadow-md cursor-pointer"
+                className="flex-1 h-11 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold shadow-xs hover:shadow-md cursor-pointer"
                 onClick={applyFilters}
               >
                 Show Results

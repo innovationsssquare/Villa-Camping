@@ -119,8 +119,8 @@ const Page = () => {
               <ChevronLeft className="h-5 w-5 text-gray-700" />
             </Button>
             <div>
-              <CardTitle className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <LifeBuoy className="w-5 h-5 text-[#106C83]" />
+              <CardTitle className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                <LifeBuoy className="w-5 h-5 text-[#1E293B]" />
                 Customer Support Service
               </CardTitle>
               <p className="text-xs text-gray-500 mt-0.5">
@@ -137,7 +137,7 @@ const Page = () => {
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-gray-900">Support Ticket Raised</h3>
+                <h3 className="text-lg font-semibold text-gray-900">Support Ticket Raised</h3>
                 <p className="text-xs text-gray-500 mt-1 max-w-md mx-auto">
                   Thank you for reaching out. Your request has been assigned to our hospitality desk.
                 </p>
@@ -146,7 +146,7 @@ const Page = () => {
               <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 text-left max-w-md mx-auto space-y-2 text-xs">
                 <div className="flex justify-between items-center pb-2 border-b border-gray-200">
                   <span className="text-gray-500">Ticket Reference:</span>
-                  <span className="font-mono font-bold text-[#106C83] text-sm">
+                  <span className="font-mono font-semibold text-[#1E293B] text-sm">
                     {submittedTicket.ticketId}
                   </span>
                 </div>
@@ -158,7 +158,7 @@ const Page = () => {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-500">Priority:</span>
-                  <span className="uppercase font-bold text-xs text-amber-600">
+                  <span className="uppercase font-semibold text-xs text-amber-600">
                     {submittedTicket.priority}
                   </span>
                 </div>
@@ -192,7 +192,7 @@ const Page = () => {
                 </Button>
                 <Button
                   onClick={() => router.push("/account/support")}
-                  className="bg-[#106C83] hover:bg-[#0c5365] text-white rounded-xl text-xs font-semibold"
+                  className="bg-[#1E293B] hover:bg-[#0c5365] text-white rounded-xl text-xs font-semibold"
                 >
                   Back to Help Center
                 </Button>
@@ -284,7 +284,7 @@ const Page = () => {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#106C83] hover:bg-[#0d596c] text-white font-bold h-12 rounded-xl text-xs shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold h-12 rounded-xl text-xs shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   "Submitting Your Ticket..."

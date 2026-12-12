@@ -28,13 +28,13 @@ const PrivacyPolicy = () => {
               <ChevronLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-base font-bold text-neutral-900">Privacy Policy</h1>
+              <h1 className="text-base font-semibold text-neutral-900">Privacy Policy</h1>
               <p className="text-[11px] text-neutral-500">ThevillaCamp Data Protection</p>
             </div>
           </div>
           <Link
             href="/privacy-policy"
-            className="text-[11px] font-semibold text-[#ff6900] hover:underline flex items-center gap-0.5"
+            className="text-[11px] font-semibold text-[#1E293B] hover:underline flex items-center gap-0.5"
           >
             Full Version <ArrowUpRight className="w-3 h-3" />
           </Link>
@@ -42,15 +42,15 @@ const PrivacyPolicy = () => {
 
         <div className="p-4 sm:p-6 space-y-5">
           {/* Privacy Overview Card */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-800 text-white shadow-xs space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-orange-400 text-[10px] font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#ff6900]" />
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 shadow-2xs space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[#1E293B] text-[10px] font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1E293B]" />
               <span>Your Privacy Matters</span>
             </div>
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="text-lg font-semibold text-slate-900">
               Transparent, Encrypted & Secure
             </h2>
-            <p className="text-xs text-neutral-300 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Last updated: September 2025. We collect only what is necessary to process your luxury villa reservations and provide reliable guest support.
             </p>
           </div>
@@ -58,13 +58,13 @@ const PrivacyPolicy = () => {
           {/* Quick Pillars */}
           <div className="grid grid-cols-2 gap-2.5">
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200/70 text-xs">
-              <Lock className="w-4 h-4 text-[#ff6900] mb-1" />
-              <p className="font-bold text-neutral-900">256-Bit SSL</p>
+              <Lock className="w-4 h-4 text-[#1E293B] mb-1" />
+              <p className="font-semibold text-neutral-900">256-Bit SSL</p>
               <p className="text-[11px] text-neutral-500">Encrypted transmission</p>
             </div>
             <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200/70 text-xs">
               <EyeOff className="w-4 h-4 text-emerald-600 mb-1" />
-              <p className="font-bold text-neutral-900">Zero Selling</p>
+              <p className="font-semibold text-neutral-900">Zero Selling</p>
               <p className="text-[11px] text-neutral-500">No third-party marketing</p>
             </div>
           </div>
@@ -124,14 +124,14 @@ const PrivacyPolicy = () => {
           </Accordion>
 
           {/* Contact Assistance Card */}
-          <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-200/70 text-xs text-neutral-800 space-y-2">
-            <h3 className="font-bold text-neutral-900">Have Privacy Inquiries?</h3>
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-neutral-800 space-y-2">
+            <h3 className="font-semibold text-neutral-900">Have Privacy Inquiries?</h3>
             <p className="text-neutral-600">
               For any questions regarding your data or to request account deletion, reach our privacy team at <span className="font-semibold text-neutral-900">privacy@thevillacamp.com</span>.
             </p>
             <Link
               href="/account/support"
-              className="inline-flex items-center text-[#ff6900] font-semibold hover:underline"
+              className="inline-flex items-center text-[#1E293B] font-semibold hover:underline"
             >
               Contact Support Desk →
             </Link>

@@ -150,23 +150,23 @@ export function PropertyCard({ property }) {
           alt={property.name || "Stay"}
           fill
           unoptimized
-          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 210px, 230px"
+          sizes="(max-width: 640px) 56vw, (max-width: 1024px) 252px, 288px"
           className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
         />
 
         {/* Top Left Badges: Promoted Spotlight, Most Booked, or Guest Favourite */}
         <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 flex flex-col gap-1 items-start">
           {isPromoted ? (
-            <div className="bg-gradient-to-r from-[#ff6900] to-[#ea580c] text-white px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
+            <div className="bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
               <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white fill-white" />
-              <span className="text-[9.5px] sm:text-xs font-bold tracking-tight">
+              <span className="text-[9.5px] sm:text-xs font-semibold tracking-tight">
                 {promoBadge}
               </span>
             </div>
           ) : isMostBooked ? (
-            <div className="bg-gradient-to-r from-red-600 to-amber-600 text-white px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
-              <Flame className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-200 fill-amber-200" />
-              <span className="text-[9.5px] sm:text-xs font-bold tracking-tight">
+            <div className="bg-[#1E293B] text-white px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md flex items-center gap-1 border border-white/20">
+              <Flame className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white fill-white" />
+              <span className="text-[9.5px] sm:text-xs font-semibold tracking-tight">
                 Most Booked
               </span>
             </div>
@@ -190,7 +190,7 @@ export function PropertyCard({ property }) {
             className={cn(
               "w-4 h-4 sm:w-5 sm:h-5 transition-colors drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]",
               isLiked
-                ? "fill-[#ff6900] text-[#ff6900] stroke-[#ff6900]"
+                ? "fill-rose-500 text-rose-500 stroke-rose-500"
                 : "fill-black/30 text-white stroke-[2]"
             )}
           />
@@ -250,7 +250,7 @@ export function PropertyCard({ property }) {
       <div className="mt-2 sm:mt-2.5 px-0.5">
         {/* Line 1: Property Name / Stay in Location */}
         <h3
-          className="font-semibold text-[13px] sm:text-[14px] md:text-base text-neutral-900 truncate leading-snug group-hover:text-[#ff6900] transition-colors"
+          className="font-semibold text-[13px] sm:text-[14px] md:text-base text-neutral-900 truncate leading-snug group-hover:text-[#1E293B] transition-colors"
           title={property.name}
         >
           {property.name ||

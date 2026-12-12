@@ -7,7 +7,7 @@ const ProfileSection = ({ name, email, onEditProfile }) => {
       <div className="bg-white rounded-2xl p-3  border border-gray-300">
         <div className="flex items-start gap-4">
           {/* Profile Avatar */}
-          <div className="w-20 h-20 flex justify-center items-center bg-black  text-white rounded-full overflow-hidden flex-shrink-0">
+          <div className="w-20 h-20 flex justify-center items-center bg-slate-900  text-white rounded-full overflow-hidden flex-shrink-0">
             SA
           </div>
           

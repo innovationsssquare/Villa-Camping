@@ -144,7 +144,7 @@ export const PropertyCard = ({
       <div
         onClick={navigateToProperty}
         className={`group relative bg-white rounded-2xl border transition-all duration-200 p-2.5 flex gap-3 cursor-pointer ${isActive
-          ? "border-2 border-[#ff6900] shadow-md"
+          ? "border-2 border-[#1E293B] shadow-md"
           : "border-neutral-200/90 hover:border-black/20 shadow-xs"
           }`}
       >
@@ -156,7 +156,7 @@ export const PropertyCard = ({
             loading="lazy"
           />
           <div className="absolute top-1.5 left-1.5 z-10">
-            <span className="text-[9px] font-bold text-neutral-900 bg-white/95 px-1.5 py-0.5 rounded-full border border-black/5 shadow-xs capitalize">
+            <span className="text-[9px] font-semibold text-neutral-900 bg-white/95 px-1.5 py-0.5 rounded-full border border-black/5 shadow-xs capitalize">
               {property.type || "Stay"}
             </span>
           </div>
@@ -165,7 +165,7 @@ export const PropertyCard = ({
         <div className="flex-1 flex flex-col justify-between min-w-0 py-0.5">
           <div>
             <div className="flex items-start justify-between gap-1.5">
-              <h4 className="font-bold text-sm text-neutral-900 truncate leading-snug">
+              <h4 className="font-semibold text-sm text-neutral-900 truncate leading-snug">
                 {property.title}
               </h4>
               <div className="flex items-center gap-0.5 shrink-0 text-neutral-900 font-semibold text-xs">
@@ -181,7 +181,7 @@ export const PropertyCard = ({
 
           <div className="flex items-baseline justify-between gap-2 mt-2 pt-1.5 border-t border-neutral-100">
             <div>
-              <span className="text-base font-black text-neutral-900">
+              <span className="text-base font-semibold text-neutral-900">
                 {formatRupee(basePrice)}
               </span>
               <span className="text-xs text-neutral-500 ml-1">night</span>
@@ -190,7 +190,7 @@ export const PropertyCard = ({
             <button
               type="button"
               onClick={navigateToProperty}
-              className="h-7 px-3 rounded-lg bg-black text-white font-bold text-[11px] active:scale-95 cursor-pointer"
+              className="h-7 px-3 rounded-lg bg-slate-900 text-white font-semibold text-[11px] active:scale-95 cursor-pointer"
             >
               View
             </button>
@@ -258,7 +258,7 @@ export const PropertyCard = ({
           <div>
             {/* Row 1: Type in Location + Wishlist Heart */}
             <div className="flex items-center justify-between gap-1.5">
-              <span className="font-bold text-neutral-900 text-xs sm:text-[13px] truncate leading-tight">
+              <span className="font-semibold text-neutral-900 text-xs sm:text-[13px] truncate leading-tight">
                 {propertyTypeName} in {property.location || "Maharashtra"}
               </span>
 
@@ -271,7 +271,7 @@ export const PropertyCard = ({
               >
                 <Heart
                   className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${isLiked
-                    ? "fill-[#ff6900] text-[#ff6900]"
+                    ? "fill-rose-500 text-rose-500"
                     : "text-neutral-700 stroke-[2]"
                     }`}
                 />
@@ -293,14 +293,14 @@ export const PropertyCard = ({
 
           <div>
             {/* Row 4: Star Rating */}
-            <div className="flex items-center gap-1 text-[11px] font-bold text-neutral-900 mb-0.5">
+            <div className="flex items-center gap-1 text-[11px] font-semibold text-neutral-900 mb-0.5">
               <Star className="w-3 h-3 fill-black text-black" />
               <span>{dynamicRating.formattedText}</span>
             </div>
 
             {/* Row 5: Price */}
             <div className="flex items-baseline gap-1">
-              <span className="font-extrabold text-neutral-900 text-xs sm:text-sm">
+              <span className="font-semibold text-neutral-900 text-xs sm:text-sm">
                 {formatRupee(basePrice)}
               </span>
               <span className="text-neutral-500 text-[10px] font-normal">
@@ -321,7 +321,7 @@ export const PropertyCard = ({
       <div
         onClick={navigateToProperty}
         className={`group relative flex flex-col sm:flex-row bg-white rounded-2xl transition-all duration-200 cursor-pointer select-none p-3 gap-4 border ${isActive
-          ? "border-2 border-[#ff6900] shadow-md ring-1 ring-[#ff6900]/20 bg-orange-50/10"
+          ? "border-2 border-[#1E293B] shadow-md ring-1 ring-[#1E293B]/20 bg-slate-50/60"
           : "border-neutral-200/80 hover:border-neutral-300 hover:shadow-xs"
           }`}
       >
@@ -336,7 +336,7 @@ export const PropertyCard = ({
 
           {/* Top-Left Guest favourite */}
           <div className="absolute top-2.5 left-2.5 z-10">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 backdrop-blur-md text-neutral-900 shadow-xs border border-black/5">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/95 backdrop-blur-md text-neutral-900 shadow-xs border border-black/5">
               Guest favourite
             </span>
           </div>
@@ -350,7 +350,7 @@ export const PropertyCard = ({
           >
             <Heart
               className={`w-4 h-4 transition-colors ${isLiked
-                ? "fill-[#ff6900] text-[#ff6900]"
+                ? "fill-rose-500 text-rose-500"
                 : "text-neutral-800 stroke-[2]"
                 }`}
             />
@@ -377,10 +377,10 @@ export const PropertyCard = ({
           <div>
             {/* Title & Star Rating */}
             <div className="flex items-start justify-between gap-2 mb-1">
-              <h3 className="font-bold text-neutral-900 text-base leading-snug truncate">
+              <h3 className="font-semibold text-neutral-900 text-base leading-snug truncate">
                 {propertyTypeName} in {property.location || "Maharashtra"}
               </h3>
-              <div className="flex items-center gap-1 shrink-0 text-neutral-900 font-bold text-xs">
+              <div className="flex items-center gap-1 shrink-0 text-neutral-900 font-semibold text-xs">
                 <Star className="w-3.5 h-3.5 fill-black text-black" />
                 <span>
                   {property.rating?.average
@@ -412,7 +412,7 @@ export const PropertyCard = ({
           {/* Price */}
           <div className="pt-2 border-t border-neutral-100 flex items-baseline justify-between gap-2">
             <div>
-              <span className="font-extrabold text-neutral-900 text-base">
+              <span className="font-semibold text-neutral-900 text-base">
                 {formatRupee(basePrice)}
               </span>
               <span className="text-neutral-600 text-xs ml-1">
@@ -432,7 +432,7 @@ export const PropertyCard = ({
     <div
       onClick={navigateToProperty}
       className={`group relative flex flex-col bg-white rounded-2xl transition-all duration-200 cursor-pointer select-none p-2.5 border ${isActive
-        ? "border-2 border-[#ff6900] shadow-md ring-1 ring-[#ff6900]/20 bg-orange-50/10"
+        ? "border-2 border-[#1E293B] shadow-md ring-1 ring-[#1E293B]/20 bg-slate-50/60"
         : "border-neutral-200/80 hover:border-neutral-300 hover:shadow-xs"
         }`}
     >
@@ -447,7 +447,7 @@ export const PropertyCard = ({
 
         {/* Top-Left: Guest favourite badge */}
         <div className="absolute top-3 left-3 z-10">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-neutral-900 shadow-xs border border-black/5">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-neutral-900 shadow-xs border border-black/5">
             Guest favourite
           </span>
         </div>
@@ -461,7 +461,7 @@ export const PropertyCard = ({
         >
           <Heart
             className={`w-5 h-5 drop-shadow-xs transition-colors ${isLiked
-              ? "fill-[#ff6900] text-[#ff6900]"
+              ? "fill-rose-500 text-rose-500"
               : "text-neutral-800 stroke-white stroke-[2] fill-black/20"
               }`}
           />
@@ -507,7 +507,7 @@ export const PropertyCard = ({
       <div className="flex flex-col text-[14px] leading-tight px-1 pb-1">
         {/* Line 1: Type in Location (bold) + Star rating */}
         <div className="flex items-baseline justify-between gap-1 mb-0.5">
-          <span className="font-bold text-neutral-900 truncate">
+          <span className="font-semibold text-neutral-900 truncate">
             {propertyTypeName} in {property.location || "Maharashtra"}
           </span>
           <div className="flex items-center gap-1 shrink-0 text-neutral-900 font-semibold text-xs">
@@ -536,7 +536,7 @@ export const PropertyCard = ({
 
         {/* Line 5: Price */}
         <div className="flex items-baseline gap-1 mt-0.5">
-          <span className="font-bold text-neutral-900 text-[15px]">
+          <span className="font-semibold text-neutral-900 text-[15px]">
             {formatRupee(basePrice)}
           </span>
           <span className="text-neutral-700 text-xs font-normal">

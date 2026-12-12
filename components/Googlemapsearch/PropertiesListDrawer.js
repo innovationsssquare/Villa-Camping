@@ -89,11 +89,11 @@ export const PropertiesListDrawer = ({
 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center text-[#ff6900] shrink-0">
+                <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#1E293B] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <SheetTitle className="text-base font-bold text-neutral-900 leading-tight">
+                  <SheetTitle className="text-base font-semibold text-neutral-900 leading-tight">
                     {properties.length > 0
                       ? `${totalCount} Stays in ${location || "Location"}`
                       : "No properties found"}
@@ -162,10 +162,10 @@ export const PropertiesListDrawer = ({
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center py-20 text-center px-4">
-                <div className="w-12 h-12 rounded-full bg-orange-50 text-[#ff6900] flex items-center justify-center mb-3">
+                <div className="w-12 h-12 rounded-full bg-slate-100 text-[#1E293B] flex items-center justify-center mb-3">
                   <MapPin className="w-6 h-6" />
                 </div>
-                <h4 className="font-bold text-base text-neutral-900 mb-1">
+                <h4 className="font-semibold text-base text-neutral-900 mb-1">
                   No properties found
                 </h4>
                 <p className="text-xs text-neutral-500 max-w-xs">
@@ -178,4 +178,4 @@ export const PropertiesListDrawer = ({
       </SheetContent>
     </Sheet>
   );
-};
+};

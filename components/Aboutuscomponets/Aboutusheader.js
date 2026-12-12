@@ -9,7 +9,7 @@ const Aboutusheader = ({image1,image2,title}) => {
         <Image src={image2} alt='Aboutbrindah' className='object-contain'/>
         </div> */}
         <div className='absolute transform -translate-x-1/2 -translate-y-1/2 left-1/3 top-1/2 '>
-         <p className='text-white font-bold text-5xl '>{title}</p>
+         <p className='text-white font-semibold text-5xl '>{title}</p>
         </div>
     </div>
   )

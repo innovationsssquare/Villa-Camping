@@ -74,11 +74,11 @@ export default function ContactPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 text-[#ff6900] text-xs font-bold tracking-wide">
-            <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#1E293B] text-xs font-semibold tracking-wide">
+            <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
             <span>24/7 Guest Care &amp; Support Desk</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 tracking-tight">
             Contact Concierge
           </h1>
           <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
@@ -95,10 +95,10 @@ export default function ContactPage() {
         <section className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-10 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-neutral-200">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
                 Where We Operate
               </span>
-              <h2 className="text-2xl font-extrabold text-neutral-900 mt-1">
+              <h2 className="text-2xl font-semibold text-neutral-900 mt-1">
                 Our Destination Hubs
               </h2>
             </div>
@@ -109,10 +109,10 @@ export default function ContactPage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200/80 hover:border-neutral-900 transition-all">
-              <div className="w-9 h-9 rounded-xl bg-orange-100 text-[#ff6900] flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center mb-3">
                 <Compass className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-neutral-900">Lonavala &amp; Khandala</h3>
+              <h3 className="text-base font-semibold text-neutral-900">Lonavala &amp; Khandala</h3>
               <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
                 Luxury hilltop pool villas, mountain mist, and private estate hideaways.
               </p>
@@ -125,7 +125,7 @@ export default function ContactPage() {
               <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-neutral-900">Pawna Lake</h3>
+              <h3 className="text-base font-semibold text-neutral-900">Pawna Lake</h3>
               <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
                 Waterfront glamping tents, barbecue bonfires, kayaking &amp; private chalets.
               </p>
@@ -138,7 +138,7 @@ export default function ContactPage() {
               <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3">
                 <Compass className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-neutral-900">Malavli &amp; Kamshet</h3>
+              <h3 className="text-base font-semibold text-neutral-900">Malavli &amp; Kamshet</h3>
               <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
                 Rustic valley cottages, paragliding meadows, and tranquil countryside retreats.
               </p>
@@ -151,7 +151,7 @@ export default function ContactPage() {
               <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-3">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-neutral-900">Alibaug &amp; Coastal</h3>
+              <h3 className="text-base font-semibold text-neutral-900">Alibaug &amp; Coastal</h3>
               <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
                 Beachside tropical villas, sprawling coconut groves, and private lawns.
               </p>
@@ -165,11 +165,11 @@ export default function ContactPage() {
         {/* Frequently Asked Questions (Accordion) */}
         <section className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-10 shadow-sm">
           <div className="text-center max-w-xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ff6900] uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] uppercase tracking-wider mb-1">
               <HelpCircle className="w-4 h-4" />
               <span>Got Questions?</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-neutral-900 tracking-tight">
               Frequently Asked Questions
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500 mt-1">
@@ -185,7 +185,7 @@ export default function ContactPage() {
                   value={`faq-${index}`}
                   className="border border-neutral-200 rounded-2xl px-5 py-1 transition-all data-[state=open]:border-neutral-900 data-[state=open]:bg-neutral-50/50"
                 >
-                  <AccordionTrigger className="text-sm sm:text-base font-bold text-neutral-900 text-left hover:no-underline py-3.5">
+                  <AccordionTrigger className="text-sm sm:text-base font-semibold text-neutral-900 text-left hover:no-underline py-3.5">
                     {faq.q}
                   </AccordionTrigger>
                   <AccordionContent className="text-xs sm:text-sm text-neutral-600 leading-relaxed pb-4 pt-1">
@@ -203,7 +203,7 @@ export default function ContactPage() {
                 href="https://wa.me/918669186483?text=Hi%20ThevillaCamp%20Team%2C%20I%20have%20a%20question"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-[#ff6900] hover:underline"
+                className="font-semibold text-[#1E293B] hover:underline"
               >
                 Chat with our Concierge directly on WhatsApp &rarr;
               </a>

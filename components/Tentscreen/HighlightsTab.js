@@ -14,7 +14,7 @@ const HighlightsTab = () => {
     <div className="p-4 space-y-6">
       {/* Things to do */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 border-l-3 border-orange-500 pl-3">
+        <h3 className="text-lg font-semibold mb-4 border-l-3 border-[#1E293B] pl-3">
           Things to do at Campsite
         </h3>
         {camping?.highlights?.thingsToDo &&
@@ -27,7 +27,7 @@ const HighlightsTab = () => {
 
       {/* Camping Services & Facilities */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 border-l-3 border-orange-500 pl-3">
+        <h3 className="text-lg font-semibold mb-4 border-l-3 border-[#1E293B] pl-3">
           Camping Services & Facilities
         </h3>
         {camping?.highlights?.servicesAndFacilities &&
@@ -54,7 +54,7 @@ const HighlightsTab = () => {
 
       {/* Schedule Info */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 border-l-3 border-orange-500 pl-3">
+        <h3 className="text-lg font-semibold mb-4 border-l-3 border-[#1E293B] pl-3">
           Schedule of Campsite
         </h3>
         {camping?.highlights?.scheduleInfo &&

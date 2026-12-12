@@ -173,17 +173,17 @@ export function UserSidebar({ isTransparent = false }) {
         <div className="p-4 pt-8 bg-gradient-to-b from-neutral-50 to-white border-b border-neutral-100">
           {isLoggedIn ? (
             <div className="flex items-center gap-3">
-              <Avatar className="h-11 w-11 ring-2 ring-[#ff6900]/20 shadow-xs shrink-0">
+              <Avatar className="h-11 w-11 ring-2 ring-[#1E293B]/15 shadow-xs shrink-0">
                 {currentUser?.profilePic ? (
                   <AvatarImage src={currentUser.profilePic} alt={currentUser?.fullName} />
                 ) : null}
-                <AvatarFallback className="bg-gradient-to-br from-[#ff6900] to-[#e05d00] text-sm font-bold text-white">
+                <AvatarFallback className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-sm font-semibold text-white">
                   {getUserInitials(currentUser?.fullName)}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-sm font-bold text-neutral-900 truncate">
+                  <h3 className="text-sm font-semibold text-neutral-900 truncate">
                     {currentUser?.fullName || "Member"}
                   </h3>
                   <span className="inline-flex items-center px-1.5 py-0.5 text-[9px] font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
@@ -198,12 +198,12 @@ export function UserSidebar({ isTransparent = false }) {
           ) : (
             <div className="space-y-2.5">
               <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-[#ff6900] animate-pulse" />
-                <span className="text-[10px] font-bold tracking-wider uppercase text-[#ff6900]">
+                <div className="w-2 h-2 rounded-full bg-[#1E293B] animate-pulse" />
+                <span className="text-[10px] font-semibold tracking-wider uppercase text-[#1E293B]">
                   ThevillaCamp
                 </span>
               </div>
-              <h3 className="text-sm font-bold text-neutral-900 leading-snug">
+              <h3 className="text-sm font-semibold text-neutral-900 leading-snug">
                 Welcome to luxury stays
               </h3>
               <Button
@@ -211,7 +211,7 @@ export function UserSidebar({ isTransparent = false }) {
                   setOpen(false);
                   openAuthModal();
                 }}
-                className="w-full bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-semibold rounded-xl py-2 shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
+                className="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold rounded-xl py-2 shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <LogIn className="w-3.5 h-3.5" /> Sign In / Register
               </Button>
@@ -228,7 +228,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/account")}
                 className={cn(
                   "flex flex-col items-center justify-center py-2 px-1 rounded-lg transition-all cursor-pointer touch-manipulation",
-                  isActive("/account") ? "bg-white text-[#ff6900] shadow-xs font-bold" : "text-neutral-600 hover:bg-white/60"
+                  isActive("/account") ? "bg-white text-[#1E293B] shadow-xs font-semibold" : "text-neutral-600 hover:bg-white/60"
                 )}
               >
                 <User className="h-4 w-4 mb-1" />
@@ -238,7 +238,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/account/support")}
                 className={cn(
                   "flex flex-col items-center justify-center py-2 px-1 rounded-lg transition-all cursor-pointer touch-manipulation",
-                  isActive("/account/support") ? "bg-white text-[#ff6900] shadow-xs font-bold" : "text-neutral-600 hover:bg-white/60"
+                  isActive("/account/support") ? "bg-white text-[#1E293B] shadow-xs font-semibold" : "text-neutral-600 hover:bg-white/60"
                 )}
               >
                 <MessageCircle className="h-4 w-4 mb-1" />
@@ -248,7 +248,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/notifications")}
                 className={cn(
                   "flex flex-col items-center justify-center py-2 px-1 rounded-lg transition-all cursor-pointer touch-manipulation",
-                  isActive("/notifications") ? "bg-white text-[#ff6900] shadow-xs font-bold" : "text-neutral-600 hover:bg-white/60"
+                  isActive("/notifications") ? "bg-white text-[#1E293B] shadow-xs font-semibold" : "text-neutral-600 hover:bg-white/60"
                 )}
               >
                 <Bell className="h-4 w-4 mb-1" />
@@ -258,7 +258,7 @@ export function UserSidebar({ isTransparent = false }) {
 
             {/* Primary Exploration */}
             <div className="space-y-0.5">
-              <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-400 px-1 mb-1">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-400 px-1 mb-1">
                 Explore
               </p>
 
@@ -266,7 +266,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all",
-                  pathname === "/" ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  pathname === "/" ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -280,7 +280,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/category/villa")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all",
-                  pathname.startsWith("/category") ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  pathname.startsWith("/category") ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -294,14 +294,14 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/experiences")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all",
-                  pathname.startsWith("/experiences") ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  pathname.startsWith("/experiences") ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                   <span>Experiences</span>
                 </div>
-                <span className="text-[8px] font-semibold bg-amber-100 text-amber-800 px-1 py-0.2 rounded-full">
+                <span className="text-[8px] font-semibold bg-slate-100 text-[#1E293B] border border-slate-200 px-1 py-0.2 rounded-full">
                   Lonavala
                 </span>
               </button>
@@ -310,14 +310,14 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/services")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all",
-                  pathname.startsWith("/services") ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  pathname.startsWith("/services") ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                   <span>Concierge</span>
                 </div>
-                <span className="text-[8px] font-semibold bg-orange-100 text-[#ff6900] px-1 py-0.2 rounded-full">
+                <span className="text-[8px] font-semibold bg-slate-100 text-[#1E293B] px-1 py-0.2 rounded-full">
                   Soon
                 </span>
               </button>
@@ -327,7 +327,7 @@ export function UserSidebar({ isTransparent = false }) {
 
             {/* Bookings & Wishlist */}
             <div className="space-y-0.5">
-              <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-400 px-1 mb-1">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-400 px-1 mb-1">
                 Your Trips
               </p>
 
@@ -335,7 +335,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/booking")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all",
-                  isActive("/booking") ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  isActive("/booking") ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -349,7 +349,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/wishlist")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all",
-                  isActive("/wishlist") ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  isActive("/wishlist") ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -365,9 +365,9 @@ export function UserSidebar({ isTransparent = false }) {
             {/* Host Banner */}
             <div
               onClick={() => handleNavigate("/become-host")}
-              className="cursor-pointer p-2.5 rounded-xl bg-neutral-900 text-white flex items-center gap-2.5 group transition-transform active:scale-98"
+              className="cursor-pointer p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-900 flex items-center gap-2.5 group transition-all active:scale-98"
             >
-              <div className="h-9 w-9 rounded-lg overflow-hidden shrink-0 border border-white/10">
+              <div className="h-9 w-9 rounded-lg overflow-hidden shrink-0 border border-slate-200">
                 <Image
                   src={Listprop}
                   alt="Become a Host"
@@ -375,8 +375,8 @@ export function UserSidebar({ isTransparent = false }) {
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="text-[11px] font-bold text-white flex items-center gap-1">
-                  Become a Host <ArrowRight className="w-2.5 h-2.5 text-[#ff6900]" />
+                <h4 className="text-[11px] font-semibold text-slate-900 flex items-center gap-1">
+                  Become a Host <ArrowRight className="w-2.5 h-2.5 text-[#1E293B]" />
                 </h4>
                 <p className="text-[9px] text-neutral-400 truncate">
                   Earn with your villa
@@ -386,7 +386,7 @@ export function UserSidebar({ isTransparent = false }) {
 
             {/* Legal & Policies */}
             <div className="space-y-0.5">
-              <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-400 px-1 mb-1">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-400 px-1 mb-1">
                 Policies & Help
               </p>
 
@@ -394,7 +394,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/privacy-policy")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all",
-                  isActive("/privacy-policy") ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  isActive("/privacy-policy") ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -409,7 +409,7 @@ export function UserSidebar({ isTransparent = false }) {
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all",
                   isActive("/terms-of-service") || isActive("/terms-and-conditions")
-                    ? "bg-orange-50 text-[#ff6900] font-bold"
+                    ? "bg-slate-100 text-[#1E293B] font-semibold"
                     : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
@@ -424,7 +424,7 @@ export function UserSidebar({ isTransparent = false }) {
                 onClick={() => handleNavigate("/cancellation-policy")}
                 className={cn(
                   "flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all",
-                  isActive("/cancellation-policy") ? "bg-orange-50 text-[#ff6900] font-bold" : "text-neutral-700 hover:bg-neutral-50"
+                  isActive("/cancellation-policy") ? "bg-slate-100 text-[#1E293B] font-semibold" : "text-neutral-700 hover:bg-neutral-50"
                 )}
               >
                 <div className="flex items-center gap-2">
@@ -437,7 +437,7 @@ export function UserSidebar({ isTransparent = false }) {
 
             {/* Social Icons */}
             <div className="pt-1">
-              <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-400 px-1 mb-1.5">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-400 px-1 mb-1.5">
                 Connect With Us
               </p>
               <div className="flex items-center gap-1.5 px-1">
@@ -499,7 +499,7 @@ export function UserSidebar({ isTransparent = false }) {
                 setOpen(false);
                 openAuthModal();
               }}
-              className="w-full justify-center text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl h-10 transition-all cursor-pointer touch-manipulation"
+              className="w-full justify-center text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl h-10 transition-all cursor-pointer touch-manipulation"
             >
               <User className="h-4 w-4 mr-1.5" />
               Sign In

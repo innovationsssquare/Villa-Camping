@@ -10,8 +10,8 @@ const AIConciergeModal = dynamic(() => import("./AIConciergeBot"), {
   loading: () => (
     <div className="fixed bottom-3 sm:bottom-6 right-2 sm:right-6 z-[99999] w-[calc(100vw-1rem)] sm:w-[355px] h-[630px] max-h-[92vh] bg-[#fbfaf6] rounded-[28px] shadow-2xl border border-neutral-200/90 flex items-center justify-center p-6 text-center">
       <div className="flex flex-col items-center gap-3">
-        <div className="w-9 h-9 border-3 border-orange-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-bold text-neutral-800">Starting AI Concierge...</p>
+        <div className="w-9 h-9 border-3 border-[#1E293B] border-t-transparent rounded-full animate-spin" />
+        <p className="text-xs font-semibold text-neutral-800">Starting AI Concierge...</p>
         <p className="text-[11px] text-neutral-500">Preparing personalized stay recommendations</p>
       </div>
     </div>
@@ -100,7 +100,7 @@ export default function AIConciergeLauncher() {
             </div>
 
             {/* Hover Tooltip (Desktop - Anchored to Left) */}
-            <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-neutral-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
+            <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
               <span className="w-2 h-2 rounded-full bg-[#25D366]" />
               Chat on WhatsApp • 24/7 Support
             </span>
@@ -119,10 +119,10 @@ export default function AIConciergeLauncher() {
             aria-label="Open AI Concierge"
           >
             {/* Outer Breathing Glow Ring */}
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-orange-400/35 to-amber-300/35 blur-md group-hover:blur-lg transition-all animate-pulse" />
+            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-slate-300/40 to-slate-200/40 blur-md group-hover:blur-lg transition-all animate-pulse" />
 
             {/* Circular Mascot Avatar Container */}
-            <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-orange-200/90 shadow-xl overflow-hidden p-0.5">
+            <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-slate-200 shadow-xl overflow-hidden p-0.5">
               <img
                 src="/assets/ai-concierge-mascot.png"
                 alt="VillaCamp AI Concierge"
@@ -139,8 +139,8 @@ export default function AIConciergeLauncher() {
             </span>
 
             {/* Hover Tooltip (Desktop - Anchored to Left) */}
-            <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-neutral-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
+              <Sparkles className="w-3.5 h-3.5 text-white" />
               Plan your stay with AI
             </span>
           </button>

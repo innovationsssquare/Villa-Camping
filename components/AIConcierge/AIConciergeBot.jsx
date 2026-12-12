@@ -232,13 +232,13 @@ function ChatPropertyCarousel({ properties, onSelectProperty }) {
                 {property.category}
               </span>
               {property.isPromoted ? (
-                <span className="absolute top-2 right-2 bg-gradient-to-r from-[#ff6900] to-[#ea580c] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-xs flex items-center gap-0.5 pointer-events-none">
+                <span className="absolute top-2 right-2 bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white text-[9px] font-semibold px-1.5 py-0.5 rounded-full shadow-xs flex items-center gap-0.5 pointer-events-none">
                   <Sparkles className="w-2.5 h-2.5 fill-white text-white" />
                   {property.customBadge || "Spotlight"}
                 </span>
               ) : property.isMostBooked ? (
-                <span className="absolute top-2 right-2 bg-gradient-to-r from-red-600 to-amber-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-xs flex items-center gap-0.5 pointer-events-none">
-                  <Flame className="w-2.5 h-2.5 fill-amber-200 text-amber-200" />
+                <span className="absolute top-2 right-2 bg-[#1E293B] text-white text-[9px] font-semibold px-1.5 py-0.5 rounded-full shadow-xs flex items-center gap-0.5 pointer-events-none">
+                  <Flame className="w-2.5 h-2.5 fill-white text-white" />
                   Most Booked
                 </span>
               ) : null}
@@ -247,17 +247,17 @@ function ChatPropertyCarousel({ properties, onSelectProperty }) {
             {/* Card Details */}
             <div className="p-2 flex flex-col flex-1">
               <div className="flex items-start justify-between gap-1 mb-0.5">
-                <h4 className="font-serif font-bold text-neutral-900 text-xs truncate flex-1">
+                <h4 className="font-serif font-semibold text-neutral-900 text-xs truncate flex-1">
                   {property.name}
                 </h4>
-                <span className="text-[10px] font-bold text-neutral-800 flex items-center gap-0.5 shrink-0">
+                <span className="text-[10px] font-semibold text-neutral-800 flex items-center gap-0.5 shrink-0">
                   ★ {property.rating}
                 </span>
               </div>
 
               {/* Location Pin */}
               <p className="text-[9px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center gap-0.5 mb-1 truncate">
-                <MapPin className="w-2.5 h-2.5 text-[#ff6900] shrink-0 pointer-events-none" />
+                <MapPin className="w-2.5 h-2.5 text-[#1E293B] shrink-0 pointer-events-none" />
                 {property.location}
               </p>
 
@@ -270,11 +270,11 @@ function ChatPropertyCarousel({ properties, onSelectProperty }) {
 
               {/* Pricing & CTA */}
               <div className="mt-auto pt-1.5 border-t border-neutral-100 flex items-center justify-between">
-                <span className="text-xs font-bold text-neutral-900">
+                <span className="text-xs font-semibold text-neutral-900">
                   ₹{Number(property.price).toLocaleString("en-IN")}
                   <span className="text-[8px] font-normal text-neutral-400"> /nt</span>
                 </span>
-                <span className="text-[10px] font-bold text-[#ff6900] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                <span className="text-[10px] font-semibold text-[#1E293B] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                   View <ArrowRight className="w-2.5 h-2.5 pointer-events-none" />
                 </span>
               </div>
@@ -294,7 +294,7 @@ function ChatPropertyCarousel({ properties, onSelectProperty }) {
                 e.stopPropagation();
                 scrollToCard(idx);
               }}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${currentIndex === idx ? "w-4 bg-neutral-900" : "w-1.5 bg-neutral-300 hover:bg-neutral-400"
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${currentIndex === idx ? "w-4 bg-[#1E293B]" : "w-1.5 bg-neutral-300 hover:bg-neutral-400"
                 }`}
               aria-label={`Go to stay ${idx + 1}`}
             />
@@ -397,8 +397,8 @@ function PropertySpacesCarousel({ spaces, amenities = [], propertyCategory = "Vi
         <button
           type="button"
           onClick={() => setActiveTab("spaces")}
-          className={`text-xs font-bold px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${activeTab === "spaces"
-            ? "bg-neutral-900 text-white shadow-2xs"
+          className={`text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${activeTab === "spaces"
+            ? "bg-slate-900 text-white shadow-2xs"
             : "bg-white border border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:bg-neutral-50"
             }`}
         >
@@ -407,8 +407,8 @@ function PropertySpacesCarousel({ spaces, amenities = [], propertyCategory = "Vi
         <button
           type="button"
           onClick={() => setActiveTab("amenities")}
-          className={`text-xs font-bold px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${activeTab === "amenities"
-            ? "bg-neutral-900 text-white shadow-2xs"
+          className={`text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${activeTab === "amenities"
+            ? "bg-slate-900 text-white shadow-2xs"
             : "bg-white border border-neutral-200 text-neutral-600 hover:border-neutral-300 hover:bg-neutral-50"
             }`}
         >
@@ -476,7 +476,7 @@ function PropertySpacesCarousel({ spaces, amenities = [], propertyCategory = "Vi
                   />
                   {/* Floating Bed Badge - exact StayVista styling */}
                   <div className="absolute bottom-2 left-2">
-                    <span className="bg-white/95 backdrop-blur-md text-neutral-900 font-bold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-2xs border border-neutral-200/60">
+                    <span className="bg-white/95 backdrop-blur-md text-neutral-900 font-semibold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-2xs border border-neutral-200/60">
                       {space.badge}
                     </span>
                   </div>
@@ -484,13 +484,13 @@ function PropertySpacesCarousel({ spaces, amenities = [], propertyCategory = "Vi
 
                 {/* Space Body with Diamond Bullet Points */}
                 <div className="p-2.5 flex flex-col flex-1">
-                  <h4 className="font-serif font-bold text-neutral-900 text-xs mb-1.5 truncate">
+                  <h4 className="font-serif font-semibold text-neutral-900 text-xs mb-1.5 truncate">
                     {space.name}
                   </h4>
                   <div className="space-y-1 text-[11px] text-neutral-600 leading-snug">
                     {space.details.map((detail, dIdx) => (
                       <div key={dIdx} className="flex items-start gap-1.5">
-                        <span className="text-[#ff8566] text-[10px] mt-0.5 shrink-0">◆</span>
+                        <span className="text-[#475569] text-[10px] mt-0.5 shrink-0">◆</span>
                         <span className="line-clamp-2">{detail}</span>
                       </div>
                     ))}
@@ -511,7 +511,7 @@ function PropertySpacesCarousel({ spaces, amenities = [], propertyCategory = "Vi
                     e.stopPropagation();
                     scrollToCard(idx);
                   }}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${currentIndex === idx ? "w-4 bg-neutral-900" : "w-1.5 bg-neutral-300 hover:bg-neutral-400"
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${currentIndex === idx ? "w-4 bg-[#1E293B]" : "w-1.5 bg-neutral-300 hover:bg-neutral-400"
                     }`}
                   aria-label={`Go to space ${idx + 1}`}
                 />
@@ -524,7 +524,7 @@ function PropertySpacesCarousel({ spaces, amenities = [], propertyCategory = "Vi
       {/* Tab 2: Amenities Grid */}
       {activeTab === "amenities" && (
         <div className="p-3 bg-neutral-50/80 rounded-2xl border border-neutral-200/70 space-y-2">
-          <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider">
+          <p className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider">
             Verified Amenities & Inclusions
           </p>
           <div className="grid grid-cols-2 gap-1.5 max-h-[220px] overflow-y-auto no-scrollbar pr-0.5">
@@ -552,29 +552,29 @@ function PropertyRulesView({ rules = [], timings = null }) {
     <div className="mt-2.5 space-y-2">
       <div className="grid grid-cols-2 gap-2">
         <div className="p-2 bg-neutral-50 rounded-xl border border-neutral-200/70 flex items-center gap-2">
-          <Clock className="w-4 h-4 text-[#ff6900] shrink-0" />
+          <Clock className="w-4 h-4 text-[#1E293B] shrink-0" />
           <div>
             <p className="text-[9px] text-neutral-400 uppercase font-semibold">Check-in</p>
-            <p className="text-xs font-bold text-neutral-900">{timings?.checkIn || "1:00 PM"}</p>
+            <p className="text-xs font-semibold text-neutral-900">{timings?.checkIn || "1:00 PM"}</p>
           </div>
         </div>
         <div className="p-2 bg-neutral-50 rounded-xl border border-neutral-200/70 flex items-center gap-2">
-          <Clock className="w-4 h-4 text-[#ff6900] shrink-0" />
+          <Clock className="w-4 h-4 text-[#1E293B] shrink-0" />
           <div>
             <p className="text-[9px] text-neutral-400 uppercase font-semibold">Check-out</p>
-            <p className="text-xs font-bold text-neutral-900">{timings?.checkOut || "11:00 AM"}</p>
+            <p className="text-xs font-semibold text-neutral-900">{timings?.checkOut || "11:00 AM"}</p>
           </div>
         </div>
       </div>
 
       <div className="p-3 bg-neutral-50/80 rounded-2xl border border-neutral-200/70 space-y-1.5">
-        <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider">
+        <p className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider">
           House Rules & Policies
         </p>
         <div className="space-y-1.5 text-xs text-neutral-700">
           {rules.map((r, idx) => (
             <div key={idx} className="flex items-start gap-1.5">
-              <span className="text-[#ff8566] text-[10px] mt-0.5 shrink-0">◆</span>
+              <span className="text-[#475569] text-[10px] mt-0.5 shrink-0">◆</span>
               <span className="leading-relaxed">{r}</span>
             </div>
           ))}
@@ -591,14 +591,14 @@ function PropertyMealsView({ meals = null }) {
   return (
     <div className="mt-2.5 p-3 bg-neutral-50/80 rounded-2xl border border-neutral-200/70 space-y-2">
       <div className="flex items-center gap-1.5">
-        <Utensils className="w-4 h-4 text-[#ff6900] shrink-0" />
-        <p className="text-[10px] font-bold text-neutral-700 uppercase tracking-wider">
+        <Utensils className="w-4 h-4 text-[#1E293B] shrink-0" />
+        <p className="text-[10px] font-semibold text-neutral-700 uppercase tracking-wider">
           Dining & Meal Options
         </p>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {(meals?.available || ["Breakfast", "Lunch", "Dinner"]).map((m, idx) => (
-          <span key={idx} className="px-2.5 py-1 rounded-full bg-orange-100/70 text-[#ea580c] font-bold text-[10px]">
+          <span key={idx} className="px-2.5 py-1 rounded-full bg-slate-100 text-[#1E293B] font-semibold text-[10px]">
             🍽️ {m}
           </span>
         ))}
@@ -1030,7 +1030,7 @@ export default function AIConciergeBot({
               </div>
 
               {/* Hover Tooltip (Desktop - Anchored to Left) */}
-              <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-neutral-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
+              <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
                 <span className="w-2 h-2 rounded-full bg-[#25D366]" />
                 Chat on WhatsApp • 24/7 Support
               </span>
@@ -1048,10 +1048,10 @@ export default function AIConciergeBot({
             aria-label="Open AI Concierge"
           >
             {/* Outer Breathing Glow Ring */}
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-orange-400/30 to-amber-300/30 blur-md group-hover:blur-lg transition-all animate-pulse" />
+            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-slate-300/35 to-slate-200/35 blur-md group-hover:blur-lg transition-all animate-pulse" />
 
             {/* Circular Mascot Avatar Container */}
-            <div className="relative w-14 h-14 rounded-full bg-white border-2 border-orange-200/80 shadow-xl overflow-hidden p-0.5">
+            <div className="relative w-14 h-14 rounded-full bg-white border-2 border-slate-200 shadow-xl overflow-hidden p-0.5">
               <Image
                 src="/assets/ai-concierge-mascot.png"
                 alt="VillaCamp AI Concierge"
@@ -1067,8 +1067,8 @@ export default function AIConciergeBot({
             </span>
 
             {/* Hover Tooltip (Desktop - Anchored to Left) */}
-            <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-neutral-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
+              <Sparkles className="w-3.5 h-3.5 text-white" />
               Plan your stay with AI
             </span>
           </button>
@@ -1108,9 +1108,9 @@ export default function AIConciergeBot({
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-neutral-900 text-sm flex items-center gap-1">
+                  <h3 className="font-semibold text-neutral-900 text-sm flex items-center gap-1">
                     VillaCamp AI
-                    <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                   </h3>
                   <p className="text-[10px] text-neutral-500">
                     {isPropertyPage ? `Your Personal ${propertyCategory} Concierge` : "Your Personal Stay Concierge"}
@@ -1165,7 +1165,7 @@ export default function AIConciergeBot({
                 {/* Decorative Divider */}
                 <div className="flex items-center justify-center gap-2 w-full my-1.5 text-neutral-300">
                   <div className="h-px bg-neutral-200 w-12" />
-                  <span className="text-[9px] text-[#ff8566]">◆</span>
+                  <span className="text-[9px] text-[#475569]">◆</span>
                   <div className="h-px bg-neutral-200 w-12" />
                 </div>
 
@@ -1178,9 +1178,9 @@ export default function AIConciergeBot({
                     <Compass className="w-3.5 h-3.5 text-neutral-600" />
                     <span>{selectedLang}</span>
                     {isLangOpen ? (
-                      <ChevronUp className="w-3 h-3 text-[#ff8566]" />
+                      <ChevronUp className="w-3 h-3 text-[#475569]" />
                     ) : (
-                      <ChevronDown className="w-3 h-3 text-[#ff8566]" />
+                      <ChevronDown className="w-3 h-3 text-[#475569]" />
                     )}
                   </button>
 
@@ -1195,7 +1195,7 @@ export default function AIConciergeBot({
                             setIsLangOpen(false);
                           }}
                           className={`px-2 py-1.5 rounded-xl text-[11px] font-medium transition-all ${selectedLang === lang.name
-                            ? "bg-neutral-900 text-white"
+                            ? "bg-slate-900 text-white"
                             : "bg-neutral-50 text-neutral-700 hover:bg-neutral-100 border border-neutral-100"
                             }`}
                         >
@@ -1217,11 +1217,11 @@ export default function AIConciergeBot({
                           key={cat.id}
                           onClick={() => setSelectedCategory(cat.id)}
                           className={`py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-1 transition-all ${isSelected
-                            ? "bg-white text-neutral-900 shadow-xs font-bold"
+                            ? "bg-white text-neutral-900 shadow-xs font-semibold"
                             : "text-neutral-600 hover:text-neutral-900 font-medium"
                             }`}
                         >
-                          <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-[#ff6900]" : "text-neutral-500"}`} />
+                          <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-[#1E293B]" : "text-neutral-500"}`} />
                           <span className="text-[10px] leading-tight truncate w-full text-center">
                             {cat.name}
                           </span>
@@ -1234,10 +1234,10 @@ export default function AIConciergeBot({
                 {/* Main CTA: Help me Find a Stay */}
                 <button
                   onClick={() => setActiveScreen("filter")}
-                  className="w-full my-2 py-3 px-4 rounded-2xl bg-neutral-900 hover:bg-black text-white flex items-center justify-between group transition-all duration-200 shadow-md active:scale-98"
+                  className="w-full my-2 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-between group transition-all duration-200 shadow-md active:scale-98"
                 >
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <Sparkles className="w-4 h-4 text-white" />
                     <span className="font-semibold text-sm">
                       Help me Find a {selectedCategory}
                     </span>
@@ -1249,7 +1249,7 @@ export default function AIConciergeBot({
 
                 {/* What are you looking for section */}
                 <div className="w-full mt-1.5">
-                  <p className="text-[10px] uppercase font-bold tracking-widest text-neutral-400 mb-2.5">
+                  <p className="text-[10px] uppercase font-semibold tracking-widest text-neutral-400 mb-2.5">
                     WHAT ARE YOU LOOKING FOR?
                   </p>
 
@@ -1260,9 +1260,9 @@ export default function AIConciergeBot({
                         <button
                           key={chip.id}
                           onClick={() => handleChipClick(chip)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-orange-50/80 border border-neutral-200/90 hover:border-orange-300 text-neutral-700 hover:text-[#ff6900] text-xs font-medium shadow-2xs transition-all active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 hover:border-slate-400 text-slate-700 hover:text-[#1E293B] text-xs font-medium shadow-2xs transition-all active:scale-95"
                         >
-                          <Icon className="w-3 h-3 text-[#ff8566]" />
+                          <Icon className="w-3 h-3 text-[#475569]" />
                           <span>{chip.label}</span>
                         </button>
                       );
@@ -1279,7 +1279,7 @@ export default function AIConciergeBot({
               <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 text-neutral-800 no-scrollbar">
                 {/* CATEGORY SELECTOR CARDS */}
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-neutral-500 mb-1.5">
                     STAY TYPE
                   </label>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -1292,13 +1292,13 @@ export default function AIConciergeBot({
                           type="button"
                           onClick={() => setSelectedCategory(cat.id)}
                           className={`p-2 rounded-xl border flex items-center gap-2 transition-all ${isSelected
-                            ? "bg-neutral-900 text-white border-neutral-900 shadow-xs"
+                            ? "bg-slate-900 text-white border-neutral-900 shadow-xs"
                             : "bg-white text-neutral-700 border-neutral-200 hover:border-neutral-300"
                             }`}
                         >
-                          <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#ff6900]" : "text-neutral-500"}`} />
+                          <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#1E293B]" : "text-neutral-500"}`} />
                           <div className="text-left min-w-0 flex-1">
-                            <p className="text-xs font-bold truncate leading-tight">{cat.name}</p>
+                            <p className="text-xs font-semibold truncate leading-tight">{cat.name}</p>
                             <p className={`text-[9px] truncate leading-tight ${isSelected ? "text-neutral-300" : "text-neutral-400"}`}>
                               {cat.desc}
                             </p>
@@ -1311,7 +1311,7 @@ export default function AIConciergeBot({
 
                 {/* Where to Input */}
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-neutral-500 mb-1">
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">
                     WHERE TO?
                   </label>
                   <div className="relative">
@@ -1330,7 +1330,7 @@ export default function AIConciergeBot({
                           type="button"
                           onClick={() => setDestination(loc)}
                           className={`text-[10px] px-2.5 py-0.5 rounded-full border transition-colors shrink-0 ${destination === loc
-                            ? "bg-neutral-900 text-white border-neutral-900"
+                            ? "bg-slate-900 text-white border-neutral-900"
                             : "bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50"
                             }`}
                         >
@@ -1344,7 +1344,7 @@ export default function AIConciergeBot({
                 {/* Budget Per Night Slider */}
                 <div className="bg-white p-3 rounded-2xl border border-neutral-200/80 shadow-2xs">
                   <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="font-bold text-[10px] uppercase tracking-wider text-neutral-500">
+                    <span className="font-semibold text-[10px] uppercase tracking-wider text-neutral-500">
                       BUDGET PER NIGHT
                     </span>
                     <span className="font-semibold text-neutral-900 text-xs">
@@ -1363,7 +1363,7 @@ export default function AIConciergeBot({
                       setBudgetMax(Number(e.target.value));
                       setIsAnyBudget(false);
                     }}
-                    className="w-full accent-[#ff8566] cursor-pointer"
+                    className="w-full accent-[#1E293B] cursor-pointer"
                   />
 
                   <div className="flex items-center justify-between mt-1 text-[10px] text-neutral-400">
@@ -1371,7 +1371,7 @@ export default function AIConciergeBot({
                     <button
                       type="button"
                       onClick={() => setIsAnyBudget((prev) => !prev)}
-                      className={`font-semibold underline ${isAnyBudget ? "text-[#ff6900]" : "text-neutral-500"
+                      className={`font-semibold underline ${isAnyBudget ? "text-[#1E293B]" : "text-neutral-500"
                         }`}
                     >
                       Any budget
@@ -1394,7 +1394,7 @@ export default function AIConciergeBot({
                         : "border-neutral-200 bg-white hover:bg-neutral-50"
                         }`}
                     >
-                      <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-400">
+                      <span className="block text-[9px] font-semibold uppercase tracking-wider text-neutral-400">
                         CHECK-IN
                       </span>
                       <span className="text-xs font-semibold text-neutral-900 flex items-center justify-between mt-0.5">
@@ -1412,7 +1412,7 @@ export default function AIConciergeBot({
                         : "border-neutral-200 bg-white hover:bg-neutral-50"
                         }`}
                     >
-                      <span className="block text-[9px] font-bold uppercase tracking-wider text-neutral-400">
+                      <span className="block text-[9px] font-semibold uppercase tracking-wider text-neutral-400">
                         CHECK-OUT
                       </span>
                       <span className="text-xs font-semibold text-neutral-900 flex items-center justify-between mt-0.5">
@@ -1434,7 +1434,7 @@ export default function AIConciergeBot({
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
-                        <h4 className="font-bold text-xs text-neutral-900">
+                        <h4 className="font-semibold text-xs text-neutral-900">
                           {format(currentCalendarMonth, "MMMM yyyy")}
                         </h4>
                         <button
@@ -1447,7 +1447,7 @@ export default function AIConciergeBot({
                       </div>
 
                       {/* Weekday Names */}
-                      <div className="grid grid-cols-7 gap-1 text-center mb-1 text-[10px] font-bold text-neutral-400">
+                      <div className="grid grid-cols-7 gap-1 text-center mb-1 text-[10px] font-semibold text-neutral-400">
                         <span>Su</span>
                         <span>Mo</span>
                         <span>Tu</span>
@@ -1485,9 +1485,9 @@ export default function AIConciergeBot({
                           if (isPast) {
                             dayStyle = "text-neutral-300 pointer-events-none";
                           } else if (isStart || isEnd) {
-                            dayStyle = "bg-neutral-900 text-white font-bold shadow-xs";
+                            dayStyle = "bg-slate-900 text-white font-semibold shadow-xs";
                           } else if (isInRange) {
-                            dayStyle = "bg-orange-100/70 text-[#ff6900] font-semibold";
+                            dayStyle = "bg-slate-100 text-[#1E293B] font-semibold";
                           }
 
                           return (
@@ -1502,7 +1502,7 @@ export default function AIConciergeBot({
                               <span className="leading-none">{format(day, "d")}</span>
                               {isHol && (
                                 <span
-                                  className={`w-1 h-1 rounded-full shrink-0 mt-0.5 ${isStart || isEnd ? "bg-amber-300" : "bg-[#ff6900]"
+                                  className={`w-1 h-1 rounded-full shrink-0 mt-0.5 ${isStart || isEnd ? "bg-white" : "bg-[#1E293B]"
                                     }`}
                                 />
                               )}
@@ -1515,7 +1515,7 @@ export default function AIConciergeBot({
                       <div className="mt-2.5 pt-2 border-t border-neutral-100">
                         <div className="flex items-center justify-between text-[10px] text-neutral-500 font-semibold mb-1">
                           <span className="flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-[#ff6900]" />
+                            <Sparkles className="w-3 h-3 text-[#1E293B]" />
                             Upcoming Indian Holidays
                           </span>
                         </div>
@@ -1536,7 +1536,7 @@ export default function AIConciergeBot({
                                   setSelectedCheckOut(endDate);
                                   setCurrentCalendarMonth(startDate);
                                 }}
-                                className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-[#ea580c] hover:bg-orange-100 whitespace-nowrap transition-colors shrink-0 flex items-center gap-1"
+                                className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] hover:bg-slate-200 whitespace-nowrap transition-colors shrink-0 flex items-center gap-1"
                               >
                                 <span>🎉</span>
                                 <span>{h.name}</span>
@@ -1562,7 +1562,7 @@ export default function AIConciergeBot({
                         <button
                           type="button"
                           onClick={() => setIsCalendarOpen(false)}
-                          className="px-3 py-1 rounded-lg bg-neutral-900 text-white text-[11px] font-bold"
+                          className="px-3 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-semibold"
                         >
                           Done
                         </button>
@@ -1576,7 +1576,7 @@ export default function AIConciergeBot({
                   {/* Adults */}
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-bold text-neutral-900">Adults</p>
+                      <p className="text-xs font-semibold text-neutral-900">Adults</p>
                       <p className="text-[10px] text-neutral-400">Age 13 years and more</p>
                     </div>
                     <div className="flex items-center gap-2.5">
@@ -1601,7 +1601,7 @@ export default function AIConciergeBot({
                   {/* Children */}
                   <div className="flex items-center justify-between pt-2 border-t border-neutral-100">
                     <div>
-                      <p className="text-xs font-bold text-neutral-900">Children</p>
+                      <p className="text-xs font-semibold text-neutral-900">Children</p>
                       <p className="text-[10px] text-neutral-400">Age 3-12 years</p>
                     </div>
                     <div className="flex items-center gap-2.5">
@@ -1628,7 +1628,7 @@ export default function AIConciergeBot({
                   {/* Infants */}
                   <div className="flex items-center justify-between pt-2 border-t border-neutral-100">
                     <div>
-                      <p className="text-xs font-bold text-neutral-900">Infants</p>
+                      <p className="text-xs font-semibold text-neutral-900">Infants</p>
                       <p className="text-[10px] text-neutral-400">Age 0-2 years</p>
                     </div>
                     <div className="flex items-center gap-2.5">
@@ -1657,7 +1657,7 @@ export default function AIConciergeBot({
                 <button
                   type="button"
                   onClick={handleStructuredSubmit}
-                  className="w-full py-3 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold transition-all shadow-md active:scale-98"
+                  className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all shadow-md active:scale-98"
                 >
                   Find Available {selectedCategory}s
                 </button>
@@ -1677,7 +1677,7 @@ export default function AIConciergeBot({
                         key={pill.id}
                         type="button"
                         onClick={() => handleSendMessage(pill.query)}
-                        className="text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap bg-white border border-neutral-200/90 text-neutral-700 hover:border-neutral-400 hover:bg-neutral-50 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                        className="text-[11px] font-semibold px-3 py-1 rounded-full whitespace-nowrap bg-white border border-neutral-200/90 text-neutral-700 hover:border-neutral-400 hover:bg-neutral-50 shadow-2xs transition-all active:scale-95 cursor-pointer"
                       >
                         {pill.label}
                       </button>
@@ -1695,8 +1695,8 @@ export default function AIConciergeBot({
                             location: destination || "Lonavala",
                           });
                         }}
-                        className={`text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap transition-all ${selectedCategory === cat.id
-                          ? "bg-neutral-900 text-white shadow-2xs"
+                        className={`text-[10px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap transition-all ${selectedCategory === cat.id
+                          ? "bg-slate-900 text-white shadow-2xs"
                           : "bg-white border border-neutral-200 text-neutral-600 hover:border-neutral-300"
                           }`}
                       >
@@ -1728,7 +1728,7 @@ export default function AIConciergeBot({
                       <div className="w-full max-w-[96%] bg-white rounded-2xl rounded-tl-xs p-3.5 border border-neutral-200/80 shadow-2xs">
                         {/* Decorative diamond accent */}
                         <div className="flex items-center gap-1 text-[10px] text-neutral-400 mb-1.5">
-                          <span className="text-[#ff8566]">◆</span>
+                          <span className="text-[#475569]">◆</span>
                           <div className="h-px bg-neutral-100 flex-1" />
                         </div>
 
@@ -1792,8 +1792,8 @@ export default function AIConciergeBot({
                 {isLoading && (
                   <div className="self-start w-[240px] bg-white rounded-2xl rounded-tl-xs p-3.5 border border-neutral-200/80 shadow-2xs space-y-2 animate-in fade-in duration-200">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-[#ff6900] animate-spin" />
-                      <span className="text-xs font-semibold text-[#ff6900]">
+                      <Sparkles className="w-4 h-4 text-[#1E293B] animate-spin" />
+                      <span className="text-xs font-semibold text-[#1E293B]">
                         Just a moment...
                       </span>
                     </div>

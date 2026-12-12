@@ -64,11 +64,11 @@ export default function TentDetailsDrawer({
         {/* Header */}
         <div className="px-5 pb-3 border-b border-gray-100 flex items-center justify-between">
           <div>
-            <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff6900] uppercase tracking-wider">
+            <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E293B] uppercase tracking-wider">
               <Tent className="w-3 h-3" />
               <span>Tent Unit</span>
             </div>
-            <DrawerTitle className="text-xl font-bold text-gray-900">
+            <DrawerTitle className="text-xl font-semibold text-gray-900">
               {tent.tentType}
             </DrawerTitle>
           </div>
@@ -125,18 +125,18 @@ export default function TentDetailsDrawer({
 
           {/* Quick Specs */}
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-3 rounded-xl bg-orange-50/50 border border-orange-100/60 flex items-center gap-2.5">
-              <Users className="w-4 h-4 text-[#ff6900] flex-shrink-0" />
+            <div className="p-3 rounded-xl bg-slate-50/50 border border-slate-200/60 flex items-center gap-2.5">
+              <Users className="w-4 h-4 text-[#1E293B] flex-shrink-0" />
               <div>
                 <div className="text-[10px] text-gray-500">Max Guests</div>
-                <div className="font-bold text-gray-900">Up to {tent.maxCapacity || 2} Guests</div>
+                <div className="font-semibold text-gray-900">Up to {tent.maxCapacity || 2} Guests</div>
               </div>
             </div>
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100 flex items-center gap-2.5">
               <Tent className="w-4 h-4 text-gray-700 flex-shrink-0" />
               <div>
                 <div className="text-[10px] text-gray-500">Available</div>
-                <div className="font-bold text-gray-900">{tent.totaltents || 1} Units</div>
+                <div className="font-semibold text-gray-900">{tent.totaltents || 1} Units</div>
               </div>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function TentDetailsDrawer({
           <div className="p-3.5 rounded-xl border border-gray-100 bg-gray-50/50 flex items-center justify-between text-xs">
             <div>
               <span className="text-gray-500 text-[11px]">Nightly Price</span>
-              <div className="font-bold text-lg text-gray-900 mt-0.5">
+              <div className="font-semibold text-lg text-gray-900 mt-0.5">
                 {formatRupee(weekdayPrice)}
                 <span className="text-xs font-normal text-gray-500"> / night</span>
               </div>
@@ -153,7 +153,7 @@ export default function TentDetailsDrawer({
             {weekendPrice !== weekdayPrice && (
               <div className="text-right">
                 <span className="text-gray-500 text-[10px]">Weekend</span>
-                <div className="font-bold text-gray-800 text-sm">
+                <div className="font-semibold text-gray-800 text-sm">
                   {formatRupee(weekendPrice)}
                 </div>
               </div>
@@ -163,8 +163,8 @@ export default function TentDetailsDrawer({
           {/* Tent Amenities */}
           {tent.amenities && tent.amenities.length > 0 && (
             <div className="space-y-2.5">
-              <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wide flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+              <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wide flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>Amenities in this tent</span>
               </h4>
               <div className="grid grid-cols-2 gap-2">
@@ -173,7 +173,7 @@ export default function TentDetailsDrawer({
                     key={idx}
                     className="p-2 rounded-lg bg-gray-50 border border-gray-100 flex items-center gap-2 text-[11px] font-medium text-gray-700"
                   >
-                    <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span className="truncate">{amenity}</span>
                   </div>
                 ))}
@@ -184,7 +184,7 @@ export default function TentDetailsDrawer({
           {/* Description */}
           {tent.description && (
             <div className="space-y-1">
-              <h4 className="text-xs font-bold text-gray-900">Tent Details</h4>
+              <h4 className="text-xs font-semibold text-gray-900">Tent Details</h4>
               <p className="text-xs text-gray-600 leading-relaxed">
                 {tent.description}
               </p>
@@ -210,7 +210,7 @@ export default function TentDetailsDrawer({
                 onSelectTent(tent);
                 handleClose();
               }}
-              className="flex-1 rounded-xl bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-semibold h-11 shadow-md cursor-pointer"
+              className="flex-1 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold h-11 shadow-md cursor-pointer"
             >
               Select Tent
             </Button>

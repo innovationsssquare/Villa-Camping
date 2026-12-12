@@ -41,7 +41,7 @@ export function BookingSearchBox() {
         </div>
 
         <div className="min-w-0 flex items-center gap-1.5 overflow-hidden">
-          <span className="text-[11px] font-bold text-neutral-900 shrink-0">
+          <span className="text-[11px] font-semibold text-slate-900 shrink-0">
             Where to?
           </span>
           <span className="text-neutral-300 text-[10px]">•</span>

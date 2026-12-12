@@ -300,11 +300,11 @@ export function ReservationPassModal({
       <div className="flex items-start justify-between gap-3 px-4 sm:px-6 pt-2 sm:pt-4 pb-3 bg-white border-b border-neutral-100 shrink-0">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-base sm:text-lg font-black text-neutral-900 tracking-tight">
+            <h2 className="text-base sm:text-lg font-semibold text-neutral-900 tracking-tight">
               Reservation Details
             </h2>
             <span
-              className={`px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider ${
+              className={`px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider ${
                 isCancelled
                   ? "bg-rose-600 text-white"
                   : isCancellationRequested
@@ -366,7 +366,7 @@ export function ReservationPassModal({
           <div className="bg-amber-50 border border-amber-200/90 rounded-2xl p-4 space-y-2">
             <div className="flex items-center gap-2 text-amber-800">
               <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-              <span className="text-xs font-black uppercase tracking-wider">
+              <span className="text-xs font-semibold uppercase tracking-wider">
                 Cancellation Request Under Review
               </span>
             </div>
@@ -375,7 +375,7 @@ export function ReservationPassModal({
             </p>
             {localCancellation?.reason && (
               <div className="text-[11px] text-amber-800/90 pt-1.5 border-t border-amber-200/70">
-                <span className="font-bold">Reason Provided:</span> &ldquo;{localCancellation.reason}&rdquo;
+                <span className="font-semibold">Reason Provided:</span> &ldquo;{localCancellation.reason}&rdquo;
               </div>
             )}
           </div>
@@ -387,10 +387,10 @@ export function ReservationPassModal({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-rose-800">
                 <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
-                <span className="text-xs font-black uppercase tracking-wider">Stay Cancelled</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">Stay Cancelled</span>
               </div>
               <span
-                className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                   localCancellation?.refundStatus === "processed"
                     ? "bg-emerald-100 text-emerald-800"
                     : localCancellation?.refundStatus === "pending"
@@ -407,14 +407,14 @@ export function ReservationPassModal({
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs text-neutral-700 pt-1">
               <div>
-                <span className="text-neutral-400 block text-[10px] font-bold uppercase">Refund Amount</span>
-                <span className="font-extrabold text-neutral-900">
+                <span className="text-neutral-400 block text-[10px] font-semibold uppercase">Refund Amount</span>
+                <span className="font-semibold text-neutral-900">
                   ₹{(localCancellation?.refundAmount || 0).toLocaleString("en-IN")}
                 </span>
               </div>
               {localCancellation?.refundTransactionId && (
                 <div>
-                  <span className="text-neutral-400 block text-[10px] font-bold uppercase">Refund Reference</span>
+                  <span className="text-neutral-400 block text-[10px] font-semibold uppercase">Refund Reference</span>
                   <span className="font-mono text-neutral-900 truncate block text-[11px]">
                     {localCancellation.refundTransactionId}
                   </span>
@@ -438,10 +438,10 @@ export function ReservationPassModal({
             />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-black tracking-wider text-[#EA580C] uppercase truncate">
+            <div className="text-[11px] font-semibold tracking-wider text-[#1E293B] uppercase truncate">
               {(booking.propertyType || "CAMPING").toUpperCase()} • {city.toUpperCase()}
             </div>
-            <h3 className="text-sm sm:text-base font-black text-neutral-900 truncate mt-0.5">
+            <h3 className="text-sm sm:text-base font-semibold text-neutral-900 truncate mt-0.5">
               {propName}
             </h3>
             <p className="text-xs text-neutral-500 truncate mt-0.5">
@@ -457,10 +457,10 @@ export function ReservationPassModal({
         <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-3">
           <div className="grid grid-cols-2 gap-3 items-center">
             <div>
-              <span className="text-[10px] font-black text-neutral-400 uppercase tracking-wider block">
+              <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
                 CHECK-IN
               </span>
-              <div className="text-xs sm:text-sm font-black text-neutral-900 mt-0.5">
+              <div className="text-xs sm:text-sm font-semibold text-neutral-900 mt-0.5">
                 {checkInFmt}
               </div>
               <span className="text-[11px] text-neutral-500 block mt-0.5">
@@ -469,10 +469,10 @@ export function ReservationPassModal({
             </div>
 
             <div className="border-l border-neutral-200 pl-3.5">
-              <span className="text-[10px] font-black text-neutral-400 uppercase tracking-wider block">
+              <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
                 CHECK-OUT
               </span>
-              <div className="text-xs sm:text-sm font-black text-neutral-900 mt-0.5">
+              <div className="text-xs sm:text-sm font-semibold text-neutral-900 mt-0.5">
                 {checkOutFmt}
               </div>
               <span className="text-[11px] text-neutral-500 block mt-0.5">
@@ -483,13 +483,13 @@ export function ReservationPassModal({
 
           <div className="flex items-center justify-between pt-2.5 border-t border-neutral-100">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-700">
-              <Calendar className="w-4 h-4 text-[#EA580C]" />
+              <Calendar className="w-4 h-4 text-[#1E293B]" />
               <span>
                 {nightsCount} Night{nightsCount > 1 ? "s" : ""}
               </span>
             </div>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-700">
-              <Users className="w-4 h-4 text-[#EA580C]" />
+              <Users className="w-4 h-4 text-[#1E293B]" />
               <span>
                 {booking.guests?.adults || 3} Adults
                 {booking.guests?.children ? `, ${booking.guests.children} Children` : ", 1 Children"}
@@ -500,15 +500,15 @@ export function ReservationPassModal({
 
         {/* 3. Primary Guest Information */}
         <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2">
-          <span className="text-[10px] font-black text-neutral-400 uppercase tracking-wider block">
+          <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
             PRIMARY GUEST DETAILS
           </span>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-orange-50 text-[#EA580C] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
               <Users className="w-4 h-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-xs sm:text-sm font-black text-neutral-900 truncate">
+              <div className="text-xs sm:text-sm font-semibold text-neutral-900 truncate">
                 {guestName}
               </div>
               {(guestPhone || guestEmail) && (
@@ -530,15 +530,15 @@ export function ReservationPassModal({
         {/* 4. Reserved Accommodations */}
         {accommodations.length > 0 && (
           <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2.5">
-            <span className="text-[10px] font-black text-neutral-400 uppercase tracking-wider block">
+            <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
               RESERVED ACCOMMODATIONS
             </span>
             {accommodations.map((item, idx) => (
               <div key={idx} className="flex items-start justify-between gap-2 pt-1 first:pt-0">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#EA580C] shrink-0" />
-                    <span className="text-xs sm:text-sm font-bold text-neutral-900 truncate">
+                    <span className="w-2 h-2 rounded-full bg-[#1E293B] shrink-0" />
+                    <span className="text-xs sm:text-sm font-semibold text-neutral-900 truncate">
                       {item.quantity || 1} × {item.typeName || item.unitType || "Stay Unit"}
                     </span>
                   </div>
@@ -548,7 +548,7 @@ export function ReservationPassModal({
                     </div>
                   ) : null}
                 </div>
-                <span className="text-xs sm:text-sm font-black text-neutral-900 shrink-0">
+                <span className="text-xs sm:text-sm font-semibold text-neutral-900 shrink-0">
                   ₹{Number(item.totalPrice ?? (Number(item.pricePerNight || 0) * Number(item.quantity || 1))).toLocaleString("en-IN")}
                 </span>
               </div>
@@ -558,13 +558,13 @@ export function ReservationPassModal({
 
         {/* 5. Official Price Breakdown (INR) */}
         <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2.5">
-          <span className="text-[10px] font-black text-neutral-400 uppercase tracking-wider block">
+          <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
             OFFICIAL PRICE BREAKDOWN (INR)
           </span>
 
           <div className="flex items-center justify-between text-xs text-neutral-600">
             <span>Base stay rate × {nightsCount} night{nightsCount > 1 ? "s" : ""}</span>
-            <span className="font-bold text-neutral-900">
+            <span className="font-semibold text-neutral-900">
               ₹{(pricing.subtotal || 1600).toLocaleString("en-IN")}
             </span>
           </div>
@@ -572,7 +572,7 @@ export function ReservationPassModal({
           {Boolean(pricing.eventExtraCharge) && (
             <div className="flex items-center justify-between text-xs text-neutral-600">
               <span>Event venue & guest charge</span>
-              <span className="font-bold text-neutral-900">
+              <span className="font-semibold text-neutral-900">
                 ₹{pricing.eventExtraCharge.toLocaleString("en-IN")}
               </span>
             </div>
@@ -581,7 +581,7 @@ export function ReservationPassModal({
           {Boolean(pricing.mealExtraCharge) && (
             <div className="flex items-center justify-between text-xs text-neutral-600">
               <span>Meal dining package</span>
-              <span className="font-bold text-neutral-900">
+              <span className="font-semibold text-neutral-900">
                 ₹{pricing.mealExtraCharge.toLocaleString("en-IN")}
               </span>
             </div>
@@ -596,14 +596,14 @@ export function ReservationPassModal({
 
           <div className="flex items-center justify-between text-xs text-neutral-600">
             <span>GST & Hospitality Taxes (18%)</span>
-            <span className="font-bold text-neutral-900">
+            <span className="font-semibold text-neutral-900">
               ₹{(pricing.taxAmount || 288).toLocaleString("en-IN")}
             </span>
           </div>
 
           <div className="flex items-center justify-between pt-2.5 border-t border-neutral-100 text-xs sm:text-sm">
-            <span className="font-black text-neutral-900">Total Reservation Amount</span>
-            <span className="font-black text-neutral-900">
+            <span className="font-semibold text-neutral-900">Total Reservation Amount</span>
+            <span className="font-semibold text-neutral-900">
               ₹{(pricing.totalAmount || 1888).toLocaleString("en-IN")}
             </span>
           </div>
@@ -620,14 +620,14 @@ export function ReservationPassModal({
                 </span>
               )}
             </div>
-            <span className="font-black text-emerald-600 text-sm">
+            <span className="font-semibold text-emerald-600 text-sm">
               ₹{paidAmount.toLocaleString("en-IN")}
             </span>
           </div>
 
           {/* Balance Due Row (Pill format matching screenshot 3) */}
           <div
-            className={`p-2.5 rounded-xl border flex items-center justify-between text-xs font-bold mt-1 ${balanceDue > 0
+            className={`p-2.5 rounded-xl border flex items-center justify-between text-xs font-semibold mt-1 ${balanceDue > 0
                 ? "bg-amber-50 text-amber-900 border-amber-200"
                 : "bg-emerald-50 text-emerald-800 border-emerald-200"
               }`}
@@ -641,11 +641,11 @@ export function ReservationPassModal({
               <span>Balance Due</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-black">
+              <span className="text-sm font-semibold">
                 ₹{balanceDue.toLocaleString("en-IN")}
               </span>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-black ${balanceDue > 0
+                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${balanceDue > 0
                     ? "bg-amber-200 text-amber-900"
                     : "bg-emerald-100 text-emerald-800"
                   }`}
@@ -663,7 +663,7 @@ export function ReservationPassModal({
                 onClose();
                 onPayNow(booking);
               }}
-              className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#ea580c] hover:from-[#ea580c] hover:to-[#c84d00] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
+              className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
             >
               <CreditCard className="w-4 h-4" />
               <span>Pay Balance Now • ₹{balanceDue.toLocaleString("en-IN")}</span>
@@ -675,11 +675,11 @@ export function ReservationPassModal({
         <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                 <Headphones className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs sm:text-sm font-black text-neutral-900 truncate">
+                <div className="text-xs sm:text-sm font-semibold text-neutral-900 truncate">
                   Host & Stay Assistance
                 </div>
                 <div className="text-[11px] text-neutral-500 truncate">
@@ -687,7 +687,7 @@ export function ReservationPassModal({
                 </div>
               </div>
             </div>
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold shrink-0">
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Active Desk</span>
             </div>
@@ -703,7 +703,7 @@ export function ReservationPassModal({
               <>
                 <a
                   href={`tel:${hostPhoneClean}`}
-                  className="py-2.5 px-2 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                  className="py-2.5 px-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Host</span>
@@ -715,7 +715,7 @@ export function ReservationPassModal({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                  className="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>
@@ -729,7 +729,7 @@ export function ReservationPassModal({
 
             <Link
               href="/contact"
-              className="py-2.5 px-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="py-2.5 px-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <HelpCircle className="w-3.5 h-3.5 text-neutral-500" />
               <span>24/7 Help</span>
@@ -743,11 +743,11 @@ export function ReservationPassModal({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4 text-neutral-500" />
-                <span className="text-xs font-black text-neutral-900 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-neutral-900 uppercase tracking-wider">
                   Cancellation Policy & Options
                 </span>
               </div>
-              <span className="text-[11px] font-bold text-neutral-500">
+              <span className="text-[11px] font-semibold text-neutral-500">
                 {daysUntilCheckIn > 0 ? `${daysUntilCheckIn} day(s) to check-in` : "Check-in today"}
               </span>
             </div>
@@ -760,7 +760,7 @@ export function ReservationPassModal({
                 <button
                   type="button"
                   onClick={() => setShowCancelForm(true)}
-                  className="px-3 py-1.5 rounded-xl bg-neutral-100 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-neutral-200 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="px-3 py-1.5 rounded-xl bg-neutral-100 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-neutral-200 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                 >
                   Request Cancellation
                 </button>
@@ -768,9 +768,9 @@ export function ReservationPassModal({
             ) : (
               <div className="bg-neutral-50 rounded-xl p-3 border border-neutral-200 space-y-3 pt-2">
                 <div className="text-xs space-y-1">
-                  <p className="font-bold text-neutral-800">
+                  <p className="font-semibold text-neutral-800">
                     Estimated Policy Tier:{" "}
-                    <span className="text-[#ff6900]">
+                    <span className="text-[#1E293B]">
                       {daysUntilCheckIn > 7
                         ? "Flexible Tier (~90% refund upon admin approval)"
                         : daysUntilCheckIn > 3
@@ -784,7 +784,7 @@ export function ReservationPassModal({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-neutral-700 block mb-1">
+                  <label className="text-[11px] font-semibold text-neutral-700 block mb-1">
                     Reason for Cancellation <span className="text-rose-500">*</span>
                   </label>
                   <textarea
@@ -792,7 +792,7 @@ export function ReservationPassModal({
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     placeholder="Please explain why you need to cancel this booking..."
-                    className="w-full text-xs p-2.5 rounded-lg border border-neutral-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#ff6900]"
+                    className="w-full text-xs p-2.5 rounded-lg border border-neutral-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#1E293B]"
                   />
                 </div>
 
@@ -801,7 +801,7 @@ export function ReservationPassModal({
                     type="button"
                     disabled={isSubmittingCancel}
                     onClick={handleRequestCancel}
-                    className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmittingCancel ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -814,7 +814,7 @@ export function ReservationPassModal({
                     type="button"
                     disabled={isSubmittingCancel}
                     onClick={() => setShowCancelForm(false)}
-                    className="px-3 py-2 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-700 text-xs font-bold transition-colors cursor-pointer"
+                    className="px-3 py-2 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-700 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     Keep Reservation
                   </button>
@@ -837,7 +837,7 @@ export function ReservationPassModal({
               onClose();
               onPayNow && onPayNow(booking);
             }}
-            className="flex-1 h-11 sm:h-12 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all active:scale-98"
+            className="flex-1 h-11 sm:h-12 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all active:scale-98"
           >
             <CreditCard className="w-4 h-4" />
             <span>Pay Now • ₹{balanceDue.toLocaleString("en-IN")}</span>
@@ -846,7 +846,7 @@ export function ReservationPassModal({
           <>
             <a
               href={`tel:${hostPhoneClean}`}
-              className="flex-1 h-11 sm:h-12 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
+              className="flex-1 h-11 sm:h-12 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
             >
               <Phone className="w-4 h-4" />
               <span>Call Villa Host</span>
@@ -867,7 +867,7 @@ export function ReservationPassModal({
         ) : (
           <Link
             href="/contact"
-            className="flex-1 h-11 sm:h-12 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
+            className="flex-1 h-11 sm:h-12 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
           >
             <HelpCircle className="w-4 h-4" />
             <span>Contact Concierge</span>
@@ -877,7 +877,7 @@ export function ReservationPassModal({
         <button
           type="button"
           onClick={onClose}
-          className="h-11 sm:h-12 px-4 sm:px-5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold text-xs shrink-0 transition-colors cursor-pointer"
+          className="h-11 sm:h-12 px-4 sm:px-5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-xs shrink-0 transition-colors cursor-pointer"
         >
           Close
         </button>

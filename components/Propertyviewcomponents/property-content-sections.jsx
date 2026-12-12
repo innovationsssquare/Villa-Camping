@@ -98,7 +98,7 @@ dayjs.extend(relativeTime);
 const GoogleMap = dynamic(() => import("./google-map"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[320px] rounded-xl bg-neutral-100 dark:bg-neutral-800 animate-pulse flex items-center justify-center text-neutral-400 text-sm">
+    <div className="w-full h-[320px] rounded-xl bg-neutral-100 animate-pulse flex items-center justify-center text-neutral-400 text-sm">
       Loading property location map...
     </div>
   ),
@@ -447,8 +447,8 @@ export default function PropertyContentSections() {
         <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
           <div>
             <div className="flex items-center mb-1">
-              <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
-              <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
+              <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                 Property Highlights
               </h2>
             </div>
@@ -462,9 +462,9 @@ export default function PropertyContentSections() {
               variant="outline"
               size="sm"
               onClick={() => setBrochureOpen(true)}
-              className="rounded-full border-gray-200 text-gray-800 hover:border-[#ff6900] hover:text-[#ff6900] hover:bg-orange-50/50 text-xs font-semibold px-4 py-2 flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="rounded-full border-gray-200 text-gray-800 hover:border-[#1E293B] hover:text-[#1E293B] hover:bg-slate-50/50 text-xs font-semibold px-4 py-2 flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5 text-[#ff6900]" />
+              <FileText className="w-3.5 h-3.5 text-[#1E293B]" />
               <span>View Brochure</span>
             </Button>
           </div>
@@ -499,10 +499,10 @@ export default function PropertyContentSections() {
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col justify-end p-4 transition-all group-hover:from-black/95">
-                    <span className="text-[10px] font-bold text-[#ff994d] uppercase tracking-wider mb-0.5">
+                    <span className="text-[10px] font-semibold text-slate-200 uppercase tracking-wider mb-0.5">
                       {theme.subtitle}
                     </span>
-                    <h4 className="text-white text-xs font-bold tracking-wide">
+                    <h4 className="text-white text-xs font-semibold tracking-wide">
                       {theme.title}
                     </h4>
                   </div>
@@ -532,7 +532,7 @@ export default function PropertyContentSections() {
                   </div>
                 )}
                 <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-gray-900">
+                  <h4 className="text-sm font-semibold text-gray-900">
                     {hl.title}
                   </h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
@@ -547,11 +547,11 @@ export default function PropertyContentSections() {
         {/* Villa Description with Read More & Great For Badges */}
         <div className="bg-white rounded-3xl p-6 sm:p-7 border border-neutral-150 shadow-xs space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-semibold text-gray-900">
               About {villa?.name || "The Property"}
             </h3>
             {villa?.bhkType && (
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-orange-50 text-[#ff6900] border border-orange-200">
+              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-50 text-[#1E293B] border border-slate-200">
                 {villa.bhkType} • Up to {villa?.maxCapacity || 10} Guests
               </span>
             )}
@@ -570,7 +570,7 @@ export default function PropertyContentSections() {
             <button
               type="button"
               onClick={() => setExpandedDescription(!expandedDescription)}
-              className="text-[#ff6900] hover:text-[#e05d00] font-bold text-xs underline underline-offset-4 cursor-pointer"
+              className="text-[#1E293B] hover:text-[#0F172A] font-semibold text-xs underline underline-offset-4 cursor-pointer"
             >
               {expandedDescription ? "Read Less ↑" : "Read More ↓"}
             </button>
@@ -583,7 +583,7 @@ export default function PropertyContentSections() {
                     key={i}
                     className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100/90 text-neutral-800 border border-neutral-200/80"
                   >
-                    <span className="text-[#ff6900] text-[10px]">✦</span>
+                    <span className="text-[#1E293B] text-[10px]">✦</span>
                     {item}
                   </span>
                 ))}
@@ -596,14 +596,14 @@ export default function PropertyContentSections() {
         <Dialog open={brochureOpen} onOpenChange={setBrochureOpen}>
           <DialogContent className="max-w-xl bg-white rounded-3xl p-6 sm:p-8">
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#ff6900]" />
+              <DialogTitle className="text-xl font-semibold text-gray-900 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-[#1E293B]" />
                 {propertyTitle} Brochure
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-4 text-sm text-gray-600 mt-2">
-              <div className="bg-orange-50/60 border border-orange-100 rounded-2xl p-4 space-y-2">
-                <h4 className="font-bold text-gray-900 text-sm">
+              <div className="bg-slate-50/60 border border-slate-200/80 rounded-2xl p-4 space-y-2">
+                <h4 className="font-semibold text-gray-900 text-sm">
                   Quick Property Snapshot
                 </h4>
                 <div className="grid grid-cols-2 gap-2 text-xs text-gray-700">
@@ -624,7 +624,7 @@ export default function PropertyContentSections() {
                     href={villa.brochure.trim()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all"
+                    className="inline-flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white rounded-xl font-semibold text-xs shadow-md hover:shadow-lg transition-all"
                   >
                     <Download className="w-4 h-4" />
                     Download Official PDF Brochure
@@ -643,14 +643,14 @@ export default function PropertyContentSections() {
       >
         <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
           <div className="flex items-center">
-            <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] via-rose-500 to-amber-400 rounded-full mr-3" />
+            <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] via-[#334155] to-[#0F172A] rounded-full mr-3" />
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+                <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                   Property Events & Celebrations
                 </h2>
                 {activePropertyEvents.length > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-xs animate-pulse">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white shadow-xs animate-pulse">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
@@ -691,7 +691,7 @@ export default function PropertyContentSections() {
               return (
                 <div
                   key={event._id}
-                  className="group relative bg-white border border-neutral-200/90 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:border-orange-300 transition-all duration-300 flex flex-col justify-between"
+                  className="group relative bg-white border border-neutral-200/90 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col justify-between"
                 >
                   {/* Event Banner */}
                   <div className="relative h-52 w-full overflow-hidden bg-neutral-100">
@@ -706,12 +706,12 @@ export default function PropertyContentSections() {
 
                     {/* Top Badges */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-neutral-900 shadow-sm">
-                        <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-neutral-900 shadow-sm">
+                        <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                         {event.eventType ? event.eventType.toUpperCase() : "SPECIAL EVENT"}
                       </span>
                       <span
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shadow-sm ${
                           isFree
                             ? "bg-emerald-500 text-white"
                             : "bg-neutral-900/90 backdrop-blur-md text-white border border-white/20"
@@ -725,11 +725,11 @@ export default function PropertyContentSections() {
 
                     {/* Bottom Title on Image */}
                     <div className="absolute bottom-3 left-4 right-4">
-                      <h3 className="text-white text-lg font-bold leading-snug drop-shadow-sm line-clamp-1 group-hover:text-orange-200 transition-colors">
+                      <h3 className="text-white text-lg font-semibold leading-snug drop-shadow-sm line-clamp-1 group-hover:text-slate-200 transition-colors">
                         {event.title}
                       </h3>
-                      <div className="flex items-center gap-2 text-xs text-orange-200 font-medium mt-1">
-                        <Calendar className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <div className="flex items-center gap-2 text-xs text-slate-200 font-medium mt-1">
+                        <Calendar className="w-3.5 h-3.5 text-white" />
                         <span>
                           {formatEventDate(event.startDate)}
                           {event.endDate && event.endDate !== event.startDate
@@ -769,7 +769,7 @@ export default function PropertyContentSections() {
                         variant="outline"
                         size="sm"
                         onClick={() => setSelectedEventForModal(event)}
-                        className="rounded-xl text-xs font-bold border-gray-200 hover:border-[#ff6900] hover:text-[#ff6900] hover:bg-orange-50 px-4 py-2 cursor-pointer flex items-center gap-1.5"
+                        className="rounded-xl text-xs font-semibold border-gray-200 hover:border-[#1E293B] hover:text-[#1E293B] hover:bg-slate-50 px-4 py-2 cursor-pointer flex items-center gap-1.5"
                       >
                         <Info className="w-3.5 h-3.5" />
                         <span>View Details</span>
@@ -782,7 +782,7 @@ export default function PropertyContentSections() {
                             widget.scrollIntoView({ behavior: "smooth" });
                           }
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-white bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c85200] px-4 py-2 rounded-xl shadow-xs transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] px-4 py-2 rounded-xl shadow-xs transition-all cursor-pointer"
                       >
                         <span>Reserve with Stay</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -795,11 +795,11 @@ export default function PropertyContentSections() {
           </div>
         ) : (
           /* Empty state: Clean, inviting banner */
-          <div className="bg-gradient-to-br from-orange-50/50 via-white to-amber-50/40 rounded-3xl border border-orange-100 p-8 sm:p-10 text-center shadow-xs">
-            <div className="w-14 h-14 rounded-2xl bg-orange-100 text-[#ff6900] flex items-center justify-center mx-auto mb-4 shadow-2xs">
+          <div className="bg-gradient-to-br from-slate-50 via-white to-slate-50/50 rounded-3xl border border-slate-200/80 p-8 sm:p-10 text-center shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-slate-100 text-[#1E293B] flex items-center justify-center mx-auto mb-4 shadow-2xs">
               <Sparkles className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900 mb-1.5">
+            <h3 className="text-lg font-semibold text-gray-900 mb-1.5">
               No Scheduled Events Right Now
             </h3>
             <p className="text-xs sm:text-sm text-gray-500 max-w-md mx-auto mb-5 leading-relaxed">
@@ -827,17 +827,17 @@ export default function PropertyContentSections() {
           {selectedEventForModal && (
             <DialogContent className="max-w-2xl lg:max-w-3xl w-[92vw] sm:w-[88vw] md:w-full max-h-[82vh] sm:max-h-[85vh] flex flex-col gap-0 p-0 overflow-hidden rounded-2xl sm:rounded-3xl bg-white border border-gray-100 shadow-2xl z-[150] my-auto">
               {/* Header */}
-              <div className="p-4 sm:p-5 border-b border-gray-100 bg-gradient-to-r from-orange-50/50 via-white to-amber-50/40 flex items-start justify-between relative flex-shrink-0">
+              <div className="p-4 sm:p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 via-white to-slate-50/50 flex items-start justify-between relative flex-shrink-0">
                 <div className="pr-8">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff6900] text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-[#1E293B] text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{selectedEventForModal.eventType || "Exclusive Event"}</span>
                   </div>
-                  <DialogTitle className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight">
+                  <DialogTitle className="text-lg sm:text-xl font-semibold text-gray-900 tracking-tight">
                     {selectedEventForModal.title}
                   </DialogTitle>
                   <p className="text-xs text-gray-500 mt-1 flex items-center gap-1.5 font-medium">
-                    <Calendar className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span>
                       {new Date(selectedEventForModal.startDate).toLocaleDateString("en-IN", {
                         weekday: "short",
@@ -872,7 +872,7 @@ export default function PropertyContentSections() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     {selectedEventForModal.pricePerPerson !== undefined && (
-                      <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold bg-[#ff6900] text-white shadow-md">
+                      <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1E293B] text-white shadow-md">
                         {selectedEventForModal.isIncludedInStay ||
                         !selectedEventForModal.pricePerPerson ||
                         Number(selectedEventForModal.pricePerPerson) === 0
@@ -884,7 +884,7 @@ export default function PropertyContentSections() {
 
                   {/* About This Event */}
                   <div className="space-y-1.5">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                       About This Event
                     </h4>
                     <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
@@ -897,7 +897,7 @@ export default function PropertyContentSections() {
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-neutral-50 p-4 rounded-2xl border border-neutral-200/70 text-xs">
                     <div>
                       <span className="text-gray-400 block text-[11px]">Pricing</span>
-                      <span className="font-bold text-gray-900 text-sm">
+                      <span className="font-semibold text-gray-900 text-sm">
                         {selectedEventForModal.isIncludedInStay ||
                         !selectedEventForModal.pricePerPerson ||
                         Number(selectedEventForModal.pricePerPerson) === 0
@@ -907,13 +907,13 @@ export default function PropertyContentSections() {
                     </div>
                     <div>
                       <span className="text-gray-400 block text-[11px]">Max Capacity</span>
-                      <span className="font-bold text-gray-900 text-sm">
+                      <span className="font-semibold text-gray-900 text-sm">
                         {selectedEventForModal.maxAttendees || 50} Attendees
                       </span>
                     </div>
                     <div>
                       <span className="text-gray-400 block text-[11px]">Special Offer</span>
-                      <span className="font-bold text-emerald-700 text-sm">
+                      <span className="font-semibold text-emerald-700 text-sm">
                         {selectedEventForModal.discountText || "Exclusive Access"}
                       </span>
                     </div>
@@ -923,7 +923,7 @@ export default function PropertyContentSections() {
 
                   {/* Included Perks / Inclusions */}
                   <div className="space-y-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                       Included Highlights & Inclusions
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -941,7 +941,7 @@ export default function PropertyContentSections() {
                       ).map((perk, i) => (
                         <div
                           key={i}
-                          className="flex items-center gap-2 p-2.5 rounded-xl bg-orange-50/40 border border-orange-100/70 text-xs text-gray-800"
+                          className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50/40 border border-slate-200/80/70 text-xs text-gray-800"
                         >
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                           <span>{perk}</span>
@@ -969,7 +969,7 @@ export default function PropertyContentSections() {
                       widget.scrollIntoView({ behavior: "smooth" });
                     }
                   }}
-                  className="rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs sm:text-sm font-bold px-6 shadow-md shadow-orange-500/20 h-9 sm:h-10 w-full sm:w-auto cursor-pointer"
+                  className="rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs sm:text-sm font-semibold px-6 shadow-md shadow-slate-900/15 h-9 sm:h-10 w-full sm:w-auto cursor-pointer"
                 >
                   Book Stay & Event
                 </Button>
@@ -985,9 +985,9 @@ export default function PropertyContentSections() {
         className="scroll-mt-32 transition-all duration-500 ease-out"
       >
         <div className="flex items-center mb-6">
-          <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
+          <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
               Rules and Refund Policy
             </h2>
             <p className="text-sm text-gray-500 mt-0.5">
@@ -999,25 +999,25 @@ export default function PropertyContentSections() {
         {/* Quick Specs Cards: Check-in, Check-out, Deposit, Late Checkout */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
           <div className="p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs text-center space-y-1">
-            <div className="w-8 h-8 rounded-full bg-orange-50 text-[#ff6900] flex items-center justify-center mx-auto mb-1.5">
+            <div className="w-8 h-8 rounded-full bg-slate-50 text-[#1E293B] flex items-center justify-center mx-auto mb-1.5">
               <Clock className="w-4 h-4" />
             </div>
             <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">
               Check-In
             </span>
-            <span className="text-sm font-bold text-gray-900">
+            <span className="text-sm font-semibold text-gray-900">
               {villa?.checkInTime || "1:00 PM"}
             </span>
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs text-center space-y-1">
-            <div className="w-8 h-8 rounded-full bg-orange-50 text-[#ff6900] flex items-center justify-center mx-auto mb-1.5">
+            <div className="w-8 h-8 rounded-full bg-slate-50 text-[#1E293B] flex items-center justify-center mx-auto mb-1.5">
               <Clock className="w-4 h-4" />
             </div>
             <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">
               Check-Out
             </span>
-            <span className="text-sm font-bold text-gray-900">
+            <span className="text-sm font-semibold text-gray-900">
               {villa?.checkOutTime || "11:00 AM"}
             </span>
           </div>
@@ -1029,7 +1029,7 @@ export default function PropertyContentSections() {
             <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">
               Security Deposit
             </span>
-            <span className="text-sm font-bold text-gray-900">
+            <span className="text-sm font-semibold text-gray-900">
               ₹{(villa?.securityDeposit || 3000).toLocaleString("en-IN")}
             </span>
             <span className="text-[10px] text-emerald-600 block font-medium">
@@ -1044,7 +1044,7 @@ export default function PropertyContentSections() {
             <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">
               Late Checkout
             </span>
-            <span className="text-sm font-bold text-gray-900">
+            <span className="text-sm font-semibold text-gray-900">
               ₹{(villa?.lateCheckoutCharge || 1000).toLocaleString("en-IN")}/hr
             </span>
             <span className="text-[10px] text-gray-400 block">
@@ -1058,30 +1058,30 @@ export default function PropertyContentSections() {
           <CardContent className="p-6 sm:p-8 space-y-6">
             {/* Cancellation Policy */}
             <div className="bg-neutral-50/70 border border-neutral-150 rounded-2xl p-5">
-              <h3 className="font-bold text-base mb-3 text-gray-900 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
+              <h3 className="font-semibold text-base mb-3 text-gray-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#1E293B]" />
                 Cancellation Policy
               </h3>
               <ul className="space-y-2 text-gray-700 text-sm pl-2">
                 {villa?.cancellationPolicy && villa.cancellationPolicy.length > 0 ? (
                   villa.cancellationPolicy.map((policy, index) => (
                     <li key={index} className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>{policy}</span>
                     </li>
                   ))
                 ) : (
                   <>
                     <li className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>100% refund if cancelled up to 14 days prior to check-in.</span>
                     </li>
                     <li className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>50% refund if cancelled between 7 and 14 days before check-in.</span>
                     </li>
                     <li className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>Non-refundable for cancellations made less than 7 days before arrival.</span>
                     </li>
                   </>
@@ -1091,34 +1091,34 @@ export default function PropertyContentSections() {
 
             {/* House Rules */}
             <div className="bg-neutral-50/70 border border-neutral-150 rounded-2xl p-5">
-              <h3 className="font-bold text-base mb-3 text-gray-900 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
+              <h3 className="font-semibold text-base mb-3 text-gray-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#1E293B]" />
                 House Rules & Home Truths
               </h3>
               <ul className="space-y-2 text-gray-700 text-sm pl-2">
                 {villa?.houseRules && villa.houseRules.length > 0 ? (
                   villa.houseRules.map((rule, index) => (
                     <li key={index} className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>{rule}</span>
                     </li>
                   ))
                 ) : (
                   <>
                     <li className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>Quiet hours observed after 10:00 PM to respect peaceful surroundings.</span>
                     </li>
                     <li className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>Smoking is permitted only in designated outdoor balconies and lawn areas.</span>
                     </li>
                     <li className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>Loud outdoor music is strictly prohibited after 10:00 PM.</span>
                     </li>
                     <li className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>Valid government photo ID required for all adult guests at check-in.</span>
                     </li>
                   </>
@@ -1129,14 +1129,14 @@ export default function PropertyContentSections() {
             {/* Payment Terms */}
             {villa?.paymentTerms && villa.paymentTerms.length > 0 && (
               <div className="bg-neutral-50/70 border border-neutral-150 rounded-2xl p-5">
-                <h3 className="font-bold text-base mb-3 text-gray-900 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
+                <h3 className="font-semibold text-base mb-3 text-gray-900 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#1E293B]" />
                   Payment Terms
                 </h3>
                 <ul className="space-y-2 text-gray-700 text-sm pl-2">
                   {villa.paymentTerms.map((term, index) => (
                     <li key={index} className="leading-relaxed flex items-start gap-2">
-                      <span className="text-[#ff6900] font-bold mt-0.5">•</span>
+                      <span className="text-[#1E293B] font-semibold mt-0.5">•</span>
                       <span>{term}</span>
                     </li>
                   ))}
@@ -1147,8 +1147,8 @@ export default function PropertyContentSections() {
             {/* Kitchen & Relocation Policy if available */}
             {(villa?.kitchenPolicy?.length > 0 || villa?.kitchenCharge > 0) && (
               <div className="bg-neutral-50/70 border border-neutral-150 rounded-2xl p-5">
-                <h3 className="font-bold text-base mb-2 text-gray-900 flex items-center gap-2">
-                  <CookingPot className="w-4 h-4 text-[#ff6900]" />
+                <h3 className="font-semibold text-base mb-2 text-gray-900 flex items-center gap-2">
+                  <CookingPot className="w-4 h-4 text-[#1E293B]" />
                   Kitchen & Self-Cooking Policy
                 </h3>
                 {villa?.kitchenCharge > 0 && (
@@ -1160,7 +1160,7 @@ export default function PropertyContentSections() {
                   <ul className="space-y-1.5 text-gray-700 text-xs pl-2">
                     {villa.kitchenPolicy.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
-                        <span className="text-[#ff6900] font-bold">•</span>
+                        <span className="text-[#1E293B] font-semibold">•</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1222,11 +1222,11 @@ export default function PropertyContentSections() {
               <div className="flex items-end justify-between mb-6 flex-wrap gap-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-1" />
-                    <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-1" />
+                    <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                       Campsite Accommodation & Tents
                     </h2>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ff6900] border border-orange-200/80">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-50 text-[#1E293B] border border-slate-200/80">
                       {tents.length} {tents.length === 1 ? "Tent Type" : "Tent Types"}
                     </span>
                   </div>
@@ -1238,7 +1238,7 @@ export default function PropertyContentSections() {
                 <Button
                   type="button"
                   onClick={() => setTentSelectionModalOpen(true)}
-                  className="rounded-full bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs font-bold px-5 py-2.5 shadow-md shadow-orange-500/20 cursor-pointer flex items-center gap-1.5"
+                  className="rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold px-5 py-2.5 shadow-md shadow-slate-900/15 cursor-pointer flex items-center gap-1.5"
                 >
                   <Tent className="w-4 h-4" />
                   <span>Choose Tents</span>
@@ -1259,7 +1259,7 @@ export default function PropertyContentSections() {
                   return (
                     <div
                       key={tent._id || index}
-                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-orange-500/10 hover:border-orange-200 transition-all duration-300 flex flex-col"
+                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-slate-900/10 hover:border-slate-200 transition-all duration-300 flex flex-col"
                     >
                       {/* Tent Photo */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
@@ -1274,8 +1274,8 @@ export default function PropertyContentSections() {
 
                         {/* Top-Left Badge */}
                         <div className="absolute top-3.5 left-3.5 z-10">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
-                            <Tent className="w-3.5 h-3.5 text-[#ff6900]" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
+                            <Tent className="w-3.5 h-3.5 text-[#1E293B]" />
                             <span>{tent.tentType}</span>
                           </span>
                         </div>
@@ -1300,7 +1300,7 @@ export default function PropertyContentSections() {
                           <span className="font-semibold bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
                             Up to {tent.maxCapacity || 2} Guests
                           </span>
-                          <span className="font-semibold bg-[#ff6900]/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white">
+                          <span className="font-semibold bg-slate-900/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white">
                             {tent.totalUnits || tent.totaltents || 1} Units Available
                           </span>
                         </div>
@@ -1310,11 +1310,11 @@ export default function PropertyContentSections() {
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div>
                           <div className="flex items-baseline justify-between mb-2">
-                            <h3 className="font-extrabold text-lg text-gray-900 group-hover:text-[#ff6900] transition-colors">
+                            <h3 className="font-semibold text-lg text-gray-900 group-hover:text-[#1E293B] transition-colors">
                               {tent.tentType} Tent
                             </h3>
                             <div className="text-right">
-                              <span className="text-lg font-black text-gray-900">
+                              <span className="text-lg font-semibold text-gray-900">
                                 ₹{weekdayPrice.toLocaleString("en-IN")}
                               </span>
                               <span className="text-xs text-gray-500 font-normal"> / night</span>
@@ -1335,12 +1335,12 @@ export default function PropertyContentSections() {
                                   key={aIdx}
                                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-50 border border-gray-200 text-gray-700 text-[11px] font-medium"
                                 >
-                                  <CustomAmenityIcon name={amenity} className="w-3 h-3 text-[#ff6900]" />
+                                  <CustomAmenityIcon name={amenity} className="w-3 h-3 text-[#1E293B]" />
                                   <span>{amenity}</span>
                                 </span>
                               ))}
                               {tent.amenities.length > 4 && (
-                                <span className="text-[11px] font-semibold text-[#ff6900] px-1.5 py-0.5">
+                                <span className="text-[11px] font-semibold text-[#1E293B] px-1.5 py-0.5">
                                   +{tent.amenities.length - 4} more
                                 </span>
                               )}
@@ -1357,7 +1357,7 @@ export default function PropertyContentSections() {
                               setActiveTentForModal(tent);
                               setTentDetailsModalOpen(true);
                             }}
-                            className="flex-1 rounded-xl text-xs font-semibold h-9 border-gray-200 hover:border-[#ff6900] hover:text-[#ff6900]"
+                            className="flex-1 rounded-xl text-xs font-semibold h-9 border-gray-200 hover:border-[#1E293B] hover:text-[#1E293B]"
                           >
                             View Details
                           </Button>
@@ -1366,7 +1366,7 @@ export default function PropertyContentSections() {
                             onClick={() => {
                               setTentSelectionModalOpen(true);
                             }}
-                            className="flex-1 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs font-semibold h-9 shadow-xs cursor-pointer"
+                            className="flex-1 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold h-9 shadow-xs cursor-pointer"
                           >
                             Select Tents
                           </Button>
@@ -1407,11 +1407,11 @@ export default function PropertyContentSections() {
               <div className="flex items-end justify-between mb-6 flex-wrap gap-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-1" />
-                    <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-1" />
+                    <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                       Cottage Accommodation & Units
                     </h2>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ff6900] border border-orange-200/80">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-50 text-[#1E293B] border border-slate-200/80">
                       {cottages.length} {cottages.length === 1 ? "Cottage Type" : "Cottage Types"}
                     </span>
                   </div>
@@ -1423,7 +1423,7 @@ export default function PropertyContentSections() {
                 <Button
                   type="button"
                   onClick={() => setCottageSelectionModalOpen(true)}
-                  className="rounded-full bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs font-bold px-5 py-2.5 shadow-md shadow-orange-500/20 cursor-pointer flex items-center gap-1.5"
+                  className="rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold px-5 py-2.5 shadow-md shadow-slate-900/15 cursor-pointer flex items-center gap-1.5"
                 >
                   <Home className="w-4 h-4" />
                   <span>Choose Cottages</span>
@@ -1446,7 +1446,7 @@ export default function PropertyContentSections() {
                   return (
                     <div
                       key={cottage._id || index}
-                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-orange-500/10 hover:border-orange-200 transition-all duration-300 flex flex-col"
+                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-slate-900/10 hover:border-slate-200 transition-all duration-300 flex flex-col"
                     >
                       {/* Cottage Photo */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
@@ -1461,8 +1461,8 @@ export default function PropertyContentSections() {
 
                         {/* Top-Left Badge */}
                         <div className="absolute top-3.5 left-3.5 z-10">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
-                            <Home className="w-3.5 h-3.5 text-[#ff6900]" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
+                            <Home className="w-3.5 h-3.5 text-[#1E293B]" />
                             <span>{cottage.cottageType || "Cottage"}</span>
                           </span>
                         </div>
@@ -1487,7 +1487,7 @@ export default function PropertyContentSections() {
                           <span className="font-semibold bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
                             Up to {cottage.maxCapacity || 2} Guests
                           </span>
-                          <span className="font-semibold bg-[#ff6900]/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white">
+                          <span className="font-semibold bg-slate-900/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white">
                             {totalUnits} Units Available
                           </span>
                         </div>
@@ -1497,11 +1497,11 @@ export default function PropertyContentSections() {
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div>
                           <div className="flex items-baseline justify-between mb-2">
-                            <h3 className="font-extrabold text-lg text-gray-900 group-hover:text-[#ff6900] transition-colors">
+                            <h3 className="font-semibold text-lg text-gray-900 group-hover:text-[#1E293B] transition-colors">
                               {cottage.cottageType || "Cottage"}
                             </h3>
                             <div className="text-right">
-                              <span className="text-lg font-black text-gray-900">
+                              <span className="text-lg font-semibold text-gray-900">
                                 ₹{weekdayPrice.toLocaleString("en-IN")}
                               </span>
                               <span className="text-xs text-gray-500 font-normal"> / night</span>
@@ -1522,12 +1522,12 @@ export default function PropertyContentSections() {
                                   key={aIdx}
                                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-50 border border-gray-200 text-gray-700 text-[11px] font-medium"
                                 >
-                                  <CustomAmenityIcon name={amenity} className="w-3 h-3 text-[#ff6900]" />
+                                  <CustomAmenityIcon name={amenity} className="w-3 h-3 text-[#1E293B]" />
                                   <span>{amenity}</span>
                                 </span>
                               ))}
                               {cottage.amenities.length > 4 && (
-                                <span className="text-[11px] font-semibold text-[#ff6900] px-1.5 py-0.5">
+                                <span className="text-[11px] font-semibold text-[#1E293B] px-1.5 py-0.5">
                                   +{cottage.amenities.length - 4} more
                                 </span>
                               )}
@@ -1544,7 +1544,7 @@ export default function PropertyContentSections() {
                               setActiveCottageForModal(cottage);
                               setCottageDetailsModalOpen(true);
                             }}
-                            className="flex-1 rounded-xl text-xs font-semibold h-9 border-gray-200 hover:border-[#ff6900] hover:text-[#ff6900]"
+                            className="flex-1 rounded-xl text-xs font-semibold h-9 border-gray-200 hover:border-[#1E293B] hover:text-[#1E293B]"
                           >
                             View Details
                           </Button>
@@ -1553,7 +1553,7 @@ export default function PropertyContentSections() {
                             onClick={() => {
                               setCottageSelectionModalOpen(true);
                             }}
-                            className="flex-1 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs font-semibold h-9 shadow-xs cursor-pointer"
+                            className="flex-1 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold h-9 shadow-xs cursor-pointer"
                           >
                             Select Cottages
                           </Button>
@@ -1594,11 +1594,11 @@ export default function PropertyContentSections() {
               <div className="flex items-end justify-between mb-6 flex-wrap gap-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-1" />
-                    <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-1" />
+                    <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                       Hotel Rooms & Suites
                     </h2>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ff6900] border border-orange-200/80">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-50 text-[#1E293B] border border-slate-200/80">
                       {rooms.length} {rooms.length === 1 ? "Room Type" : "Room Types"}
                     </span>
                   </div>
@@ -1610,7 +1610,7 @@ export default function PropertyContentSections() {
                 <Button
                   type="button"
                   onClick={() => setRoomSelectionModalOpen(true)}
-                  className="rounded-full bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs font-bold px-5 py-2.5 shadow-md shadow-orange-500/20 cursor-pointer flex items-center gap-1.5"
+                  className="rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold px-5 py-2.5 shadow-md shadow-slate-900/15 cursor-pointer flex items-center gap-1.5"
                 >
                   <Hotel className="w-4 h-4" />
                   <span>Choose Rooms</span>
@@ -1632,7 +1632,7 @@ export default function PropertyContentSections() {
                   return (
                     <div
                       key={room._id || index}
-                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-orange-500/10 hover:border-orange-200 transition-all duration-300 flex flex-col"
+                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-slate-900/10 hover:border-slate-200 transition-all duration-300 flex flex-col"
                     >
                       {/* Room Photo */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
@@ -1647,8 +1647,8 @@ export default function PropertyContentSections() {
 
                         {/* Top-Left Badge */}
                         <div className="absolute top-3.5 left-3.5 z-10">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
-                            <Hotel className="w-3.5 h-3.5 text-[#ff6900]" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
+                            <Hotel className="w-3.5 h-3.5 text-[#1E293B]" />
                             <span>{room.roomType || "Room"}</span>
                           </span>
                         </div>
@@ -1673,7 +1673,7 @@ export default function PropertyContentSections() {
                           <span className="font-semibold bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
                             Up to {room.maxCapacity || 2} Guests
                           </span>
-                          <span className="font-semibold bg-[#ff6900]/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white">
+                          <span className="font-semibold bg-slate-900/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white">
                             {totalUnits} Units Available
                           </span>
                         </div>
@@ -1683,11 +1683,11 @@ export default function PropertyContentSections() {
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div>
                           <div className="flex items-baseline justify-between mb-2">
-                            <h3 className="font-extrabold text-lg text-gray-900 group-hover:text-[#ff6900] transition-colors">
+                            <h3 className="font-semibold text-lg text-gray-900 group-hover:text-[#1E293B] transition-colors">
                               {room.roomType || "Room"}
                             </h3>
                             <div className="text-right">
-                              <span className="text-lg font-black text-gray-900">
+                              <span className="text-lg font-semibold text-gray-900">
                                 ₹{weekdayPrice.toLocaleString("en-IN")}
                               </span>
                               <span className="text-xs text-gray-500 font-normal"> / night</span>
@@ -1708,12 +1708,12 @@ export default function PropertyContentSections() {
                                   key={aIdx}
                                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-50 border border-gray-200 text-gray-700 text-[11px] font-medium"
                                 >
-                                  <CustomAmenityIcon name={amenity} className="w-3 h-3 text-[#ff6900]" />
+                                  <CustomAmenityIcon name={amenity} className="w-3 h-3 text-[#1E293B]" />
                                   <span>{amenity}</span>
                                 </span>
                               ))}
                               {room.amenities.length > 4 && (
-                                <span className="text-[11px] font-semibold text-[#ff6900] px-1.5 py-0.5">
+                                <span className="text-[11px] font-semibold text-[#1E293B] px-1.5 py-0.5">
                                   +{room.amenities.length - 4} more
                                 </span>
                               )}
@@ -1730,7 +1730,7 @@ export default function PropertyContentSections() {
                               setActiveRoomForModal(room);
                               setRoomDetailsModalOpen(true);
                             }}
-                            className="flex-1 rounded-xl text-xs font-semibold h-9 border-gray-200 hover:border-[#ff6900] hover:text-[#ff6900]"
+                            className="flex-1 rounded-xl text-xs font-semibold h-9 border-gray-200 hover:border-[#1E293B] hover:text-[#1E293B]"
                           >
                             View Details
                           </Button>
@@ -1739,7 +1739,7 @@ export default function PropertyContentSections() {
                             onClick={() => {
                               setRoomSelectionModalOpen(true);
                             }}
-                            className="flex-1 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs font-semibold h-9 shadow-xs cursor-pointer"
+                            className="flex-1 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold h-9 shadow-xs cursor-pointer"
                           >
                             Select Rooms
                           </Button>
@@ -1762,12 +1762,12 @@ export default function PropertyContentSections() {
             <div className="flex items-end justify-between mb-6 flex-wrap gap-3">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-1" />
-                  <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+                  <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-1" />
+                  <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                     Spaces & Living Areas
                   </h2>
                   {spaces.length > 0 && (
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ff6900] border border-orange-200/80">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-50 text-[#1E293B] border border-slate-200/80">
                       {spaces.length} {spaces.length === 1 ? "Space" : "Spaces"}
                     </span>
                   )}
@@ -1798,7 +1798,7 @@ export default function PropertyContentSections() {
                     <div
                       key={space._id || index}
                       onClick={() => setSelectedSpaceIndex(index)}
-                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-orange-500/10 hover:border-orange-200 transition-all duration-300 flex flex-col cursor-pointer"
+                      className="group relative rounded-3xl border border-gray-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:shadow-slate-900/10 hover:border-slate-200 transition-all duration-300 flex flex-col cursor-pointer"
                     >
                       {/* Image Container with Luxury Overlays */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
@@ -1821,8 +1821,8 @@ export default function PropertyContentSections() {
 
                         {/* Top-Left Category Badge */}
                         <div className="absolute top-3.5 left-3.5 z-10">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
-                            <CategoryIcon className="w-3.5 h-3.5 text-[#ff6900]" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-gray-800 shadow-sm border border-white/50">
+                            <CategoryIcon className="w-3.5 h-3.5 text-[#1E293B]" />
                             <span>{category}</span>
                           </span>
                         </div>
@@ -1845,7 +1845,7 @@ export default function PropertyContentSections() {
                         {/* Bottom Index Pill on Image */}
                         <div className="absolute bottom-3 left-4 z-10">
                           <span className="text-white font-semibold text-xs tracking-wide drop-shadow-sm flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                             Space 0{index + 1}
                           </span>
                         </div>
@@ -1854,7 +1854,7 @@ export default function PropertyContentSections() {
                       {/* Card Body */}
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div className="space-y-2">
-                          <h3 className="font-bold text-lg text-gray-900 group-hover:text-[#ff6900] transition-colors line-clamp-1">
+                          <h3 className="font-semibold text-lg text-gray-900 group-hover:text-[#1E293B] transition-colors line-clamp-1">
                             {space.name || "Living Area"}
                           </h3>
 
@@ -1873,7 +1873,7 @@ export default function PropertyContentSections() {
                                 key={i}
                                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-neutral-50 text-neutral-700 border border-neutral-200/80"
                               >
-                                <span className="text-[#ff6900] text-[10px]">✦</span>
+                                <span className="text-[#1E293B] text-[10px]">✦</span>
                                 <span>{feat}</span>
                               </span>
                             ))}
@@ -1881,7 +1881,7 @@ export default function PropertyContentSections() {
                         )}
 
                         {/* Card Action Footer */}
-                        <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#ff6900] group-hover:text-[#e05d00]">
+                        <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#1E293B] group-hover:text-[#0F172A]">
                           <span className="flex items-center gap-1.5">
                             <Eye className="w-3.5 h-3.5" />
                             <span>View space details</span>
@@ -1933,8 +1933,8 @@ export default function PropertyContentSections() {
                       {/* Top Badge */}
                       {modalMeta && (
                         <div className="absolute top-4 left-4 z-10">
-                          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-gray-900 shadow-md">
-                            <modalMeta.icon className="w-3.5 h-3.5 text-[#ff6900]" />
+                          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-gray-900 shadow-md">
+                            <modalMeta.icon className="w-3.5 h-3.5 text-[#1E293B]" />
                             <span>{modalMeta.category}</span>
                           </span>
                         </div>
@@ -1971,12 +1971,12 @@ export default function PropertyContentSections() {
                       {/* Bottom Overlay Title */}
                       <div className="absolute bottom-4 left-5 right-5 text-white">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="w-2 h-2 rounded-full bg-[#ff6900]" />
+                          <span className="w-2 h-2 rounded-full bg-white" />
                           <span className="text-xs font-medium text-white/80 uppercase tracking-wider">
                             Space {selectedSpaceIndex + 1} of {spaces.length}
                           </span>
                         </div>
-                        <h3 className="text-xl font-bold text-white drop-shadow-md">
+                        <h3 className="text-xl font-semibold text-white drop-shadow-md">
                           {currentModalSpace.name}
                         </h3>
                       </div>
@@ -1993,7 +1993,7 @@ export default function PropertyContentSections() {
                       {/* Features in Modal */}
                       {modalMeta && (
                         <div>
-                          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+                          <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                             Key Highlights & Amenities
                           </h4>
                           <div className="flex flex-wrap gap-2">
@@ -2006,7 +2006,7 @@ export default function PropertyContentSections() {
                                 key={i}
                                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-neutral-100 text-neutral-800 border border-neutral-200/80"
                               >
-                                <span className="text-[#ff6900]">✦</span>
+                                <span className="text-[#1E293B]">✦</span>
                                 <span>{feat}</span>
                               </span>
                             ))}
@@ -2030,8 +2030,8 @@ export default function PropertyContentSections() {
         <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
           <div>
             <div className="flex items-center mb-1">
-              <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
-              <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
+              <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                 Guest Reviews
               </h2>
             </div>
@@ -2044,26 +2044,26 @@ export default function PropertyContentSections() {
           <div className="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border border-neutral-200 shadow-2xs">
             <div className="flex items-center gap-1 text-amber-500">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-              <span className="font-extrabold text-lg text-gray-900">
+              <span className="font-semibold text-lg text-gray-900">
                 {rating}
               </span>
               <span className="text-gray-400 text-xs font-semibold">/5</span>
             </div>
             <span className="text-gray-300">|</span>
-            <span className="text-xs font-bold text-[#ff6900] bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200/60">
+            <span className="text-xs font-semibold text-[#1E293B] bg-slate-50 px-2.5 py-1 rounded-full border border-slate-200/60">
               Guest Favourite
             </span>
           </div>
         </div>
 
         {/* Rating Hero Card */}
-        <div className="bg-gradient-to-br from-neutral-50 via-orange-50/20 to-white rounded-3xl p-6 sm:p-7 border border-neutral-200/80 shadow-xs mb-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-gradient-to-br from-neutral-50 via-slate-50/50 to-white rounded-3xl p-6 sm:p-7 border border-neutral-200/80 shadow-xs mb-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="w-20 h-20 rounded-2xl bg-white border border-orange-200 flex flex-col items-center justify-center shadow-xs">
-              <span className="text-3xl font-extrabold text-gray-900 leading-none">
+            <div className="w-20 h-20 rounded-2xl bg-white border border-slate-200 flex flex-col items-center justify-center shadow-xs">
+              <span className="text-3xl font-semibold text-gray-900 leading-none">
                 {rating}
               </span>
-              <span className="text-[11px] font-bold text-gray-400 mt-1">
+              <span className="text-[11px] font-semibold text-gray-400 mt-1">
                 OUT OF 5
               </span>
             </div>
@@ -2076,7 +2076,7 @@ export default function PropertyContentSections() {
                   />
                 ))}
               </div>
-              <h4 className="font-bold text-base text-gray-900">
+              <h4 className="font-semibold text-base text-gray-900">
                 Exceptional Guest Hospitality
               </h4>
               <p className="text-xs text-gray-500 mt-0.5">
@@ -2089,7 +2089,7 @@ export default function PropertyContentSections() {
             <Button
               variant="outline"
               onClick={() => setAllReviewsOpen(true)}
-              className="rounded-full border-gray-300 text-gray-800 hover:border-[#ff6900] hover:text-[#ff6900] hover:bg-orange-50/60 text-xs font-bold px-5 py-2.5 shadow-2xs cursor-pointer"
+              className="rounded-full border-gray-300 text-gray-800 hover:border-[#1E293B] hover:text-[#1E293B] hover:bg-slate-50/60 text-xs font-semibold px-5 py-2.5 shadow-2xs cursor-pointer"
             >
               View All {rawReviews.length} Reviews
             </Button>
@@ -2108,9 +2108,9 @@ export default function PropertyContentSections() {
                     key={category}
                     type="button"
                     onClick={() => setActiveReviewFilter(category)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? "bg-[#ff6900] text-white shadow-xs shadow-orange-500/20"
+                        ? "bg-[#1E293B] text-white shadow-xs shadow-slate-900/15"
                         : "bg-white text-gray-700 border border-neutral-200 hover:bg-neutral-50 hover:border-neutral-300"
                     }`}
                   >
@@ -2131,7 +2131,7 @@ export default function PropertyContentSections() {
                   onClick={() => setActiveReviewSort(opt)}
                   className={`px-3 py-1 rounded-full text-xs transition-colors cursor-pointer ${
                     activeReviewSort === opt
-                      ? "bg-neutral-900 text-white font-bold"
+                      ? "bg-[#1E293B] text-white font-semibold"
                       : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
                   }`}
                 >
@@ -2158,16 +2158,16 @@ export default function PropertyContentSections() {
                   <CardContent className="p-5 sm:p-6 space-y-3">
                     <div className="flex items-start justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#ff8533] to-[#ff6900] text-white flex items-center justify-center font-bold text-sm shadow-xs flex-shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#334155] to-[#1E293B] text-white flex items-center justify-center font-semibold text-sm shadow-xs flex-shrink-0">
                           {initialLetter}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="font-bold text-gray-900 text-sm">
+                            <h4 className="font-semibold text-gray-900 text-sm">
                               {reviewerName}
                             </h4>
                             {review.isTopReview && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                                 Top Review
                               </span>
                             )}
@@ -2181,12 +2181,12 @@ export default function PropertyContentSections() {
                       </div>
 
                       {/* Stars */}
-                      <div className="flex items-center gap-1 bg-amber-50/80 px-2.5 py-1 rounded-full border border-amber-200/60">
+                      <div className="flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
                         <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                        <span className="text-xs font-bold text-amber-900">
+                        <span className="text-xs font-semibold text-slate-900">
                           {review.rating || 5}
                         </span>
-                        <span className="text-[10px] text-amber-700/60">/5</span>
+                        <span className="text-[10px] text-slate-500">/5</span>
                       </div>
                     </div>
 
@@ -2247,9 +2247,9 @@ export default function PropertyContentSections() {
         <Dialog open={allReviewsOpen} onOpenChange={setAllReviewsOpen}>
           <DialogContent className="max-w-2xl bg-white rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-hidden flex flex-col">
             <DialogHeader className="flex-shrink-0 pr-8">
-              <DialogTitle className="text-xl font-bold text-gray-900 flex items-center justify-between">
+              <DialogTitle className="text-xl font-semibold text-gray-900 flex items-center justify-between">
                 <span>All Reviews ({rawReviews.length})</span>
-                <span className="text-sm font-semibold text-[#ff6900] bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+                <span className="text-sm font-semibold text-[#1E293B] bg-slate-50 px-3 py-1 rounded-full border border-slate-200">
                   ★ {rating} / 5
                 </span>
               </DialogTitle>
@@ -2262,10 +2262,10 @@ export default function PropertyContentSections() {
                     className="p-4 rounded-2xl bg-neutral-50/80 border border-neutral-150 space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <h5 className="font-bold text-sm text-gray-900">
+                      <h5 className="font-semibold text-sm text-gray-900">
                         {rev.name || rev?.userId?.fullName || "Guest"}
                       </h5>
-                      <span className="text-xs text-amber-500 font-bold">
+                      <span className="text-xs text-amber-500 font-semibold">
                         ★ {rev.rating || 5} / 5
                       </span>
                     </div>
@@ -2311,8 +2311,8 @@ export default function PropertyContentSections() {
         <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
           <div>
             <div className="flex items-center mb-1">
-              <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
-              <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+              <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
+              <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
                 Villa Amenities
               </h2>
             </div>
@@ -2326,7 +2326,7 @@ export default function PropertyContentSections() {
               variant="outline"
               size="sm"
               onClick={() => setAllAmenitiesDialogOpen(true)}
-              className="rounded-full border-gray-200 text-gray-800 hover:border-[#ff6900] hover:text-[#ff6900] hover:bg-orange-50/50 text-xs font-semibold px-4 py-2 cursor-pointer"
+              className="rounded-full border-gray-200 text-gray-800 hover:border-[#1E293B] hover:text-[#1E293B] hover:bg-slate-50/50 text-xs font-semibold px-4 py-2 cursor-pointer"
             >
               View All ({amenities.length})
             </Button>
@@ -2335,15 +2335,15 @@ export default function PropertyContentSections() {
 
         {/* Top Amenities Highlight Pill Bar */}
         {villa?.topamenities && villa.topamenities.length > 0 && (
-          <div className="mb-6 p-4 rounded-2xl bg-orange-50/50 border border-orange-100 flex items-center gap-3 flex-wrap">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900] flex items-center gap-1.5">
+          <div className="mb-6 p-4 rounded-2xl bg-slate-50/50 border border-slate-200/80 flex items-center gap-3 flex-wrap">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B] flex items-center gap-1.5">
               <Sparkles className="w-4 h-4" /> Top Amenities:
             </span>
             <div className="flex flex-wrap gap-2">
               {villa.topamenities.map((item, idx) => (
                 <span
                   key={idx}
-                  className="px-3 py-1 rounded-full text-xs font-bold bg-white text-gray-800 border border-orange-200 shadow-2xs"
+                  className="px-3 py-1 rounded-full text-xs font-semibold bg-white text-gray-800 border border-slate-200 shadow-2xs"
                 >
                   ✓ {item}
                 </span>
@@ -2357,12 +2357,12 @@ export default function PropertyContentSections() {
           {displayedAmenities.map((amenity, index) => (
             <div
               key={index}
-              className="flex items-center space-x-3 p-3.5 bg-white border border-neutral-200/80 rounded-2xl transition-all duration-300 hover:bg-orange-50/30 hover:border-orange-200 hover:shadow-xs group"
+              className="flex items-center space-x-3 p-3.5 bg-white border border-neutral-200/80 rounded-2xl transition-all duration-300 hover:bg-slate-50/30 hover:border-slate-200 hover:shadow-xs group"
             >
               <div className="w-9 h-9 bg-neutral-50 border border-neutral-200/70 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:bg-white shadow-2xs flex-shrink-0">
                 <CustomAmenityIcon
                   name={amenity}
-                  className="w-4 h-4 text-[#ff6900]"
+                  className="w-4 h-4 text-[#1E293B]"
                 />
               </div>
               <span className="font-semibold text-xs text-gray-800 truncate">
@@ -2376,7 +2376,7 @@ export default function PropertyContentSections() {
           <div className="mt-5 flex justify-start">
             <Button
               variant="outline"
-              className="border-gray-200 text-gray-800 hover:border-[#ff6900] hover:text-[#ff6900] hover:bg-orange-50/40 rounded-xl px-5 py-2 transition-all font-medium text-xs cursor-pointer"
+              className="border-gray-200 text-gray-800 hover:border-[#1E293B] hover:text-[#1E293B] hover:bg-slate-50/40 rounded-xl px-5 py-2 transition-all font-medium text-xs cursor-pointer"
               onClick={() => setShowAllAmenities(!showAllAmenities)}
             >
               {showAllAmenities ? "Show Less" : `Show all ${amenities.length} amenities`}
@@ -2388,7 +2388,7 @@ export default function PropertyContentSections() {
         <Dialog open={allAmenitiesDialogOpen} onOpenChange={setAllAmenitiesDialogOpen}>
           <DialogContent className="max-w-xl bg-white rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-hidden flex flex-col">
             <DialogHeader className="flex-shrink-0 pr-8">
-              <DialogTitle className="text-xl font-bold text-gray-900">
+              <DialogTitle className="text-xl font-semibold text-gray-900">
                 All Property Amenities ({amenities.length})
               </DialogTitle>
             </DialogHeader>
@@ -2399,7 +2399,7 @@ export default function PropertyContentSections() {
                     key={idx}
                     className="flex items-center gap-2.5 p-3 rounded-xl bg-neutral-50 border border-neutral-150"
                   >
-                    <CustomAmenityIcon name={item} className="w-4 h-4 text-[#ff6900]" />
+                    <CustomAmenityIcon name={item} className="w-4 h-4 text-[#1E293B]" />
                     <span className="text-xs font-semibold text-gray-800">
                       {item}
                     </span>
@@ -2417,9 +2417,9 @@ export default function PropertyContentSections() {
         className="scroll-mt-32 transition-all duration-500 ease-out"
       >
         <div className="flex items-center mb-6">
-          <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
+          <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
               {villa?.meals ? "Meals & Campfire Dining" : "Meals & Dining Experience"}
             </h2>
             <p className="text-sm text-gray-500 mt-0.5">
@@ -2436,13 +2436,13 @@ export default function PropertyContentSections() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Evening Snacks */}
               <div className="bg-white rounded-2xl p-5 border border-neutral-200/80 shadow-2xs flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                   <Coffee className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-bold text-gray-900">Evening Snacks & Tea</h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                    <h4 className="text-sm font-semibold text-gray-900">Evening Snacks & Tea</h4>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                       5:00 PM – 6:30 PM
                     </span>
                   </div>
@@ -2454,13 +2454,13 @@ export default function PropertyContentSections() {
 
               {/* Live Campfire BBQ */}
               <div className="bg-white rounded-2xl p-5 border border-neutral-200/80 shadow-2xs flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                   <Flame className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-bold text-gray-900">Live Campfire Barbecue</h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                    <h4 className="text-sm font-semibold text-gray-900">Live Campfire Barbecue</h4>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                       7:30 PM – 9:00 PM
                     </span>
                   </div>
@@ -2480,13 +2480,13 @@ export default function PropertyContentSections() {
 
               {/* Campfire Dinner */}
               <div className="bg-white rounded-2xl p-5 border border-neutral-200/80 shadow-2xs flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                   <Utensils className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-bold text-gray-900">Unlimited Dinner Buffet</h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                    <h4 className="text-sm font-semibold text-gray-900">Unlimited Dinner Buffet</h4>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                       9:00 PM – 10:30 PM
                     </span>
                   </div>
@@ -2506,13 +2506,13 @@ export default function PropertyContentSections() {
 
               {/* Breakfast */}
               <div className="bg-white rounded-2xl p-5 border border-neutral-200/80 shadow-2xs flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                   <CookingPot className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-bold text-gray-900">Next Day Breakfast</h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                    <h4 className="text-sm font-semibold text-gray-900">Next Day Breakfast</h4>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">
                       8:30 AM – 10:00 AM
                     </span>
                   </div>
@@ -2524,11 +2524,11 @@ export default function PropertyContentSections() {
             </div>
 
             <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-4 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
+              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>All Meals & Campfire Barbecue Included With Your Stay</span>
               </div>
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-semibold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">
                 Zero Extra Charges
               </span>
             </div>
@@ -2540,18 +2540,18 @@ export default function PropertyContentSections() {
             {(villa?.foodOptions?.adultPrice > 0 || villa?.foodOptions?.childPrice > 0) ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* Adult Meal Plan */}
-                <div className="relative rounded-3xl p-6 bg-gradient-to-br from-white to-orange-50/30 border border-orange-200/80 shadow-xs space-y-4">
+                <div className="relative rounded-3xl p-6 bg-gradient-to-br from-white to-slate-50/50 border border-slate-200/80 shadow-xs space-y-4">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff6900]">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E293B]">
                         Gourmet All-Day Dining
                       </span>
-                      <h3 className="text-lg font-bold text-gray-900">
+                      <h3 className="text-lg font-semibold text-gray-900">
                         Adult Meal Package
                       </h3>
                     </div>
                     <div className="text-right">
-                      <span className="text-2xl font-extrabold text-gray-900">
+                      <span className="text-2xl font-semibold text-gray-900">
                         ₹{Number(villa.foodOptions.adultPrice || 0).toLocaleString("en-IN")}
                       </span>
                       <span className="text-xs text-gray-500 block">
@@ -2564,7 +2564,7 @@ export default function PropertyContentSections() {
                     Includes full course breakfast, lunch, evening high-tea with snacks, and elaborate dinner. Fresh seasonal produce customized to your palate.
                   </p>
 
-                  <div className="pt-2 border-t border-orange-100 flex flex-wrap gap-2 text-xs font-semibold text-gray-700">
+                  <div className="pt-2 border-t border-slate-200/80 flex flex-wrap gap-2 text-xs font-semibold text-gray-700">
                     <span className="inline-flex items-center gap-1 text-emerald-600">
                       <Check className="w-3.5 h-3.5" /> Veg & Non-Veg
                     </span>
@@ -2583,17 +2583,17 @@ export default function PropertyContentSections() {
                 <div className="relative rounded-3xl p-6 bg-white border border-neutral-200/80 shadow-xs space-y-4">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
                         For Little Ones (5 - 10 Yrs)
                       </span>
-                      <h3 className="text-lg font-bold text-gray-900">
+                      <h3 className="text-lg font-semibold text-gray-900">
                         Child Meal Package
                       </h3>
                     </div>
                     <div className="text-right">
                       {Number(villa?.foodOptions?.childPrice || 0) > 0 ? (
                         <>
-                          <span className="text-2xl font-extrabold text-gray-900">
+                          <span className="text-2xl font-semibold text-gray-900">
                             ₹{Number(villa.foodOptions.childPrice).toLocaleString("en-IN")}
                           </span>
                           <span className="text-xs text-gray-500 block">
@@ -2601,7 +2601,7 @@ export default function PropertyContentSections() {
                           </span>
                         </>
                       ) : (
-                        <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 block">
+                        <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 block">
                           Free for Kids Under 5
                         </span>
                       )}
@@ -2636,11 +2636,11 @@ export default function PropertyContentSections() {
                       <Utensils className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-gray-900">Complimentary Meals Package</h3>
+                      <h3 className="text-base font-semibold text-gray-900">Complimentary Meals Package</h3>
                       <p className="text-xs text-gray-500">Wholesome home-style culinary options provided with your booking</p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300/80">
+                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300/80">
                     Included in Stay
                   </span>
                 </div>
@@ -2652,40 +2652,40 @@ export default function PropertyContentSections() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {villa.foodOptions.available.includes("Breakfast") && (
                   <div className="p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs space-y-1.5">
-                    <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center">
                       <Coffee className="w-4 h-4" />
                     </div>
-                    <h4 className="font-bold text-sm text-gray-900">Breakfast</h4>
+                    <h4 className="font-semibold text-sm text-gray-900">Breakfast</h4>
                     <span className="text-[11px] text-gray-500 block">8:30 AM – 10:30 AM</span>
                     <p className="text-[11px] text-gray-400">Hot breakfast, eggs, fruits, tea & coffee</p>
                   </div>
                 )}
                 {villa.foodOptions.available.includes("Lunch") && (
                   <div className="p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs space-y-1.5">
-                    <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center">
                       <Utensils className="w-4 h-4" />
                     </div>
-                    <h4 className="font-bold text-sm text-gray-900">Lunch</h4>
+                    <h4 className="font-semibold text-sm text-gray-900">Lunch</h4>
                     <span className="text-[11px] text-gray-500 block">1:00 PM – 3:00 PM</span>
                     <p className="text-[11px] text-gray-400">Traditional regional curries, rotis, rice & salad</p>
                   </div>
                 )}
                 {villa.foodOptions.available.includes("High Tea") && (
                   <div className="p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs space-y-1.5">
-                    <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center">
                       <Soup className="w-4 h-4" />
                     </div>
-                    <h4 className="font-bold text-sm text-gray-900">High Tea</h4>
+                    <h4 className="font-semibold text-sm text-gray-900">High Tea</h4>
                     <span className="text-[11px] text-gray-500 block">5:00 PM – 6:30 PM</span>
                     <p className="text-[11px] text-gray-400">Fresh chai, filter coffee & hot savoury pakoras</p>
                   </div>
                 )}
                 {villa.foodOptions.available.includes("Dinner") && (
                   <div className="p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs space-y-1.5">
-                    <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center">
                       <Sparkles className="w-4 h-4" />
                     </div>
-                    <h4 className="font-bold text-sm text-gray-900">Dinner</h4>
+                    <h4 className="font-semibold text-sm text-gray-900">Dinner</h4>
                     <span className="text-[11px] text-gray-500 block">8:30 PM – 10:30 PM</span>
                     <p className="text-[11px] text-gray-400">Elaborate gourmet spread and dessert</p>
                   </div>
@@ -2695,8 +2695,8 @@ export default function PropertyContentSections() {
 
             {/* Chef Policy & Special Note */}
             <div className="bg-neutral-50/70 border border-neutral-200/80 rounded-2xl p-5 space-y-2">
-              <div className="flex items-center gap-2 text-gray-900 font-bold text-sm">
-                <Info className="w-4 h-4 text-[#ff6900]" />
+              <div className="flex items-center gap-2 text-gray-900 font-semibold text-sm">
+                <Info className="w-4 h-4 text-[#1E293B]" />
                 <span>Important Dining Notes & Kitchen Guidelines</span>
               </div>
               <p className="text-xs text-gray-600 leading-relaxed">
@@ -2714,9 +2714,9 @@ export default function PropertyContentSections() {
         className="scroll-mt-32 transition-all duration-500 ease-out"
       >
         <div className="flex items-center mb-6">
-          <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
+          <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
               Location & Surroundings
             </h2>
             <p className="text-sm text-gray-500 mt-0.5">
@@ -2729,11 +2729,11 @@ export default function PropertyContentSections() {
           <CardContent className="p-6 sm:p-7">
             {/* Address Banner */}
             <div className="flex items-start space-x-3.5 mb-5">
-              <div className="w-10 h-10 bg-orange-50 border border-orange-100 rounded-2xl flex items-center justify-center flex-shrink-0">
-                <FaMapMarkerAlt className="w-5 h-5 text-[#ff6900]" />
+              <div className="w-10 h-10 bg-slate-50 border border-slate-200/80 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <FaMapMarkerAlt className="w-5 h-5 text-[#1E293B]" />
               </div>
               <div className="space-y-0.5">
-                <h3 className="font-bold text-base text-gray-900">
+                <h3 className="font-semibold text-base text-gray-900">
                   {villa?.name || "The Villa"}
                 </h3>
                 <p className="text-sm text-gray-600">
@@ -2756,8 +2756,8 @@ export default function PropertyContentSections() {
             {/* Nearby Attractions */}
             {villa?.nearbyattractions && villa.nearbyattractions.length > 0 && (
               <div className="bg-neutral-50/70 p-5 rounded-2xl border border-neutral-200/70 space-y-3">
-                <h4 className="font-bold text-sm text-gray-900 flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#ff6900]" />
+                <h4 className="font-semibold text-sm text-gray-900 flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-[#1E293B]" />
                   Getting Around & Key Sightseeing Distances
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2769,7 +2769,7 @@ export default function PropertyContentSections() {
                       <span className="truncate pr-2">
                         • {loc?.nearbylocation}
                       </span>
-                      <span className="text-[#ff6900] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/60 flex-shrink-0">
+                      <span className="text-[#1E293B] bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/60 flex-shrink-0">
                         {loc?.distance} km
                       </span>
                     </div>
@@ -2787,9 +2787,9 @@ export default function PropertyContentSections() {
         className="scroll-mt-32 transition-all duration-500 ease-out"
       >
         <div className="flex items-center mb-6">
-          <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
+          <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
               Curated Experiences
             </h2>
             <p className="text-sm text-gray-500 mt-0.5">
@@ -2802,7 +2802,7 @@ export default function PropertyContentSections() {
           {displayExperiences.map((exp, index) => (
             <div
               key={exp._id || index}
-              className="group rounded-3xl bg-white border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-orange-200 transition-all duration-300 flex flex-col"
+              className="group rounded-3xl bg-white border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-200 transition-all duration-300 flex flex-col"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
                 <Image
@@ -2817,8 +2817,8 @@ export default function PropertyContentSections() {
                 {/* Category Badge */}
                 {exp.category && (
                   <div className="absolute top-3.5 left-3.5 z-10">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-md text-gray-900 shadow-xs">
-                      <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-md text-gray-900 shadow-xs">
+                      <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                       <span>{exp.category}</span>
                     </span>
                   </div>
@@ -2834,7 +2834,7 @@ export default function PropertyContentSections() {
 
               <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
                 <div>
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-[#ff6900] transition-colors">
+                  <h3 className="text-base font-semibold text-gray-900 group-hover:text-[#1E293B] transition-colors">
                     {exp.title}
                   </h3>
                   {exp.description && (
@@ -2844,7 +2844,7 @@ export default function PropertyContentSections() {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#ff6900]">
+                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#1E293B]">
                   <span>Exclusive to this villa</span>
                   <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -2860,9 +2860,9 @@ export default function PropertyContentSections() {
         className="scroll-mt-32 transition-all duration-500 ease-out"
       >
         <div className="flex items-center mb-6">
-          <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
+          <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
               Frequently Asked Questions
             </h2>
             <p className="text-sm text-gray-500 mt-0.5">
@@ -2880,9 +2880,9 @@ export default function PropertyContentSections() {
                 <AccordionItem
                   key={index}
                   value={`faq-${index}`}
-                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-orange-200 transition-colors shadow-2xs"
+                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-slate-200 transition-colors shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-gray-900 text-sm py-4">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-gray-900 text-sm py-4">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -2894,9 +2894,9 @@ export default function PropertyContentSections() {
               <>
                 <AccordionItem
                   value="faq-1"
-                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-orange-200 transition-colors shadow-2xs"
+                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-slate-200 transition-colors shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-gray-900 text-sm py-4">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-gray-900 text-sm py-4">
                     What are the standard check-in and check-out timings?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -2906,9 +2906,9 @@ export default function PropertyContentSections() {
 
                 <AccordionItem
                   value="faq-2"
-                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-orange-200 transition-colors shadow-2xs"
+                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-slate-200 transition-colors shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-gray-900 text-sm py-4">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-gray-900 text-sm py-4">
                     Is the swimming pool private or shared?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -2918,9 +2918,9 @@ export default function PropertyContentSections() {
 
                 <AccordionItem
                   value="faq-3"
-                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-orange-200 transition-colors shadow-2xs"
+                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-slate-200 transition-colors shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-gray-900 text-sm py-4">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-gray-900 text-sm py-4">
                     Are meals provided, and can we request customized food?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -2930,9 +2930,9 @@ export default function PropertyContentSections() {
 
                 <AccordionItem
                   value="faq-4"
-                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-orange-200 transition-colors shadow-2xs"
+                  className="bg-white border border-neutral-200/80 rounded-2xl px-5 hover:border-slate-200 transition-colors shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-gray-900 text-sm py-4">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-gray-900 text-sm py-4">
                     Is power backup and high-speed Wi-Fi available?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs sm:text-sm text-gray-600 leading-relaxed pb-4">
@@ -2947,7 +2947,7 @@ export default function PropertyContentSections() {
         {/* Explore Your Stay Accordion from Schema */}
         {villa?.exploreStay && villa.exploreStay.length > 0 && (
           <div className="mt-8 space-y-4">
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-semibold text-gray-900">
               Explore Your Stay
             </h3>
             <Accordion type="single" collapsible className="space-y-3">
@@ -2955,7 +2955,7 @@ export default function PropertyContentSections() {
                 <AccordionItem
                   key={item._id || index}
                   value={`explore-${index}`}
-                  className="bg-neutral-50/80 border border-neutral-200/70 rounded-2xl px-5 hover:border-orange-200 transition-colors"
+                  className="bg-neutral-50/80 border border-neutral-200/70 rounded-2xl px-5 hover:border-slate-200 transition-colors"
                 >
                   <AccordionTrigger className="font-semibold hover:no-underline text-gray-900 text-sm">
                     {item.title}
@@ -2974,8 +2974,8 @@ export default function PropertyContentSections() {
           <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
             <div>
               <div className="flex items-center mb-1">
-                <div className="w-1.5 h-6 bg-gradient-to-b from-[#ff6900] to-[#e05d00] rounded-full mr-3" />
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+                <div className="w-1.5 h-6 bg-gradient-to-b from-[#1E293B] to-[#0F172A] rounded-full mr-3" />
+                <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 tracking-tight">
                   {isCamping
                     ? "Nearby Campsites in "
                     : isCottage

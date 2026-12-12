@@ -22,12 +22,12 @@ export const PropertyCountHeader = ({
 
         <div className="flex items-center justify-between w-full">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-orange-50 text-[#ff6900] rounded-full flex items-center justify-center border border-orange-200/80 shrink-0">
+            <div className="w-9 h-9 bg-slate-100 text-[#1E293B] rounded-full flex items-center justify-center border border-slate-200 shrink-0">
               <List className="w-4 h-4" />
             </div>
 
             <div className="text-left">
-              <div className="text-sm font-bold text-neutral-900 leading-tight flex items-center gap-1.5">
+              <div className="text-sm font-semibold text-neutral-900 leading-tight flex items-center gap-1.5">
                 <span>
                   {count > 1 ? `${count} Stays found` : `${count} Stay found`}
                 </span>
@@ -37,23 +37,22 @@ export const PropertyCountHeader = ({
               </div>
               {location && (
                 <div className="text-xs text-neutral-500 font-medium truncate flex items-center gap-1 mt-0.5">
-                  <MapPin className="w-3 h-3 text-[#ff6900] shrink-0" />
+                  <MapPin className="w-3 h-3 text-[#1E293B] shrink-0" />
                   <span>in {location}</span>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-neutral-100 hover:bg-orange-50 text-neutral-700 hover:text-[#ff6900] px-3 py-1.5 rounded-full text-xs font-bold transition-colors">
+          <div className="flex items-center gap-1.5 bg-neutral-100 hover:bg-slate-200 text-neutral-700 hover:text-[#1E293B] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors">
             <span>{isDrawerOpen ? "Map" : "View List"}</span>
             <ChevronUp
-              className={`w-4 h-4 transition-transform duration-300 ${
-                isDrawerOpen ? "rotate-180" : ""
-              }`}
+              className={`w-4 h-4 transition-transform duration-300 ${isDrawerOpen ? "rotate-180" : ""
+                }`}
             />
           </div>
         </div>
       </button>
     </div>
   );
-};
+};

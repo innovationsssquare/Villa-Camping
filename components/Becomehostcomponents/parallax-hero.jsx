@@ -48,7 +48,7 @@ export function ParallaxHero() {
       {/* Animated Background Elements */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div 
-          className="absolute top-10 left-10 w-32 h-32 sm:w-48 sm:h-48 bg-black rounded-full mix-blend-multiply filter blur-3xl opacity-10"
+          className="absolute top-10 left-10 w-32 h-32 sm:w-48 sm:h-48 bg-slate-200 rounded-full mix-blend-multiply filter blur-3xl opacity-10"
           style={{
             animation: 'float 6s ease-in-out infinite',
             transform: `translateY(${scrollY * 0.3}px)`,
@@ -75,12 +75,12 @@ export function ParallaxHero() {
           }}
         >
           <div className="mb-6 inline-block">
-            <span className="px-4 py-2 bg-[#ff6900]/70  text-black rounded-full text-sm font-semibold">
+            <span className="px-4 py-2 bg-slate-100 border border-slate-200 text-slate-900 rounded-full text-sm font-semibold">
               Premium Luxury Villas
             </span>
           </div>
 
-          <h1 className="text-xl sm:text-2xl md:text-4xl font-bold text-foreground mb-6 leading-tight">
+          <h1 className="text-xl sm:text-2xl md:text-4xl font-semibold text-foreground mb-6 leading-tight">
             Set up your villa listing
           </h1>
 
@@ -92,7 +92,7 @@ export function ParallaxHero() {
             <Link href="/onboarding">
               <Button 
                 size="lg" 
-                className="bg-black hover:bg-black/90 text-primary-foreground rounded-full font-semibold group w-full sm:w-auto"
+                className="bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold group w-full sm:w-auto"
               >
                 Start Hosting
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -110,15 +110,15 @@ export function ParallaxHero() {
           {/* Stats */}
           <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-md mx-auto md:mx-0">
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-black">₹5L+</div>
+              <div className="text-2xl sm:text-3xl font-semibold text-black">₹5L+</div>
               <p className="text-sm text-muted-foreground">Avg monthly earning</p>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-black">100+</div>
+              <div className="text-2xl sm:text-3xl font-semibold text-black">100+</div>
               <p className="text-sm text-muted-foreground">Active hosts</p>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-black">98%</div>
+              <div className="text-2xl sm:text-3xl font-semibold text-black">98%</div>
               <p className="text-sm text-muted-foreground">Guest satisfaction</p>
             </div>
           </div>

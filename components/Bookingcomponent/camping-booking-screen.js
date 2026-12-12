@@ -273,8 +273,8 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       const el = document.getElementById("terms-container-camping");
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.classList.add("ring-2", "ring-orange-500", "ring-offset-2");
-        setTimeout(() => el.classList.remove("ring-2", "ring-orange-500", "ring-offset-2"), 2500);
+        el.classList.add("ring-2", "ring-[#1E293B]", "ring-offset-2");
+        setTimeout(() => el.classList.remove("ring-2", "ring-[#1E293B]", "ring-offset-2"), 2500);
       }
       return;
     }
@@ -677,7 +677,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       <div className="border-gray-200 rounded-lg border bg-white p-4">
         <div className="flex justify-between items-start mb-2">
           <div className="flex-1">
-            <h2 className="text-sm font-semibold text-black mb-1">
+            <h2 className="text-sm font-semibold text-slate-900 mb-1">
               {property?.name}
             </h2>
             <p className="text-gray-600 mb-2 text-xs">
@@ -685,8 +685,8 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
               {property?.address?.city}, {property?.address?.area}
             </p>
             <div className="flex items-center gap-2">
-              <FaStar className="text-orange-500 w-4 h-4" />
-              <span className="font-medium text-black">5</span>
+              <FaStar className="text-amber-500 w-4 h-4" />
+              <span className="font-medium text-slate-900">5</span>
               <span className="text-xs text-gray-600">Guest Favourite!</span>
             </div>
           </div>
@@ -705,8 +705,8 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       {/* Trip Details */}
       <div className="border-gray-200 rounded-lg border  p-4">
         <div className="flex items-center gap-2 mb-4">
-          <h3 className="text-lg font-semibold text-black">Trip Details</h3>
-          <span className="bg-orange-100 text-orange-500 border border-orange-300 font-medium px-2 py-1 rounded text-xs">
+          <h3 className="text-lg font-semibold text-slate-900">Trip Details</h3>
+          <span className="bg-slate-100 text-[#1E293B] border border-slate-300 font-medium px-2 py-1 rounded text-xs">
             For {nights} {nights === 1 ? "night" : "nights"}
           </span>
         </div>
@@ -715,9 +715,9 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           <div>
             <p className="text-gray-600 text-sm mb-1">Check-In</p>
             <div className="flex items-start gap-2">
-              <FaCalendarAlt className="text-black w-4 h-4 mt-2" />
+              <FaCalendarAlt className="text-slate-900 w-4 h-4 mt-2" />
               <div>
-                <p className="font-medium text-black">
+                <p className="font-medium text-slate-900">
                   {formatDate(checkInDate)}
                 </p>
                 <p className="text-xs text-gray-500">(From 02:00 PM)</p>
@@ -727,9 +727,9 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           <div>
             <p className="text-gray-600 text-sm mb-1">Check-Out</p>
             <div className="flex items-start gap-2">
-              <FaCalendarAlt className="text-black w-4 h-4 mt-2" />
+              <FaCalendarAlt className="text-slate-900 w-4 h-4 mt-2" />
               <div>
-                <p className="font-medium text-black">
+                <p className="font-medium text-slate-900">
                   {formatDate(checkOutDate)}
                 </p>
                 <p className="text-xs text-gray-500">(Until 11:00 AM)</p>
@@ -742,9 +742,9 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           <div>
             <p className="text-gray-600 text-sm mb-1">Guests</p>
             <div className="flex items-center gap-2">
-              <FaUsers className="text-black w-4 h-4" />
+              <FaUsers className="text-slate-900 w-4 h-4" />
               <div>
-                <p className="font-medium text-black">{totalGuests} Guests</p>
+                <p className="font-medium text-slate-900">{totalGuests} Guests</p>
                 <p className="text-xs text-gray-500">
                   ({selectedGuest?.adults} Adults )
                 </p>
@@ -754,8 +754,8 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           {/* <div>
             <p className="text-gray-600 text-sm mb-1">No. of Rooms</p>
             <div className="flex items-center gap-2">
-              <FaBed className="text-black w-4 h-4" />
-              <p className="font-medium text-black">1 Room</p>
+              <FaBed className="text-slate-900 w-4 h-4" />
+              <p className="font-medium text-slate-900">1 Room</p>
             </div>
           </div> */}
         </div>
@@ -786,14 +786,14 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           <div className="grid grid-cols-2 gap-2 text-xs">
             {property.meals.eveningSnacks && (
               <div className="p-2 rounded-lg bg-gray-50 border border-gray-100">
-                <span className="text-[10px] font-bold text-gray-400 block uppercase">Evening Snacks</span>
+                <span className="text-[10px] font-semibold text-gray-400 block uppercase">Evening Snacks</span>
                 <span className="text-gray-800 font-medium">{property.meals.eveningSnacks}</span>
               </div>
             )}
             {property.meals.bbq?.available && (
-              <div className="p-2 rounded-lg bg-orange-50/70 border border-orange-100">
-                <span className="text-[10px] font-bold text-orange-600 block uppercase flex items-center gap-1">
-                  <FaFire className="w-2.5 h-2.5 text-orange-500" /> Live BBQ
+              <div className="p-2 rounded-lg bg-slate-50/70 border border-slate-200">
+                <span className="text-[10px] font-semibold text-[#1E293B] block uppercase flex items-center gap-1">
+                  <FaFire className="w-2.5 h-2.5 text-[#1E293B]" /> Live BBQ
                 </span>
                 <span className="text-gray-800 font-medium">
                   {[property.meals.bbq.veg, property.meals.bbq.nonVeg].filter(Boolean).join(" & ") || "Veg & Non-Veg"}
@@ -802,16 +802,16 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
             )}
             {property.meals.dinner && (
               <div className="p-2 rounded-lg bg-gray-50 border border-gray-100">
-                <span className="text-[10px] font-bold text-gray-400 block uppercase">Dinner Buffet</span>
+                <span className="text-[10px] font-semibold text-gray-400 block uppercase">Dinner Buffet</span>
                 <span className="text-gray-800 font-medium">
                   {[property.meals.dinner.veg, property.meals.dinner.nonVeg].filter(Boolean).join(" & ") || "Unlimited Dinner"}
                 </span>
               </div>
             )}
             {property.meals.nextDayBreakfast && (
-              <div className="p-2 rounded-lg bg-amber-50/70 border border-amber-100">
-                <span className="text-[10px] font-bold text-amber-700 block uppercase flex items-center gap-1">
-                  <FaCoffee className="w-2.5 h-2.5 text-amber-500" /> Breakfast
+              <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                <span className="text-[10px] font-semibold text-[#1E293B] block uppercase flex items-center gap-1">
+                  <FaCoffee className="w-2.5 h-2.5 text-[#1E293B]" /> Breakfast
                 </span>
                 <span className="text-gray-800 font-medium">{property.meals.nextDayBreakfast}</span>
               </div>
@@ -847,15 +847,15 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     <div className="space-y-6">
       {/* Price Details Card */}
       <div className="border-gray-200 rounded-lg border bg-white p-4">
-        <h3 className="text-md font-semibold text-black mb-4">Price details</h3>
+        <h3 className="text-md font-semibold text-slate-900 mb-4">Price details</h3>
 
         {/* Zero Convenience Fee */}
         <div className="bg-[#FFFFFF4D] border border-gray-200 rounded-lg p-2 mb-4 flex items-center justify-between">
-          <p className="text-black text-xs">
+          <p className="text-slate-900 text-xs">
             You pay zero convenience fees on your booking!
           </p>
-          <div className="bg-orange-100 rounded-full p-1">
-            <FaInfoCircle className="w-3 h-3 text-orange-500" />
+          <div className="bg-slate-100 rounded-full p-1">
+            <FaInfoCircle className="w-3 h-3 text-[#1E293B]" />
           </div>
         </div>
 
@@ -863,10 +863,10 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
         <div className="space-y-3 mb-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-2">
-              <span className="text-black">Rental Charges</span>
+              <span className="text-slate-900">Rental Charges</span>
               <FaInfoCircle className="w-4 h-4 text-gray-400" />
             </div>
-            <span className="font-medium text-black">
+            <span className="font-medium text-slate-900">
               {formatRupee(basePrice)}
             </span>
           </div>
@@ -883,11 +883,11 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           )}
 
           {selectedEvent && (
-            <div className="flex justify-between items-center text-xs text-orange-800 bg-orange-50 p-2 rounded-lg border border-orange-200">
+            <div className="flex justify-between items-center text-xs text-slate-800 bg-slate-50 p-2 rounded-lg border border-slate-200">
               <span className="font-semibold flex items-center gap-1">
                 {selectedEvent.title} ({eventAttendees} {eventAttendees === 1 ? "guest" : "guests"})
               </span>
-              <span className="font-bold">
+              <span className="font-semibold">
                 {selectedEvent.isIncludedInStay || selectedEvent.pricePerPerson === 0
                   ? "Free"
                   : `+ ${formatRupee(eventExtraCharge)}`}
@@ -901,18 +901,18 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
                 <FaUtensils className="w-3 h-3 text-emerald-600" />
                 Campfire Dining (Snacks, BBQ, Dinner, Breakfast)
               </span>
-              <span className="font-bold">Included</span>
+              <span className="font-semibold">Included</span>
             </div>
           )}
 
           <div className="flex justify-between items-center">
             <div>
-              <span className="text-black">GST</span>
+              <span className="text-slate-900">GST</span>
               <span className="text-xs text-gray-500 ml-1">
                 (18% as per government guidelines)
               </span>
             </div>
-            <span className="font-medium text-black">{formatRupee(dynamicTaxAmount)}</span>
+            <span className="font-medium text-slate-900">{formatRupee(dynamicTaxAmount)}</span>
           </div>
         </div>
 
@@ -923,7 +923,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
                 <FaPercent className="w-3 h-3 text-white" />
               </div>
               <div>
-                <p className="font-medium text-sm text-black">
+                <p className="font-medium text-sm text-slate-900">
                   {appliedCoupon.code}
                 </p>
                 <p className="text-xs text-green-600">
@@ -953,10 +953,10 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
         <hr className="my-4" />
 
         <div className="flex justify-between items-center">
-          <span className="text-md font-semibold text-black">
+          <span className="text-md font-semibold text-slate-900">
             Total Payable
           </span>
-          <span className="text-md font-semibold text-black">
+          <span className="text-md font-semibold text-slate-900">
             {formatRupee(finalPayableTotal)}
           </span>
         </div>
@@ -968,17 +968,17 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     <div className="space-y-3">
       {/* Cancellation Policy Card */}
       <div className="border-gray-200 rounded-lg border bg-white p-3">
-        <h3 className="text-md font-semibold text-black mb-4">
+        <h3 className="text-md font-semibold text-slate-900 mb-4">
           Booking & Cancellation policy
         </h3>
 
         {/* No Refund */}
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-orange-100 rounded-full p-2">
-            <FaTimes className="w-4 h-4 text-orange-500" />
+          <div className="bg-slate-100 rounded-full p-2">
+            <FaTimes className="w-4 h-4 text-[#1E293B]" />
           </div>
           <div>
-            <p className="font-medium text-black">No Refund</p>
+            <p className="font-medium text-slate-900">No Refund</p>
             <p className="text-sm text-gray-600">On your selected dates</p>
           </div>
         </div>
@@ -987,13 +987,13 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
         <div className="grid grid-cols-2 gap-3 mb-4 w-full">
           <Button
             variant="secondary"
-            className="bg-orange-100 text-xs text-orange-500 hover:bg-orange-100"
+            className="bg-slate-100 text-xs text-[#1E293B] hover:bg-slate-100"
           >
             Refund Policy
           </Button>
           <Button
             variant="secondary"
-            className="bg-orange-100 text-xs text-orange-500 hover:bg-orange-100"
+            className="bg-slate-100 text-xs text-[#1E293B] hover:bg-slate-100"
           >
             Home Rules and Policy
           </Button>
@@ -1006,7 +1006,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
             <span className="font-medium">Check-out time: 11:00 AM</span>
           </p>
           <div className="flex items-start gap-2">
-            <FaInfoCircle className="w-6 h-6 text-black mt-0.5" />
+            <FaInfoCircle className="w-6 h-6 text-slate-900 mt-0.5" />
             <p className="text-xs text-gray-600">
               Early check-in and late check-out is subject to availability (at
               an additional fee)
@@ -1020,22 +1020,22 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-start gap-3 mb-4 ${
             acceptedTerms
               ? "bg-emerald-50/50 border-emerald-300 text-neutral-900"
-              : "bg-orange-50/60 border-orange-300 text-neutral-900 shadow-xs"
+              : "bg-slate-50/60 border-slate-300 text-neutral-900 shadow-xs"
           }`}
         >
           <Checkbox
             id="terms-camping-cb"
             checked={acceptedTerms}
             onCheckedChange={(checked) => dispatch(setAcceptedTerms(Boolean(checked)))}
-            className="mt-0.5 h-5 w-5 rounded-md border-neutral-400 data-[state=checked]:bg-[#ff6900] data-[state=checked]:border-[#ff6900]"
+            className="mt-0.5 h-5 w-5 rounded-md border-neutral-400 data-[state=checked]:bg-[#1E293B] data-[state=checked]:border-[#1E293B]"
           />
           <label htmlFor="terms-camping-cb" className="text-xs text-neutral-700 leading-relaxed cursor-pointer select-none flex-1">
             <span>I have read and accepted the </span>
-            <a href="/terms-of-service" target="_blank" className="font-bold text-[#ff6900] underline">
+            <a href="/terms-of-service" target="_blank" className="font-semibold text-[#1E293B] underline">
               Terms & Conditions
             </a>
             <span>, </span>
-            <a href="/cancellation-policy" target="_blank" className="font-bold text-[#ff6900] underline">
+            <a href="/cancellation-policy" target="_blank" className="font-semibold text-[#1E293B] underline">
               Cancellation Policy
             </a>
             <span> and House Rules.</span>
@@ -1046,8 +1046,8 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       {/* Special Requests */}
       <div className="border-gray-200 rounded-lg border bg-white p-4">
         <div className="flex items-center gap-2 mb-3">
-          <FaGift className="w-5 h-5 text-orange-500" />
-          <h3 className="text-md font-semibold text-black">
+          <FaGift className="w-5 h-5 text-[#1E293B]" />
+          <h3 className="text-md font-semibold text-slate-900">
             Any special requests?
           </h3>
         </div>
@@ -1083,7 +1083,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
                 <FaArrowLeft className="w-4 h-4" />
               </Button>
               <div>
-                <h1 className="text-md font-semibold text-black">
+                <h1 className="text-md font-semibold text-slate-900">
                   Booking overview
                 </h1>
                 <p className="text-xs text-gray-500">
@@ -1104,7 +1104,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
         {/* Footer */}
         <div className="bg-[#FFFFFF4D] backdrop-blur-2xl ">
           {/* Security Badge */}
-          <div className="bg-orange-100 text-orange-500 px-2 py-2 flex items-center justify-center gap-2 ">
+          <div className="bg-slate-100 text-[#1E293B] px-2 py-2 flex items-center justify-center gap-2 ">
             <FaShieldAlt className="w-4 h-4" />
             <span className="text-sm font-medium">100% Secure payment</span>
             {/* <span className="text-sm">Trusted by 5Lakh+ guests</span> */}
@@ -1114,7 +1114,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
             {currentStep === "price" ? (
               <>
                 <div>
-                  <p className="text-xl font-bold text-black">{formatRupee(finalTotal)}</p>
+                  <p className="text-xl font-semibold text-slate-900">{formatRupee(finalTotal)}</p>
                   <p className="text-sm text-gray-600">
                     ( For {nights} nights, {totalGuests} guests )
                   </p>
@@ -1122,7 +1122,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
                 <Button
                   onClick={handleContinue}
                   disabled={loadingg}
-                  className="bg-[#ff6900] hover:bg-[#e05d00] text-white px-8 py-3 rounded-full font-bold text-sm shadow-md cursor-pointer"
+                  className="bg-[#1E293B] hover:bg-[#0F172A] text-white px-8 py-3 rounded-full font-semibold text-sm shadow-md cursor-pointer"
                 >
                   Continue
                 </Button>
@@ -1130,7 +1130,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
             ) : (
               <>
                 <div>
-                  <p className="text-xl font-bold text-black">{formatRupee(finalPayableTotal)}</p>
+                  <p className="text-xl font-semibold text-slate-900">{formatRupee(finalPayableTotal)}</p>
                   <p className="text-sm text-gray-600">
                     ( For {nights} nights, {totalGuests} guests )
                   </p>
@@ -1138,7 +1138,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
                 <Button
                   onClick={handleNext}
                   disabled={loadingg}
-                  className="bg-[#ff6900] hover:bg-[#e05d00] text-white px-8 py-3 rounded-full font-bold text-sm shadow-md cursor-pointer"
+                  className="bg-[#1E293B] hover:bg-[#0F172A] text-white px-8 py-3 rounded-full font-semibold text-sm shadow-md cursor-pointer"
                 >
                   Next
                 </Button>
@@ -1169,7 +1169,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           <ModalFooter className="flex justify-center items-center">
             <Button
               onClick={() => router.back()}
-              className="px-8 py-0.5 rounded-sm w-48  border-none hover:bg-black bg-black dark:border-white uppercase text-white  transition duration-200 text-sm "
+              className="px-8 py-0.5 rounded-sm w-48  border-none hover:bg-slate-800 bg-slate-900 text-white  transition duration-200 text-sm "
             >
               Back
             </Button>

@@ -153,9 +153,9 @@ export function AppHeader() {
           ) : pageMeta ? (
             <div className="flex items-center gap-1.5 min-w-0">
               {pageMeta.icon && (
-                <pageMeta.icon className="w-4 h-4 text-[#ff6900] shrink-0" />
+                <pageMeta.icon className="w-4 h-4 text-slate-900 shrink-0" />
               )}
-              <span className="text-sm font-bold text-neutral-900 truncate">
+              <span className="text-sm font-semibold text-slate-900 truncate">
                 {pageMeta.title}
               </span>
             </div>
@@ -173,7 +173,7 @@ export function AppHeader() {
                 : "border border-neutral-200 bg-neutral-100 hover:bg-neutral-200 text-neutral-800"
             )}
           >
-            <Phone className="w-3 h-3 text-[#ff6900]" />
+            <Phone className={cn("w-3 h-3", isTransparent ? "text-white" : "text-slate-900")} />
             <span>Call Us</span>
           </a>
 

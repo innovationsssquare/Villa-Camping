@@ -73,8 +73,8 @@ function getNotificationBadge(type) {
       };
     case "booking_reminder":
       return {
-        icon: <Clock className="w-4 h-4 text-[#ff6900]" />,
-        bg: "bg-orange-50 border-orange-200",
+        icon: <Clock className="w-4 h-4 text-[#1E293B]" />,
+        bg: "bg-slate-100 border-slate-200",
       };
     case "payment_failed":
       return {
@@ -130,7 +130,7 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
             <FaBell className="h-3.5 w-3.5 text-neutral-700" />
             {unreadCount > 0 && (
               <Badge
-                className="absolute -top-1 -right-1 px-1 py-0 bg-[#ff6900] text-white border-1 border-white min-w-[1rem] h-4 text-[9px] flex items-center justify-center"
+                className="absolute -top-1 -right-1 px-1 py-0 bg-[#1E293B] text-white border-1 border-white min-w-[1rem] h-4 text-[9px] flex items-center justify-center"
                 variant="default"
               >
                 {unreadCount}
@@ -145,11 +145,11 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
           <SheetHeader className="p-4 border-b border-gray-200 bg-neutral-50/50">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <SheetTitle className="text-lg font-black text-neutral-900">
+                <SheetTitle className="text-lg font-semibold text-neutral-900">
                   Notifications
                 </SheetTitle>
                 {unreadCount > 0 && (
-                  <span className="px-1.5 py-0.5 bg-[#ff6900] text-white text-[10px] font-bold rounded-full">
+                  <span className="px-1.5 py-0.5 bg-[#1E293B] text-white text-[10px] font-semibold rounded-full">
                     {unreadCount}
                   </span>
                 )}
@@ -159,7 +159,7 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
                 <button
                   type="button"
                   onClick={markAllAsRead}
-                  className="text-xs font-semibold text-[#ff6900] hover:text-[#e05d00] transition-colors cursor-pointer"
+                  className="text-xs font-semibold text-[#1E293B] hover:text-[#0F172A] transition-colors cursor-pointer"
                 >
                   Mark all read
                 </button>
@@ -179,10 +179,10 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
               </div>
             ) : notifications.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full p-6 text-center">
-                <div className="flex items-center justify-center w-14 h-14 rounded-full bg-orange-50 text-[#ff6900] mb-3">
+                <div className="flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 text-[#1E293B] mb-3">
                   <Bell className="h-6 w-6" />
                 </div>
-                <h3 className="text-base font-bold text-neutral-900 mb-1">
+                <h3 className="text-base font-semibold text-neutral-900 mb-1">
                   No notifications
                 </h3>
                 <p className="text-xs text-gray-500 max-w-xs">
@@ -205,7 +205,7 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
                       className={cn(
                         "group relative p-3 rounded-xl border transition-all duration-150 cursor-pointer bg-white flex items-start gap-3 shadow-2xs hover:shadow-xs",
                         isUnread
-                          ? "border-orange-200 bg-orange-50/25"
+                          ? "border-slate-200 bg-slate-50/80"
                           : "border-neutral-200/80 hover:border-neutral-300"
                       )}
                     >
@@ -223,7 +223,7 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
                           <h4
                             className={cn(
                               "text-xs text-neutral-900 truncate leading-snug",
-                              isUnread ? "font-black" : "font-bold"
+                              isUnread ? "font-semibold" : "font-semibold"
                             )}
                           >
                             {notification.title}
@@ -247,7 +247,7 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
                                 e.stopPropagation();
                                 handleOpenChange(false);
                               }}
-                              className="text-[10px] font-bold text-[#ff6900] hover:text-[#e05d00] flex items-center gap-0.5"
+                              className="text-[10px] font-semibold text-[#1E293B] hover:text-[#0F172A] flex items-center gap-0.5"
                             >
                               <span>View Booking</span>
                               <ChevronRight className="w-2.5 h-2.5" />
@@ -273,7 +273,7 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
                       </div>
 
                       {isUnread && (
-                        <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#ff6900]" />
+                        <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
                       )}
                     </div>
                   );
@@ -286,7 +286,7 @@ export function NotificationSheet({ trigger, open: controlledOpen, onOpenChange 
             <Button
               variant="outline"
               size="sm"
-              className="text-xs font-bold text-white bg-black hover:bg-neutral-800 rounded-lg px-3"
+              className="text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg px-3"
               onClick={() => handleOpenChange(false)}
             >
               Close

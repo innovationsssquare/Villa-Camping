@@ -294,7 +294,7 @@ export default function RoomSelectionDrawer({
       <DrawerContent className="max-h-[95vh] border-none">
         <DrawerHeader className="p-0">
           <div className="flex items-center justify-between px-4 py-3 border-b">
-            <DrawerTitle className="text-xl font-bold">
+            <DrawerTitle className="text-xl font-semibold">
               Select Rooms
             </DrawerTitle>
             <Button isIconOnly variant="light" onPress={onClose}>
@@ -305,7 +305,7 @@ export default function RoomSelectionDrawer({
 
         {dayDetailsLoading ? (
           <div className="flex justify-center items-center h-[30vh] bg-white">
-            <div className="bg-black rounded-full flex justify-center items-center">
+            <div className="bg-slate-900 rounded-full flex justify-center items-center">
               <ButtonLoader />
             </div>
           </div>
@@ -362,7 +362,7 @@ export default function RoomSelectionDrawer({
                     <div className="flex items-center justify-between">
                       <p className="font-semibold text-base text-gray-900">{tent.roomType}</p>
                       {isSoldOut ? (
-                        <span className="bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wide border border-red-200">
+                        <span className="bg-red-100 text-red-700 font-semibold px-2 py-0.5 rounded text-[11px] uppercase tracking-wide border border-red-200">
                           Sold Out
                         </span>
                       ) : (
@@ -397,7 +397,7 @@ export default function RoomSelectionDrawer({
                       </Button>
 
                       <div className="text-center">
-                        <span className="font-bold text-lg">{selectedQty}</span>
+                        <span className="font-semibold text-lg">{selectedQty}</span>
                         <p className="text-xs text-gray-500">
                           {selectedQty * maxCapacity} guests capacity
                         </p>
@@ -442,7 +442,7 @@ export default function RoomSelectionDrawer({
 
             <div className="p-4 border-t">
               <Button
-                className="w-full h-12 bg-black text-white font-bold disabled:opacity-40"
+                className="w-full h-12 bg-slate-900 text-white font-semibold disabled:opacity-40"
                 disabled={totalSelectedTents === 0 || allRoomsSoldOut}
                 onPress={applySelection}
               >

@@ -55,19 +55,19 @@ const VillaHero = () => {
   return (
     <>
       <div className="relative">
-        <div className="relative h-64 bg-gray-50 overflow-hidden rounded-none">
+        <div className="relative h-72 bg-gray-50 overflow-hidden rounded-none">
           <Carousel setApi={setApi} className="w-full h-full">
             <CarouselContent>
               {villa?.images?.map((image, index) => (
                 <CarouselItem key={index}>
                   <Image
                     src={image}
-                    height={256}
+                    height={288}
                     unoptimized
                     width={400}
                     priority={index === 0}
                     alt={`${villa?.name} ${index + 1}`}
-                    className="w-full h-64 object-cover"
+                    className="w-full h-72 object-cover"
                   />
                 </CarouselItem>
               ))}
@@ -102,8 +102,8 @@ const VillaHero = () => {
             />
           </button>
 
-          {/* View Photos & Video Buttons - Square, Transparent & Positioned at bottom-right above dots */}
-          <div className="absolute bottom-6 right-3 flex items-center space-x-2 z-10">
+          {/* View Photos & Video Buttons - Positioned cleanly above the rounded sheet */}
+          <div className="absolute bottom-8 right-3 flex items-center space-x-2 z-10">
             <button
               type="button"
               onClick={() => openGallery(0)}
@@ -126,8 +126,8 @@ const VillaHero = () => {
             />
           </div>
 
-          {/* Carousel Dots - Strictly Centered at bottom with compact width to guarantee zero overlap */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center space-x-1.5 z-10 pointer-events-none bg-black/30 backdrop-blur-xs px-2.5 py-0.5 rounded-full">
+          {/* Carousel Dots - Bottom-left above the rounded sheet curve */}
+          <div className="absolute bottom-9 left-3 flex items-center space-x-1.5 z-10 pointer-events-none bg-black/30 backdrop-blur-xs px-2.5 py-1 rounded-full">
             {villa?.images?.slice(0, 8).map((_, index) => (
               <span
                 key={index}

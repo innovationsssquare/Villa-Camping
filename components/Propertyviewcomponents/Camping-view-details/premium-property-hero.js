@@ -158,12 +158,12 @@ export default function PremiumPropertyHero() {
             <div className="absolute top-6 left-6 flex space-x-2.5 z-10">
               <div className="bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full flex items-center space-x-1.5 shadow-md border border-white/60">
                 <span className="text-amber-500 text-xs">★</span>
-                <span className="text-gray-900 font-bold text-xs">
+                <span className="text-gray-900 font-semibold text-xs">
                   Best Rated
                 </span>
               </div>
               <div className="bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md border border-white/60">
-                <span className="text-gray-900 font-bold text-xs">
+                <span className="text-gray-900 font-semibold text-xs">
                   Luxury Stay
                 </span>
               </div>
@@ -189,7 +189,7 @@ export default function PremiumPropertyHero() {
             <div className="absolute top-20 right-6 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
               <Button
                 size="icon"
-                className="bg-white/90 hover:bg-white text-gray-700 hover:text-[#ff6900] rounded-full shadow-lg backdrop-blur-sm"
+                className="bg-white/90 hover:bg-white text-gray-700 hover:text-[#1E293B] rounded-full shadow-lg backdrop-blur-sm"
                 onClick={handleZoomIn}
                 disabled={zoomLevel >= 3}
               >
@@ -197,7 +197,7 @@ export default function PremiumPropertyHero() {
               </Button>
               <Button
                 size="icon"
-                className="bg-white/90 hover:bg-white text-gray-700 hover:text-[#ff6900] rounded-full shadow-lg backdrop-blur-sm"
+                className="bg-white/90 hover:bg-white text-gray-700 hover:text-[#1E293B] rounded-full shadow-lg backdrop-blur-sm"
                 onClick={handleZoomOut}
                 disabled={zoomLevel <= 1}
               >
@@ -205,7 +205,7 @@ export default function PremiumPropertyHero() {
               </Button>
               <Button
                 size="icon"
-                className="bg-white/90 hover:bg-white text-gray-700 hover:text-[#ff6900] rounded-full shadow-lg backdrop-blur-sm"
+                className="bg-white/90 hover:bg-white text-gray-700 hover:text-[#1E293B] rounded-full shadow-lg backdrop-blur-sm"
                 onClick={handleZoomReset}
                 disabled={zoomLevel === 1}
               >
@@ -225,13 +225,13 @@ export default function PremiumPropertyHero() {
               <>
                 <button
                   onClick={prevImage}
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-10 hover:text-[#ff6900]"
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-10 hover:text-[#1E293B]"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={nextImage}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-10 hover:text-[#ff6900]"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-10 hover:text-[#1E293B]"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -251,15 +251,15 @@ export default function PremiumPropertyHero() {
                 onClick={() => setIsVideoOpen(true)}
                 className="bg-black/80 hover:bg-black text-white backdrop-blur-md border border-white/20 rounded-full px-5 py-2.5 font-semibold text-xs shadow-lg transition-transform active:scale-95"
               >
-                <Play className="w-3.5 h-3.5 mr-2 text-[#ff6900] fill-current" />
+                <Play className="w-3.5 h-3.5 mr-2 text-white fill-current" />
                 View Video
               </Button>
               <Button
                 variant="outline"
-                className="bg-white/95 hover:bg-white text-gray-900 backdrop-blur-md border-white/70 rounded-full px-5 py-2.5 font-semibold text-xs shadow-lg transition-transform active:scale-95 hover:text-[#ff6900]"
+                className="bg-white/95 hover:bg-white text-gray-900 backdrop-blur-md border-white/70 rounded-full px-5 py-2.5 font-semibold text-xs shadow-lg transition-transform active:scale-95 hover:text-[#1E293B]"
                 onClick={() => openGallery(0)}
               >
-                <ImageIcon className="w-3.5 h-3.5 mr-2 text-[#ff6900]" />
+                <ImageIcon className="w-3.5 h-3.5 mr-2 text-[#1E293B]" />
                 View Photos
               </Button>
             </div>
@@ -285,8 +285,8 @@ export default function PremiumPropertyHero() {
 
               {/* Video Play Button Overlay */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="bg-white/95 hover:bg-white rounded-full p-4 transition-all duration-300 group-hover:scale-110 shadow-xl group-hover:shadow-orange-500/25 pointer-events-auto">
-                  <Play className="w-7 h-7 text-gray-900 group-hover:text-[#ff6900] ml-1 transition-colors fill-current" />
+                <div className="bg-white/95 hover:bg-white rounded-full p-4 transition-all duration-300 group-hover:scale-110 shadow-xl group-hover:shadow-slate-900/15 pointer-events-auto">
+                  <Play className="w-7 h-7 text-gray-900 group-hover:text-[#1E293B] ml-1 transition-colors fill-current" />
                 </div>
               </div>
 
@@ -312,7 +312,7 @@ export default function PremiumPropertyHero() {
                 {/* More Photos Overlay */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="text-center text-white">
-                    <div className="text-3xl font-bold mb-1">
+                    <div className="text-3xl font-semibold mb-1">
                       +{(camping?.images?.length || 0)}
                     </div>
                     <div className="text-lg font-medium">More</div>

@@ -16,7 +16,7 @@ import {
 } from "@/Redux/Slices/bookingSlice";
 
 const getCategoryIcon = (slug, isActive) => {
-  const iconClass = `h-3.5 w-3.5 transition-colors ${isActive ? "text-white" : "text-[#ff6900]"
+  const iconClass = `h-3.5 w-3.5 transition-colors ${isActive ? "text-white" : "text-[#1E293B]"
     }`;
 
   switch (slug?.toLowerCase()) {
@@ -98,12 +98,12 @@ export const FilterChips = ({
         <button
           type="button"
           onClick={handleAllClick}
-          className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${isAllActive
-            ? "bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white shadow-xs scale-[1.02]"
-            : "bg-white text-neutral-700 border border-neutral-200/90 hover:border-[#ff6900]/40 hover:bg-neutral-50 shadow-xs"
+          className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${isAllActive
+            ? "bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white shadow-xs scale-[1.02]"
+            : "bg-white text-neutral-700 border border-neutral-200/90 hover:border-[#1E293B]/40 hover:bg-neutral-50 shadow-xs"
             }`}
         >
-          <Sparkles className={`h-3.5 w-3.5 ${isAllActive ? "text-white" : "text-[#ff6900]"}`} />
+          <Sparkles className={`h-3.5 w-3.5 ${isAllActive ? "text-white" : "text-[#1E293B]"}`} />
           <span>All Stays</span>
         </button>
 
@@ -122,9 +122,9 @@ export const FilterChips = ({
               key={category._id}
               type="button"
               onClick={() => handleCategoryClick(category)}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${isActive
-                ? "bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white shadow-xs scale-[1.02]"
-                : "bg-white text-neutral-700 border border-neutral-200/90 hover:border-[#ff6900]/40 hover:bg-neutral-50 shadow-xs"
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${isActive
+                ? "bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white shadow-xs scale-[1.02]"
+                : "bg-white text-neutral-700 border border-neutral-200/90 hover:border-[#1E293B]/40 hover:bg-neutral-50 shadow-xs"
                 }`}
             >
               {getCategoryIcon(category.slug || category.name, isActive)}

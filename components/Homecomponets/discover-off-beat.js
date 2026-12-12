@@ -68,7 +68,7 @@ const cards = destinations.map((destination) => ({
         </div>
       </div>
       <div className="flex-1">
-        <p className="text-neutral-600 dark:text-neutral-300 text-sm mb-3 line-clamp-3">{destination.description}</p>
+        <p className="text-slate-600 text-sm mb-3 line-clamp-3">{destination.description}</p>
         <div className="flex gap-2">
           <Button
             variant={destination.visited ? "default" : "outline"}
@@ -107,7 +107,7 @@ export default function DiscoverOffBeat() {
             </div>
             <div className="h-px bg-gray-300 flex-1"></div>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Discover Off-Beat</h1>
+          <h1 className="text-2xl font-semibold text-gray-900 mb-2">Discover Off-Beat</h1>
           <p className="text-gray-600 text-sm px-4">
             Explore new places with our interactive card stack.
           </p>

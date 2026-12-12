@@ -64,7 +64,7 @@ const FixedBookingBar = () => {
         <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-xl sm:text-2xl font-extrabold text-gray-950 tracking-tight">
+              <span className="text-xl sm:text-2xl font-semibold text-gray-950 tracking-tight">
                 {formatRupee(basePrice)}
               </span>
               <span className="text-xs sm:text-sm text-gray-400 line-through font-normal ml-0.5">
@@ -85,12 +85,12 @@ const FixedBookingBar = () => {
                   setBookingTab("guests");
                   setIsBookingOpen(true);
                 }}
-                className="p-1 -my-1 text-[#ff6900] hover:text-[#e05d00] active:scale-90 transition-transform cursor-pointer inline-flex items-center touch-manipulation"
+                className="p-1 -my-1 text-[#1E293B] hover:text-[#0F172A] active:scale-90 transition-transform cursor-pointer inline-flex items-center touch-manipulation"
                 aria-label="Edit guests"
               >
-                <SquarePen className="w-3.5 h-3.5 text-[#ff6900]" />
+                <SquarePen className="w-3.5 h-3.5 text-[#1E293B]" />
               </button>
-              <span className="text-gray-300 font-bold">·</span>
+              <span className="text-gray-300 font-semibold">·</span>
               <span className="text-gray-500 text-xs">night + taxes</span>
             </div>
           </div>
@@ -104,7 +104,7 @@ const FixedBookingBar = () => {
               setBookingTab("dates");
               setIsBookingOpen(true);
             }}
-            className="bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c55000] text-white px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap shadow-md shadow-orange-500/25 active:scale-[0.97] transition-transform duration-100 cursor-pointer inline-flex items-center justify-center shrink-0 h-11 sm:h-12 touch-manipulation select-none"
+            className="bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm whitespace-nowrap shadow-md shadow-slate-900/15 active:scale-[0.97] transition-transform duration-100 cursor-pointer inline-flex items-center justify-center shrink-0 h-11 sm:h-12 touch-manipulation select-none"
           >
             Select Dates / Rooms
           </button>

@@ -98,7 +98,7 @@ export default function OfferCarousel({
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="text-center text-white px-4 md:max-w-4xl max-w-md flex flex-col items-center">
           {/* <Image className="md:w-8 md:h-8 h-6 w-6  mb-2 md:mr-0" alt={carouselItems[currentSlide].title} src={carouselItems[currentSlide].icon}/> */}
-          <h1 className="text-2xl md:text-5xl font-extrabold ">
+          <h1 className="text-2xl md:text-5xl font-semibold ">
             <TypingAnimation loop>
               {carouselItems[currentSlide].title}
             </TypingAnimation>

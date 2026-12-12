@@ -56,13 +56,13 @@ export default function CottageDetailsModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-2xl lg:max-w-3xl w-[94vw] sm:w-[90vw] md:w-full max-h-[85vh] sm:max-h-[88vh] flex flex-col gap-0 p-0 overflow-hidden rounded-2xl sm:rounded-3xl bg-white border border-gray-100 shadow-2xl z-[150] my-auto">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-gray-100 bg-gradient-to-r from-orange-50/50 via-white to-amber-50/40 flex items-start justify-between relative flex-shrink-0">
+        <div className="p-4 sm:p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 via-white to-slate-50 flex items-start justify-between relative flex-shrink-0">
           <div className="pr-8">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff6900] text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-[#1E293B] text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-1.5">
               <Trees className="w-3.5 h-3.5" />
               <span>Cottage Unit Details</span>
             </div>
-            <DialogTitle className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+            <DialogTitle className="text-xl sm:text-2xl font-semibold text-gray-900 tracking-tight">
               {title}
             </DialogTitle>
             <p className="text-xs text-gray-500 mt-0.5 line-clamp-1 sm:line-clamp-none">
@@ -115,15 +115,15 @@ export default function CottageDetailsModal({
 
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
-            <div className="p-2 sm:p-3 rounded-xl bg-orange-50/60 border border-orange-100 flex items-center gap-2 sm:gap-3">
-              <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-orange-500 text-white flex items-center justify-center flex-shrink-0">
+            <div className="p-2 sm:p-3 rounded-xl bg-slate-100/80 border border-slate-200 flex items-center gap-2 sm:gap-3">
+              <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-[#1E293B] text-white flex items-center justify-center flex-shrink-0">
                 <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="min-w-0">
                 <span className="text-[10px] sm:text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
                   Capacity
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-gray-900 truncate block">
+                <span className="text-xs sm:text-sm font-semibold text-gray-900 truncate block">
                   Up to {cottage.maxCapacity || 2} Guests
                 </span>
               </div>
@@ -137,7 +137,7 @@ export default function CottageDetailsModal({
                 <span className="text-[10px] sm:text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
                   Total Units
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-gray-900 truncate block">
+                <span className="text-xs sm:text-sm font-semibold text-gray-900 truncate block">
                   {cottage.totalcottage || cottage.totalCottages || cottage.totaltents || 1} Available
                 </span>
               </div>
@@ -151,7 +151,7 @@ export default function CottageDetailsModal({
                 <span className="text-[10px] sm:text-[11px] font-semibold text-gray-500 uppercase tracking-wider block">
                   Hygiene
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-gray-900 truncate block">
+                <span className="text-xs sm:text-sm font-semibold text-gray-900 truncate block">
                   Sanitized
                 </span>
               </div>
@@ -165,7 +165,7 @@ export default function CottageDetailsModal({
                 Seasonal Rates
               </span>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="text-base sm:text-lg font-bold text-gray-900">
+                <span className="text-base sm:text-lg font-semibold text-gray-900">
                   {formatRupee(weekdayPrice)}
                 </span>
                 <span className="text-[11px] sm:text-xs text-gray-500 font-normal">
@@ -192,8 +192,8 @@ export default function CottageDetailsModal({
           {/* Description */}
           {cottage.description && (
             <div className="space-y-1.5">
-              <h4 className="text-xs sm:text-sm font-bold text-gray-900 flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+              <h4 className="text-xs sm:text-sm font-semibold text-gray-900 flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                 About this Cottage
               </h4>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -205,8 +205,8 @@ export default function CottageDetailsModal({
           {/* Amenities & Inclusions */}
           {cottage.amenities && cottage.amenities.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-xs sm:text-sm font-bold text-gray-900 flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6900]" />
+              <h4 className="text-xs sm:text-sm font-semibold text-gray-900 flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E293B]" />
                 Included Amenities
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -215,7 +215,7 @@ export default function CottageDetailsModal({
                     key={idx}
                     className="flex items-center gap-2 p-2 rounded-lg bg-white border border-gray-100 shadow-2xs text-xs text-gray-700"
                   >
-                    <div className="w-6 h-6 rounded-md bg-orange-50 text-[#ff6900] flex items-center justify-center flex-shrink-0">
+                    <div className="w-6 h-6 rounded-md bg-slate-50 text-[#1E293B] flex items-center justify-center flex-shrink-0">
                       <CustomAmenityIcon name={amenity} className="w-3.5 h-3.5" />
                     </div>
                     <span className="truncate">{amenity}</span>
@@ -243,7 +243,7 @@ export default function CottageDetailsModal({
                 onSelectCottage(cottage);
                 onClose();
               }}
-              className="rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white text-xs sm:text-sm font-bold px-6 shadow-md shadow-orange-500/20 h-9 sm:h-10 w-full sm:w-auto"
+              className="rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs sm:text-sm font-semibold px-6 shadow-md shadow-slate-900/15 h-9 sm:h-10 w-full sm:w-auto"
             >
               Select this Cottage
             </Button>

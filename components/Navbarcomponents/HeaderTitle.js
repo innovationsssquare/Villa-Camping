@@ -34,7 +34,7 @@ export const HeaderTitle = () => {
   const title = titles[pathname] || "Page";
 
   return (
-    <div className="text-center ml-16 font-semibold text-white bg-[#106C83] px-4 py-1.5 rounded-lg text-sm">
+    <div className="text-center ml-16 font-semibold text-white bg-[#1E293B] px-4 py-1.5 rounded-lg text-sm">
       {title}
     </div>
   );

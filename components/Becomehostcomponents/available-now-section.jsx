@@ -12,12 +12,12 @@ export function AvailableNowSection() {
           {/* Left Content */}
           <div className="order-2 md:order-1">
             <div className="mb-6 inline-block">
-              <span className="px-4 py-2 bg-[#ff6900]/70  text-black rounded-full text-sm font-semibold">
+              <span className="px-4 py-2 bg-slate-100 border border-slate-200 text-slate-900 rounded-full text-sm font-semibold">
                 Download Now
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground mb-6 leading-tight">
               Thevillacamp App <br className="hidden sm:block" />Available Now
             </h2>
 
@@ -28,7 +28,7 @@ export function AvailableNowSection() {
             {/* Features List */}
             <ul className="space-y-4 mb-8">
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center flex-shrink-0 mt-1">
+                <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0 mt-1">
                   <span className="text-sm font-semibold text-black">✓</span>
                 </div>
                 <div>
@@ -37,7 +37,7 @@ export function AvailableNowSection() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center flex-shrink-0 mt-1">
+                <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0 mt-1">
                   <span className="text-sm font-semibold text-black">✓</span>
                 </div>
                 <div>
@@ -46,7 +46,7 @@ export function AvailableNowSection() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center flex-shrink-0 mt-1">
+                <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0 mt-1">
                   <span className="text-sm font-semibold text-black">✓</span>
                 </div>
                 <div>
@@ -61,7 +61,7 @@ export function AvailableNowSection() {
               <Link href="/onboarding">
                 <Button 
                   size="lg" 
-                  className="bg-black hover:bg-black/90 text-primary-foreground rounded-full font-semibold group w-full sm:w-auto"
+                  className="bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold group w-full sm:w-auto"
                 >
                   Download for iOS
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -74,7 +74,7 @@ export function AvailableNowSection() {
               >
                 <Button 
                   size="lg" 
-                  className="bg-black hover:bg-black/90 text-primary-foreground rounded-full font-semibold group w-full sm:w-auto cursor-pointer"
+                  className="bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold group w-full sm:w-auto cursor-pointer"
                 >
                   Download for Android
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />

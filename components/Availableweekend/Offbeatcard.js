@@ -276,7 +276,7 @@ export function Offbeatcard({ property }) {
 
           {/* Pricing */}
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-lg font-bold text-white">
+            <span className="text-lg font-semibold text-white">
               ₹{property?.basePricePerNight?.toLocaleString()}
             </span>
             {property?.basePricePerNight && (
@@ -302,7 +302,7 @@ export function Offbeatcard({ property }) {
           }
           size="sm"
           radius="full"
-          className="bg-transparent text-sm font-bold border border-white text-white hover:bg-white/90 transition-all duration-200 absolute md:right-6 md:bottom-6 right-3 bottom-3"
+          className="bg-transparent text-sm font-semibold border border-white text-white hover:bg-white/90 transition-all duration-200 absolute md:right-6 md:bottom-6 right-3 bottom-3"
         >
           Book Now
         </Button>

@@ -41,7 +41,7 @@ export const PropertyHoverCard = ({ property, position }) => {
 
             {/* Category Tag */}
             <div className="absolute top-2.5 left-2.5 z-10 bg-white/95 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-black/5 shadow-xs">
-              <span className="text-[10px] font-bold text-[#ff6900] capitalize">
+              <span className="text-[10px] font-semibold text-[#1E293B] capitalize">
                 {property.type || property.category || "Stay"}
               </span>
             </div>
@@ -49,7 +49,7 @@ export const PropertyHoverCard = ({ property, position }) => {
             {/* Rating Tag */}
             <div className="absolute top-2.5 right-2.5 z-10 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-full border border-black/5 shadow-xs flex items-center gap-1">
               <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-              <span className="text-[10px] font-bold text-neutral-900">
+              <span className="text-[10px] font-semibold text-neutral-900">
                 {getPropertyRating(property).rating}
               </span>
             </div>
@@ -57,12 +57,12 @@ export const PropertyHoverCard = ({ property, position }) => {
 
           {/* Details */}
           <div className="p-3.5">
-            <h4 className="font-bold text-sm text-neutral-900 truncate mb-1">
+            <h4 className="font-semibold text-sm text-neutral-900 truncate mb-1">
               {property.title}
             </h4>
 
             <div className="flex items-center text-xs text-neutral-500 mb-2.5">
-              <MapPin className="w-3 h-3 mr-1 text-[#ff6900] shrink-0" />
+              <MapPin className="w-3 h-3 mr-1 text-[#1E293B] shrink-0" />
               <span className="truncate">{property.location}</span>
             </div>
 
@@ -94,7 +94,7 @@ export const PropertyHoverCard = ({ property, position }) => {
                 <span className="text-[10px] uppercase font-semibold text-neutral-400 tracking-wider block">
                   Starts from
                 </span>
-                <span className="text-base font-black text-neutral-900">
+                <span className="text-base font-semibold text-neutral-900">
                   {formatRupee(displayPrice)}
                 </span>
                 <span className="text-[10px] text-neutral-400 font-medium ml-1">
@@ -102,7 +102,7 @@ export const PropertyHoverCard = ({ property, position }) => {
                 </span>
               </div>
 
-              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+              <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                 Available
               </span>
             </div>

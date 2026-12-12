@@ -451,20 +451,20 @@ export default function PropertyFilterListing({
               <button
                 type="button"
                 onClick={() => setShowFilterSidebar(!showFilterSidebar)}
-                className={`h-10 px-4 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-2xs ${showFilterSidebar
-                    ? "bg-neutral-900 text-white border-neutral-900 hover:bg-black"
+                className={`h-10 px-4 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shadow-2xs ${showFilterSidebar
+                    ? "bg-slate-900 text-white border-slate-900 hover:bg-slate-800"
                     : "bg-white text-neutral-800 border-neutral-200/90 hover:border-neutral-400"
                   }`}
                 title={showFilterSidebar ? "Hide Filters" : "Show Filters"}
               >
                 {showFilterSidebar ? (
-                  <PanelLeftClose className="w-4 h-4 text-[#ff6900]" />
+                  <PanelLeftClose className="w-4 h-4 text-[#1E293B]" />
                 ) : (
-                  <SlidersHorizontal className="w-4 h-4 text-[#ff6900]" />
+                  <SlidersHorizontal className="w-4 h-4 text-[#1E293B]" />
                 )}
                 <span>{showFilterSidebar ? "Hide Filters" : "Filters"}</span>
                 {activeFiltersCount > 0 && (
-                  <span className="w-5 h-5 rounded-full bg-[#ff6900] text-white text-[10px] flex items-center justify-center font-bold ml-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#1E293B] text-white text-[10px] flex items-center justify-center font-semibold ml-0.5">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -479,9 +479,9 @@ export default function PropertyFilterListing({
                     dispatch(setSearchQuery(e.target.value));
                     dispatch(setCurrentPage(1));
                   }}
-                  className="w-full h-10 pl-9 pr-8 bg-neutral-50 hover:bg-neutral-100/70 focus:bg-white rounded-xl border border-neutral-200/90 focus:border-[#ff6900] text-xs font-medium placeholder-neutral-400 text-neutral-900 outline-none transition-all"
+                  className="w-full h-10 pl-9 pr-8 bg-neutral-50 hover:bg-neutral-100/70 focus:bg-white rounded-xl border border-neutral-200/90 focus:border-[#1E293B] text-xs font-medium placeholder-neutral-400 text-neutral-900 outline-none transition-all"
                 />
-                <Search className="w-4 h-4 text-[#ff6900] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#1E293B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 {searchQuery && (
                   <button
                     type="button"
@@ -512,7 +512,7 @@ export default function PropertyFilterListing({
                     <SelectItem
                       key={range.id}
                       value={range.id}
-                      className="text-xs font-medium text-neutral-800 hover:bg-orange-50 hover:text-[#ff6900] cursor-pointer"
+                      className="text-xs font-medium text-neutral-800 hover:bg-slate-100 hover:text-[#1E293B] cursor-pointer"
                     >
                       {range.label}
                     </SelectItem>
@@ -548,9 +548,9 @@ export default function PropertyFilterListing({
               <button
                 type="button"
                 onClick={() => router.push("/search-your-gateway")}
-                className="h-10 px-4 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+                className="h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
               >
-                <FaMapMarkedAlt className="w-3.5 h-3.5 text-[#ff6900]" />
+                <FaMapMarkedAlt className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>Map View</span>
               </button>
             </div>
@@ -572,9 +572,9 @@ export default function PropertyFilterListing({
               dispatch(setSearchQuery(e.target.value));
               dispatch(setCurrentPage(1));
             }}
-            className="w-full h-10 pl-9 pr-8 bg-white rounded-2xl border border-neutral-200/90 shadow-2xs text-xs font-medium placeholder-neutral-400 text-neutral-900 outline-none focus:border-[#ff6900]"
+            className="w-full h-10 pl-9 pr-8 bg-white rounded-2xl border border-neutral-200/90 shadow-2xs text-xs font-medium placeholder-neutral-400 text-neutral-900 outline-none focus:border-[#1E293B]"
           />
-          <Search className="w-4 h-4 text-[#ff6900] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#1E293B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           {searchQuery && (
             <button
               type="button"
@@ -594,7 +594,7 @@ export default function PropertyFilterListing({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-[#ff6900] bg-orange-50 border border-orange-200/80 px-2.5 py-0.5 rounded-full">
+                <span className="text-[10px] font-semibold tracking-wider uppercase text-[#1E293B] bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full">
                   {seoBadge || "Handpicked Getaways"}
                 </span>
                 {checkin && checkout && (
@@ -603,7 +603,7 @@ export default function PropertyFilterListing({
                   </span>
                 )}
               </div>
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-neutral-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold text-neutral-900 tracking-tight">
                 {headingTitle || selectedCategoryName || "Stays"}
               </h1>
               <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
@@ -613,7 +613,7 @@ export default function PropertyFilterListing({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-neutral-700 bg-white border border-neutral-200/90 shadow-2xs px-3 py-1.5 rounded-full">
+              <span className="text-xs font-semibold text-neutral-700 bg-white border border-neutral-200/90 shadow-2xs px-3 py-1.5 rounded-full">
                 ✨ {totalItems} {totalItems === 1 ? "Stay" : "Stays"} Available
               </span>
             </div>
@@ -631,12 +631,12 @@ export default function PropertyFilterListing({
                     {/* Header */}
                     <div className="flex items-center justify-between pb-3 border-b border-neutral-150">
                       <div className="flex items-center gap-2">
-                        <Filter className="w-4 h-4 text-[#ff6900]" />
-                        <span className="font-bold text-sm text-neutral-900">
+                        <Filter className="w-4 h-4 text-[#1E293B]" />
+                        <span className="font-semibold text-sm text-neutral-900">
                           Filters
                         </span>
                         {activeFiltersCount > 0 && (
-                          <span className="w-5 h-5 rounded-full bg-[#ff6900] text-white text-[11px] font-bold flex items-center justify-center">
+                          <span className="w-5 h-5 rounded-full bg-[#1E293B] text-white text-[11px] font-semibold flex items-center justify-center">
                             {activeFiltersCount}
                           </span>
                         )}
@@ -646,7 +646,7 @@ export default function PropertyFilterListing({
                         <button
                           type="button"
                           onClick={clearAllFiltersHandler}
-                          className="text-xs font-semibold text-[#ff6900] hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-semibold text-[#1E293B] hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <RotateCcw className="w-3 h-3" />
                           <span>Reset</span>
@@ -656,7 +656,7 @@ export default function PropertyFilterListing({
 
                     {/* Stay Categories */}
                     <div>
-                      <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider mb-3">
+                      <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-3">
                         Category
                       </h4>
                       <div className="space-y-1.5">
@@ -687,14 +687,14 @@ export default function PropertyFilterListing({
                                   `/category/${cat.slug || cat.name.toLowerCase()}${q ? `?${q}` : ""}`
                                 );
                               }}
-                              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${isSelected
-                                  ? "bg-orange-50 text-[#ff6900] border border-orange-200/80 shadow-2xs"
+                              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${isSelected
+                                  ? "bg-slate-100 text-[#1E293B] border border-slate-200 shadow-2xs"
                                   : "text-neutral-700 hover:bg-neutral-100"
                                 }`}
                             >
                               <span>{cat.name}</span>
                               {isSelected && (
-                                <Check className="w-3.5 h-3.5 text-[#ff6900]" />
+                                <Check className="w-3.5 h-3.5 text-[#1E293B]" />
                               )}
                             </button>
                           );
@@ -705,7 +705,7 @@ export default function PropertyFilterListing({
                     {/* Subtype / Room Type */}
                     {availableSubtypes.length > 0 && (
                       <div className="pt-3 border-t border-neutral-150">
-                        <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider mb-3">
+                        <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-3">
                           Property Type
                         </h4>
                         <div className="flex flex-wrap gap-1.5">
@@ -724,7 +724,7 @@ export default function PropertyFilterListing({
                                   dispatch(setCurrentPage(1));
                                 }}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${isSelected
-                                    ? "bg-neutral-900 text-white shadow-xs"
+                                    ? "bg-slate-900 text-white shadow-xs"
                                     : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700"
                                   }`}
                               >
@@ -739,10 +739,10 @@ export default function PropertyFilterListing({
                     {/* Price Range Slider */}
                     <div className="pt-3 border-t border-neutral-150">
                       <div className="flex items-baseline justify-between mb-2">
-                        <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider">
+                        <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider">
                           Price Range
                         </h4>
-                        <span className="text-xs font-bold text-[#ff6900]">
+                        <span className="text-xs font-semibold text-[#1E293B]">
                           ₹{formatPrice(priceMin ?? 0)} – ₹
                           {formatPrice(priceMax ?? 60000)}
                         </span>
@@ -783,10 +783,10 @@ export default function PropertyFilterListing({
               ) : (
                 /* Empty Results State */
                 <div className="bg-white rounded-3xl border border-neutral-200/90 p-8 sm:p-12 text-center shadow-xs">
-                  <div className="w-16 h-16 rounded-full bg-orange-50 border border-orange-200/80 text-[#ff6900] flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] flex items-center justify-center mx-auto mb-4">
                     <Search className="w-7 h-7" />
                   </div>
-                  <h3 className="text-lg font-bold text-neutral-900 mb-1">
+                  <h3 className="text-lg font-semibold text-neutral-900 mb-1">
                     No properties match your filters
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-500 max-w-sm mx-auto mb-5">
@@ -795,7 +795,7 @@ export default function PropertyFilterListing({
                   <button
                     type="button"
                     onClick={clearAllFiltersHandler}
-                    className="px-5 py-2.5 rounded-xl bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-bold shadow-sm transition-all cursor-pointer inline-flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer inline-flex items-center gap-2"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Clear All Filters</span>
@@ -812,15 +812,15 @@ export default function PropertyFilterListing({
                 {/* Results Count Summary */}
                 <div className="text-xs font-medium text-neutral-500">
                   Showing{" "}
-                  <span className="font-bold text-neutral-800">
+                  <span className="font-semibold text-neutral-800">
                     {(currentActivePage - 1) * limit + 1}
                   </span>
                   –
-                  <span className="font-bold text-neutral-800">
+                  <span className="font-semibold text-neutral-800">
                     {Math.min(currentActivePage * limit, totalItems)}
                   </span>{" "}
                   of{" "}
-                  <span className="font-bold text-neutral-800">
+                  <span className="font-semibold text-neutral-800">
                     {totalItems}
                   </span>{" "}
                   stays
@@ -833,9 +833,9 @@ export default function PropertyFilterListing({
                     type="button"
                     disabled={currentActivePage <= 1 || dataloading}
                     onClick={() => handlePageChange(currentActivePage - 1)}
-                    className={`h-9 px-3 rounded-xl border text-xs font-bold flex items-center gap-1 transition-all ${currentActivePage <= 1
+                    className={`h-9 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1 transition-all ${currentActivePage <= 1
                         ? "opacity-40 cursor-not-allowed border-neutral-200 text-neutral-400 bg-neutral-50"
-                        : "border-neutral-200/90 hover:border-[#ff6900] text-neutral-800 bg-white hover:bg-orange-50/50 cursor-pointer shadow-2xs"
+                        : "border-neutral-200/90 hover:border-[#1E293B] text-neutral-800 bg-white hover:bg-slate-50 cursor-pointer shadow-2xs"
                       }`}
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
@@ -848,7 +848,7 @@ export default function PropertyFilterListing({
                       return (
                         <span
                           key={`ellipsis-${idx}`}
-                          className="w-8 text-center text-neutral-400 text-xs font-bold"
+                          className="w-8 text-center text-neutral-400 text-xs font-semibold"
                         >
                           ...
                         </span>
@@ -861,8 +861,8 @@ export default function PropertyFilterListing({
                         type="button"
                         disabled={dataloading}
                         onClick={() => handlePageChange(p)}
-                        className={`w-9 h-9 rounded-xl text-xs font-bold flex items-center justify-center transition-all cursor-pointer ${isActive
-                            ? "bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white shadow-xs scale-105"
+                        className={`w-9 h-9 rounded-xl text-xs font-semibold flex items-center justify-center transition-all cursor-pointer ${isActive
+                            ? "bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white shadow-xs scale-105"
                             : "bg-white hover:bg-neutral-100 text-neutral-700 border border-neutral-200/80 hover:border-neutral-300"
                           }`}
                       >
@@ -876,9 +876,9 @@ export default function PropertyFilterListing({
                     type="button"
                     disabled={currentActivePage >= totalPages || dataloading}
                     onClick={() => handlePageChange(currentActivePage + 1)}
-                    className={`h-9 px-3 rounded-xl border text-xs font-bold flex items-center gap-1 transition-all ${currentActivePage >= totalPages
+                    className={`h-9 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1 transition-all ${currentActivePage >= totalPages
                         ? "opacity-40 cursor-not-allowed border-neutral-200 text-neutral-400 bg-neutral-50"
-                        : "border-neutral-200/90 hover:border-[#ff6900] text-neutral-800 bg-white hover:bg-orange-50/50 cursor-pointer shadow-2xs"
+                        : "border-neutral-200/90 hover:border-[#1E293B] text-neutral-800 bg-white hover:bg-slate-50 cursor-pointer shadow-2xs"
                       }`}
                   >
                     <span className="hidden sm:inline">Next</span>
@@ -912,7 +912,7 @@ export default function PropertyFilterListing({
               ease: [0.16, 1, 0.3, 1],
             }}
             className={cn(
-              "fixed left-1/2 -translate-x-1/2 z-40 md:hidden flex items-center h-10 rounded-full bg-neutral-950/95 backdrop-blur-md border border-white/20 shadow-[0_6px_24px_rgba(0,0,0,0.35)] px-1.5 py-1 text-white transition-[bottom] duration-300 whitespace-nowrap min-w-max",
+              "fixed left-1/2 -translate-x-1/2 z-40 md:hidden flex items-center h-10 rounded-full bg-slate-900/95 backdrop-blur-md border border-white/20 shadow-[0_6px_24px_rgba(0,0,0,0.35)] px-1.5 py-1 text-white transition-[bottom] duration-300 whitespace-nowrap min-w-max",
               isNavVisible ? "bottom-20" : "bottom-5"
             )}
           >
@@ -922,10 +922,10 @@ export default function PropertyFilterListing({
                   type="button"
                   className="h-8 px-4 rounded-full hover:bg-white/10 active:bg-white/20 transition-colors text-xs font-semibold flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-white shrink-0" />
                   <span className="whitespace-nowrap">Filters</span>
                   {activeFiltersCount > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-[#ff6900] text-white text-[10px] flex items-center justify-center font-bold ml-0.5 shrink-0">
+                    <span className="w-4 h-4 rounded-full bg-white text-slate-900 text-[10px] flex items-center justify-center font-semibold ml-0.5 shrink-0">
                       {activeFiltersCount}
                     </span>
                   )}
@@ -940,7 +940,7 @@ export default function PropertyFilterListing({
               onClick={() => router.push("/search-your-gateway")}
               className="h-8 px-4 rounded-full hover:bg-white/10 active:bg-white/20 transition-colors text-xs font-semibold flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0"
             >
-              <FaMapMarkedAlt className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+              <FaMapMarkedAlt className="w-3.5 h-3.5 text-white shrink-0" />
               <span className="whitespace-nowrap">Map View</span>
             </button>
           </motion.div>

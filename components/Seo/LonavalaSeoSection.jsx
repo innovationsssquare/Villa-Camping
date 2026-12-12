@@ -99,20 +99,20 @@ export function LonavalaBudgetNav({ activeSlug = "" }) {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div className="flex items-center gap-1.5 text-xs text-neutral-500">
-            <Link href="/" className="hover:text-[#ff6900] transition-colors">
+            <Link href="/" className="hover:text-[#1E293B] transition-colors">
               Home
             </Link>
             <span>/</span>
             <Link
               href="/villas-in-lonavala"
-              className="hover:text-[#ff6900] transition-colors font-medium text-neutral-700"
+              className="hover:text-[#1E293B] transition-colors font-medium text-neutral-700"
             >
               Villas in Lonavala
             </Link>
             {currentKey !== "all" && (
               <>
                 <span>/</span>
-                <span className="font-semibold text-[#ff6900] capitalize">
+                <span className="font-semibold text-[#1E293B] capitalize">
                   {currentKey.replace(/-/g, " ")}
                 </span>
               </>
@@ -128,8 +128,8 @@ export function LonavalaBudgetNav({ activeSlug = "" }) {
                   href={tab.href}
                   className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
                     isActive
-                      ? "bg-[#ff6900] text-white border-[#ff6900] shadow-xs"
-                      : "bg-neutral-50 hover:bg-orange-50 text-neutral-700 hover:text-[#ff6900] border-neutral-200"
+                      ? "bg-[#1E293B] text-white border-[#1E293B] shadow-xs"
+                      : "bg-neutral-50 hover:bg-slate-100 text-neutral-700 hover:text-[#1E293B] border-neutral-200"
                   }`}
                 >
                   {tab.shortLabel}
@@ -223,16 +223,16 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
         {/* Editorial Guide + Key Highlights */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 bg-neutral-50/90 border border-neutral-200/80 rounded-2xl p-6 sm:p-8">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#ff6900] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1E293B] mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Lonavala Stay Guide</span>
             </div>
             {useMainH1 ? (
-              <h1 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
+              <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900 mb-3">
                 {config.editorialTitle || config.h1}
               </h1>
             ) : (
-              <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
+              <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 mb-3">
                 {config.editorialTitle}
               </h2>
             )}
@@ -243,9 +243,9 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
             </div>
           </div>
 
-          <div className="bg-orange-50/50 border border-orange-200/70 rounded-2xl p-6 flex flex-col justify-between">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 mb-3">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-900 mb-3">
                 Explore by Budget in Lonavala
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -255,8 +255,8 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
                     href={tab.href}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
                       (config.slug || "all") === tab.key
-                        ? "bg-[#ff6900] text-white border-[#ff6900]"
-                        : "bg-white text-neutral-700 border-neutral-200 hover:border-[#ff6900] hover:text-[#ff6900]"
+                        ? "bg-[#1E293B] text-white border-[#1E293B]"
+                        : "bg-white text-neutral-700 border-neutral-200 hover:border-[#1E293B] hover:text-[#1E293B]"
                     }`}
                   >
                     {tab.label}
@@ -265,13 +265,13 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-orange-200/60 space-y-2 text-xs text-neutral-700">
+            <div className="mt-6 pt-4 border-t border-slate-200 space-y-2 text-xs text-neutral-700">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>100% verified villas & direct host pricing</span>
               </div>
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#ff6900] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#1E293B] shrink-0" />
                 <span>Lonavala, Malavli, Tungarli, Khandala & Pawna Lake</span>
               </div>
             </div>
@@ -281,7 +281,7 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
         {/* Frequently Asked Questions */}
         {Array.isArray(config.faqs) && config.faqs.length > 0 && (
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-neutral-900 mb-4">
+            <h2 className="text-lg sm:text-xl font-semibold text-neutral-900 mb-4">
               Frequently Asked Questions — {config.h1}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -313,7 +313,7 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
                 {i > 0 && <span>•</span>}
                 <Link
                   href={`/villas-in-lonavala?search=${encodeURIComponent(loc.query)}`}
-                  className="hover:text-[#ff6900] underline-offset-2 hover:underline"
+                  className="hover:text-[#1E293B] underline-offset-2 hover:underline"
                 >
                   Villas in {loc.name}
                 </Link>
@@ -324,47 +324,47 @@ export function LonavalaSeoSection({ config, useMainH1 = false }) {
           {/* Quick Related Links */}
           <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-600">
             <span className="font-semibold text-neutral-800 mr-1">Popular Searches:</span>
-            <Link href="/villas-in-lonavala" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Villas & Holiday Homes in Lonavala
             </Link>
             <span>•</span>
-            <Link href="/villas-in-lonavala/under-5k" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala/under-5k" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Villa Under 5K in Lonavala
             </Link>
             <span>•</span>
-            <Link href="/villas-in-lonavala/under-10k" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala/under-10k" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Villa Under 10K in Lonavala
             </Link>
             <span>•</span>
-            <Link href="/villas-in-lonavala/under-15k" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala/under-15k" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Villa Under 15K in Lonavala
             </Link>
             <span>•</span>
-            <Link href="/villas-in-lonavala/private-pool" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala/private-pool" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Private Pool Bungalows Lonavala
             </Link>
             <span>•</span>
-            <Link href="/villas-in-lonavala/for-groups" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala/for-groups" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Group Farmhouses & Offsite Villas
             </Link>
             <span>•</span>
-            <Link href="/villas-in-lonavala/pet-friendly" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala/pet-friendly" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Pet-Friendly Villas Lonavala
             </Link>
             <span>•</span>
-            <Link href="/villas-in-lonavala/near-pawna-lake" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/villas-in-lonavala/near-pawna-lake" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Villas Near Pawna Lake
             </Link>
             <span>•</span>
-            <Link href="/category/camping" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/category/camping" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Pawna Lake Camping
             </Link>
             <span>•</span>
-            <Link href="/category/cottage" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/category/cottage" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Cottages & Farm Stays
             </Link>
             <span>•</span>
-            <Link href="/category/hotel" className="hover:text-[#ff6900] underline-offset-2 hover:underline">
+            <Link href="/category/hotel" className="hover:text-[#1E293B] underline-offset-2 hover:underline">
               Resorts in Lonavala
             </Link>
           </div>

@@ -112,8 +112,8 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
       });
       const el = document.getElementById("terms-container-dialog") || document.getElementById("verify-dialog-terms");
       if (el) {
-        el.classList.add("ring-2", "ring-orange-500", "ring-offset-2");
-        setTimeout(() => el.classList.remove("ring-2", "ring-orange-500", "ring-offset-2"), 2500);
+        el.classList.add("ring-2", "ring-[#1E293B]", "ring-offset-2");
+        setTimeout(() => el.classList.remove("ring-2", "ring-[#1E293B]", "ring-offset-2"), 2500);
       }
       return;
     }
@@ -125,11 +125,11 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[500px] max-h-[92vh] p-0 flex flex-col bg-white rounded-3xl border border-neutral-200/80 shadow-2xl overflow-hidden">
         <DialogHeader className="p-5 pb-3 sm:p-6 sm:pb-3.5 border-b border-neutral-100 flex-shrink-0 text-left pr-12">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff6900]">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
             <Shield className="w-3.5 h-3.5" />
             <span>Secure Guest Verification</span>
           </div>
-          <DialogTitle className="text-xl font-bold text-neutral-900 text-left pt-0.5">
+          <DialogTitle className="text-xl font-semibold text-neutral-900 text-left pt-0.5">
             Guest & Contact Details
           </DialogTitle>
           <p className="text-xs text-neutral-500 text-left">
@@ -141,7 +141,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
           <div className="space-y-3.5 p-5 sm:p-6 pt-3.5">
             {/* Booking For */}
             <div>
-              <Label className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1.5 block">
+              <Label className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1.5 block">
                 I am booking for:
               </Label>
               <RadioGroup
@@ -153,7 +153,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                   <RadioGroupItem
                     value="myself"
                     id="myself"
-                    className="border-2 border-[#ff6900] text-[#ff6900]"
+                    className="border-2 border-[#1E293B] text-[#1E293B]"
                   />
                   <Label
                     htmlFor="myself"
@@ -166,7 +166,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                   <RadioGroupItem
                     value="someone-else"
                     id="someone-else"
-                    className="border-2 border-neutral-300 text-[#ff6900]"
+                    className="border-2 border-neutral-300 text-[#1E293B]"
                   />
                   <Label
                     htmlFor="someone-else"
@@ -195,7 +195,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                     onChange={(e) =>
                       handleInputChange("firstName", e.target.value)
                     }
-                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] text-sm pr-9 transition-all"
+                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] text-sm pr-9 transition-all"
                   />
                   {isFieldValid("firstName") && (
                     <div className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center">
@@ -219,7 +219,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                     onChange={(e) =>
                       handleInputChange("lastName", e.target.value)
                     }
-                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] text-sm pr-9 transition-all"
+                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] text-sm pr-9 transition-all"
                   />
                   {isFieldValid("lastName") && (
                     <div className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center">
@@ -253,7 +253,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                       }
                     }}
                     maxLength={15}
-                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] text-sm pr-9 transition-all"
+                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] text-sm pr-9 transition-all"
                   />
                   {isFieldValid("mobile") && (
                     <div className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center">
@@ -276,7 +276,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                     placeholder="you@example.com"
                     value={customerDetails?.email || ""}
                     onChange={(e) => handleInputChange("email", e.target.value)}
-                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] text-sm pr-9 transition-all"
+                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] text-sm pr-9 transition-all"
                   />
                   {Boolean(customerDetails?.email?.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerDetails.email.trim())) && (
                     <div className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center">
@@ -302,7 +302,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                     placeholder="e.g. Mumbai, Pune"
                     value={customerDetails?.city || ""}
                     onChange={(e) => handleInputChange("city", e.target.value)}
-                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] text-sm pr-9 transition-all"
+                    className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-900 font-medium focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] text-sm pr-9 transition-all"
                   />
                   {Boolean(customerDetails?.city?.trim() && customerDetails.city.trim().length >= 2) && (
                     <div className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center">
@@ -323,7 +323,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                   placeholder="e.g. 27AABCU9603R1ZM"
                   value={customerDetails?.gstNumber || ""}
                   onChange={(e) => handleInputChange("gstNumber", e.target.value)}
-                  className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-800 placeholder:text-neutral-400 focus:bg-white focus:ring-2 focus:ring-[#ff6900]/20 focus:border-[#ff6900] text-xs transition-all"
+                  className="w-full px-3.5 py-2 bg-neutral-50 border border-neutral-200/80 rounded-xl text-neutral-800 placeholder:text-neutral-400 focus:bg-white focus:ring-2 focus:ring-[#1E293B]/20 focus:border-[#1E293B] text-xs transition-all"
                 />
               </div>
             </div>
@@ -334,14 +334,14 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
               className={`p-3 rounded-2xl border transition-all duration-300 flex items-start gap-2.5 ${
                 acceptedTerms
                   ? "bg-emerald-50/50 border-emerald-300 text-neutral-900"
-                  : "bg-orange-50/60 border-orange-300 text-neutral-900 shadow-xs"
+                  : "bg-slate-50 border-slate-300 text-neutral-900 shadow-xs"
               }`}
             >
               <Checkbox
                 id="verify-dialog-terms"
                 checked={Boolean(acceptedTerms)}
                 onCheckedChange={(checked) => dispatch(setAcceptedTerms(Boolean(checked)))}
-                className="mt-0.5 h-4.5 w-4.5 border-neutral-400 data-[state=checked]:bg-[#ff6900] data-[state=checked]:border-[#ff6900]"
+                className="mt-0.5 h-4.5 w-4.5 border-neutral-400 data-[state=checked]:bg-[#1E293B] data-[state=checked]:border-[#1E293B]"
               />
               <label
                 htmlFor="verify-dialog-terms"
@@ -351,7 +351,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                 <Link
                   href="/terms-of-service"
                   target="_blank"
-                  className="text-[#ff6900] hover:underline font-bold"
+                  className="text-[#1E293B] hover:underline font-semibold"
                 >
                   Terms & Conditions
                 </Link>
@@ -359,7 +359,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
                 <Link
                   href="/cancellation-policy"
                   target="_blank"
-                  className="text-[#ff6900] hover:underline font-bold"
+                  className="text-[#1E293B] hover:underline font-semibold"
                 >
                   Cancellation Policy
                 </Link>{" "}
@@ -370,7 +370,7 @@ const VerifyDetailsDialog = ({ open, onOpenChange, onPayNow }) => {
             {/* Pay Now Button */}
             <Button
               type="button"
-              className="w-full bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-bold py-3 rounded-xl text-sm shadow-md shadow-orange-500/20 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+              className="w-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold py-3 rounded-xl text-sm shadow-md shadow-slate-900/15 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
               disabled={!isFormValid()}
               onClick={handlePayNow}
             >

@@ -124,7 +124,7 @@ export function CookieConsent() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-cookie-secondary/20">
             <Cookie className="h-8 w-8 text-cookie-secondary" />
           </div>
-          <DrawerTitle className="text-xl font-bold text-foreground">
+          <DrawerTitle className="text-xl font-semibold text-foreground">
             Third-Party Cookies
           </DrawerTitle>
           <DrawerDescription className="text-sm text-muted-foreground max-w-md mx-auto">
@@ -133,14 +133,14 @@ export function CookieConsent() {
           </DrawerDescription>
 
           {thirdPartySupport?.isBlocked && (
-            <div className="mt-4 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+            <div className="mt-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="h-4 w-4 text-orange-600 mt-0.5 flex-shrink-0" />
+                <AlertTriangle className="h-4 w-4 text-slate-600 mt-0.5 flex-shrink-0" />
                 <div className="text-left">
-                  <p className="text-sm font-medium text-orange-800">
+                  <p className="text-sm font-medium text-slate-900">
                     Third-party cookies are blocked
                   </p>
-                  <p className="text-xs text-orange-700 mt-1">
+                  <p className="text-xs text-slate-600 mt-1">
                     Some features may not work properly. Enable third-party
                     cookies in your {browserName} settings for the best
                     experience.
@@ -203,7 +203,7 @@ export function CookieConsent() {
           <div className="flex flex-col md:flex-row gap-2 w-full">
             <Button
               onClick={handleEnable}
-              className="w-full bg-black hover:bg-cookie-black text-white"
+              className="w-full bg-slate-900 hover:bg-slate-800 text-white"
             >
               Enable Third-Party Cookies
             </Button>

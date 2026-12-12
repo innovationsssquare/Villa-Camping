@@ -35,7 +35,7 @@ const SpacesTab = ({ tents = [], onBookTent }) => {
      
       {/* Meal Plan */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 border-l-3 border-orange-500 pl-3">
+        <h3 className="text-lg font-semibold mb-4 border-l-3 border-[#1E293B] pl-3">
           Meal Plan of Campsite
         </h3>
         <ul className="space-y-2 text-sm text-muted-foreground">
@@ -58,7 +58,7 @@ const SpacesTab = ({ tents = [], onBookTent }) => {
 
       {/* Things to Carry */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 border-l-3 border-orange-500 pl-3">
+        <h3 className="text-lg font-semibold mb-4 border-l-3 border-[#1E293B] pl-3">
           Things to Carry
         </h3>
         <ul className="space-y-2 text-sm text-muted-foreground">

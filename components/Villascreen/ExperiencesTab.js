@@ -37,7 +37,7 @@ const ExperiencesTab = ({ experiences = [] }) => {
   return (
     <div className="p-3 space-y-6">
       <div>
-        <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+        <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
           Curated Experiences
         </h3>
 
@@ -59,8 +59,8 @@ const ExperiencesTab = ({ experiences = [] }) => {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                       {exp.category && (
                         <div className="absolute top-2.5 left-2.5 z-10">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 backdrop-blur-md text-gray-900 shadow-2xs">
-                            <Sparkles className="w-3 h-3 text-[#ff6900]" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/95 backdrop-blur-md text-gray-900 shadow-2xs">
+                            <Sparkles className="w-3 h-3 text-[#1E293B]" />
                             <span>{exp.category}</span>
                           </span>
                         </div>
@@ -73,7 +73,7 @@ const ExperiencesTab = ({ experiences = [] }) => {
                     </div>
                     <div className="p-3.5 flex-1 flex flex-col justify-between space-y-1.5">
                       <div>
-                        <h4 className="text-sm font-bold text-gray-900">
+                        <h4 className="text-sm font-semibold text-gray-900">
                           {exp.title}
                         </h4>
                         {exp.description && (
@@ -82,7 +82,7 @@ const ExperiencesTab = ({ experiences = [] }) => {
                           </p>
                         )}
                       </div>
-                      <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold text-[#ff6900]">
+                      <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold text-[#1E293B]">
                         <span>Exclusive to this villa</span>
                         <ArrowRight className="w-3 h-3" />
                       </div>

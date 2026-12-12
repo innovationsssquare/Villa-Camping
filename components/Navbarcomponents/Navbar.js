@@ -324,11 +324,11 @@ export default function AirbnbNavbar() {
                   className="hidden md:flex items-center h-11 bg-white rounded-full border border-neutral-300 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-md cursor-pointer pl-4 pr-1.5 transition-shadow"
                 >
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 pr-3 border-r border-neutral-200">
-                    <Home className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                    <Home className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                     <span>{selectedCategoryName || "Any category"}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 px-3 border-r border-neutral-200">
-                    <Calendar className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                    <Calendar className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                     <span>
                       {checkin && checkout
                         ? `${formatDate(checkin)} – ${formatDate(checkout)}`
@@ -338,14 +338,14 @@ export default function AirbnbNavbar() {
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs font-medium text-neutral-500 pl-3 pr-2">
-                    <Users className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                    <Users className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                     <span>
                       {isGuestSelected
                         ? getTotalGuests()
                         : "Add guests"}
                     </span>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-[#ff6900] text-white flex items-center justify-center shadow-xs shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs shrink-0">
                     <Search className="w-3.5 h-3.5" />
                   </div>
                 </motion.div>
@@ -369,8 +369,8 @@ export default function AirbnbNavbar() {
                     className={`group relative flex items-center gap-2 py-2 px-2 transition-colors cursor-pointer ${
                       pathname === "/"
                         ? isTransparent
-                          ? "text-white font-bold"
-                          : "text-neutral-950 font-bold"
+                          ? "text-white font-semibold"
+                          : "text-neutral-950 font-semibold"
                         : isTransparent
                         ? "text-white/80 hover:text-white"
                         : "text-neutral-500 hover:text-neutral-900"
@@ -379,7 +379,9 @@ export default function AirbnbNavbar() {
                     <Home
                       className={`w-4.5 h-4.5 transition-colors ${
                         pathname === "/"
-                          ? "text-[#ff6900]"
+                          ? isTransparent
+                            ? "text-white"
+                            : "text-black"
                           : isTransparent
                           ? "text-white/70 group-hover:text-white"
                           : "text-neutral-400 group-hover:text-neutral-700"
@@ -389,7 +391,9 @@ export default function AirbnbNavbar() {
                     {pathname === "/" && (
                       <motion.div
                         layoutId="activeNavTab"
-                        className="absolute -bottom-2 left-0 right-0 h-[3px] bg-[#ff6900] rounded-full shadow-xs"
+                        className={`absolute -bottom-2 left-0 right-0 h-[3px] rounded-full shadow-xs ${
+                          isTransparent ? "bg-white" : "bg-black"
+                        }`}
                         transition={{ type: "spring", stiffness: 450, damping: 30 }}
                       />
                     )}
@@ -405,8 +409,8 @@ export default function AirbnbNavbar() {
                     className={`group relative flex items-center gap-2 py-2 px-2 transition-colors cursor-pointer ${
                       pathname.startsWith("/experiences")
                         ? isTransparent
-                          ? "text-white font-bold"
-                          : "text-neutral-950 font-bold"
+                          ? "text-white font-semibold"
+                          : "text-neutral-950 font-semibold"
                         : isTransparent
                         ? "text-white/80 hover:text-white"
                         : "text-neutral-500 hover:text-neutral-900"
@@ -415,20 +419,24 @@ export default function AirbnbNavbar() {
                     <Compass
                       className={`w-4.5 h-4.5 transition-colors ${
                         pathname.startsWith("/experiences")
-                          ? "text-[#ff6900]"
+                          ? isTransparent
+                            ? "text-white"
+                            : "text-black"
                           : isTransparent
                           ? "text-white/70 group-hover:text-white"
                           : "text-neutral-400 group-hover:text-neutral-700"
                       }`}
                     />
                     <span>Experiences</span>
-                    <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold bg-slate-100 text-[#1E293B] border border-slate-200 px-1.5 py-0.5 rounded-full">
                       New
                     </span>
                     {pathname.startsWith("/experiences") && (
                       <motion.div
                         layoutId="activeNavTab"
-                        className="absolute -bottom-2 left-0 right-0 h-[3px] bg-[#ff6900] rounded-full shadow-xs"
+                        className={`absolute -bottom-2 left-0 right-0 h-[3px] rounded-full shadow-xs ${
+                          isTransparent ? "bg-white" : "bg-black"
+                        }`}
                         transition={{ type: "spring", stiffness: 450, damping: 30 }}
                       />
                     )}
@@ -444,8 +452,8 @@ export default function AirbnbNavbar() {
                     className={`group relative flex items-center gap-2 py-2 px-2 transition-colors cursor-pointer ${
                       pathname.startsWith("/services")
                         ? isTransparent
-                          ? "text-white font-bold"
-                          : "text-neutral-950 font-bold"
+                          ? "text-white font-semibold"
+                          : "text-neutral-950 font-semibold"
                         : isTransparent
                         ? "text-white/80 hover:text-white"
                         : "text-neutral-500 hover:text-neutral-900"
@@ -454,20 +462,24 @@ export default function AirbnbNavbar() {
                     <ConciergeBell
                       className={`w-4.5 h-4.5 transition-colors ${
                         pathname.startsWith("/services")
-                          ? "text-[#ff6900]"
+                          ? isTransparent
+                            ? "text-white"
+                            : "text-black"
                           : isTransparent
                           ? "text-white/70 group-hover:text-white"
                           : "text-neutral-400 group-hover:text-neutral-700"
                       }`}
                     />
                     <span>Services</span>
-                    <span className="text-[10px] font-bold bg-neutral-150 text-neutral-700 px-1.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold bg-slate-100 text-[#1E293B] border border-slate-200 px-1.5 py-0.5 rounded-full">
                       New
                     </span>
                     {pathname.startsWith("/services") && (
                       <motion.div
                         layoutId="activeNavTab"
-                        className="absolute -bottom-2 left-0 right-0 h-[3px] bg-[#ff6900] rounded-full shadow-xs"
+                        className={`absolute -bottom-2 left-0 right-0 h-[3px] rounded-full shadow-xs ${
+                          isTransparent ? "bg-white" : "bg-black"
+                        }`}
                         transition={{ type: "spring", stiffness: 450, damping: 30 }}
                       />
                     )}
@@ -488,7 +500,7 @@ export default function AirbnbNavbar() {
                   "hidden lg:block text-xs font-semibold px-4 py-2.5 rounded-full transition-all cursor-pointer",
                   isTransparent
                     ? "bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md shadow-xs"
-                    : "bg-orange-300 hover:bg-orange-200 text-neutral-800"
+                    : "bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200"
                 )}
               >
                 Become a host
@@ -554,8 +566,8 @@ export default function AirbnbNavbar() {
                         />
                       )}
                       <div className="relative z-10 select-none">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-neutral-800 uppercase leading-tight">
-                          <FaHome className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-neutral-800 uppercase leading-tight">
+                          <FaHome className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                           <span>Where</span>
                         </div>
                         <div className="text-xs text-neutral-500 font-medium truncate mt-0.5">
@@ -595,8 +607,8 @@ export default function AirbnbNavbar() {
                         />
                       )}
                       <div className="relative z-10 select-none">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-neutral-800 uppercase leading-tight">
-                          <FaCalendarCheck className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-neutral-800 uppercase leading-tight">
+                          <FaCalendarCheck className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                           <span>Check in</span>
                         </div>
                         <div className="text-xs font-medium text-neutral-500 truncate mt-0.5">
@@ -636,8 +648,8 @@ export default function AirbnbNavbar() {
                         />
                       )}
                       <div className="relative z-10 select-none">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-neutral-800 uppercase leading-tight">
-                          <FaCalendarCheck className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-neutral-800 uppercase leading-tight">
+                          <FaCalendarCheck className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                           <span>Check out</span>
                         </div>
                         <div className="text-xs font-medium text-neutral-500 truncate mt-0.5">
@@ -677,8 +689,8 @@ export default function AirbnbNavbar() {
                         />
                       )}
                       <div className="min-w-0 pr-2 relative z-10 select-none">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-neutral-800 uppercase leading-tight">
-                          <MdPeopleAlt className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-neutral-800 uppercase leading-tight">
+                          <MdPeopleAlt className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                           <span>Who</span>
                         </div>
                         <div className="text-xs font-medium text-neutral-500 truncate mt-0.5">
@@ -696,7 +708,7 @@ export default function AirbnbNavbar() {
                           handleSearch();
                         }}
                         disabled={isSearching}
-                        className={`h-11 rounded-full bg-[#ff6900] hover:bg-[#e05d00] text-white flex items-center justify-center gap-2 px-3.5 shadow-md transition-all duration-200 cursor-pointer relative z-20 ${isAnyDropdownOpen ? "w-24" : "w-11"
+                        className={`h-11 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center gap-2 px-3.5 shadow-md transition-all duration-200 cursor-pointer relative z-20 ${isAnyDropdownOpen ? "w-24" : "w-11"
                           }`}
                       >
                         {isSearching ? (
@@ -709,7 +721,7 @@ export default function AirbnbNavbar() {
                                 initial={{ opacity: 0, width: 0 }}
                                 animate={{ opacity: 1, width: "auto" }}
                                 exit={{ opacity: 0, width: 0 }}
-                                className="text-xs font-bold whitespace-nowrap overflow-hidden"
+                                className="text-xs font-semibold whitespace-nowrap overflow-hidden"
                               >
                                 Search
                               </motion.span>

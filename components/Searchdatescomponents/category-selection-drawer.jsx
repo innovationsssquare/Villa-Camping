@@ -152,7 +152,7 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
         <DrawerHeader className="text-left px-5 pt-2 pb-3 border-b border-neutral-150">
           <div className="flex items-center justify-between">
             <div>
-              <DrawerTitle className="text-lg font-bold text-neutral-900">
+              <DrawerTitle className="text-lg font-semibold text-neutral-900">
                 Choose Stay Type
               </DrawerTitle>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -180,7 +180,7 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
                 onClick={() => handleSelect(category)}
                 className={`w-full group flex items-center gap-3.5 sm:gap-4 p-3 rounded-2xl border transition-all duration-150 select-none cursor-pointer text-left ${
                   selected
-                    ? "border-[#ff6900] bg-orange-50/50 shadow-xs ring-2 ring-[#ff6900]/20"
+                    ? "border-[#1E293B] bg-slate-50 shadow-xs ring-2 ring-[#1E293B]/15"
                     : "border-neutral-200/90 bg-white hover:border-neutral-300 active:bg-neutral-50"
                 }`}
               >
@@ -188,8 +188,8 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
                 <div
                   className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full p-[2.5px] bg-white border-2 shrink-0 transition-all flex items-center justify-center relative shadow-xs ${
                     selected
-                      ? "border-[#ff6900] ring-2 ring-[#ff6900]/25 bg-orange-50/20"
-                      : "border-[rgba(255,122,26,0.40)] group-hover:border-[#ff6900]"
+                      ? "border-[#1E293B] ring-2 ring-[#1E293B]/20 bg-slate-50"
+                      : "border-slate-200 group-hover:border-[#1E293B]"
                   }`}
                 >
                   <div className="w-full h-full rounded-full overflow-hidden bg-neutral-100 relative">
@@ -205,7 +205,7 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
                       <div className="w-full h-full flex items-center justify-center">
                         <IconComponent
                           className={`w-6 h-6 ${
-                            selected ? "text-[#ff6900]" : "text-neutral-700"
+                            selected ? "text-[#1E293B]" : "text-neutral-700"
                           }`}
                         />
                       </div>
@@ -215,9 +215,9 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
                   {/* Mini Badge matching homepage mobile category */}
                   {category.badge && (
                     <span
-                      className={`absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[8px] font-bold border shadow-2xs whitespace-nowrap transition-colors ${
+                      className={`absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[8px] font-semibold border shadow-2xs whitespace-nowrap transition-colors ${
                         selected
-                          ? "bg-[#ff6900] text-white border-[#ff6900]"
+                          ? "bg-[#1E293B] text-white border-[#1E293B]"
                           : "bg-white text-neutral-600 border-neutral-200"
                       }`}
                     >
@@ -228,7 +228,7 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
 
                 {/* Text Details */}
                 <div className="flex-1 min-w-0">
-                  <div className="font-extrabold text-sm sm:text-base text-neutral-900 leading-snug">
+                  <div className="font-semibold text-sm sm:text-base text-neutral-900 leading-snug">
                     {category.name}
                   </div>
                   <div className="text-xs text-neutral-500 truncate mt-0.5">
@@ -240,7 +240,7 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
                 <div
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                     selected
-                      ? "bg-[#ff6900] text-white"
+                      ? "bg-[#1E293B] text-white"
                       : "border-2 border-neutral-300"
                   }`}
                 >
@@ -255,7 +255,7 @@ export function CategorySelectionDrawer({ isOpen, onClose }) {
         <DrawerFooter className="px-5 py-3 border-t border-neutral-150 bg-white">
           <Button
             onClick={onClose}
-            className="w-full py-3 h-12 text-sm font-bold bg-[#ff6900] hover:bg-[#e05d00] text-white rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer"
+            className="w-full py-3 h-12 text-sm font-semibold bg-[#1E293B] hover:bg-[#0F172A] text-white rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer"
           >
             Apply Stay Type
           </Button>

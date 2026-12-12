@@ -63,7 +63,7 @@ export default function AnnouncementModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-300"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/45 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-300"
       onClick={handleClose}
     >
       {/* 
@@ -78,7 +78,7 @@ export default function AnnouncementModal() {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Soft Warm Ambient Glow at the Top */}
-        <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b from-orange-200/40 via-rose-100/25 to-transparent rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b from-slate-200/40 via-slate-100/20 to-transparent rounded-full blur-2xl pointer-events-none" />
 
         {/* Circular Close Button (Top-Right) */}
         <button
@@ -102,13 +102,13 @@ export default function AnnouncementModal() {
           {/* Badge & Typography */}
           <div className="space-y-1.5">
             {popupData.discountBadge && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200/80 text-[#ff6900] text-[10.5px] font-extrabold uppercase tracking-wider shadow-2xs">
-                <Sparkles className="w-3 h-3 text-[#ff6900]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] text-[10.5px] font-semibold uppercase tracking-wider shadow-2xs">
+                <Sparkles className="w-3 h-3 text-[#1E293B]" />
                 <span>{popupData.discountBadge}</span>
               </div>
             )}
 
-            <h2 className="text-xl sm:text-[23px] font-black text-neutral-900 tracking-tight leading-snug">
+            <h2 className="text-xl sm:text-[23px] font-semibold text-neutral-900 tracking-tight leading-snug">
               {popupData.title || "Take 10% off your next stay"}
             </h2>
 
@@ -126,12 +126,12 @@ export default function AnnouncementModal() {
 
           {/* Coupon Code Section */}
           {popupData.couponCode && (
-            <div className="p-2 sm:p-2.5 rounded-xl bg-neutral-50/90 border border-dashed border-[#ff6900]/40 flex items-center justify-between gap-2 shadow-2xs">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-neutral-50/90 border border-dashed border-[#1E293B]/30 flex items-center justify-between gap-2 shadow-2xs">
               <div className="text-left pl-1.5">
-                <span className="text-[9.5px] uppercase font-bold text-neutral-400 tracking-wider flex items-center gap-1">
-                  <Tag className="w-2.5 h-2.5 text-[#ff6900]" /> Coupon Code
+                <span className="text-[9.5px] uppercase font-semibold text-neutral-400 tracking-wider flex items-center gap-1">
+                  <Tag className="w-2.5 h-2.5 text-[#1E293B]" /> Coupon Code
                 </span>
-                <span className="font-mono text-xs sm:text-sm font-black text-[#ff6900] tracking-wider block">
+                <span className="font-mono text-xs sm:text-sm font-semibold text-[#1E293B] tracking-wider block">
                   {popupData.couponCode}
                 </span>
               </div>
@@ -139,7 +139,7 @@ export default function AnnouncementModal() {
               <button
                 type="button"
                 onClick={() => handleCopyCode(popupData.couponCode)}
-                className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white text-[11px] font-bold flex items-center gap-1.5 shadow-xs hover:shadow-md transition-all active:scale-95 cursor-pointer shrink-0"
+                className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-xs hover:shadow-md transition-all active:scale-95 cursor-pointer shrink-0"
               >
                 {copied ? (
                   <>
@@ -161,7 +161,7 @@ export default function AnnouncementModal() {
             <Link
               href={popupData.ctaLink || "/category/all"}
               onClick={handleClose}
-              className="w-full h-10 sm:h-11 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+              className="w-full h-10 sm:h-11 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] active:scale-[0.98] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-slate-900/15 transition-all cursor-pointer"
             >
               <span>{popupData.ctaText || "Claim Offer & Explore Stays"}</span>
               <ArrowRight className="w-3.5 h-3.5" />

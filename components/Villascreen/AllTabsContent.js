@@ -239,7 +239,7 @@ const AllTabsContent = ({ refs }) => {
         {/* The Villacamp Signature Experience Cards */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-base font-bold border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+            <h3 className="text-base font-semibold border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
               The Villacamp Experience
             </h3>
           </div>
@@ -259,7 +259,7 @@ const AllTabsContent = ({ refs }) => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex items-end justify-center pb-3">
                       <div className="text-center text-white">
-                        <h4 className="text-xs font-black tracking-wider">
+                        <h4 className="text-xs font-semibold tracking-wider">
                           {exp.title}
                         </h4>
                         <p className="text-[10px] text-gray-200 font-medium tracking-widest">
@@ -277,8 +277,8 @@ const AllTabsContent = ({ refs }) => {
         {/* Custom Highlights from Schema */}
         {villa?.highlights && villa.highlights.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#ff6900]" />
+            <h4 className="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#1E293B]" />
               Special Villa Highlights
             </h4>
             <div className="grid grid-cols-1 gap-2.5">
@@ -299,7 +299,7 @@ const AllTabsContent = ({ refs }) => {
                     </div>
                   )}
                   <div className="space-y-0.5 flex-1 min-w-0">
-                    <h5 className="font-bold text-xs text-gray-900 truncate">
+                    <h5 className="font-semibold text-xs text-gray-900 truncate">
                       {item.title}
                     </h5>
                     <p className="text-[11px] text-gray-600 line-clamp-2 leading-relaxed">
@@ -314,7 +314,7 @@ const AllTabsContent = ({ refs }) => {
 
         {/* Villa Description & Story */}
         <div className="space-y-2">
-          <h3 className="text-base font-bold border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             {villa?.name}
           </h3>
           <p className="text-gray-600 text-xs leading-relaxed">
@@ -324,7 +324,7 @@ const AllTabsContent = ({ refs }) => {
           </p>
           <button
             onClick={() => setExpandedDescription(!expandedDescription)}
-            className="text-[#ff6900] font-bold text-xs underline cursor-pointer inline-block"
+            className="text-[#1E293B] font-semibold text-xs underline cursor-pointer inline-block"
           >
             {expandedDescription ? "Read Less" : "Read More"}
           </button>
@@ -336,7 +336,7 @@ const AllTabsContent = ({ refs }) => {
             {villa.greatFor.map((tag, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50/80 text-[#ff6900] border border-orange-200/80"
+                className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-50/80 text-[#1E293B] border border-slate-200/80"
               >
                 ✦ {tag}
               </span>
@@ -348,19 +348,19 @@ const AllTabsContent = ({ refs }) => {
         <div className="flex space-x-3 pt-1">
           <Drawer>
             <DrawerTrigger asChild>
-              <button className="bg-gradient-to-r from-[#ff6900] to-[#e05d00] text-white px-5 py-2 rounded-xl text-xs font-bold shadow-xs active:scale-95 transition-transform cursor-pointer">
+              <button className="bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white px-5 py-2 rounded-xl text-xs font-semibold shadow-xs active:scale-95 transition-transform cursor-pointer">
                 View Brochure
               </button>
             </DrawerTrigger>
             <DrawerContent className="max-h-[85vh]">
               <DrawerHeader>
-                <DrawerTitle className="text-base font-bold text-gray-900">
+                <DrawerTitle className="text-base font-semibold text-gray-900">
                   {villa?.name} — Property Factsheet
                 </DrawerTitle>
               </DrawerHeader>
               <div className="p-4 space-y-4 overflow-y-auto">
                 <div className="bg-neutral-50 p-4 rounded-xl border border-neutral-200/70 space-y-2">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-[#ff6900]">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-[#1E293B]">
                     Property Snapshot
                   </h4>
                   <div className="grid grid-cols-2 gap-2 text-xs text-gray-700">
@@ -380,7 +380,7 @@ const AllTabsContent = ({ refs }) => {
                 </div>
 
                 <div className="bg-neutral-50 p-4 rounded-xl border border-neutral-200/70 space-y-2">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-gray-900">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-gray-900">
                     Key Features
                   </h4>
                   <ul className="text-xs text-gray-600 space-y-1">
@@ -396,7 +396,7 @@ const AllTabsContent = ({ refs }) => {
                     href={villa.brochure}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 bg-[#ff6900] text-white py-2.5 rounded-xl font-bold text-xs shadow-md"
+                    className="w-full flex items-center justify-center gap-2 bg-[#1E293B] text-white py-2.5 rounded-xl font-semibold text-xs shadow-md"
                   >
                     <Download className="w-4 h-4" /> Download Official PDF
                   </a>
@@ -424,45 +424,45 @@ const AllTabsContent = ({ refs }) => {
         className="p-3.5 space-y-6 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Rules and Refund Policy
           </h3>
 
           {/* 4 Quick Specs Cards (2x2 Grid on Mobile) */}
           <div className="grid grid-cols-2 gap-2.5 mb-4">
             <div className="p-3 rounded-xl bg-white border border-neutral-200/80 shadow-2xs space-y-0.5">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                <Clock className="w-3 h-3 text-[#ff6900]" /> Check-In
+              <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                <Clock className="w-3 h-3 text-[#1E293B]" /> Check-In
               </span>
-              <p className="text-sm font-extrabold text-gray-900">
+              <p className="text-sm font-semibold text-gray-900">
                 {villa?.checkInTime || "1:00 PM"}
               </p>
             </div>
 
             <div className="p-3 rounded-xl bg-white border border-neutral-200/80 shadow-2xs space-y-0.5">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                <Clock className="w-3 h-3 text-[#ff6900]" /> Check-Out
+              <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                <Clock className="w-3 h-3 text-[#1E293B]" /> Check-Out
               </span>
-              <p className="text-sm font-extrabold text-gray-900">
+              <p className="text-sm font-semibold text-gray-900">
                 {villa?.checkOutTime || "11:00 AM"}
               </p>
             </div>
 
             <div className="p-3 rounded-xl bg-white border border-neutral-200/80 shadow-2xs space-y-0.5">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-[#ff6900]" /> Security Deposit
+              <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-[#1E293B]" /> Security Deposit
               </span>
-              <p className="text-sm font-extrabold text-gray-900">
+              <p className="text-sm font-semibold text-gray-900">
                 ₹{(villa?.securityDeposit || 3000).toLocaleString("en-IN")}
               </p>
               <span className="text-[9px] text-gray-400 block">100% Refundable</span>
             </div>
 
             <div className="p-3 rounded-xl bg-white border border-neutral-200/80 shadow-2xs space-y-0.5">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                <Receipt className="w-3 h-3 text-[#ff6900]" /> Late Checkout
+              <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                <Receipt className="w-3 h-3 text-[#1E293B]" /> Late Checkout
               </span>
-              <p className="text-sm font-extrabold text-gray-900">
+              <p className="text-sm font-semibold text-gray-900">
                 ₹{(villa?.lateCheckoutCharge || 1000).toLocaleString("en-IN")}/hr
               </p>
               <span className="text-[9px] text-gray-400 block">Subject to slot</span>
@@ -472,15 +472,15 @@ const AllTabsContent = ({ refs }) => {
           <div className="space-y-3 text-xs">
             {/* Cancellation Policy */}
             <div className="bg-neutral-50/80 p-3.5 rounded-xl border border-neutral-200/70">
-              <h4 className="font-bold mb-2 text-gray-900 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]"></span>
+              <h4 className="font-semibold mb-2 text-gray-900 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]"></span>
                 Cancellation Policy
               </h4>
               <ul className="space-y-1.5 text-gray-600">
                 {villa?.cancellationPolicy && villa.cancellationPolicy.length > 0 ? (
                   villa.cancellationPolicy.map((policy, index) => (
                     <li key={index} className="flex items-start gap-1.5">
-                      <span className="text-[#ff6900] font-bold">•</span>
+                      <span className="text-[#1E293B] font-semibold">•</span>
                       <span>{policy}</span>
                     </li>
                   ))
@@ -496,15 +496,15 @@ const AllTabsContent = ({ refs }) => {
 
             {/* House Rules */}
             <div className="bg-neutral-50/80 p-3.5 rounded-xl border border-neutral-200/70">
-              <h4 className="font-bold mb-2 text-gray-900 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]"></span>
+              <h4 className="font-semibold mb-2 text-gray-900 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]"></span>
                 House Rules
               </h4>
               <ul className="space-y-1.5 text-gray-600">
                 {villa?.houseRules && villa.houseRules.length > 0 ? (
                   villa.houseRules.map((rule, index) => (
                     <li key={index} className="flex items-start gap-1.5">
-                      <span className="text-[#ff6900] font-bold">•</span>
+                      <span className="text-[#1E293B] font-semibold">•</span>
                       <span>{rule}</span>
                     </li>
                   ))
@@ -520,15 +520,15 @@ const AllTabsContent = ({ refs }) => {
 
             {/* Payment Terms */}
             <div className="bg-neutral-50/80 p-3.5 rounded-xl border border-neutral-200/70">
-              <h4 className="font-bold mb-2 text-gray-900 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6900]"></span>
+              <h4 className="font-semibold mb-2 text-gray-900 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B]"></span>
                 Payment Terms
               </h4>
               <ul className="space-y-1.5 text-gray-600">
                 {villa?.paymentTerms && villa.paymentTerms.length > 0 ? (
                   villa.paymentTerms.map((term, index) => (
                     <li key={index} className="flex items-start gap-1.5">
-                      <span className="text-[#ff6900] font-bold">•</span>
+                      <span className="text-[#1E293B] font-semibold">•</span>
                       <span>{term}</span>
                     </li>
                   ))
@@ -544,8 +544,8 @@ const AllTabsContent = ({ refs }) => {
 
             {/* Kitchen Policy */}
             <div className="bg-neutral-50/80 p-3.5 rounded-xl border border-neutral-200/70">
-              <h4 className="font-bold mb-2 text-gray-900 flex items-center gap-1.5">
-                <CookingPot className="w-3.5 h-3.5 text-[#ff6900]" />
+              <h4 className="font-semibold mb-2 text-gray-900 flex items-center gap-1.5">
+                <CookingPot className="w-3.5 h-3.5 text-[#1E293B]" />
                 Kitchen & Self-Cooking Guidelines
               </h4>
               <p className="text-gray-600 leading-relaxed">
@@ -563,7 +563,7 @@ const AllTabsContent = ({ refs }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div className="flex justify-between items-center mb-1">
-          <h3 className="text-base font-bold border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Spaces & Living Areas
           </h3>
           {spaces.length > 0 && (
@@ -606,14 +606,14 @@ const AllTabsContent = ({ refs }) => {
 
                         {/* Category Badge */}
                         <div className="absolute top-2.5 left-2.5 z-10">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 backdrop-blur-md text-gray-900 shadow-2xs">
-                            <IconComponent className="w-3 h-3 text-[#ff6900]" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/95 backdrop-blur-md text-gray-900 shadow-2xs">
+                            <IconComponent className="w-3 h-3 text-[#1E293B]" />
                             <span>{category}</span>
                           </span>
                         </div>
 
                         {/* View Photo Prompt */}
-                        <div className="absolute bottom-2.5 right-2.5 z-10 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg text-white text-[10px] font-bold flex items-center gap-1">
+                        <div className="absolute bottom-2.5 right-2.5 z-10 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-lg text-white text-[10px] font-semibold flex items-center gap-1">
                           <span>View Photo</span>
                         </div>
                       </div>
@@ -621,7 +621,7 @@ const AllTabsContent = ({ refs }) => {
                       {/* Content */}
                       <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
                         <div>
-                          <h4 className="font-bold text-sm text-gray-900">
+                          <h4 className="font-semibold text-sm text-gray-900">
                             {space.name}
                           </h4>
                           {space.description && (
@@ -660,7 +660,7 @@ const AllTabsContent = ({ refs }) => {
         >
           <DialogContent className="max-w-md p-0 overflow-hidden bg-white rounded-2xl border-0">
             <DialogHeader className="p-4 pb-2">
-              <DialogTitle className="text-sm font-bold text-gray-900 flex items-center justify-between">
+              <DialogTitle className="text-sm font-semibold text-gray-900 flex items-center justify-between">
                 <span>{currentModalSpace?.name || "Space Photo"}</span>
                 <span className="text-xs text-gray-400">
                   {selectedSpaceIndex !== null ? selectedSpaceIndex + 1 : 1} of{" "}
@@ -703,7 +703,7 @@ const AllTabsContent = ({ refs }) => {
                           Math.min(spaces.length - 1, prev + 1)
                         )
                       }
-                      className="px-3 py-1.5 rounded-lg bg-[#ff6900] text-white text-xs font-semibold disabled:opacity-30 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#1E293B] text-white text-xs font-semibold disabled:opacity-30 cursor-pointer"
                     >
                       Next →
                     </button>
@@ -732,11 +732,11 @@ const AllTabsContent = ({ refs }) => {
       >
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-base font-bold border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+            <h3 className="text-base font-semibold border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
               Villa Amenities
             </h3>
             {amenities.length > 8 && (
-              <span className="text-xs font-bold text-[#ff6900]">
+              <span className="text-xs font-semibold text-[#1E293B]">
                 {amenities.length} Total
               </span>
             )}
@@ -744,15 +744,15 @@ const AllTabsContent = ({ refs }) => {
 
           {/* Top Amenities Highlight Pill Bar */}
           {villa?.topamenities && villa.topamenities.length > 0 && (
-            <div className="mb-4 p-3 rounded-xl bg-orange-50/60 border border-orange-100 flex items-center gap-2 flex-wrap">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff6900] flex items-center gap-1">
+            <div className="mb-4 p-3 rounded-xl bg-slate-50/60 border border-slate-200/80 flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E293B] flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> Top Amenities:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {villa.topamenities.map((item, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-gray-800 border border-orange-200"
+                    className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-gray-800 border border-slate-200"
                   >
                     ✓ {item}
                   </span>
@@ -768,10 +768,10 @@ const AllTabsContent = ({ refs }) => {
                 key={index}
                 className="flex items-center space-x-2.5 p-2.5 bg-neutral-50 border border-neutral-200/70 rounded-xl"
               >
-                <div className="w-8 h-8 bg-white rounded-lg border border-neutral-200/80 flex items-center justify-center flex-shrink-0 text-[#ff6900] shadow-2xs">
+                <div className="w-8 h-8 bg-white rounded-lg border border-neutral-200/80 flex items-center justify-center flex-shrink-0 text-[#1E293B] shadow-2xs">
                   <CustomAmenityIcon
                     name={amenity}
-                    className="w-4 h-4 text-[#ff6900]"
+                    className="w-4 h-4 text-[#1E293B]"
                   />
                 </div>
                 <span className="text-xs font-semibold text-gray-800 truncate">
@@ -787,7 +787,7 @@ const AllTabsContent = ({ refs }) => {
               <button
                 type="button"
                 onClick={() => setShowAllAmenities(!showAllAmenities)}
-                className="bg-orange-50 text-[#ff6900] border border-orange-200 font-bold text-xs px-5 py-2 rounded-xl cursor-pointer"
+                className="bg-slate-50 text-[#1E293B] border border-slate-200 font-semibold text-xs px-5 py-2 rounded-xl cursor-pointer"
               >
                 {showAllAmenities
                   ? "Show Less"
@@ -805,7 +805,7 @@ const AllTabsContent = ({ refs }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Meals & Dining Experience
           </h3>
 
@@ -814,18 +814,18 @@ const AllTabsContent = ({ refs }) => {
             {(Number(villa?.foodOptions?.adultPrice || 0) > 0 || Number(villa?.foodOptions?.childPrice || 0) > 0) ? (
               <>
                 {/* Adult Meal Plan */}
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-orange-50/40 border border-orange-200 shadow-2xs space-y-2">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-slate-50 border border-slate-200 shadow-2xs space-y-2">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff6900]">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1E293B]">
                         Gourmet Spread
                       </span>
-                      <h4 className="font-bold text-sm text-gray-900">
+                      <h4 className="font-semibold text-sm text-gray-900">
                         Adult Meal Package
                       </h4>
                     </div>
                     <div className="text-right">
-                      <span className="font-extrabold text-[#ff6900] text-base">
+                      <span className="font-semibold text-[#1E293B] text-base">
                         ₹{Number(villa.foodOptions.adultPrice || 0).toLocaleString("en-IN")}
                       </span>
                       <span className="text-[10px] text-gray-400 block">/adult/day</span>
@@ -847,23 +847,23 @@ const AllTabsContent = ({ refs }) => {
                 <div className="p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs space-y-2">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
                         5 - 10 Years
                       </span>
-                      <h4 className="font-bold text-sm text-gray-900">
+                      <h4 className="font-semibold text-sm text-gray-900">
                         Child Meal Package
                       </h4>
                     </div>
                     <div className="text-right">
                       {Number(villa?.foodOptions?.childPrice || 0) > 0 ? (
                         <>
-                          <span className="font-extrabold text-gray-900 text-base">
+                          <span className="font-semibold text-gray-900 text-base">
                             ₹{Number(villa.foodOptions.childPrice).toLocaleString("en-IN")}
                           </span>
                           <span className="text-[10px] text-gray-400 block">/child/day</span>
                         </>
                       ) : (
-                        <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                        <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                           Free for Kids Under 5
                         </span>
                       )}
@@ -878,8 +878,8 @@ const AllTabsContent = ({ refs }) => {
               /* Complimentary Meals */
               <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-gray-900">Complimentary Meals Package</h4>
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                  <h4 className="text-xs font-semibold text-gray-900">Complimentary Meals Package</h4>
+                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                     Included in Stay
                   </span>
                 </div>
@@ -894,34 +894,34 @@ const AllTabsContent = ({ refs }) => {
               <div className="grid grid-cols-2 gap-2 pt-1">
                 {villa.foodOptions.available.includes("Breakfast") && (
                   <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-0.5">
-                    <span className="text-[10px] font-bold text-[#ff6900] flex items-center gap-1">
+                    <span className="text-[10px] font-semibold text-[#1E293B] flex items-center gap-1">
                       <Coffee className="w-3 h-3" /> Breakfast
                     </span>
-                    <p className="text-xs font-bold text-gray-800">8:30 AM – 10:30 AM</p>
+                    <p className="text-xs font-semibold text-gray-800">8:30 AM – 10:30 AM</p>
                   </div>
                 )}
                 {villa.foodOptions.available.includes("Lunch") && (
                   <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-0.5">
-                    <span className="text-[10px] font-bold text-[#ff6900] flex items-center gap-1">
+                    <span className="text-[10px] font-semibold text-[#1E293B] flex items-center gap-1">
                       <Utensils className="w-3 h-3" /> Lunch
                     </span>
-                    <p className="text-xs font-bold text-gray-800">1:00 PM – 3:00 PM</p>
+                    <p className="text-xs font-semibold text-gray-800">1:00 PM – 3:00 PM</p>
                   </div>
                 )}
                 {villa.foodOptions.available.includes("High Tea") && (
                   <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-0.5">
-                    <span className="text-[10px] font-bold text-[#ff6900] flex items-center gap-1">
+                    <span className="text-[10px] font-semibold text-[#1E293B] flex items-center gap-1">
                       <Soup className="w-3 h-3" /> High Tea
                     </span>
-                    <p className="text-xs font-bold text-gray-800">5:00 PM – 6:30 PM</p>
+                    <p className="text-xs font-semibold text-gray-800">5:00 PM – 6:30 PM</p>
                   </div>
                 )}
                 {villa.foodOptions.available.includes("Dinner") && (
                   <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-0.5">
-                    <span className="text-[10px] font-bold text-[#ff6900] flex items-center gap-1">
+                    <span className="text-[10px] font-semibold text-[#1E293B] flex items-center gap-1">
                       <Sparkles className="w-3 h-3" /> Dinner
                     </span>
-                    <p className="text-xs font-bold text-gray-800">8:30 PM – 10:30 PM</p>
+                    <p className="text-xs font-semibold text-gray-800">8:30 PM – 10:30 PM</p>
                   </div>
                 )}
               </div>
@@ -943,7 +943,7 @@ const AllTabsContent = ({ refs }) => {
         className="p-3.5 space-y-4 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Location & Surroundings
           </h3>
 
@@ -953,8 +953,8 @@ const AllTabsContent = ({ refs }) => {
 
           <div className="space-y-3">
             <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900">
-                <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#ff6900]" />
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-900">
+                <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#1E293B]" />
                 <span>Full Property Address</span>
               </div>
               <p className="text-xs text-gray-600 pl-5">
@@ -966,8 +966,8 @@ const AllTabsContent = ({ refs }) => {
 
             {villa?.nearbyattractions && villa.nearbyattractions.length > 0 && (
               <div className="space-y-2">
-                <h4 className="font-bold text-xs text-gray-900 flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-[#ff6900]" />
+                <h4 className="font-semibold text-xs text-gray-900 flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5 text-[#1E293B]" />
                   Nearby Sightseeing Distances
                 </h4>
                 <div className="grid grid-cols-1 gap-1.5">
@@ -977,7 +977,7 @@ const AllTabsContent = ({ refs }) => {
                       className="flex items-center justify-between p-2 bg-white rounded-lg border border-neutral-200/70 text-xs text-gray-800"
                     >
                       <span className="truncate">• {loc?.nearbylocation}</span>
-                      <span className="text-[#ff6900] font-bold bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/60 flex-shrink-0 text-[11px]">
+                      <span className="text-[#1E293B] font-semibold bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/60 flex-shrink-0 text-[11px]">
                         {loc?.distance} km
                       </span>
                     </div>
@@ -1005,7 +1005,7 @@ const AllTabsContent = ({ refs }) => {
         className="p-3.5 space-y-6 scroll-mt-16 border-t border-neutral-100"
       >
         <div>
-          <h3 className="text-base font-bold mb-3 border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+          <h3 className="text-base font-semibold mb-3 border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
             Frequently Asked Questions
           </h3>
 
@@ -1017,7 +1017,7 @@ const AllTabsContent = ({ refs }) => {
                   value={`faq-${index}`}
                   className="bg-white border border-neutral-200/80 rounded-xl px-4 py-0 shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-xs text-gray-900 py-3 text-left">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-xs text-gray-900 py-3 text-left">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-xs text-gray-600 leading-relaxed pb-3">
@@ -1031,7 +1031,7 @@ const AllTabsContent = ({ refs }) => {
                   value="faq-1"
                   className="bg-white border border-neutral-200/80 rounded-xl px-4 shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-xs text-gray-900 py-3 text-left">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-xs text-gray-900 py-3 text-left">
                     What are the check-in and check-out timings?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs text-gray-600 leading-relaxed pb-3">
@@ -1043,7 +1043,7 @@ const AllTabsContent = ({ refs }) => {
                   value="faq-2"
                   className="bg-white border border-neutral-200/80 rounded-xl px-4 shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-xs text-gray-900 py-3 text-left">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-xs text-gray-900 py-3 text-left">
                     Is the swimming pool private?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs text-gray-600 leading-relaxed pb-3">
@@ -1055,7 +1055,7 @@ const AllTabsContent = ({ refs }) => {
                   value="faq-3"
                   className="bg-white border border-neutral-200/80 rounded-xl px-4 shadow-2xs"
                 >
-                  <AccordionTrigger className="font-bold hover:no-underline text-xs text-gray-900 py-3 text-left">
+                  <AccordionTrigger className="font-semibold hover:no-underline text-xs text-gray-900 py-3 text-left">
                     Are meals provided on-site?
                   </AccordionTrigger>
                   <AccordionContent className="text-xs text-gray-600 leading-relaxed pb-3">
@@ -1070,7 +1070,7 @@ const AllTabsContent = ({ refs }) => {
         {/* Explore Your Stay Accordion */}
         {villa?.exploreStay && villa.exploreStay.length > 0 && (
           <div className="space-y-3">
-            <h3 className="text-base font-bold border-l-4 border-[#ff6900] pl-2.5 text-gray-900">
+            <h3 className="text-base font-semibold border-l-4 border-[#1E293B] pl-2.5 text-gray-900">
               Explore Your Stay
             </h3>
             <Accordion type="single" collapsible className="space-y-2">
@@ -1094,8 +1094,8 @@ const AllTabsContent = ({ refs }) => {
 
         {/* NEARBY VILLAS: SWIPEABLE CAROUSEL OR EMPTY CARD */}
         <div className="mt-8 pt-6 border-t border-neutral-200/80">
-          <div className="mb-3.5 border-l-4 border-[#ff6900] pl-2.5">
-            <h3 className="text-base font-bold text-gray-900">
+          <div className="mb-3.5 border-l-4 border-[#1E293B] pl-2.5">
+            <h3 className="text-base font-semibold text-gray-900">
               Nearby Stays in {villa?.location?.name || villa?.address?.city || "Lonavala"}
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">

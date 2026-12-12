@@ -7,12 +7,14 @@ import { ToastProvider } from "@/components/ui/toast-provider";
 import { Suspense } from "react";
 import VillaCampLoader from "@/components/Loadercomponents/VillaCampLoader";
 import WebPermissionsPrompt from "@/components/Permissions/web-permissions-prompt";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { LONAVALA_CORE_KEYWORDS, getSiteUrl, serializeJsonLd } from "@/lib/lonavalaSeo";
 
-const geist = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
 });
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
@@ -96,10 +98,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }) {
@@ -115,7 +114,7 @@ export default function RootLayout({ children }) {
       <Suspense
         fallback={
           <div className="min-h-screen bg-white w-full flex items-center justify-center">
-            <VillaCampLoader size={120} logoColor="#111827" accentColor="#ff6900" />
+            <VillaCampLoader size={120} logoColor="#0F172A" accentColor="#1E293B" />
           </div>
         }
       >
@@ -208,7 +207,7 @@ export default function RootLayout({ children }) {
         src="https://checkout.razorpay.com/v1/checkout.js"
         strategy="lazyOnload"
       />
-      <body className={geist.className} suppressHydrationWarning>
+      <body className={`${jakarta.className} ${jakarta.variable} bg-white text-slate-900 antialiased`} suppressHydrationWarning>
         {appTree}
       </body>
     </html>

@@ -86,7 +86,7 @@ export function EmptyState({ type, searchTerm, onAction }) {
                 className="absolute -top-2 -right-6"
                 animate={pulseAnimation}
               >
-                <Sparkles className="w-6 h-6 text-yellow-400" />
+                <Sparkles className="w-6 h-6 text-[#1E293B]" />
               </motion.div>
               <motion.div
                 className="absolute -bottom-2 -left-2"
@@ -126,7 +126,7 @@ export function EmptyState({ type, searchTerm, onAction }) {
 
       case "no-upcoming":
         return {
-          icon: <Calendar className="w-16 h-16 text-orange-500" />,
+          icon: <Calendar className="w-16 h-16 text-[#1E293B]" />,
           title: "No upcoming bookings",
           description:
             "Plan your next getaway and create new memories. The world is waiting for you!",
@@ -137,7 +137,7 @@ export function EmptyState({ type, searchTerm, onAction }) {
                 className="absolute -top-2 -right-4"
                 animate={floatingAnimation}
               >
-                <Clock className="w-6 h-6 text-orange-400" />
+                <Clock className="w-6 h-6 text-slate-400" />
               </motion.div>
               <motion.div
                 className="absolute -bottom-2 -left-4"
@@ -149,7 +149,7 @@ export function EmptyState({ type, searchTerm, onAction }) {
                   },
                 }}
               >
-                <Sparkles className="w-5 h-5 text-yellow-400" />
+                <Sparkles className="w-5 h-5 text-[#1E293B]" />
               </motion.div>
             </div>
           ),
@@ -285,7 +285,7 @@ export function EmptyState({ type, searchTerm, onAction }) {
         <motion.div variants={itemVariants}>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Button
-              className="bg-black text-white shadow-lg px-8 py-2.5"
+              className="bg-[#1E293B] hover:bg-[#0F172A] text-white shadow-lg px-8 py-2.5"
               onPress={onAction}
             >
               <motion.span

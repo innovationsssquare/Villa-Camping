@@ -123,17 +123,17 @@ export default function EventDetailsModal({
               {/* Floating Top Header Controls */}
               <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between z-10">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge className="bg-white/95 text-neutral-900 border-none font-bold px-2.5 py-1 rounded-full text-xs flex items-center gap-1 shadow-md backdrop-blur-md">
-                    <Flame className="w-3.5 h-3.5 text-[#ff6900]" />
+                  <Badge className="bg-white/95 text-neutral-900 border-none font-semibold px-2.5 py-1 rounded-full text-xs flex items-center gap-1 shadow-md backdrop-blur-md">
+                    <Flame className="w-3.5 h-3.5 text-[#1E293B]" />
                     {getEventTypeLabel(event.eventType)}
                   </Badge>
 
                   {isFree ? (
-                    <Badge className="bg-emerald-500 text-white border-none font-bold px-2.5 py-1 rounded-full text-xs shadow-md">
+                    <Badge className="bg-emerald-500 text-white border-none font-semibold px-2.5 py-1 rounded-full text-xs shadow-md">
                       Included Free With Stay
                     </Badge>
                   ) : (
-                    <Badge className="bg-[#ff6900] text-white border-none font-bold px-2.5 py-1 rounded-full text-xs shadow-md">
+                    <Badge className="bg-[#1E293B] text-white border-none font-semibold px-2.5 py-1 rounded-full text-xs shadow-md">
                       {formatRupee(unitPrice)} / guest
                     </Badge>
                   )}
@@ -151,12 +151,12 @@ export default function EventDetailsModal({
 
               {/* Overlay Event Title & Date Info */}
               <div className="absolute bottom-3.5 left-4 right-4 sm:left-6 sm:right-6 z-10">
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-white leading-tight drop-shadow-md">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white leading-tight drop-shadow-md">
                   {event.title}
                 </h2>
                 <div className="flex items-center gap-2 text-xs font-semibold text-neutral-200 mt-2 flex-wrap">
                   {event.startDate && (
-                    <span className="flex items-center gap-1.5 backdrop-blur-md bg-black/50 px-3 py-1 rounded-full text-[11px] text-orange-300">
+                    <span className="flex items-center gap-1.5 backdrop-blur-md bg-black/50 px-3 py-1 rounded-full text-[11px] text-slate-200">
                       <Calendar className="w-3.5 h-3.5" />
                       {formatEventDate(event.startDate)}
                       {event.endDate && event.endDate !== event.startDate
@@ -166,7 +166,7 @@ export default function EventDetailsModal({
                   )}
                   {event.maxAttendees > 0 && (
                     <span className="flex items-center gap-1.5 backdrop-blur-md bg-black/40 px-3 py-1 rounded-full text-[11px] text-neutral-200">
-                      <Users className="w-3.5 h-3.5 text-orange-400" />
+                      <Users className="w-3.5 h-3.5 text-slate-200" />
                       Max {event.maxAttendees} Guests
                     </span>
                   )}
@@ -179,7 +179,7 @@ export default function EventDetailsModal({
               <div className="space-y-5">
                 {/* About This Experience */}
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">
                     About This Experience
                   </h3>
                   <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-line">
@@ -191,14 +191,14 @@ export default function EventDetailsModal({
                 {/* Key Details Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200/80 flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-orange-100 text-[#ff6900] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center shrink-0">
                       <Calendar className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-bold text-neutral-400 block uppercase">
+                      <span className="text-[11px] font-semibold text-neutral-400 block uppercase">
                         Schedule
                       </span>
-                      <span className="text-xs font-bold text-neutral-900 block mt-0.5">
+                      <span className="text-xs font-semibold text-neutral-900 block mt-0.5">
                         {formatEventDate(event.startDate)}
                         {event.endDate && event.endDate !== event.startDate
                           ? ` – ${formatEventDate(event.endDate)}`
@@ -212,10 +212,10 @@ export default function EventDetailsModal({
                       <Tag className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-bold text-neutral-400 block uppercase">
+                      <span className="text-[11px] font-semibold text-neutral-400 block uppercase">
                         Pricing
                       </span>
-                      <span className="text-xs font-bold text-neutral-900 block mt-0.5">
+                      <span className="text-xs font-semibold text-neutral-900 block mt-0.5">
                         {isFree ? "Free for Staying Guests" : `${formatRupee(unitPrice)} per person`}
                       </span>
                     </div>
@@ -223,9 +223,9 @@ export default function EventDetailsModal({
                 </div>
 
                 {/* Inclusions & Highlights */}
-                <div className="p-4 rounded-2xl bg-orange-50/60 border border-orange-100 space-y-2">
-                  <span className="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#ff6900]" />
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                  <span className="text-xs font-semibold text-neutral-900 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#1E293B]" />
                     Event Highlights & Host Inclusions
                   </span>
                   <ul className="space-y-1.5 text-xs text-neutral-600">
@@ -248,7 +248,7 @@ export default function EventDetailsModal({
                 {!isFree && (
                   <div className="p-4 rounded-2xl border border-neutral-200 bg-white flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-neutral-900 block">
+                      <span className="text-xs font-semibold text-neutral-900 block">
                         Attending Guests
                       </span>
                       <span className="text-[11px] text-neutral-500">
@@ -265,7 +265,7 @@ export default function EventDetailsModal({
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="text-sm font-black text-neutral-900 w-5 text-center">
+                      <span className="text-sm font-semibold text-neutral-900 w-5 text-center">
                         {attendees}
                       </span>
                       <button
@@ -289,7 +289,7 @@ export default function EventDetailsModal({
                 type="button"
                 variant="outline"
                 onClick={onClose}
-                className="rounded-xl border-neutral-200 text-xs font-bold px-4 hover:bg-neutral-100"
+                className="rounded-xl border-neutral-200 text-xs font-semibold px-4 hover:bg-neutral-100"
               >
                 Close
               </Button>
@@ -300,10 +300,10 @@ export default function EventDetailsModal({
                   onToggleSelect(event._id);
                   onClose();
                 }}
-                className={`rounded-xl text-xs font-bold px-5 py-2.5 transition-all shadow-sm ${
+                className={`rounded-xl text-xs font-semibold px-5 py-2.5 transition-all shadow-sm ${
                   isSelected
                     ? "bg-red-50 text-red-600 hover:bg-red-100 border border-red-200"
-                    : "bg-neutral-900 hover:bg-black text-white"
+                    : "bg-slate-900 hover:bg-slate-800 text-white"
                 }`}
               >
                 {isSelected

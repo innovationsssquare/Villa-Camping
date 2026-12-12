@@ -86,13 +86,13 @@ export function NextuiProviderWrapper({ children }) {
               toastOffset={16}
               toastProps={{
                 classNames: {
-                  base: "max-w-[92vw] sm:max-w-md py-2.5 px-3.5 sm:py-3 sm:px-4 rounded-2xl shadow-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#18181B] text-neutral-900 dark:text-neutral-100 opacity-100",
+                  base: "max-w-[92vw] sm:max-w-md py-2.5 px-3.5 sm:py-3 sm:px-4 rounded-2xl shadow-lg border border-slate-200 bg-white text-slate-900 opacity-100",
                   content: "gap-x-2.5 sm:gap-x-3 items-center",
-                  title: "text-xs sm:text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-100 leading-snug",
-                  description: "text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-normal mt-0.5",
+                  title: "text-xs sm:text-sm font-semibold tracking-tight text-slate-900 leading-snug",
+                  description: "text-[11px] sm:text-xs text-slate-500 leading-normal mt-0.5",
                   icon: "w-4 h-4 sm:w-5 sm:h-5 shrink-0",
                   loadingComponent: "w-4 h-4 sm:w-5 sm:h-5 shrink-0",
-                  closeButton: "w-5 h-5 -right-1 -top-1 sm:-right-2 sm:-top-2 text-xs text-neutral-500",
+                  closeButton: "w-5 h-5 -right-1 -top-1 sm:-right-2 sm:-top-2 text-xs text-slate-500",
                 },
               }}
             />

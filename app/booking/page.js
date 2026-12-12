@@ -556,7 +556,7 @@ export default function BookingScreen() {
             email: booking.customerDetails?.email || currentUser?.email || "",
             contact: booking.customerDetails?.mobile || currentUser?.phone || "",
           },
-          theme: { color: "#ff6900" },
+          theme: { color: "#1E293B" },
           modal: {
             ondismiss: function () {
               setRetryingBookingId(null);
@@ -709,7 +709,7 @@ export default function BookingScreen() {
                 alt={propName}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-extrabold text-neutral-900 shadow-2xs truncate max-w-[85%]">
+              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-neutral-900 shadow-2xs truncate max-w-[85%]">
                 {city.split(",")[0]}
               </div>
             </div>
@@ -717,7 +717,7 @@ export default function BookingScreen() {
             <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
               <div>
                 <div className="flex items-center justify-between gap-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold border border-amber-200/70">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-semibold border border-amber-200/70">
                     <Clock className="w-3 h-3 text-amber-600 animate-pulse" />
                     <span>Pending Payment</span>
                   </div>
@@ -725,14 +725,14 @@ export default function BookingScreen() {
                   <button
                     type="button"
                     onClick={(e) => handleCopyBookingId(e, booking._id)}
-                    className="text-[11px] font-mono font-bold text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
+                    className="text-[11px] font-mono font-semibold text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
                     title="Click to copy Booking ID"
                   >
                     #{bookingCode}
                   </button>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 truncate mt-1.5 leading-snug">
+                <h3 className="text-sm sm:text-base font-semibold text-neutral-900 truncate mt-1.5 leading-snug">
                   {propName}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-0.5 truncate">
@@ -743,10 +743,10 @@ export default function BookingScreen() {
 
               <div className="flex items-end justify-between gap-2 pt-2">
                 <div>
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                  <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
                     Amount Due
                   </span>
-                  <span className="text-sm sm:text-base font-black text-amber-600">
+                  <span className="text-sm sm:text-base font-semibold text-amber-600">
                     ₹{(pricing.totalAmount || 1650).toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -755,7 +755,7 @@ export default function BookingScreen() {
                   type="button"
                   onClick={() => handleRetryPayment(booking)}
                   disabled={retryingBookingId === booking._id}
-                  className="h-8 sm:h-9 px-3.5 rounded-xl bg-gradient-to-r from-[#ff6900] to-[#ea580c] hover:from-[#ea580c] hover:to-[#c84d00] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+                  className="h-8 sm:h-9 px-3.5 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
                 >
                   {retryingBookingId === booking._id ? (
                     <ButtonLoader />
@@ -781,7 +781,7 @@ export default function BookingScreen() {
             <button
               type="button"
               onClick={() => setPassBooking(booking)}
-              className="w-full py-2.5 px-3 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200/90 text-xs font-bold text-neutral-800 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-2.5 px-3 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200/90 text-xs font-semibold text-neutral-800 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <Receipt className="w-3.5 h-3.5 text-neutral-600" />
               <span>View Booking Summary</span>
@@ -806,7 +806,7 @@ export default function BookingScreen() {
                 alt={propName}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-extrabold text-neutral-900 shadow-2xs truncate max-w-[85%]">
+              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-neutral-900 shadow-2xs truncate max-w-[85%]">
                 {city.split(",")[0]}
               </div>
             </div>
@@ -814,7 +814,7 @@ export default function BookingScreen() {
             <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
               <div>
                 <div className="flex items-center justify-between gap-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200/70">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/70">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     <span>Completed</span>
                   </div>
@@ -822,14 +822,14 @@ export default function BookingScreen() {
                   <button
                     type="button"
                     onClick={(e) => handleCopyBookingId(e, booking._id)}
-                    className="text-[11px] font-mono font-bold text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
+                    className="text-[11px] font-mono font-semibold text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
                     title="Click to copy Booking ID"
                   >
                     #{bookingCode}
                   </button>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 truncate mt-1.5 leading-snug">
+                <h3 className="text-sm sm:text-base font-semibold text-neutral-900 truncate mt-1.5 leading-snug">
                   {propName}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-0.5 truncate">
@@ -840,10 +840,10 @@ export default function BookingScreen() {
 
               <div className="flex items-end justify-between gap-2 pt-2">
                 <div>
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                  <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
                     Total Paid
                   </span>
-                  <span className="text-sm sm:text-base font-black text-neutral-900">
+                  <span className="text-sm sm:text-base font-semibold text-neutral-900">
                     ₹{(pricing.totalAmount || 890).toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -851,7 +851,7 @@ export default function BookingScreen() {
                 <button
                   type="button"
                   onClick={() => setPassBooking(booking)}
-                  className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200/70 hover:bg-emerald-100 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/70 hover:bg-emerald-100 transition-colors cursor-pointer"
                 >
                   Receipt Available
                 </button>
@@ -862,7 +862,7 @@ export default function BookingScreen() {
           {/* Interactive Rate & Review Section */}
           <div className="mx-3 sm:mx-4 mb-3 p-3 sm:p-3.5 bg-neutral-50/90 rounded-2xl border border-neutral-200/70 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-neutral-900">
+              <span className="text-xs font-semibold text-neutral-900">
                 Rate & Review Your Stay
               </span>
               <span className="text-[11px] text-neutral-500">
@@ -894,9 +894,9 @@ export default function BookingScreen() {
                   setInitialReviewRating(5);
                   setReviewBooking(booking);
                 }}
-                className="py-1.5 px-3 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
+                className="py-1.5 px-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-white" />
                 <span>Write Review</span>
               </button>
             </div>
@@ -914,7 +914,7 @@ export default function BookingScreen() {
               <button
                 type="button"
                 onClick={() => setPassBooking(booking)}
-                className="text-[#ff6900] hover:underline font-bold cursor-pointer"
+                className="text-[#1E293B] hover:underline font-semibold cursor-pointer"
               >
                 View Reservation
               </button>
@@ -939,7 +939,7 @@ export default function BookingScreen() {
                 alt={propName}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-extrabold text-neutral-900 shadow-2xs truncate max-w-[85%]">
+              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-neutral-900 shadow-2xs truncate max-w-[85%]">
                 {city.split(",")[0]}
               </div>
             </div>
@@ -947,17 +947,17 @@ export default function BookingScreen() {
             <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
               <div>
                 <div className="flex items-center justify-between gap-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold border border-amber-300/80">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-semibold border border-amber-300/80">
                     <Clock className="w-3 h-3 text-amber-600 animate-pulse" />
                     <span>Cancellation Requested</span>
                   </div>
 
-                  <span className="text-[11px] font-mono font-bold text-neutral-400">
+                  <span className="text-[11px] font-mono font-semibold text-neutral-400">
                     #{bookingCode}
                   </span>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 truncate mt-1.5 leading-snug">
+                <h3 className="text-sm sm:text-base font-semibold text-neutral-900 truncate mt-1.5 leading-snug">
                   {propName}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-0.5 truncate">
@@ -967,10 +967,10 @@ export default function BookingScreen() {
 
               <div className="flex items-end justify-between gap-2 pt-2">
                 <div>
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                  <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
                     Review Status
                   </span>
-                  <span className="text-xs font-bold text-amber-600">
+                  <span className="text-xs font-semibold text-amber-600">
                     Under Admin Review
                   </span>
                 </div>
@@ -982,7 +982,7 @@ export default function BookingScreen() {
                       e.stopPropagation();
                       setPassBooking(booking);
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold border border-amber-200/80 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200/80 transition-colors cursor-pointer"
                   >
                     View Status
                   </button>
@@ -1036,7 +1036,7 @@ export default function BookingScreen() {
                 alt={propName}
                 className="w-full h-full object-cover grayscale"
               />
-              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-extrabold text-neutral-900 shadow-2xs truncate max-w-[85%]">
+              <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-neutral-900 shadow-2xs truncate max-w-[85%]">
                 {city.split(",")[0]}
               </div>
             </div>
@@ -1044,17 +1044,17 @@ export default function BookingScreen() {
             <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
               <div>
                 <div className="flex items-center justify-between gap-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold border border-rose-200/70">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-semibold border border-rose-200/70">
                     <XCircle className="w-3 h-3 text-rose-600" />
                     <span>Cancelled</span>
                   </div>
 
-                  <span className="text-[11px] font-mono font-bold text-neutral-400">
+                  <span className="text-[11px] font-mono font-semibold text-neutral-400">
                     #{bookingCode}
                   </span>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 truncate mt-1.5 leading-snug">
+                <h3 className="text-sm sm:text-base font-semibold text-neutral-900 truncate mt-1.5 leading-snug">
                   {propName}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-0.5 truncate">
@@ -1064,10 +1064,10 @@ export default function BookingScreen() {
 
               <div className="flex items-end justify-between gap-2 pt-2">
                 <div>
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                  <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
                     Refund Status
                   </span>
-                  <span className={`text-xs font-bold ${refundColorClass}`}>
+                  <span className={`text-xs font-semibold ${refundColorClass}`}>
                     {refundStatusLabel}
                   </span>
                 </div>
@@ -1079,7 +1079,7 @@ export default function BookingScreen() {
                       e.stopPropagation();
                       setPassBooking(booking);
                     }}
-                    className="px-2.5 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     View Details
                   </button>
@@ -1089,7 +1089,7 @@ export default function BookingScreen() {
                       e.stopPropagation();
                       router.push("/category/villa");
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#ff6900] text-xs font-bold border border-orange-200/80 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-[#1E293B] text-xs font-semibold border border-slate-200/80 transition-colors cursor-pointer"
                   >
                     Book Similar
                   </button>
@@ -1115,7 +1115,7 @@ export default function BookingScreen() {
               alt={propName}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-extrabold text-neutral-900 shadow-2xs truncate max-w-[85%]">
+            <div className="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-neutral-900 shadow-2xs truncate max-w-[85%]">
               {city.split(",")[0]}
             </div>
           </div>
@@ -1123,7 +1123,7 @@ export default function BookingScreen() {
           <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
             <div>
               <div className="flex items-center justify-between gap-1.5">
-                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200/70">
+                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/70">
                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                   <span>Confirmed</span>
                 </div>
@@ -1131,14 +1131,14 @@ export default function BookingScreen() {
                 <button
                   type="button"
                   onClick={(e) => handleCopyBookingId(e, booking._id)}
-                  className="text-[11px] font-mono font-bold text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
+                  className="text-[11px] font-mono font-semibold text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
                   title="Click to copy Booking ID"
                 >
                   #{bookingCode}
                 </button>
               </div>
 
-              <h3 className="text-sm sm:text-base font-extrabold text-neutral-900 truncate mt-1.5 leading-snug">
+              <h3 className="text-sm sm:text-base font-semibold text-neutral-900 truncate mt-1.5 leading-snug">
                 {propName}
               </h3>
               <p className="text-xs text-neutral-500 mt-0.5 truncate">
@@ -1149,15 +1149,15 @@ export default function BookingScreen() {
 
             <div className="flex items-end justify-between gap-2 pt-2">
               <div>
-                <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider block">
                   Total Paid
                 </span>
-                <span className="text-sm sm:text-base font-black text-neutral-900">
+                <span className="text-sm sm:text-base font-semibold text-neutral-900">
                   ₹{(pricing.totalAmount || 1240).toLocaleString("en-IN")}
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 text-[#ff6900] text-[11px] font-bold border border-orange-200/70">
+              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-50 text-[#1E293B] text-[11px] font-semibold border border-slate-200/70">
                 <Clock className="w-3 h-3" />
                 <span>{daysCountdown}</span>
               </div>
@@ -1170,7 +1170,7 @@ export default function BookingScreen() {
           <button
             type="button"
             onClick={(e) => handleOpenMaps(e, booking)}
-            className="h-10 rounded-xl bg-neutral-100 hover:bg-neutral-200/90 text-neutral-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="h-10 rounded-xl bg-neutral-100 hover:bg-neutral-200/90 text-neutral-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <Navigation className="w-3.5 h-3.5 text-neutral-700" />
             <span>Directions</span>
@@ -1179,7 +1179,7 @@ export default function BookingScreen() {
           <button
             type="button"
             onClick={() => setPassBooking(booking)}
-            className="h-10 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-98 cursor-pointer"
+            className="h-10 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-98 cursor-pointer"
           >
             <Info className="w-3.5 h-3.5" />
             <span>View Details</span>
@@ -1198,13 +1198,13 @@ export default function BookingScreen() {
       <section className="w-full sticky top-0 bg-[#F4F6FB]/95 backdrop-blur-md px-4 pt-3 pb-2.5 z-40 md:hidden flex items-center justify-between border-b border-neutral-200/60 shadow-2xs">
         <div className="flex items-center gap-2">
           <UserSidebar />
-          <div className="w-7 h-7 rounded-lg bg-[#FFF7ED] flex items-center justify-center text-[#ff6900] shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[#F8FAFC] flex items-center justify-center text-[#1E293B] shrink-0">
             <Luggage className="w-4 h-4" />
           </div>
-          <h1 className="text-lg font-black text-neutral-900 tracking-tight">
+          <h1 className="text-lg font-semibold text-neutral-900 tracking-tight">
             My Bookings
           </h1>
-          <span className="px-2 py-0.5 rounded-lg bg-neutral-200 text-neutral-700 text-[11px] font-bold">
+          <span className="px-2 py-0.5 rounded-lg bg-neutral-200 text-neutral-700 text-[11px] font-semibold">
             {isAuthenticated ? `${allList.length} Total` : "Guest"}
           </span>
         </div>
@@ -1214,7 +1214,7 @@ export default function BookingScreen() {
           <button
             type="button"
             onClick={() => (isAuthenticated ? router.push("/account") : router.push("/Signin"))}
-            className="w-8 h-8 rounded-full bg-[#ff6900] text-white font-bold text-xs flex items-center justify-center cursor-pointer shadow-2xs"
+            className="w-8 h-8 rounded-full bg-[#1E293B] text-white font-semibold text-xs flex items-center justify-center cursor-pointer shadow-2xs"
           >
             {userInitial}
           </button>
@@ -1235,15 +1235,15 @@ export default function BookingScreen() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF7ED] flex items-center justify-center text-[#ff6900] shrink-0 shadow-2xs border border-orange-100">
+              <div className="w-10 h-10 rounded-2xl bg-[#F8FAFC] flex items-center justify-center text-[#1E293B] shrink-0 shadow-2xs border border-slate-100">
                 <Luggage className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h1 className="text-2xl font-black text-neutral-900 tracking-tight">
+                  <h1 className="text-2xl font-semibold text-neutral-900 tracking-tight">
                     My Bookings
                   </h1>
-                  <span className="px-2.5 py-0.5 rounded-full bg-neutral-200/90 text-neutral-700 text-xs font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-neutral-200/90 text-neutral-700 text-xs font-semibold">
                     {isAuthenticated ? `${allList.length} Total Stays` : "Guest"}
                   </span>
                 </div>
@@ -1262,7 +1262,7 @@ export default function BookingScreen() {
                 placeholder="Search stays, cities, codes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-11 pl-10 pr-9 rounded-2xl bg-white border border-neutral-200/90 text-xs font-semibold placeholder-neutral-400 focus:outline-none focus:border-[#ff6900] focus:ring-2 focus:ring-[#ff6900]/15 shadow-2xs transition-all"
+                className="w-full h-11 pl-10 pr-9 rounded-2xl bg-white border border-neutral-200/90 text-xs font-semibold placeholder-neutral-400 focus:outline-none focus:border-[#1E293B] focus:ring-2 focus:ring-[#1E293B]/15 shadow-2xs transition-all"
               />
               <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               {searchQuery && (
@@ -1288,12 +1288,12 @@ export default function BookingScreen() {
             {isAuthenticated && (
               <div className="bg-white rounded-3xl p-4 sm:p-5 border border-neutral-200/80 shadow-2xs">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#ff6900] to-[#ff8c38] text-white font-black text-lg flex items-center justify-center shadow-xs shrink-0 ring-4 ring-orange-50">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1E293B] to-[#0F172A] text-white font-semibold text-lg flex items-center justify-center shadow-xs shrink-0 ring-4 ring-slate-50">
                     {userInitial}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <h3 className="text-sm font-extrabold text-neutral-900 truncate">
+                      <h3 className="text-sm font-semibold text-neutral-900 truncate">
                         {currentUser?.name ||
                           currentUser?.fullName ||
                           currentUser?.firstName ||
@@ -1304,7 +1304,7 @@ export default function BookingScreen() {
                     <p className="text-[11px] text-neutral-400 truncate">
                       {currentUser?.email || currentUser?.mobile || "Thevillacamp Member"}
                     </p>
-                    <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/70">
+                    <div className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/70">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       <span>Verified Guest</span>
                     </div>
@@ -1317,10 +1317,10 @@ export default function BookingScreen() {
                     type="button"
                     onClick={() => setActiveTab("all")}
                     className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                      activeTab === "all" ? "bg-orange-50 text-[#ff6900]" : "hover:bg-neutral-50 text-neutral-700"
+                      activeTab === "all" ? "bg-slate-50 text-[#1E293B]" : "hover:bg-neutral-50 text-neutral-700"
                     }`}
                   >
-                    <span className="block text-base font-black text-neutral-900 leading-none">
+                    <span className="block text-base font-semibold text-neutral-900 leading-none">
                       {allList.length}
                     </span>
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-1 block">
@@ -1332,10 +1332,10 @@ export default function BookingScreen() {
                     type="button"
                     onClick={() => setActiveTab("upcoming")}
                     className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                      activeTab === "upcoming" ? "bg-orange-50 text-[#ff6900]" : "hover:bg-neutral-50 text-neutral-700"
+                      activeTab === "upcoming" ? "bg-slate-50 text-[#1E293B]" : "hover:bg-neutral-50 text-neutral-700"
                     }`}
                   >
-                    <span className="block text-base font-black text-neutral-900 leading-none">
+                    <span className="block text-base font-semibold text-neutral-900 leading-none">
                       {activeBookings.length}
                     </span>
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-1 block">
@@ -1347,10 +1347,10 @@ export default function BookingScreen() {
                     type="button"
                     onClick={() => setActiveTab("completed")}
                     className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                      activeTab === "completed" ? "bg-orange-50 text-[#ff6900]" : "hover:bg-neutral-50 text-neutral-700"
+                      activeTab === "completed" ? "bg-slate-50 text-[#1E293B]" : "hover:bg-neutral-50 text-neutral-700"
                     }`}
                   >
-                    <span className="block text-base font-black text-neutral-900 leading-none">
+                    <span className="block text-base font-semibold text-neutral-900 leading-none">
                       {completedBookings.length}
                     </span>
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-1 block">
@@ -1364,9 +1364,9 @@ export default function BookingScreen() {
             {/* 2. Vertical Tab Navigation (Desktop Only) */}
             {isAuthenticated && (
               <div className="hidden lg:block bg-white rounded-3xl p-3 border border-neutral-200/80 shadow-2xs space-y-1">
-                <div className="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-neutral-400 flex items-center justify-between">
+                <div className="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 flex items-center justify-between">
                   <span>Filter Stays</span>
-                  <span className="text-[10px] text-neutral-400 font-bold">{allList.length} total</span>
+                  <span className="text-[10px] text-neutral-400 font-semibold">{allList.length} total</span>
                 </div>
 
                 <div className="space-y-1">
@@ -1379,9 +1379,9 @@ export default function BookingScreen() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center justify-between select-none ${
+                        className={`w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all cursor-pointer flex items-center justify-between select-none ${
                           isActive
-                            ? "bg-[#ff6900] text-white shadow-xs"
+                            ? "bg-[#1E293B] text-white shadow-xs"
                             : tab.hasAlert
                             ? "bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100"
                             : "hover:bg-neutral-100 text-neutral-700"
@@ -1396,7 +1396,7 @@ export default function BookingScreen() {
                           <span>{tab.fullTitle || tab.label}</span>
                         </div>
                         <span
-                          className={`text-[11px] px-2 py-0.5 rounded-full font-black ${
+                          className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${
                             isActive
                               ? "bg-white/25 text-white"
                               : tab.hasAlert
@@ -1417,28 +1417,28 @@ export default function BookingScreen() {
             <div className="bg-white rounded-3xl p-4 sm:p-5 border border-neutral-200/80 shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center">
                     <Sparkles className="w-3.5 h-3.5" />
                   </div>
-                  <h4 className="text-xs font-black uppercase tracking-wider text-neutral-900">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-900">
                     Trip Actions
                   </h4>
                 </div>
-                <span className="text-[10px] font-bold text-neutral-400">Concierge Desk</span>
+                <span className="text-[10px] font-semibold text-neutral-400">Concierge Desk</span>
               </div>
 
               <div className="space-y-2">
                 {/* Action 1: Call Concierge */}
                 <a
                   href="tel:+918669186483"
-                  className="flex items-center justify-between p-2.5 rounded-2xl bg-neutral-50 hover:bg-orange-50/70 border border-neutral-200/60 hover:border-orange-200 transition-all group cursor-pointer"
+                  className="flex items-center justify-between p-2.5 rounded-2xl bg-neutral-50 hover:bg-slate-50/70 border border-neutral-200/60 hover:border-slate-200 transition-all group cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-orange-100/70 text-[#ff6900] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-xl bg-slate-100/70 text-[#1E293B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-neutral-900 truncate">
+                      <div className="text-xs font-semibold text-neutral-900 truncate">
                         Call Concierge Support
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
@@ -1446,7 +1446,7 @@ export default function BookingScreen() {
                       </div>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-white text-[10px] font-extrabold text-[#ff6900] border border-orange-200 shrink-0 shadow-2xs">
+                  <span className="px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold text-[#1E293B] border border-slate-200 shrink-0 shadow-2xs">
                     Call
                   </span>
                 </a>
@@ -1463,7 +1463,7 @@ export default function BookingScreen() {
                       <MessageSquare className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-neutral-900 truncate">
+                      <div className="text-xs font-semibold text-neutral-900 truncate">
                         WhatsApp VIP Support
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
@@ -1471,7 +1471,7 @@ export default function BookingScreen() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold shrink-0 shadow-2xs">
+                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-semibold shrink-0 shadow-2xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                     <span>Live</span>
                   </div>
@@ -1487,7 +1487,7 @@ export default function BookingScreen() {
                       <Compass className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-neutral-900 truncate">
+                      <div className="text-xs font-semibold text-neutral-900 truncate">
                         Book Another Stay
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
@@ -1504,11 +1504,11 @@ export default function BookingScreen() {
                   className="flex items-center justify-between p-2.5 rounded-2xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200/60 transition-all group cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <Sparkles className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-neutral-900 truncate">
+                      <div className="text-xs font-semibold text-neutral-900 truncate">
                         Local Experiences
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
@@ -1529,7 +1529,7 @@ export default function BookingScreen() {
                       <RotateCcw className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-neutral-900 truncate">
+                      <div className="text-xs font-semibold text-neutral-900 truncate">
                         Cancellation Policy
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
@@ -1543,14 +1543,14 @@ export default function BookingScreen() {
             </div>
 
             {/* 4. Trust / Safe Booking Assurance */}
-            <div className="bg-gradient-to-br from-neutral-900 to-neutral-800 rounded-3xl p-4 text-white shadow-xs space-y-2">
-              <div className="flex items-center gap-2 text-[#FFD166]">
+            <div className="bg-slate-50 border border-slate-200 rounded-3xl p-4 text-slate-900 shadow-2xs space-y-2">
+              <div className="flex items-center gap-2 text-[#1E293B]">
                 <ShieldCheck className="w-4 h-4" />
-                <span className="text-[11px] font-black uppercase tracking-wider">
+                <span className="text-[11px] font-semibold uppercase tracking-wider">
                   Thevillacamp Guarantee
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-300 leading-relaxed">
+              <p className="text-[11px] text-slate-600 leading-relaxed">
                 All stays are 100% verified on-ground with digital check-in passes and 24/7 caretaker assistance.
               </p>
             </div>
@@ -1572,9 +1572,9 @@ export default function BookingScreen() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer flex items-center gap-2 select-none ${
+                      className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold shrink-0 transition-all cursor-pointer flex items-center gap-2 select-none ${
                         isActive
-                          ? "bg-[#ff6900] text-white shadow-xs"
+                          ? "bg-[#1E293B] text-white shadow-xs"
                           : tab.hasAlert
                           ? "bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100"
                           : "bg-neutral-100/90 hover:bg-neutral-200/80 text-neutral-700"
@@ -1583,7 +1583,7 @@ export default function BookingScreen() {
                       <IconComp className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-neutral-600"}`} />
                       <span>{tab.label}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
+                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
                           isActive ? "bg-white/25 text-white" : "bg-white text-neutral-600 shadow-2xs"
                         }`}
                       >
@@ -1600,10 +1600,10 @@ export default function BookingScreen() {
               <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-neutral-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-base sm:text-lg font-black text-neutral-900 tracking-tight">
+                    <h2 className="text-base sm:text-lg font-semibold text-neutral-900 tracking-tight">
                       {tabMeta[activeTab].title}
                     </h2>
-                    <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-extrabold border border-neutral-200/70">
+                    <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold border border-neutral-200/70">
                       {displayedBookings.length} {displayedBookings.length === 1 ? "stay" : "stays"}
                     </span>
                   </div>
@@ -1613,12 +1613,12 @@ export default function BookingScreen() {
                 </div>
 
                 {searchQuery && (
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-[#ff6900] text-xs font-bold self-start sm:self-auto">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[#1E293B] text-xs font-semibold self-start sm:self-auto">
                     <span>Filtering: "{searchQuery}"</span>
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="hover:text-neutral-900 font-extrabold ml-1 cursor-pointer"
+                      className="hover:text-neutral-900 font-semibold ml-1 cursor-pointer"
                     >
                       ✕
                     </button>
@@ -1631,10 +1631,10 @@ export default function BookingScreen() {
             {!isAuthenticated ? (
               /* Unauthenticated Prompt */
               <div className="bg-white rounded-3xl p-6 sm:p-10 border border-neutral-200/90 shadow-2xs text-center max-w-md mx-auto space-y-4">
-                <div className="w-16 h-16 rounded-3xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#ff6900] mx-auto shadow-xs">
+                <div className="w-16 h-16 rounded-3xl bg-slate-50 border border-slate-200 flex items-center justify-center text-[#1E293B] mx-auto shadow-xs">
                   <Calendar className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-neutral-900">
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-900">
                   Log In to View Your Bookings
                 </h3>
                 <p className="text-xs text-neutral-500 leading-relaxed max-w-xs mx-auto">
@@ -1646,7 +1646,7 @@ export default function BookingScreen() {
                   <Button
                     type="button"
                     onClick={() => openAuthModal({ returnUrl: "/booking" })}
-                    className="w-full h-11 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white font-bold text-xs shadow-md transition-all active:scale-98 cursor-pointer"
+                    className="w-full h-11 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-xs shadow-md transition-all active:scale-98 cursor-pointer"
                   >
                     Log In / Register
                   </Button>
@@ -1654,7 +1654,7 @@ export default function BookingScreen() {
                   <Button
                     type="button"
                     onClick={() => router.push("/")}
-                    className="w-full h-11 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-xs transition-colors cursor-pointer"
+                    className="w-full h-11 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold text-xs transition-colors cursor-pointer"
                   >
                     Explore Verified Stays
                   </Button>
@@ -1686,7 +1686,7 @@ export default function BookingScreen() {
                     <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
                       <ShieldCheck className="w-7 h-7" />
                     </div>
-                    <h3 className="text-base font-extrabold text-neutral-900">
+                    <h3 className="text-base font-semibold text-neutral-900">
                       No claims or disputes
                     </h3>
                     <p className="text-xs text-neutral-500 max-w-sm mx-auto">
@@ -1705,7 +1705,7 @@ export default function BookingScreen() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <span className="text-xs font-bold text-neutral-900 font-mono">
+                            <span className="text-xs font-semibold text-neutral-900 font-mono">
                               Claim #{d._id?.slice(-8).toUpperCase()}
                             </span>
                             <div className="text-[11px] text-neutral-500 font-medium">
@@ -1714,7 +1714,7 @@ export default function BookingScreen() {
                           </div>
 
                           <span
-                            className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${
                               isResolved
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                 : "bg-amber-50 text-amber-700 border-amber-200"
@@ -1741,7 +1741,7 @@ export default function BookingScreen() {
                           <button
                             type="button"
                             onClick={() => setTrackDispute(d)}
-                            className="py-1.5 px-3 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                            className="py-1.5 px-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                           >
                             <span>Track Progress</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -1756,9 +1756,9 @@ export default function BookingScreen() {
               /* Empty Bookings State */
               <div className="bg-white rounded-3xl p-8 sm:p-10 border border-neutral-200/90 shadow-2xs text-center space-y-3">
                 <div className="w-14 h-14 rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-500 mx-auto">
-                  <Luggage className="w-7 h-7 text-[#ff6900]" />
+                  <Luggage className="w-7 h-7 text-[#1E293B]" />
                 </div>
-                <h3 className="text-base font-extrabold text-neutral-900">
+                <h3 className="text-base font-semibold text-neutral-900">
                   No {activeTab !== "all" ? activeTab : ""} bookings found
                 </h3>
                 <p className="text-xs text-neutral-500 max-w-sm mx-auto">
@@ -1770,7 +1770,7 @@ export default function BookingScreen() {
                   <Button
                     type="button"
                     onClick={() => router.push("/category/villa")}
-                    className="py-2.5 px-5 rounded-xl bg-[#ff6900] hover:bg-[#ea580c] text-white text-xs font-bold shadow-xs cursor-pointer"
+                    className="py-2.5 px-5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold shadow-xs cursor-pointer"
                   >
                     Explore Verified Stays
                   </Button>
@@ -1787,12 +1787,12 @@ export default function BookingScreen() {
             {(activeTab === "all" || activeTab === "upcoming") && (
               <div className="pt-2">
                 <div className="flex items-center justify-between mb-2 px-1">
-                  <h3 className="text-sm font-extrabold text-neutral-900">
+                  <h3 className="text-sm font-semibold text-neutral-900">
                     Explore Local Experiences
                   </h3>
                   <Link
                     href="/experiences"
-                    className="text-xs font-bold text-[#ff6900] hover:underline"
+                    className="text-xs font-semibold text-[#1E293B] hover:underline"
                   >
                     Curated Guides →
                   </Link>
@@ -1807,14 +1807,14 @@ export default function BookingScreen() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-slate-950/25" />
 
-                    <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[#FFD166] text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-2xs">
+                    <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1 shadow-2xs">
                       <Sparkles className="w-3 h-3" />
                       <span>Curated Experiences</span>
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 text-white flex items-end justify-between gap-3">
                       <div className="min-w-0">
-                        <h4 className="text-sm sm:text-base font-extrabold text-white truncate drop-shadow-sm">
+                        <h4 className="text-sm sm:text-base font-semibold text-white truncate drop-shadow-sm">
                           Sahyadri Trails, Waterfalls & Campfires
                         </h4>
                         <p className="text-xs text-neutral-200 mt-0.5 line-clamp-1">
@@ -1822,8 +1822,8 @@ export default function BookingScreen() {
                         </p>
                       </div>
 
-                      <span className="shrink-0 py-2 px-3.5 rounded-xl bg-white text-neutral-900 text-xs font-bold flex items-center gap-1.5 shadow-sm group-hover:bg-orange-50 transition-colors">
-                        <Compass className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <span className="shrink-0 py-2 px-3.5 rounded-xl bg-white text-neutral-900 text-xs font-semibold flex items-center gap-1.5 shadow-sm group-hover:bg-slate-50 transition-colors">
+                        <Compass className="w-3.5 h-3.5 text-[#1E293B]" />
                         <span>Browse 25+ Experiences</span>
                       </span>
                     </div>

@@ -128,7 +128,7 @@ export default function WebPermissionsPrompt() {
     <div className="fixed top-20 right-4 sm:right-6 max-w-sm w-full z-40 animate-in fade-in slide-in-from-top-4 duration-500">
       <div className="relative bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-neutral-200/90 p-4 sm:p-5 shadow-2xl space-y-3.5">
         {statusMessage ? (
-          <div className="py-2 flex items-center justify-center gap-2 text-emerald-600 font-bold text-xs">
+          <div className="py-2 flex items-center justify-center gap-2 text-emerald-600 font-semibold text-xs">
             <CheckCircle2 className="w-4 h-4" />
             <span>{statusMessage}</span>
           </div>
@@ -137,10 +137,10 @@ export default function WebPermissionsPrompt() {
             {/* Header */}
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-xl bg-orange-100 text-[#ff6900] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center shrink-0">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-[11px] font-bold text-[#ff6900] uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-[#1E293B] uppercase tracking-wider">
                   Personalize Your Getaway
                 </span>
               </div>
@@ -154,7 +154,7 @@ export default function WebPermissionsPrompt() {
             </div>
 
             <div>
-              <h4 className="text-sm font-bold text-neutral-900 leading-snug">
+              <h4 className="text-sm font-semibold text-neutral-900 leading-snug">
                 Enable Alerts &amp; Nearby Stays
               </h4>
               <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
@@ -165,7 +165,7 @@ export default function WebPermissionsPrompt() {
             {/* Feature Points */}
             <div className="space-y-2 bg-neutral-50 p-2.5 rounded-xl border border-neutral-100 text-[11px] text-neutral-700">
               <div className="flex items-start gap-2">
-                <BellRing className="w-3.5 h-3.5 text-[#ff6900] shrink-0 mt-0.5" />
+                <BellRing className="w-3.5 h-3.5 text-[#1E293B] shrink-0 mt-0.5" />
                 <span>Instant alerts for secret flash discounts &amp; weekend villa openings.</span>
               </div>
               <div className="flex items-start gap-2">
@@ -178,7 +178,7 @@ export default function WebPermissionsPrompt() {
             <div className="pt-1 flex items-center gap-2">
               <button
                 onClick={handleAllowPermissions}
-                className="flex-1 h-9 px-4 rounded-xl bg-neutral-950 hover:bg-neutral-900 active:scale-[0.99] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                className="flex-1 h-9 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Allow Access</span>

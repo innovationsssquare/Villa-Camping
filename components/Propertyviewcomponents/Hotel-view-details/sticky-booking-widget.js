@@ -393,7 +393,7 @@
                 <Popover>
                   <PopoverTrigger asChild>
                     <div className="border-2 border-gray-300 rounded-lg p-2 cursor-pointer hover:border-black transition-all duration-300 hover:shadow-md bg-white">
-                      <label className="text-xs font-bold text-black uppercase block mb-2 transition-all duration-300">
+                      <label className="text-xs font-semibold text-black uppercase block mb-2 transition-all duration-300">
                         Select Dates
                       </label>
                       <div className="flex items-center justify-between">
@@ -452,7 +452,7 @@
                 <Popover>
                   <PopoverTrigger asChild>
                     <div className="border-2 border-gray-300 rounded-lg p-3 cursor-pointer hover:border-black transition-all duration-300 hover:shadow-md bg-white">
-                      <label className="text-xs font-bold text-black uppercase block mb-1 transition-all duration-300">
+                      <label className="text-xs font-semibold text-black uppercase block mb-1 transition-all duration-300">
                         Guests
                       </label>
                       <div className="flex items-center justify-between">
@@ -470,7 +470,7 @@
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <Label className="font-bold text-black">Adults</Label>
+                          <Label className="font-semibold text-black">Adults</Label>
                           <p className="text-sm text-gray-600">Ages 13 or above</p>
                         </div>
                         <div className="flex items-center space-x-2">
@@ -510,7 +510,7 @@
                       </div>
                       <div className="flex items-center justify-between">
                         <div>
-                          <Label className="font-bold text-black">Children</Label>
+                          <Label className="font-semibold text-black">Children</Label>
                           <p className="text-sm text-gray-600">Ages 2-12</p>
                         </div>
                         <div className="flex items-center space-x-2">
@@ -556,7 +556,7 @@
                   className="border-2 border-gray-300 rounded-lg p-3 cursor-pointer hover:border-black transition-all duration-300 hover:shadow-md bg-white mt-1"
                   onClick={() => setIsRoomDrawerOpen(true)}
                 >
-                  <label className="text-xs font-bold text-black uppercase block mb-1 transition-all duration-300">
+                  <label className="text-xs font-semibold text-black uppercase block mb-1 transition-all duration-300">
                     Select Rooms
                   </label>
                   <div className="flex items-center justify-between">
@@ -577,18 +577,18 @@
               <div className="mb-4">
                 {!appliedCoupon && availableCoupons && availableCoupons.length > 0 && (
                   <div
-                    className="mb-3 p-4 bg-gray-900 border border-gray-700 rounded-xl flex items-center justify-between"
+                    className="mb-3 p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between"
                     data-main-coupon-input
                   >
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-                        <span className="text-gray-900 font-bold text-sm">%</span>
+                      <div className="w-10 h-10 bg-[#1E293B] rounded-full flex items-center justify-center">
+                        <span className="text-white font-semibold text-sm">%</span>
                       </div>
                       <div>
-                        <div className="font-semibold text-sm text-white">
+                        <div className="font-semibold text-sm text-slate-900">
                           {availableCoupons[0].code}
                         </div>
-                        <div className="text-gray-300 text-sm">
+                        <div className="text-slate-600 text-sm">
                           {availableCoupons[0].type === "percentage"
                             ? `Apply to save ${availableCoupons[0].discount}%${availableCoupons[0].maxDiscount && availableCoupons[0].maxDiscount < 100000 ? ` (up to ₹${availableCoupons[0].maxDiscount.toLocaleString("en-IN")})` : ""}`
                             : `Apply to save ₹${availableCoupons[0].discount}`}
@@ -597,7 +597,7 @@
                     </div>
                     <Button
                       size="sm"
-                      className="bg-white hover:bg-gray-100 text-gray-900 font-semibold px-4 py-2"
+                      className="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2"
                       onClick={() => applyCoupon(availableCoupons[0].code)}
                     >
                       Apply
@@ -611,7 +611,7 @@
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-black hover:text-gray-700 p-0 font-bold"
+                        className="text-black hover:text-gray-700 p-0 font-semibold"
                       >
                         <Gift className="w-4 h-4 mr-2" />
                         View more coupons →
@@ -624,7 +624,7 @@
                     >
                       <div className="flex flex-col h-full">
                         <SheetHeader className="border-b-2 border-gray-200 p-6 pb-4 bg-white">
-                          <SheetTitle className="text-lg font-bold text-black">
+                          <SheetTitle className="text-lg font-semibold text-black">
                             Coupons and Offers
                           </SheetTitle>
                         </SheetHeader>
@@ -646,7 +646,7 @@
                                 </div>
                               </div>
                               <Button
-                                className="w-full bg-black  text-white h-10 text-base font-bold rounded-xl  transition-all hover:bg-black"
+                                className="w-full bg-[#1E293B] text-white h-10 text-base font-semibold rounded-xl transition-all hover:bg-[#0F172A]"
                                 onClick={() => applyCoupon(couponCode)}
                                 disabled={!couponCode || isApplyingCoupon}
                               >
@@ -670,11 +670,11 @@
 
                             <div className="border-t-2 border-gray-200 pt-6">
                               <div className="flex items-center space-x-4 mb-6">
-                                <h3 className="text-sm font-bold text-black">
+                                <h3 className="text-sm font-semibold text-black">
                                   Offers Available
                                 </h3>
                                 <div className="flex items-center space-x-3 text-sm">
-                                  <span className="px-3  bg-gray-100 text-black rounded-full font-bold border-2 border-gray-200">
+                                  <span className="px-3  bg-gray-100 text-black rounded-full font-semibold border-2 border-gray-200">
                                     Prime Discounts
                                   </span>
                                 </div>
@@ -690,13 +690,13 @@
                                       <div className="space-y-2">
                                         <div className="flex items-start justify-between">
                                           <div className="flex items-center space-x-2">
-                                            <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center flex-shrink-0">
-                                              <span className="text-white font-bold text-sm">
+                                            <div className="w-10 h-10 bg-[#1E293B] rounded-full flex items-center justify-center flex-shrink-0">
+                                              <span className="text-white font-semibold text-sm">
                                                 %
                                               </span>
                                             </div>
                                             <div>
-                                              <h4 className="font-bold text-black text-sm">
+                                              <h4 className="font-semibold text-black text-sm">
                                                 {coupon.title}
                                               </h4>
                                               <p className="text-xs text-gray-600">
@@ -705,7 +705,7 @@
                                             </div>
                                           </div>
                                           <div className="text-right">
-                                            <div className="text-sm font-bold text-black">
+                                            <div className="text-sm font-semibold text-black">
                                               {coupon.type === "percentage"
                                                 ? `${coupon.discount}% OFF`
                                                 : `₹${coupon.discount} OFF`}
@@ -719,15 +719,15 @@
 
                                         <div className="flex items-center justify-between">
                                           <div className="bg-white border-2 border-dashed border-gray-400 px-4 py-2 rounded-lg">
-                                            <span className="font-mono text-sm font-bold text-black">
+                                            <span className="font-mono text-sm font-semibold text-black">
                                               {coupon.code}
                                             </span>
                                           </div>
                                           <Button
-                                            className={`px-6 py-2 rounded-lg font-bold transition-all duration-200 ${
+                                            className={`px-6 py-2 rounded-lg font-semibold transition-all duration-200 ${
                                               appliedCoupon?.code === coupon.code
                                                 ? "bg-gray-100 text-gray-500 border-2 border-gray-300"
-                                                : "bg-black hover:bg-gray-800 text-white shadow-md hover:shadow-lg transform hover:scale-105"
+                                                : "bg-slate-900 hover:bg-slate-800 text-white shadow-md hover:shadow-lg transform hover:scale-105"
                                             }`}
                                             onClick={() =>
                                               applyCouponFromSheet(coupon)
@@ -738,7 +738,7 @@
                                           >
                                             {appliedCoupon?.code === coupon.code ? (
                                               <div className="flex items-center space-x-1">
-                                                <div className="w-4 h-4 bg-black rounded-full flex items-center justify-center">
+                                                <div className="w-4 h-4 bg-[#1E293B] rounded-full flex items-center justify-center">
                                                   <span className="text-white text-xs">
                                                     ✓
                                                   </span>
@@ -768,16 +768,16 @@
                 </div>
 
                 {appliedCoupon ? (
-                  <div className="flex items-center justify-between p-4 bg-gray-900 border border-gray-700 rounded-xl">
+                  <div className="flex items-center justify-between p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-                        <span className="text-gray-900 font-bold text-sm">%</span>
+                      <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center">
+                        <span className="text-white font-semibold text-sm">%</span>
                       </div>
                       <div>
-                        <div className="font-semibold text-sm text-white">
+                        <div className="font-semibold text-sm text-emerald-950">
                           {appliedCoupon.code}
                         </div>
-                        <div className="text-gray-300 text-sm">
+                        <div className="text-emerald-700 text-sm">
                           ₹{discountAmount.toLocaleString()} Discount applied!
                         </div>
                       </div>
@@ -786,7 +786,7 @@
                       variant="ghost"
                       size="sm"
                       onClick={removeCouponHandler}
-                      className="text-red-400 hover:text-red-300 font-medium hover:bg-red-900/20"
+                      className="text-red-600 hover:text-red-700 font-medium hover:bg-red-50"
                     >
                       Remove
                     </Button>
@@ -805,7 +805,7 @@
                     </div>
                   )}
                   <div className="flex items-baseline space-x-1">
-                    <span className="text-xl font-bold text-black transition-all duration-300">
+                    <span className="text-xl font-semibold text-black transition-all duration-300">
                       ₹{displayTotal.toLocaleString()}
                     </span>
                     <span className="text-gray-600 text-sm transition-all duration-300">
@@ -908,7 +908,7 @@
                   router.push("/checkout");
                 }}
                 disabled={totalSelectedRooms === 0}
-                className="w-full mt-2 bg-black hover:bg-gray-800 text-white  py-4 rounded-lg mb-2 transition-all duration-300 hover:shadow-lg hover:transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full mt-2 bg-slate-900 hover:bg-slate-800 text-white  py-4 rounded-lg mb-2 transition-all duration-300 hover:shadow-lg hover:transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Reserve Now
               </Button>

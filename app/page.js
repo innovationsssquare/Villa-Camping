@@ -38,7 +38,7 @@ export default function Home() {
         {/* <WeekendGetaway/> */}
         {/* <DiscoverOffBeat/> */}
         <TrendingVideos/>
-        <PropertyReviews/>
+        {/* <PropertyReviews/> */}
         <WhyChooseUs/>
         <ListYourProperty />
         {/* <Experiences/>

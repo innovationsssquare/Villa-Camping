@@ -78,12 +78,12 @@ export default function Joyride() {
   const step = steps[currentStep];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45">
       <div className="relative w-full max-w-4xl h-full md:h-auto rounded-lg categorygradient2 p-8 shadow-lg md:p-8">
         {/* Close/Skip button - X on desktop, "Skip" text on mobile */}
         <button
           onClick={handleClose}
-          className="absolute right-4 top-4 rounded-full p-1 text-[#106C83] hover:bg-gray-100 md:text-gray-500"
+          className="absolute right-4 top-4 rounded-full p-1 text-[#1E293B] hover:bg-gray-100 md:text-gray-500"
         >
           <span className="hidden md:inline">
             <X className="h-5 w-5" />
@@ -99,7 +99,7 @@ export default function Joyride() {
               <div
                 key={index}
                 className={`h-1 w-8 rounded-full ${
-                  index === currentStep ? "bg-[#106C83]" : "bg-gray-300"
+                  index === currentStep ? "bg-[#1E293B]" : "bg-gray-300"
                 }`}
               />
             ))}
@@ -107,7 +107,7 @@ export default function Joyride() {
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             <div className="flex flex-col justify-center">
-              <h2 className="mb-4 text-3xl font-bold text-gray-800">
+              <h2 className="mb-4 text-3xl font-semibold text-gray-800">
                 {step.title}
               </h2>
               <p className="mb-8 text-gray-600">{step.description}</p>
@@ -124,7 +124,7 @@ export default function Joyride() {
                 )}
                 <Button
                   onClick={handleNext}
-                  className="flex-1 rounded-md bg-[#106C83] px-4 py-2 text-white hover:bg-[#106C83]"
+                  className="flex-1 rounded-md bg-[#1E293B] px-4 py-2 text-white hover:bg-[#1E293B]"
                 >
                   {step.buttonText}
                 </Button>
@@ -158,7 +158,7 @@ export default function Joyride() {
               />
             </div>
             <div className="mb-8 text-center mt-12">
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">
+              <h2 className="mb-4 text-2xl font-semibold text-gray-800">
                 {step.title}
               </h2>
               <p className="text-gray-600">{step.description}</p>
@@ -170,7 +170,7 @@ export default function Joyride() {
                 <div
                   key={index}
                   className={`h-2 w-2 rounded-full ${
-                    index === currentStep ? "bg-[#106C83]" : "bg-white"
+                    index === currentStep ? "bg-[#1E293B]" : "bg-white"
                   }`}
                 />
               ))}
@@ -191,7 +191,7 @@ export default function Joyride() {
               )}
               <Button
                 onClick={handleNext}
-                className="flex-1 rounded-md bg-[#106C83] px-4 py-2 text-white hover:bg-[#106C83]"
+                className="flex-1 rounded-md bg-[#1E293B] px-4 py-2 text-white hover:bg-[#1E293B]"
               >
                 {step.buttonText}
               </Button>

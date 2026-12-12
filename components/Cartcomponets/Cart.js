@@ -22,7 +22,7 @@ export default function CheckoutPage() {
     <div className="flex flex-col md:flex-row gap-12 md:py-12 py-20 md:px-8 px-4 w-full mx-auto">
       <div className="flex-1">
         {/* Delivery Address */}
-        <div className="bg-[#106C83] text-white p-4 rounded-lg mb-6 flex justify-between items-center">
+        <div className="bg-[#1E293B] text-white p-4 rounded-lg mb-6 flex justify-between items-center">
           <div className="flex items-start gap-2">
             <MapPin className="h-5 w-5 mt-0.5" />
             <div>
@@ -55,7 +55,7 @@ export default function CheckoutPage() {
                   <div className="flex justify-between">
                     <h3 className="font-medium text-lg">Product Name</h3>
                   </div>
-                  <p className="text-sm text-[#106C83]">Supplier Name</p>
+                  <p className="text-sm text-[#1E293B]">Supplier Name</p>
 
                   {/* <Select defaultValue="Small">
                       <SelectTrigger className="w-[120px] border border-gray-300">
@@ -82,7 +82,7 @@ export default function CheckoutPage() {
                   <div className="flex flex-wrap gap-3 mt-3">
                     <div className="flex items-center">
                       <button
-                        className="w-8 h-8 flex ring-1 items-center justify-center ring-[#106C83] rounded-md"
+                        className="w-8 h-8 flex ring-1 items-center justify-center ring-[#1E293B] rounded-md"
                         onClick={() =>
                           updateQuantity(index, quantities[index] - 1)
                         }
@@ -124,7 +124,7 @@ export default function CheckoutPage() {
               placeholder="Enter Coupon Code"
               className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
             />
-            <Button className="bg-white font-bold text-[#106C83] hover:bg-gray-50 hover:text-[#106C83] border-0">
+            <Button className="bg-white font-semibold text-[#1E293B] hover:bg-gray-50 hover:text-[#1E293B] border-0">
               Apply
             </Button>
           </div>
@@ -162,7 +162,7 @@ export default function CheckoutPage() {
           </div>
         </div>
 
-        <Button className="w-full text-white mt-6 bg-[#106C83] hover:bg-[#106C83]">
+        <Button className="w-full text-white mt-6 bg-[#1E293B] hover:bg-[#1E293B]">
           Pay Now
         </Button>
       </div>

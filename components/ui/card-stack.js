@@ -36,7 +36,7 @@ export const CardStack = ({
         return (
           <motion.div
             key={card.id}
-            className="absolute overflow-hidden dark:bg-black bg-white h-64 w-80 md:h-60 md:w-96 rounded-3xl p-4 shadow-xl border border-neutral-200 dark:border-white/[0.1] shadow-black/[0.1] dark:shadow-white/[0.05] flex flex-col justify-between cursor-grab active:cursor-grabbing"
+            className="absolute overflow-hidden bg-white h-64 w-80 md:h-60 md:w-96 rounded-3xl p-4 shadow-xl border border-slate-200 shadow-slate-900/[0.08] flex flex-col justify-between cursor-grab active:cursor-grabbing"
             style={{
               transformOrigin: "top center",
             }}
@@ -62,10 +62,10 @@ export const CardStack = ({
               rotate: (info) => info.offset.x / 10,
             }}
           >
-            <div className="font-normal text-neutral-700 dark:text-neutral-200">{card.content}</div>
+            <div className="font-normal text-slate-700">{card.content}</div>
             <div>
-              <p className="text-neutral-500 font-medium dark:text-white">{card.name}</p>
-              <p className="text-neutral-400 font-normal dark:text-neutral-200">{card.designation}</p>
+              <p className="text-slate-500 font-medium">{card.name}</p>
+              <p className="text-slate-400 font-normal">{card.designation}</p>
             </div>
           </motion.div>
         )

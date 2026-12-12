@@ -737,7 +737,7 @@ const PropertyBooking = () => {
             contact: customerDetails?.mobile || "",
           },
           theme: {
-            color: "#ff6900",
+            color: "#1E293B",
           },
           modal: {
             ondismiss: function () {
@@ -899,20 +899,20 @@ const PropertyBooking = () => {
             <div className="flex items-center gap-3 bg-neutral-100/80 px-4 py-1.5 rounded-full border border-neutral-200/60 text-xs font-semibold">
               <span className="text-neutral-500">1. Select Stay</span>
               <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-              <span className="text-[#ff6900] flex items-center gap-1 font-bold">
-                <Lock className="w-3 h-3 text-[#ff6900]" />
+              <span className="text-[#1E293B] flex items-center gap-1 font-semibold">
+                <Lock className="w-3 h-3 text-[#1E293B]" />
                 2. Review & Secure Checkout
               </span>
             </div>
 
             {/* Assistance Contact */}
             <div className="flex items-center gap-2 text-xs font-medium text-neutral-600">
-              <div className="w-7 h-7 rounded-full bg-orange-50 text-[#ff6900] flex items-center justify-center">
+              <div className="w-7 h-7 rounded-full bg-slate-50 text-[#1E293B] flex items-center justify-center">
                 <Phone className="w-3.5 h-3.5" />
               </div>
               <div>
-                <span className="text-neutral-400 block text-[10px] uppercase font-bold tracking-wider">Assistance</span>
-                <span className="font-bold text-neutral-800">+91 8669186483</span>
+                <span className="text-neutral-400 block text-[10px] uppercase font-semibold tracking-wider">Assistance</span>
+                <span className="font-semibold text-neutral-800">+91 8669186483</span>
               </div>
             </div>
           </div>
@@ -923,25 +923,25 @@ const PropertyBooking = () => {
       <div className="bg-white border-b border-neutral-200/60 py-2.5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center text-xs text-neutral-500">
-            <Link href="/" className="hover:text-[#ff6900] transition-colors">
+            <Link href="/" className="hover:text-[#1E293B] transition-colors">
               Home
             </Link>
             <span className="mx-2 text-neutral-300">/</span>
             <Link
               href={`/category/${getCategorySlug()}`}
-              className="hover:text-[#ff6900] transition-colors capitalize"
+              className="hover:text-[#1E293B] transition-colors capitalize"
             >
               {getCategorySlug()}
             </Link>
             <span className="mx-2 text-neutral-300">/</span>
             <Link
               href={getPropertyDetailRoute()}
-              className="hover:text-[#ff6900] transition-colors font-medium text-neutral-700 truncate max-w-xs"
+              className="hover:text-[#1E293B] transition-colors font-medium text-neutral-700 truncate max-w-xs"
             >
               {property?.name || "Stay Details"}
             </Link>
             <span className="mx-2 text-neutral-300">/</span>
-            <span className="text-[#ff6900] font-semibold">Checkout</span>
+            <span className="text-[#1E293B] font-semibold">Checkout</span>
           </div>
         </div>
       </div>
@@ -968,30 +968,30 @@ const PropertyBooking = () => {
                       <Home className="w-8 h-8" />
                     </div>
                   )}
-                  <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider">
+                  <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold uppercase tracking-wider">
                     {property?.categoryName || propertyType || "Stay"}
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-[#ff6900] border border-orange-200/60">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-50 text-[#1E293B] border border-slate-200/60">
                       <Sparkles className="w-3 h-3" />
                       {getPropertyTypeLabel()}
                     </span>
-                    <div className="flex items-center gap-1 text-xs bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full border border-amber-200/60 font-semibold">
+                    <div className="flex items-center gap-1 text-xs bg-slate-100 text-[#1E293B] px-2 py-0.5 rounded-full border border-slate-200 font-semibold">
                       <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                       <span>{propertyRating}</span>
-                      <span className="text-amber-600 text-[10px] font-normal">/5</span>
+                      <span className="text-slate-500 text-[10px] font-normal">/5</span>
                     </div>
                   </div>
 
-                  <h1 className="text-xl sm:text-2xl font-black text-neutral-900 truncate">
+                  <h1 className="text-xl sm:text-2xl font-semibold text-neutral-900 truncate">
                     {property?.name || "Exclusive Luxury Stay"}
                   </h1>
 
                   <div className="flex items-center gap-1.5 text-xs text-neutral-500 mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                     <span className="truncate">
                       {property?.address?.area ? `${property.address.area}, ` : ""}
                       {property?.address?.city || "Maharashtra, India"}
@@ -1003,7 +1003,7 @@ const PropertyBooking = () => {
                     <span>•</span>
                     <Link
                       href={getPropertyDetailRoute()}
-                      className="text-[#ff6900] hover:underline font-semibold text-xs inline-flex items-center gap-0.5"
+                      className="text-[#1E293B] hover:underline font-semibold text-xs inline-flex items-center gap-0.5"
                     >
                       View property details <ArrowRight className="w-3 h-3" />
                     </Link>
@@ -1016,10 +1016,10 @@ const PropertyBooking = () => {
             <Card className="p-6 bg-white border border-neutral-200/80 rounded-3xl shadow-xs">
               <div className="flex items-center justify-between border-b border-neutral-100 pb-4 mb-5">
                 <div>
-                  <h2 className="text-lg font-bold text-neutral-900">Your Stay Itinerary</h2>
+                  <h2 className="text-lg font-semibold text-neutral-900">Your Stay Itinerary</h2>
                   <p className="text-xs text-neutral-500">Confirmed dates, timings, and reserved accommodation</p>
                 </div>
-                <Badge className="bg-orange-50 text-[#ff6900] border-orange-200/70 font-bold px-3 py-1 rounded-full text-xs">
+                <Badge className="bg-slate-50 text-[#1E293B] border-slate-200/70 font-semibold px-3 py-1 rounded-full text-xs">
                   {nights} {nights === 1 ? "Night" : "Nights"} Stay
                 </Badge>
               </div>
@@ -1028,11 +1028,11 @@ const PropertyBooking = () => {
                 {/* Check In */}
                 <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-150 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-neutral-400 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Check-In</span>
-                    <Calendar className="w-4 h-4 text-[#ff6900]" />
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Check-In</span>
+                    <Calendar className="w-4 h-4 text-[#1E293B]" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-neutral-900">{formatDate(checkInDate)}</div>
+                    <div className="text-sm font-semibold text-neutral-900">{formatDate(checkInDate)}</div>
                     <div className="text-xs text-neutral-500 flex items-center gap-1 mt-0.5">
                       <Clock className="w-3 h-3 text-neutral-400" />
                       <span>From 02:00 PM</span>
@@ -1043,11 +1043,11 @@ const PropertyBooking = () => {
                 {/* Check Out */}
                 <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-150 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-neutral-400 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Check-Out</span>
-                    <Calendar className="w-4 h-4 text-[#ff6900]" />
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Check-Out</span>
+                    <Calendar className="w-4 h-4 text-[#1E293B]" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-neutral-900">{formatDate(checkOutDate)}</div>
+                    <div className="text-sm font-semibold text-neutral-900">{formatDate(checkOutDate)}</div>
                     <div className="text-xs text-neutral-500 flex items-center gap-1 mt-0.5">
                       <Clock className="w-3 h-3 text-neutral-400" />
                       <span>Until 11:00 AM</span>
@@ -1058,11 +1058,11 @@ const PropertyBooking = () => {
                 {/* Guests */}
                 <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-150 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-neutral-400 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Guests</span>
-                    <Users className="w-4 h-4 text-[#ff6900]" />
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Guests</span>
+                    <Users className="w-4 h-4 text-[#1E293B]" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-neutral-900">{totalGuests} Guests</div>
+                    <div className="text-sm font-semibold text-neutral-900">{totalGuests} Guests</div>
                     <div className="text-xs text-neutral-500 mt-0.5">
                       {guestCounts.adults} Adults{guestCounts.children > 0 ? `, ${guestCounts.children} Children` : ""}
                       {guestCounts.infants > 0 ? `, ${guestCounts.infants} Infants` : ""}
@@ -1074,7 +1074,7 @@ const PropertyBooking = () => {
               {/* Reserved Accommodations pill list */}
               <div className="mt-4 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs">
                 <span className="font-semibold text-neutral-600">Reserved Units:</span>
-                <span className="font-bold text-neutral-900 bg-orange-50/70 border border-orange-200/60 px-3 py-1 rounded-full text-[#ff6900]">
+                <span className="font-semibold text-neutral-900 bg-slate-50/70 border border-slate-200/60 px-3 py-1 rounded-full text-[#1E293B]">
                   {getAccommodationSummary()}
                 </span>
               </div>
@@ -1103,7 +1103,7 @@ const PropertyBooking = () => {
             <Card className="p-6 bg-white border border-neutral-200/80 rounded-3xl shadow-xs">
               <div className="flex items-center justify-between border-b border-neutral-100 pb-4 mb-4">
                 <div>
-                  <h2 className="text-lg font-bold text-neutral-900">Primary Guest & Contact</h2>
+                  <h2 className="text-lg font-semibold text-neutral-900">Primary Guest & Contact</h2>
                   <p className="text-xs text-neutral-500">Booking confirmation & key access details will be sent here</p>
                 </div>
                 <Button
@@ -1111,7 +1111,7 @@ const PropertyBooking = () => {
                   variant="outline"
                   size="sm"
                   onClick={() => setShowVerifyDialog(true)}
-                  className="rounded-full border-neutral-300 text-xs font-bold hover:border-[#ff6900] hover:text-[#ff6900] flex items-center gap-1.5 cursor-pointer"
+                  className="rounded-full border-neutral-300 text-xs font-semibold hover:border-[#1E293B] hover:text-[#1E293B] flex items-center gap-1.5 cursor-pointer"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   {isGuestDetailsComplete() ? "Edit Details" : "Add Details"}
@@ -1119,31 +1119,31 @@ const PropertyBooking = () => {
               </div>
 
               {isGuestDetailsComplete() ? (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-orange-50/40 border border-orange-100/80 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-slate-50/40 border border-slate-200/80 text-xs">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">Lead Guest</span>
-                    <span className="font-bold text-neutral-900 mt-0.5 block truncate">
+                    <span className="text-[10px] uppercase font-semibold text-neutral-400 block tracking-wider">Lead Guest</span>
+                    <span className="font-semibold text-neutral-900 mt-0.5 block truncate">
                       {customerDetails.firstName} {customerDetails.lastName}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">Mobile</span>
-                    <span className="font-bold text-neutral-900 mt-0.5 block truncate">
+                    <span className="text-[10px] uppercase font-semibold text-neutral-400 block tracking-wider">Mobile</span>
+                    <span className="font-semibold text-neutral-900 mt-0.5 block truncate">
                       +91 {customerDetails.mobile}
                     </span>
                   </div>
                   {customerDetails.email ? (
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">Email</span>
-                      <span className="font-bold text-neutral-900 mt-0.5 block truncate">
+                      <span className="text-[10px] uppercase font-semibold text-neutral-400 block tracking-wider">Email</span>
+                      <span className="font-semibold text-neutral-900 mt-0.5 block truncate">
                         {customerDetails.email}
                       </span>
                     </div>
                   ) : null}
                   {customerDetails.city ? (
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block tracking-wider">City</span>
-                      <span className="font-bold text-neutral-900 mt-0.5 block truncate">
+                      <span className="text-[10px] uppercase font-semibold text-neutral-400 block tracking-wider">City</span>
+                      <span className="font-semibold text-neutral-900 mt-0.5 block truncate">
                         {customerDetails.city}
                       </span>
                     </div>
@@ -1152,18 +1152,18 @@ const PropertyBooking = () => {
               ) : (
                 <div
                   onClick={() => setShowVerifyDialog(true)}
-                  className="p-4 rounded-2xl border border-dashed border-orange-300 bg-orange-50/40 flex items-center justify-between cursor-pointer hover:bg-orange-50/70 transition-colors"
+                  className="p-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/40 flex items-center justify-between cursor-pointer hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#ff6900] text-white flex items-center justify-center font-bold text-sm">
+                    <div className="w-9 h-9 rounded-full bg-[#1E293B] text-white flex items-center justify-center font-semibold text-sm">
                       !
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-neutral-900">Guest details incomplete</p>
+                      <p className="text-sm font-semibold text-neutral-900">Guest details incomplete</p>
                       <p className="text-xs text-neutral-500">Click to fill your name, phone number & email for booking confirmation.</p>
                     </div>
                   </div>
-                  <Button size="sm" className="bg-[#ff6900] hover:bg-[#e05d00] text-white rounded-xl text-xs font-bold">
+                  <Button size="sm" className="bg-[#1E293B] hover:bg-[#0F172A] text-white rounded-xl text-xs font-semibold">
                     Enter Details
                   </Button>
                 </div>
@@ -1176,30 +1176,30 @@ const PropertyBooking = () => {
               <Card className="p-6 bg-white border border-neutral-200/80 rounded-3xl shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-slate-50 text-[#1E293B] flex items-center justify-center">
                       <CookingPot className="w-4 h-4" />
                     </div>
                     <div>
-                      <h2 className="text-base font-bold text-neutral-900">Campfire Dining & Meals Package</h2>
+                      <h2 className="text-base font-semibold text-neutral-900">Campfire Dining & Meals Package</h2>
                       <p className="text-xs text-neutral-500">Delicious barbecue, campfire dinner, and morning breakfast</p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/80">
+                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/80">
                     Included in Stay
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 rounded-2xl bg-neutral-50 border border-neutral-200/70">
-                    <span className="font-bold text-neutral-900 block flex items-center gap-1.5 mb-1">
-                      <Coffee className="w-3.5 h-3.5 text-[#ff6900]" /> Evening Snacks & Tea
+                    <span className="font-semibold text-neutral-900 block flex items-center gap-1.5 mb-1">
+                      <Coffee className="w-3.5 h-3.5 text-[#1E293B]" /> Evening Snacks & Tea
                     </span>
                     <p className="text-neutral-600">{property.meals.eveningSnacks || "Hot tea, coffee, and freshly made snacks"}</p>
                   </div>
 
                   <div className="p-3 rounded-2xl bg-neutral-50 border border-neutral-200/70">
-                    <span className="font-bold text-neutral-900 block flex items-center gap-1.5 mb-1">
-                      <Flame className="w-3.5 h-3.5 text-[#ff6900]" /> Live Campfire Barbecue
+                    <span className="font-semibold text-neutral-900 block flex items-center gap-1.5 mb-1">
+                      <Flame className="w-3.5 h-3.5 text-[#1E293B]" /> Live Campfire Barbecue
                     </span>
                     <p className="text-neutral-600">
                       {property.meals.bbq?.veg && <span>Veg: {property.meals.bbq.veg} • </span>}
@@ -1209,8 +1209,8 @@ const PropertyBooking = () => {
                   </div>
 
                   <div className="p-3 rounded-2xl bg-neutral-50 border border-neutral-200/70">
-                    <span className="font-bold text-neutral-900 block flex items-center gap-1.5 mb-1">
-                      <Utensils className="w-3.5 h-3.5 text-[#ff6900]" /> Campfire Dinner Buffet
+                    <span className="font-semibold text-neutral-900 block flex items-center gap-1.5 mb-1">
+                      <Utensils className="w-3.5 h-3.5 text-[#1E293B]" /> Campfire Dinner Buffet
                     </span>
                     <p className="text-neutral-600">
                       {property.meals.dinner?.veg && <span>Veg: {property.meals.dinner.veg} • </span>}
@@ -1220,8 +1220,8 @@ const PropertyBooking = () => {
                   </div>
 
                   <div className="p-3 rounded-2xl bg-neutral-50 border border-neutral-200/70">
-                    <span className="font-bold text-neutral-900 block flex items-center gap-1.5 mb-1">
-                      <Coffee className="w-3.5 h-3.5 text-[#ff6900]" /> Next Day Breakfast
+                    <span className="font-semibold text-neutral-900 block flex items-center gap-1.5 mb-1">
+                      <Coffee className="w-3.5 h-3.5 text-[#1E293B]" /> Next Day Breakfast
                     </span>
                     <p className="text-neutral-600">{property.meals.nextDayBreakfast || "Hot morning breakfast, tea & coffee"}</p>
                   </div>
@@ -1231,24 +1231,24 @@ const PropertyBooking = () => {
               /* Paid Meal Package with Interactive Selection Option */
               <Card className={`p-6 rounded-3xl shadow-xs transition-all ${
                 isMealPackageSelected
-                  ? "bg-gradient-to-br from-white to-orange-50/30 border-2 border-[#ff6900]"
+                  ? "bg-gradient-to-br from-white to-slate-50 border-2 border-[#1E293B]"
                   : "bg-white border border-neutral-200/80 hover:border-neutral-300"
               }`}>
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div className="flex items-start gap-3">
                     <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
                       isMealPackageSelected
-                        ? "bg-[#ff6900] text-white shadow-md shadow-orange-500/20"
-                        : "bg-orange-50 text-[#ff6900]"
+                        ? "bg-[#1E293B] text-white shadow-md shadow-slate-900/10"
+                        : "bg-slate-50 text-[#1E293B]"
                     }`}>
                       <Utensils className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="text-base font-bold text-neutral-900">
+                        <h2 className="text-base font-semibold text-neutral-900">
                           Gourmet Meal Package
                         </h2>
-                        <Badge className="bg-orange-100 text-orange-800 border-none font-bold text-[10px] px-2 py-0.5 rounded-full">
+                        <Badge className="bg-slate-100 text-slate-800 border-none font-semibold text-[10px] px-2 py-0.5 rounded-full">
                           Optional Add-on
                         </Badge>
                       </div>
@@ -1261,10 +1261,10 @@ const PropertyBooking = () => {
                   <Button
                     type="button"
                     onClick={() => setIsMealPackageSelected(!isMealPackageSelected)}
-                    className={`rounded-xl text-xs font-bold px-4 py-2 shrink-0 transition-all cursor-pointer ${
+                    className={`rounded-xl text-xs font-semibold px-4 py-2 shrink-0 transition-all cursor-pointer ${
                       isMealPackageSelected
                         ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
-                        : "bg-neutral-900 hover:bg-black text-white"
+                        : "bg-slate-900 hover:bg-slate-800 text-white"
                     }`}
                   >
                     {isMealPackageSelected ? (
@@ -1283,9 +1283,9 @@ const PropertyBooking = () => {
                     {foodOptions.available.map((course, idx) => (
                       <span
                         key={idx}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50/80 border border-orange-100 text-xs font-bold text-orange-900"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50/80 border border-slate-200 text-xs font-semibold text-slate-900"
                       >
-                        <CheckCircle className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                        <CheckCircle className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                         <span>{course}</span>
                       </span>
                     ))}
@@ -1311,8 +1311,8 @@ const PropertyBooking = () => {
                     )}
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="text-[11px] text-neutral-400 block uppercase font-bold">Total Meal Add-on</span>
-                    <span className="text-base font-black text-neutral-900">
+                    <span className="text-[11px] text-neutral-400 block uppercase font-semibold">Total Meal Add-on</span>
+                    <span className="text-base font-semibold text-neutral-900">
                       {formatRupee(totalMealCharge)}
                     </span>
                   </div>
@@ -1333,11 +1333,11 @@ const PropertyBooking = () => {
                       <Utensils className="w-4 h-4" />
                     </div>
                     <div>
-                      <h2 className="text-base font-bold text-neutral-900">Complimentary Meals Package</h2>
+                      <h2 className="text-base font-semibold text-neutral-900">Complimentary Meals Package</h2>
                       <p className="text-xs text-neutral-500">Delicious home-style vegetarian & non-vegetarian culinary options</p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/80">
+                  <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/80">
                     Included in Stay
                   </span>
                 </div>
@@ -1347,7 +1347,7 @@ const PropertyBooking = () => {
                     {foodOptions.available.map((course, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs font-bold text-emerald-800"
+                        className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs font-semibold text-emerald-800"
                       >
                         <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>{course}</span>
@@ -1364,7 +1364,7 @@ const PropertyBooking = () => {
 
             {/* Card 5: Special Requests */}
             <Card className="p-6 bg-white border border-neutral-200/80 rounded-3xl shadow-xs">
-              <h2 className="text-base font-bold text-neutral-900 mb-1">Any Special Requests?</h2>
+              <h2 className="text-base font-semibold text-neutral-900 mb-1">Any Special Requests?</h2>
               <p className="text-xs text-neutral-500 mb-3">
                 Let us know if you are celebrating an occasion (Birthday, Anniversary, Family Reunion) or have specific arrival instructions.
               </p>
@@ -1372,19 +1372,19 @@ const PropertyBooking = () => {
                 placeholder="Write your special requests here (e.g. Birthday decoration, late check-in request, Jain food requirements)..."
                 value={specialRequests || ""}
                 onChange={(e) => dispatch(setSpecialRequests(e.target.value))}
-                className="w-full min-h-[90px] rounded-2xl border-neutral-200 text-sm focus:border-[#ff6900] focus:ring-2 focus:ring-[#ff6900]/20 resize-none p-3.5"
+                className="w-full min-h-[90px] rounded-2xl border-neutral-200 text-sm focus:border-[#1E293B] focus:ring-2 focus:ring-[#1E293B]/20 resize-none p-3.5"
               />
             </Card>
 
             {/* Card 6: Cancellation Policy & Stay Rules */}
             <Card className="p-6 bg-white border border-neutral-200/80 rounded-3xl shadow-xs">
-              <div className="flex items-center gap-2 text-base font-bold text-neutral-900 mb-3">
-                <ShieldCheck className="w-5 h-5 text-[#ff6900]" />
+              <div className="flex items-center gap-2 text-base font-semibold text-neutral-900 mb-3">
+                <ShieldCheck className="w-5 h-5 text-[#1E293B]" />
                 <h2>Cancellation Policy & Guidelines</h2>
               </div>
               <div className="space-y-2.5 text-xs text-neutral-600">
                 <div className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#ff6900] mt-1.5 shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#1E293B] mt-1.5 shrink-0" />
                   <span>
                     <strong>Free Cancellation:</strong> Cancel up to 48 hours before check-in date for a 100% full refund.
                   </span>
@@ -1410,8 +1410,8 @@ const PropertyBooking = () => {
             <Card className="bg-white border border-neutral-200/90 rounded-3xl shadow-lg shadow-neutral-200/50 p-6 space-y-5">
               <div className="border-b border-neutral-100 pb-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-neutral-900">Price Summary</h2>
-                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                  <h2 className="text-lg font-semibold text-neutral-900">Price Summary</h2>
+                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
                     Zero Convenience Fee
                   </span>
                 </div>
@@ -1424,7 +1424,7 @@ const PropertyBooking = () => {
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between items-center text-neutral-700">
                   <span>Stay Charges ({nights} {nights === 1 ? "night" : "nights"})</span>
-                  <span className="font-bold text-neutral-900">{formatRupee(basePrice)}</span>
+                  <span className="font-semibold text-neutral-900">{formatRupee(basePrice)}</span>
                 </div>
 
                 {appliedCoupon && (
@@ -1433,19 +1433,19 @@ const PropertyBooking = () => {
                       <Tag className="w-3.5 h-3.5" />
                       Coupon Discount ({appliedCoupon.code})
                     </span>
-                    <span className="font-black text-sm">(-) {formatRupee(discountAmount)}</span>
+                    <span className="font-semibold text-sm">(-) {formatRupee(discountAmount)}</span>
                   </div>
                 )}
 
                 {selectedEvent && (
-                  <div className="flex justify-between items-center text-neutral-700 bg-orange-50/60 p-2.5 rounded-xl border border-orange-200/80">
+                  <div className="flex justify-between items-center text-neutral-700 bg-slate-50/60 p-2.5 rounded-xl border border-slate-200/80">
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800">
-                      <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                       {selectedEvent.title} ({eventAttendees} {eventAttendees === 1 ? "guest" : "guests"})
                     </span>
-                    <span className="font-bold text-xs text-neutral-900">
+                    <span className="font-semibold text-xs text-neutral-900">
                       {selectedEvent.isIncludedInStay || selectedEvent.pricePerPerson === 0 ? (
-                        <span className="text-emerald-600 font-bold">Included Free</span>
+                        <span className="text-emerald-600 font-semibold">Included Free</span>
                       ) : (
                         `(+) ${formatRupee(eventExtraCharge)}`
                       )}
@@ -1454,12 +1454,12 @@ const PropertyBooking = () => {
                 )}
 
                 {isMealPackageSelected && mealExtraCharge > 0 && (
-                  <div className="flex justify-between items-center text-neutral-700 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80">
+                  <div className="flex justify-between items-center text-neutral-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800">
-                      <Utensils className="w-3.5 h-3.5 text-amber-600" />
+                      <Utensils className="w-3.5 h-3.5 text-[#1E293B]" />
                       All-Day Meals ({mealNights} {mealNights === 1 ? "day" : "days"})
                     </span>
-                    <span className="font-bold text-xs text-neutral-900">
+                    <span className="font-semibold text-xs text-neutral-900">
                       (+) {formatRupee(mealExtraCharge)}
                     </span>
                   </div>
@@ -1469,7 +1469,7 @@ const PropertyBooking = () => {
                   <span className="flex items-center gap-1 text-xs text-neutral-500">
                     GST & Hospitality Tax (18%)
                   </span>
-                  <span className="font-bold text-neutral-900">{formatRupee(taxAmount)}</span>
+                  <span className="font-semibold text-neutral-900">{formatRupee(taxAmount)}</span>
                 </div>
               </div>
 
@@ -1480,7 +1480,7 @@ const PropertyBooking = () => {
                     <div className="flex items-center gap-2">
                       <Percent className="w-4 h-4 text-emerald-600" />
                       <div>
-                        <div className="text-xs font-bold text-emerald-900">{appliedCoupon.code} Applied</div>
+                        <div className="text-xs font-semibold text-emerald-900">{appliedCoupon.code} Applied</div>
                         <div className="text-[11px] text-emerald-700">You saved {formatRupee(discountAmount)}!</div>
                       </div>
                     </div>
@@ -1489,7 +1489,7 @@ const PropertyBooking = () => {
                       variant="ghost"
                       size="sm"
                       onClick={handleRemoveCouponClick}
-                      className="text-xs text-red-600 hover:text-red-700 hover:bg-red-50 font-bold h-7 px-2"
+                      className="text-xs text-red-600 hover:text-red-700 hover:bg-red-50 font-semibold h-7 px-2"
                     >
                       Remove
                     </Button>
@@ -1498,13 +1498,13 @@ const PropertyBooking = () => {
                   <button
                     type="button"
                     onClick={() => setIsCouponsDrawerOpen(true)}
-                    className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-orange-50/80 hover:bg-orange-100/70 border border-orange-200/80 text-[#ff6900] transition-colors cursor-pointer group"
+                    className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/80 hover:bg-slate-100 border border-slate-200/80 text-[#1E293B] transition-colors cursor-pointer group"
                   >
-                    <div className="flex items-center gap-2 text-xs font-bold">
-                      <Ticket className="w-4 h-4 text-[#ff6900] group-hover:rotate-12 transition-transform" />
+                    <div className="flex items-center gap-2 text-xs font-semibold">
+                      <Ticket className="w-4 h-4 text-[#1E293B] group-hover:rotate-12 transition-transform" />
                       <span>View Coupons & Offers</span>
                     </div>
-                    <div className="flex items-center gap-1 text-xs font-bold text-[#ff6900]">
+                    <div className="flex items-center gap-1 text-xs font-semibold text-[#1E293B]">
                       <span>Apply</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
@@ -1517,11 +1517,11 @@ const PropertyBooking = () => {
               {/* Total Payable */}
               <div className="flex justify-between items-baseline pt-1">
                 <div>
-                  <span className="text-sm font-bold text-neutral-900 block">Total Amount</span>
+                  <span className="text-sm font-semibold text-neutral-900 block">Total Amount</span>
                   <span className="text-xs text-neutral-400">Inclusive of all taxes</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-black text-[#ff6900] tracking-tight block">
+                  <span className="text-2xl font-semibold text-[#1E293B] tracking-tight block">
                     {formatRupee(finalPayableTotal)}
                   </span>
                 </div>
@@ -1533,25 +1533,25 @@ const PropertyBooking = () => {
                 className={`p-3 rounded-2xl border transition-all duration-300 flex items-start gap-2.5 ${
                   acceptedTerms
                     ? "bg-emerald-50/40 border-emerald-300 text-neutral-900"
-                    : "bg-orange-50/50 border-orange-200 text-neutral-900"
+                    : "bg-slate-50/50 border-slate-200 text-neutral-900"
                 }`}
               >
                 <Checkbox
                   id="terms-desktop"
                   checked={acceptedTerms}
                   onCheckedChange={(checked) => dispatch(setAcceptedTerms(Boolean(checked)))}
-                  className="mt-0.5 h-4.5 w-4.5 border-neutral-400 data-[state=checked]:bg-[#ff6900] data-[state=checked]:border-[#ff6900]"
+                  className="mt-0.5 h-4.5 w-4.5 border-neutral-400 data-[state=checked]:bg-[#1E293B] data-[state=checked]:border-[#1E293B]"
                 />
                 <label
                   htmlFor="terms-desktop"
                   className="text-xs text-neutral-700 leading-relaxed cursor-pointer select-none flex-1"
                 >
                   I have read and accept the{" "}
-                  <Link href="/terms-of-service" target="_blank" className="text-[#ff6900] hover:underline font-bold">
+                  <Link href="/terms-of-service" target="_blank" className="text-[#1E293B] hover:underline font-semibold">
                     Terms & Conditions
                   </Link>
                   ,{" "}
-                  <Link href="/cancellation-policy" target="_blank" className="text-[#ff6900] hover:underline font-bold">
+                  <Link href="/cancellation-policy" target="_blank" className="text-[#1E293B] hover:underline font-semibold">
                     Cancellation Policy
                   </Link>{" "}
                   and House Rules.
@@ -1573,9 +1573,9 @@ const PropertyBooking = () => {
                     const el = document.getElementById("terms-container-desktop") || document.getElementById("terms-desktop");
                     if (el) {
                       el.scrollIntoView({ behavior: "smooth", block: "center" });
-                      el.classList.add("ring-2", "ring-orange-500", "ring-offset-2");
+                      el.classList.add("ring-2", "ring-[#1E293B]", "ring-offset-2");
                       setTimeout(() => {
-                        el.classList.remove("ring-2", "ring-orange-500", "ring-offset-2");
+                        el.classList.remove("ring-2", "ring-[#1E293B]", "ring-offset-2");
                       }, 2500);
                     }
                     return;
@@ -1586,7 +1586,7 @@ const PropertyBooking = () => {
                     handleProceedToPayment();
                   }
                 }}
-                className="w-full py-4 h-auto rounded-2xl bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white font-black text-base shadow-lg shadow-orange-500/25 transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+                className="w-full py-4 h-auto rounded-2xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white font-semibold text-base shadow-lg shadow-slate-900/15 transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
               >
                 {loadingg ? (
                   <span>Processing Payment...</span>
@@ -1630,7 +1630,7 @@ const PropertyBooking = () => {
         onOpenChange={() => setopenmodal(!openmodel)}
       >
         <ModalContent>
-          <ModalHeader className="flex flex-col gap-1 text-center font-bold text-neutral-900">
+          <ModalHeader className="flex flex-col gap-1 text-center font-semibold text-neutral-900">
             Dates Not Selected
           </ModalHeader>
           <ModalBody className="text-neutral-600 text-center text-sm">
@@ -1639,7 +1639,7 @@ const PropertyBooking = () => {
           <ModalFooter className="flex justify-center items-center">
             <Button
               onClick={() => router.back()}
-              className="px-8 py-2 rounded-xl bg-neutral-900 text-white hover:bg-black font-semibold text-sm transition duration-200"
+              className="px-8 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 font-semibold text-sm transition duration-200"
             >
               Back to Stay
             </Button>

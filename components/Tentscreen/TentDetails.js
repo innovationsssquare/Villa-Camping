@@ -45,10 +45,10 @@ const TentDetails = () => {
   ) || 10;
 
   return (
-    <div className="p-3 space-y-3 w-full overflow-hidden">
+    <div className="relative z-10 -mt-6 rounded-t-3xl bg-white pt-5 px-4 pb-3 space-y-3 w-full overflow-hidden shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
       {/* Title and Location */}
       <div>
-        <h1 className="text-xl font-bold text-neutral-900">
+        <h1 className="text-xl font-semibold text-neutral-900">
           {camping?.name} {camping?.address?.addressLine ? `- ${camping.address.addressLine}` : ""}
         </h1>
         <div className="flex justify-between items-center mt-0.5">
@@ -60,7 +60,7 @@ const TentDetails = () => {
               href={camping.brochure}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 flex justify-center items-center gap-1.5 text-[#ff6900] text-xs font-semibold bg-orange-50 border border-orange-200/80 hover:bg-orange-100 px-3 py-1.5 rounded-lg shadow-2xs transition-colors"
+              className="mt-1 flex justify-center items-center gap-1.5 text-[#1E293B] text-xs font-semibold bg-slate-50 border border-slate-200/80 hover:bg-slate-100 px-3 py-1.5 rounded-lg shadow-2xs transition-colors"
             >
               <FaFilePdf /> View Brochure
             </a>
@@ -70,18 +70,18 @@ const TentDetails = () => {
 
       {/* Rating and Reviews */}
       <div className="flex items-center space-x-3">
-        <div className="bg-orange-50/80 border border-orange-200/70 px-2.5 py-0.5 rounded-full">
-          <span className="text-xs font-bold text-orange-800">Guest Favourite</span>
+        <div className="bg-slate-50/80 border border-slate-200/70 px-2.5 py-0.5 rounded-full">
+          <span className="text-xs font-semibold text-slate-800">Guest Favourite</span>
         </div>
         <div className="flex items-center space-x-1">
           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-          <span className="font-bold text-sm text-gray-900">{rating}</span>
+          <span className="font-semibold text-sm text-gray-900">{rating}</span>
           <span className="text-gray-400 text-xs">/ 5</span>
         </div>
         <Link
           href="#reviews"
           scroll={true}
-          className="text-[#ff6900] text-xs font-semibold underline underline-offset-2"
+          className="text-[#1E293B] text-xs font-semibold underline underline-offset-2"
         >
           {reviewCount} Reviews
         </Link>
@@ -90,16 +90,16 @@ const TentDetails = () => {
       {/* Campsite Accommodation Details Badges */}
       <div className="flex items-center w-full space-x-2 text-xs">
         <div className="flex-1 flex items-center justify-center py-2 px-2 gap-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/60 font-medium text-gray-800">
-          <Users className="w-3.5 h-3.5 text-[#ff6900]" />
+          <Users className="w-3.5 h-3.5 text-[#1E293B]" />
           <span>Up to {totalMaxCapacity} Guests</span>
         </div>
         <div className="flex-1 flex items-center justify-center py-2 px-2 gap-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/60 font-medium text-gray-800">
-          <Tent className="w-3.5 h-3.5 text-[#ff6900]" />
+          <Tent className="w-3.5 h-3.5 text-[#1E293B]" />
           <span>{totalTentsCount} Tents</span>
         </div>
         {camping?.baths > 0 && (
           <div className="flex-1 flex items-center justify-center py-2 px-2 gap-1.5 rounded-xl bg-neutral-100/90 border border-neutral-200/60 font-medium text-gray-800">
-            <Bath className="w-3.5 h-3.5 text-[#ff6900]" />
+            <Bath className="w-3.5 h-3.5 text-[#1E293B]" />
             <span>{camping.baths} Baths</span>
           </div>
         )}
@@ -134,10 +134,10 @@ const TentDetails = () => {
               className="text-center relative flex flex-col items-center"
             >
               <div className="w-12 h-12 bg-white border border-neutral-200 rounded-xl flex items-center justify-center mb-1.5 shadow-2xs relative">
-                <CustomAmenityIcon name={amenity} className="w-5 h-5 text-[#ff6900]" />
+                <CustomAmenityIcon name={amenity} className="w-5 h-5 text-[#1E293B]" />
                 {index === 4 && camping.topamenities.length > 5 && (
-                  <div className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#ff6900] text-white rounded-full flex items-center justify-center shadow-xs">
-                    <span className="text-[10px] font-bold">
+                  <div className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#1E293B] text-white rounded-full flex items-center justify-center shadow-xs">
+                    <span className="text-[10px] font-semibold">
                       +{camping?.amenities?.length - 4}
                     </span>
                   </div>

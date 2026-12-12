@@ -38,7 +38,7 @@ const SettingItem = ({
         <button
           onClick={() => onToggle?.(!isToggled)}
           className={`relative w-12 h-6 rounded-full transition-colors ${
-            isToggled ? "bg-black" : "bg-muted"
+            isToggled ? "bg-[#1E293B]" : "bg-muted"
           }`}
         >
           <div
@@ -112,8 +112,8 @@ const SettingsPage = () => {
             <div className="flex items-center gap-2.5">
               <UserSidebar />
               <div className="flex items-center gap-1.5">
-                <SettingsIcon className="w-4 h-4 text-[#ff6900]" />
-                <span className="text-sm font-bold text-neutral-900">Settings</span>
+                <SettingsIcon className="w-4 h-4 text-[#1E293B]" />
+                <span className="text-sm font-semibold text-neutral-900">Settings</span>
               </div>
             </div>
 
@@ -129,7 +129,7 @@ const SettingsPage = () => {
                            <IoBag className="h-5 w-5" />
                            {cartItemCount > 0 && (
                              <Badge
-                               className="absolute -top-2 -right-2 px-1.5 py-0.5 bg-black text-white border-1 border-white min-w-[1.25rem] h-5"
+                               className="absolute -top-2 -right-2 px-1.5 py-0.5 bg-[#1E293B] text-white border-1 border-white min-w-[1.25rem] h-5"
                                variant="default"
                              >
                                {cartItemCount}

@@ -127,7 +127,7 @@ export function PropertyCard({
                   <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                   <span className="text-xs font-medium">{rating}</span>
                 </div>
-                <div className="text-sm font-bold text-primary">
+                <div className="text-sm font-semibold text-primary">
                   ₹{(property.price / 1000).toFixed(0)}K
                 </div>
               </div>
@@ -246,7 +246,7 @@ export function PropertyCard({
               </span>
             </div>
             <div className="text-right">
-              <div className="text-lg font-bold text-primary">
+              <div className="text-lg font-semibold text-primary">
                 ₹{Number(property?.price || 0).toLocaleString()}
               </div>
               <div className="text-xs text-muted-foreground">per night</div>

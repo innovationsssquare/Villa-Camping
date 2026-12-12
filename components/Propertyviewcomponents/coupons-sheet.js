@@ -307,11 +307,11 @@ const CouponsSheet = ({
         {/* Header */}
         <SheetHeader className="p-6 border-b border-neutral-100 flex flex-row items-center justify-between space-y-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#ff6900] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#1E293B] flex items-center justify-center">
               <Gift className="w-5 h-5" />
             </div>
             <div>
-              <SheetTitle className="text-lg font-bold text-neutral-900 leading-tight">
+              <SheetTitle className="text-lg font-semibold text-neutral-900 leading-tight">
                 Coupons & Offers
               </SheetTitle>
               <p className="text-xs text-neutral-500">
@@ -324,7 +324,7 @@ const CouponsSheet = ({
         {/* Content */}
         {fetchStatus === "loading" ? (
           <div className="flex-1 flex justify-center items-center bg-white">
-            <div className="bg-neutral-900 rounded-full p-4 flex items-center justify-center shadow-lg">
+            <div className="bg-slate-900 rounded-full p-4 flex items-center justify-center shadow-lg">
               <ButtonLoader />
             </div>
           </div>
@@ -337,12 +337,12 @@ const CouponsSheet = ({
                   placeholder="Enter coupon code"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                  className="uppercase font-mono font-bold text-sm bg-white border-neutral-200 focus:border-[#ff6900] focus:ring-[#ff6900] rounded-xl h-11"
+                  className="uppercase font-mono font-semibold text-sm bg-white border-neutral-200 focus:border-[#1E293B] focus:ring-[#1E293B] rounded-xl h-11"
                 />
                 <Button
                   onClick={handleManualApply}
                   disabled={!couponCode.trim() || isApplyingManual}
-                  className="bg-[#ff6900] hover:bg-[#e05d00] text-white font-bold px-5 rounded-xl h-11 shadow-xs active:scale-95 transition-all shrink-0 cursor-pointer"
+                  className="bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold px-5 rounded-xl h-11 shadow-xs active:scale-95 transition-all shrink-0 cursor-pointer"
                 >
                   {isApplyingManual ? "Applying..." : "APPLY"}
                 </Button>
@@ -353,7 +353,7 @@ const CouponsSheet = ({
             <ScrollArea className="flex-1 p-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
                     Available Offers
                   </h3>
                   <span className="text-[11px] text-neutral-400">T&C Apply</span>
@@ -377,25 +377,25 @@ const CouponsSheet = ({
                         className={`rounded-2xl p-4 border transition-all duration-200 ${
                           isApplied
                             ? "border-emerald-300 bg-emerald-50/40 shadow-xs"
-                            : "border-neutral-200/80 bg-white hover:border-orange-200 hover:shadow-xs"
+                            : "border-neutral-200/80 bg-white hover:border-slate-300 hover:shadow-xs"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1.5">
-                              <span className="font-mono font-black text-sm tracking-wide bg-neutral-100 text-neutral-800 px-2.5 py-0.5 rounded-md border border-neutral-200">
+                              <span className="font-mono font-semibold text-sm tracking-wide bg-neutral-100 text-neutral-800 px-2.5 py-0.5 rounded-md border border-neutral-200">
                                 {coupon.code}
                               </span>
                               {coupon.isUsedOnThisDevice ? (
-                                <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                                <span className="text-[10px] font-semibold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
                                   Already used on this device
                                 </span>
                               ) : coupon.discountType === "percentage" ? (
-                                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                                <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
                                   {coupon.discountAmount}% OFF
                                 </span>
                               ) : (
-                                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                                <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
                                   ₹{coupon.discountAmount} OFF
                                 </span>
                               )}
@@ -410,7 +410,7 @@ const CouponsSheet = ({
                               {coupon.minNights && (
                                 <>
                                   <span>•</span>
-                                  <span className="text-[#ff6900] font-semibold">
+                                  <span className="text-[#1E293B] font-semibold">
                                     Min {coupon.minNights} nights
                                   </span>
                                 </>
@@ -422,12 +422,12 @@ const CouponsSheet = ({
                             size="sm"
                             onClick={() => handleCouponApply(coupon)}
                             disabled={isThisApplying || isApplied || coupon.isUsedOnThisDevice}
-                            className={`rounded-xl text-xs font-bold px-4 py-2 shrink-0 transition-all cursor-pointer ${
+                            className={`rounded-xl text-xs font-semibold px-4 py-2 shrink-0 transition-all cursor-pointer ${
                               coupon.isUsedOnThisDevice
                                 ? "bg-neutral-100 text-neutral-400 border border-neutral-200 cursor-not-allowed hover:bg-neutral-100"
                                 : isApplied
                                 ? "bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 cursor-default"
-                                : "bg-[#ff6900] hover:bg-[#e05d00] text-white shadow-xs"
+                                : "bg-[#1E293B] hover:bg-[#0F172A] text-white shadow-xs"
                             }`}
                           >
                             {coupon.isUsedOnThisDevice

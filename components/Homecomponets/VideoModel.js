@@ -68,7 +68,7 @@ export default function VideoModal({
               <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between p-3 bg-gradient-to-b from-black/80 via-black/40 to-transparent pointer-events-auto">
                 <div className="pr-2 truncate">
                   {title && (
-                    <h4 className="text-white text-xs sm:text-sm font-bold truncate drop-shadow-sm">
+                    <h4 className="text-white text-xs sm:text-sm font-semibold truncate drop-shadow-sm">
                       {title}
                     </h4>
                   )}

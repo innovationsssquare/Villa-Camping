@@ -390,9 +390,9 @@ export default function BookingPreviewScreen() {
       const el = document.getElementById("terms-container-mobile") || document.getElementById("terms-mobile");
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.classList.add("ring-2", "ring-orange-500", "ring-offset-2");
+        el.classList.add("ring-2", "ring-[#1E293B]", "ring-offset-2");
         setTimeout(() => {
-          el.classList.remove("ring-2", "ring-orange-500", "ring-offset-2");
+          el.classList.remove("ring-2", "ring-[#1E293B]", "ring-offset-2");
         }, 2500);
       }
       return;
@@ -783,7 +783,7 @@ export default function BookingPreviewScreen() {
             contact: customerDetails.mobile || "",
           },
           theme: {
-            color: "#ff6900",
+            color: "#1E293B",
           },
           modal: {
             ondismiss: function () {
@@ -875,7 +875,7 @@ export default function BookingPreviewScreen() {
     return (
       <div className="flex md:hidden justify-center items-center h-screen bg-neutral-50">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-12 h-12 rounded-full border-4 border-orange-500 border-t-transparent animate-spin" />
+          <div className="w-12 h-12 rounded-full border-4 border-[#1E293B] border-t-transparent animate-spin" />
           <p className="text-sm font-medium text-gray-600">Loading checkout...</p>
         </div>
       </div>
@@ -904,7 +904,7 @@ export default function BookingPreviewScreen() {
             <ArrowLeft className="w-4 h-4 text-gray-700" />
           </button>
           <div>
-            <h1 className="text-base font-bold text-gray-900 leading-tight">
+            <h1 className="text-base font-semibold text-gray-900 leading-tight">
               Confirm & Book
             </h1>
             <p className="text-[11px] text-gray-500">
@@ -934,11 +934,11 @@ export default function BookingPreviewScreen() {
             />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-50 text-[#ff6900] text-[10px] font-bold tracking-wide uppercase mb-1">
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 text-[#1E293B] text-[10px] font-semibold tracking-wide uppercase mb-1">
               <Sparkles className="w-3 h-3" />
               {categoryLabel}
             </div>
-            <h2 className="text-sm font-bold text-gray-900 truncate">
+            <h2 className="text-sm font-semibold text-gray-900 truncate">
               {property?.name || "Property Name"}
             </h2>
             <p className="text-xs text-gray-500 flex items-center gap-1 mt-0.5 truncate">
@@ -947,7 +947,7 @@ export default function BookingPreviewScreen() {
               {property?.address?.state || "India"}
             </p>
             <div className="flex items-center gap-1.5 mt-1.5">
-              <div className="flex items-center gap-1 bg-amber-50 px-1.5 py-0.5 rounded text-[11px] font-bold text-amber-700">
+              <div className="flex items-center gap-1 bg-slate-100 px-1.5 py-0.5 rounded text-[11px] font-semibold text-[#1E293B]">
                 <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                 4.92
               </div>
@@ -962,11 +962,11 @@ export default function BookingPreviewScreen() {
         {/* 3. Stay Details Card */}
         <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
           <div className="flex items-center justify-between pb-2.5 border-b border-gray-100">
-            <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#ff6900]" />
+            <h3 className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#1E293B]" />
               Stay Dates & Guests
             </h3>
-            <span className="px-2 py-0.5 rounded-full bg-orange-50 text-[#ff6900] text-[11px] font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-slate-50 text-[#1E293B] text-[11px] font-semibold">
               {nights} {nights === 1 ? "Night" : "Nights"}
             </span>
           </div>
@@ -974,23 +974,23 @@ export default function BookingPreviewScreen() {
           <div className="grid grid-cols-2 gap-2.5">
             <div className="p-2.5 rounded-xl bg-gray-50/80 border border-gray-100">
               <p className="text-[11px] font-medium text-gray-500 mb-0.5">Check-in</p>
-              <p className="text-xs font-bold text-gray-900">{formatDate(checkInDate)}</p>
+              <p className="text-xs font-semibold text-gray-900">{formatDate(checkInDate)}</p>
               <p className="text-[10px] text-gray-400 mt-0.5">From 2:00 PM</p>
             </div>
             <div className="p-2.5 rounded-xl bg-gray-50/80 border border-gray-100">
               <p className="text-[11px] font-medium text-gray-500 mb-0.5">Check-out</p>
-              <p className="text-xs font-bold text-gray-900">{formatDate(checkOutDate)}</p>
+              <p className="text-xs font-semibold text-gray-900">{formatDate(checkOutDate)}</p>
               <p className="text-[10px] text-gray-400 mt-0.5">Until 11:00 AM</p>
             </div>
           </div>
 
           <div className="flex items-center justify-between pt-1">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-[#ff6900]">
+              <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-[#1E293B]">
                 <Users className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-900">
+                <p className="text-xs font-semibold text-gray-900">
                   {totalGuests} {totalGuests === 1 ? "Guest" : "Guests"}
                 </p>
                 <p className="text-[11px] text-gray-500">
@@ -1006,7 +1006,7 @@ export default function BookingPreviewScreen() {
           {normalizedType === "camping" && Object.keys(reduxSelectedTents).length > 0 && (
             <div className="pt-2 border-t border-gray-100">
               <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5 flex items-center gap-1">
-                <Tent className="w-3.5 h-3.5 text-[#ff6900]" /> Selected Tents
+                <Tent className="w-3.5 h-3.5 text-[#1E293B]" /> Selected Tents
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(reduxSelectedTents).map(([type, t]) => {
@@ -1028,7 +1028,7 @@ export default function BookingPreviewScreen() {
           {normalizedType === "cottage" && Object.keys(reduxSelectedCottages).length > 0 && (
             <div className="pt-2 border-t border-gray-100">
               <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5 flex items-center gap-1">
-                <Home className="w-3.5 h-3.5 text-[#ff6900]" /> Selected Cottages
+                <Home className="w-3.5 h-3.5 text-[#1E293B]" /> Selected Cottages
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(reduxSelectedCottages).map(([type, c]) => {
@@ -1050,7 +1050,7 @@ export default function BookingPreviewScreen() {
           {normalizedType === "hotel" && Object.keys(reduxSelectedRooms).length > 0 && (
             <div className="pt-2 border-t border-gray-100">
               <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5 flex items-center gap-1">
-                <Hotel className="w-3.5 h-3.5 text-[#ff6900]" /> Selected Rooms
+                <Hotel className="w-3.5 h-3.5 text-[#1E293B]" /> Selected Rooms
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {Object.values(reduxSelectedRooms).map((r, i) => (
@@ -1094,7 +1094,7 @@ export default function BookingPreviewScreen() {
                   <Utensils className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+                  <h3 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">
                     Campfire Dining Experience
                   </h3>
                   <p className="text-[11px] text-gray-500">
@@ -1102,7 +1102,7 @@ export default function BookingPreviewScreen() {
                   </p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold uppercase">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold uppercase">
                 Included Free
               </span>
             </div>
@@ -1110,14 +1110,14 @@ export default function BookingPreviewScreen() {
             <div className="grid grid-cols-2 gap-2 text-xs">
               {property.meals.eveningSnacks && (
                 <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100">
-                  <span className="text-[10px] font-bold text-gray-400 block uppercase">Evening Snacks</span>
+                  <span className="text-[10px] font-semibold text-gray-400 block uppercase">Evening Snacks</span>
                   <span className="text-gray-800 font-medium text-[11px]">{property.meals.eveningSnacks}</span>
                 </div>
               )}
               {property.meals.bbq?.available && (
-                <div className="p-2.5 rounded-xl bg-orange-50/60 border border-orange-100">
-                  <span className="text-[10px] font-bold text-orange-600 block uppercase flex items-center gap-1">
-                    <Flame className="w-3 h-3 text-orange-500" /> Live BBQ
+                <div className="p-2.5 rounded-xl bg-slate-50/60 border border-slate-200">
+                  <span className="text-[10px] font-semibold text-[#1E293B] block uppercase flex items-center gap-1">
+                    <Flame className="w-3 h-3 text-[#1E293B]" /> Live BBQ
                   </span>
                   <span className="text-gray-800 font-medium text-[11px]">
                     {[property.meals.bbq.veg, property.meals.bbq.nonVeg].filter(Boolean).join(" & ") || "Veg & Non-Veg BBQ"}
@@ -1126,16 +1126,16 @@ export default function BookingPreviewScreen() {
               )}
               {property.meals.dinner && (
                 <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100">
-                  <span className="text-[10px] font-bold text-gray-400 block uppercase">Buffet Dinner</span>
+                  <span className="text-[10px] font-semibold text-gray-400 block uppercase">Buffet Dinner</span>
                   <span className="text-gray-800 font-medium text-[11px]">
                     {[property.meals.dinner.veg, property.meals.dinner.nonVeg].filter(Boolean).join(" & ") || "Unlimited Dinner"}
                   </span>
                 </div>
               )}
               {property.meals.nextDayBreakfast && (
-                <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-100">
-                  <span className="text-[10px] font-bold text-amber-700 block uppercase flex items-center gap-1">
-                    <Coffee className="w-3 h-3 text-amber-500" /> Breakfast
+                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="text-[10px] font-semibold text-[#1E293B] block uppercase flex items-center gap-1">
+                    <Coffee className="w-3 h-3 text-[#1E293B]" /> Breakfast
                   </span>
                   <span className="text-gray-800 font-medium text-[11px]">{property.meals.nextDayBreakfast}</span>
                 </div>
@@ -1149,11 +1149,11 @@ export default function BookingPreviewScreen() {
           <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
+                <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-[#1E293B]">
                   <Utensils className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+                  <h3 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">
                     {adultMealPrice > 0 ? "All-Day Meal Package" : "Complimentary Meals"}
                   </h3>
                   <p className="text-[11px] text-gray-500">
@@ -1162,11 +1162,11 @@ export default function BookingPreviewScreen() {
                 </div>
               </div>
               {adultMealPrice > 0 ? (
-                <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] text-[11px] font-semibold">
                   ₹{adultMealPrice}/adult/day
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold uppercase">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold uppercase">
                   Included Free
                 </span>
               )}
@@ -1178,9 +1178,9 @@ export default function BookingPreviewScreen() {
                 {property.foodOptions.available.map((course, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50/70 border border-amber-200/60 text-amber-900 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-[11px] font-medium"
                   >
-                    <Check className="w-3 h-3 text-amber-600" />
+                    <Check className="w-3 h-3 text-[#1E293B]" />
                     {course}
                   </span>
                 ))}
@@ -1223,7 +1223,7 @@ export default function BookingPreviewScreen() {
                   className={`w-full h-9 rounded-xl text-xs font-semibold transition-all ${
                     isMealPackageSelected
                       ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
-                      : "border-amber-300 text-amber-900 bg-amber-50/60 hover:bg-amber-100"
+                      : "border-slate-300 text-[#1E293B] bg-slate-50 hover:bg-slate-100"
                   }`}
                 >
                   {isMealPackageSelected ? (
@@ -1251,13 +1251,13 @@ export default function BookingPreviewScreen() {
         {/* 4. Primary Guest Contact Card */}
         <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-            <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#ff6900]" />
+            <h3 className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1E293B]" />
               Primary Guest Contact
             </h3>
             <button
               onClick={() => setIsBookingDetailsOpen(true)}
-              className="text-xs font-bold text-[#ff6900] hover:text-[#e05d00] flex items-center gap-0.5"
+              className="text-xs font-semibold text-[#1E293B] hover:text-[#0F172A] flex items-center gap-0.5"
             >
               {isGuestDetailsComplete() ? "Edit Details" : "Add Details"}
               <ChevronRight className="w-3.5 h-3.5" />
@@ -1266,7 +1266,7 @@ export default function BookingPreviewScreen() {
 
           {isGuestDetailsComplete() ? (
             <div className="space-y-1.5 bg-gray-50/70 p-3 rounded-xl border border-gray-100">
-              <p className="text-sm font-bold text-gray-900">
+              <p className="text-sm font-semibold text-gray-900">
                 {customerDetails?.firstName} {customerDetails?.lastName}
               </p>
               {customerDetails?.email ? (
@@ -1283,12 +1283,12 @@ export default function BookingPreviewScreen() {
           ) : (
             <button
               onClick={() => setIsBookingDetailsOpen(true)}
-              className="w-full py-3 px-3.5 rounded-xl border border-dashed border-orange-300 bg-orange-50/60 flex items-center justify-between text-left"
+              className="w-full py-3 px-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 flex items-center justify-between text-left"
             >
               <div className="flex items-center gap-2.5">
-                <AlertCircle className="w-4 h-4 text-[#ff6900] flex-shrink-0" />
+                <AlertCircle className="w-4 h-4 text-[#1E293B] flex-shrink-0" />
                 <div>
-                  <p className="text-xs font-bold text-gray-900">
+                  <p className="text-xs font-semibold text-gray-900">
                     Add Guest Details
                   </p>
                   <p className="text-[11px] text-gray-500">
@@ -1296,7 +1296,7 @@ export default function BookingPreviewScreen() {
                   </p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-lg bg-[#ff6900] text-white text-xs font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-[#1E293B] text-white text-xs font-semibold">
                 Add
               </span>
             </button>
@@ -1312,7 +1312,7 @@ export default function BookingPreviewScreen() {
                   <Check className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-emerald-900 uppercase tracking-wide truncate">
+                  <p className="text-xs font-semibold text-emerald-900 uppercase tracking-wide truncate">
                     {appliedCoupon.code} Applied
                   </p>
                   <p className="text-[11px] font-semibold text-emerald-600">
@@ -1322,7 +1322,7 @@ export default function BookingPreviewScreen() {
               </div>
               <button
                 onClick={handleRemoveCouponClick}
-                className="text-xs font-bold text-rose-500 hover:text-rose-600 px-2 py-1 ml-2 flex-shrink-0"
+                className="text-xs font-semibold text-rose-500 hover:text-rose-600 px-2 py-1 ml-2 flex-shrink-0"
               >
                 Remove
               </button>
@@ -1330,14 +1330,14 @@ export default function BookingPreviewScreen() {
           ) : (
             <button
               onClick={() => setIsCouponsDrawerOpen(true)}
-              className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-orange-50/70 to-amber-50/70 border border-orange-200/80 text-left transition-all active:scale-98"
+              className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-slate-50 to-slate-100/80 border border-slate-200/80 text-left transition-all active:scale-98"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#ff6900] text-white flex items-center justify-center shadow-sm">
+                <div className="w-8 h-8 rounded-lg bg-[#1E293B] text-white flex items-center justify-center shadow-sm">
                   <Ticket className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-gray-900">
+                  <p className="text-xs font-semibold text-gray-900">
                     Apply Coupon or Promo Code
                   </p>
                   <p className="text-[11px] text-gray-500">
@@ -1353,7 +1353,7 @@ export default function BookingPreviewScreen() {
         {/* 6. Detailed Price Breakdown */}
         <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-            <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+            <h3 className="text-xs font-semibold text-gray-900 uppercase tracking-wider">
               Price Details
             </h3>
             <span className="text-[11px] font-medium text-emerald-600 flex items-center gap-1">
@@ -1405,18 +1405,18 @@ export default function BookingPreviewScreen() {
             {appliedCoupon && (
               <div className="flex justify-between items-center text-emerald-600">
                 <span className="font-medium">Coupon Discount ({appliedCoupon.code})</span>
-                <span className="font-bold">- {formatRupee(discountAmount)}</span>
+                <span className="font-semibold">- {formatRupee(discountAmount)}</span>
               </div>
             )}
 
             {/* Event extra charge row if selected */}
             {selectedEvent && (
-              <div className="flex justify-between items-center text-xs text-orange-800 bg-orange-50/80 p-2 rounded-xl border border-orange-200">
+              <div className="flex justify-between items-center text-xs text-slate-800 bg-slate-50/80 p-2 rounded-xl border border-slate-200">
                 <span className="font-semibold flex items-center gap-1 truncate max-w-[200px]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#ff6900] shrink-0" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                   {selectedEvent.title} ({eventAttendees} {eventAttendees === 1 ? "guest" : "guests"})
                 </span>
-                <span className="font-bold shrink-0">
+                <span className="font-semibold shrink-0">
                   {selectedEvent.isIncludedInStay || selectedEvent.pricePerPerson === 0 ? (
                     <span className="text-emerald-700">Free</span>
                   ) : (
@@ -1428,12 +1428,12 @@ export default function BookingPreviewScreen() {
 
             {/* Meal package extra charge row if selected */}
             {isMealPackageSelected && totalMealCharge > 0 && (
-              <div className="flex justify-between items-center text-xs text-amber-800 bg-amber-50/80 p-2 rounded-xl border border-amber-200">
+              <div className="flex justify-between items-center text-xs text-slate-800 bg-slate-50 p-2 rounded-xl border border-slate-200">
                 <span className="font-semibold flex items-center gap-1 truncate max-w-[200px]">
-                  <Utensils className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <Utensils className="w-3.5 h-3.5 text-[#1E293B] shrink-0" />
                   All-Day Meals ({mealNights} {mealNights === 1 ? "day" : "days"})
                 </span>
-                <span className="font-bold shrink-0">
+                <span className="font-semibold shrink-0">
                   + {formatRupee(totalMealCharge)}
                 </span>
               </div>
@@ -1452,9 +1452,9 @@ export default function BookingPreviewScreen() {
 
             {/* Total Divider */}
             <div className="pt-2 border-t border-gray-100 flex justify-between items-baseline">
-              <span className="text-sm font-bold text-gray-900">Total Payable</span>
+              <span className="text-sm font-semibold text-gray-900">Total Payable</span>
               <div className="text-right">
-                <span className="text-lg font-extrabold text-[#ff6900]">
+                <span className="text-lg font-semibold text-[#1E293B]">
                   {formatRupee(finalPayableTotal)}
                 </span>
                 <p className="text-[10px] text-gray-400">Inclusive of all taxes</p>
@@ -1470,9 +1470,9 @@ export default function BookingPreviewScreen() {
             className="w-full flex items-center justify-between text-left"
           >
             <div className="flex items-center gap-2">
-              <Gift className="w-4 h-4 text-[#ff6900]" />
+              <Gift className="w-4 h-4 text-[#1E293B]" />
               <div>
-                <p className="text-xs font-bold text-gray-900">
+                <p className="text-xs font-semibold text-gray-900">
                   Any Special Requests?
                 </p>
                 <p className="text-[11px] text-gray-500">
@@ -1480,7 +1480,7 @@ export default function BookingPreviewScreen() {
                 </p>
               </div>
             </div>
-            <span className="text-xs font-semibold text-[#ff6900]">
+            <span className="text-xs font-semibold text-[#1E293B]">
               {showSpecialRequests ? "Close" : "Add note"}
             </span>
           </button>
@@ -1491,7 +1491,7 @@ export default function BookingPreviewScreen() {
                 placeholder="Let us know if you're celebrating or have special requests..."
                 value={specialRequests}
                 onChange={(e) => dispatch(setSpecialRequests(e.target.value))}
-                className="text-xs min-h-[90px] resize-none rounded-xl border-gray-200 focus:border-[#ff6900] focus:ring-[#ff6900]"
+                className="text-xs min-h-[90px] resize-none rounded-xl border-gray-200 focus:border-[#1E293B] focus:ring-[#1E293B]"
               />
               <p className="text-[10px] text-gray-400">
                 We will do our best to accommodate your requests with the property host.
@@ -1502,7 +1502,7 @@ export default function BookingPreviewScreen() {
 
         {/* 8. Policies & Terms Checkbox */}
         <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
-          <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+          <h3 className="text-xs font-semibold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
             <Info className="w-3.5 h-3.5 text-gray-500" />
             Stay Policies
           </h3>
@@ -1527,29 +1527,29 @@ export default function BookingPreviewScreen() {
             className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-start gap-3 ${
               acceptedTerms
                 ? "bg-emerald-50/50 border-emerald-300 text-neutral-900"
-                : "bg-orange-50/60 border-orange-300 text-neutral-900 shadow-xs"
+                : "bg-slate-50/60 border-slate-300 text-neutral-900 shadow-xs"
             }`}
           >
             <Checkbox
               id="terms-mobile"
               checked={acceptedTerms}
               onCheckedChange={(checked) => dispatch(setAcceptedTerms(Boolean(checked)))}
-              className="mt-0.5 h-5 w-5 rounded-md border-neutral-400 data-[state=checked]:bg-[#ff6900] data-[state=checked]:border-[#ff6900]"
+              className="mt-0.5 h-5 w-5 rounded-md border-neutral-400 data-[state=checked]:bg-[#1E293B] data-[state=checked]:border-[#1E293B]"
             />
             <label
               htmlFor="terms-mobile"
               className="text-xs text-neutral-700 leading-relaxed cursor-pointer select-none flex-1"
             >
               I agree to the{" "}
-              <Link href="/terms-of-service" target="_blank" className="font-bold text-[#ff6900] underline underline-offset-2">
+              <Link href="/terms-of-service" target="_blank" className="font-semibold text-[#1E293B] underline underline-offset-2">
                 House Rules
               </Link>
               ,{" "}
-              <Link href="/cancellation-policy" target="_blank" className="font-bold text-[#ff6900] underline underline-offset-2">
+              <Link href="/cancellation-policy" target="_blank" className="font-semibold text-[#1E293B] underline underline-offset-2">
                 Cancellation Policy
               </Link>{" "}
               and{" "}
-              <Link href="/terms-of-service" target="_blank" className="font-bold text-[#ff6900] underline underline-offset-2">
+              <Link href="/terms-of-service" target="_blank" className="font-semibold text-[#1E293B] underline underline-offset-2">
                 Terms of Service
               </Link>
               .
@@ -1562,11 +1562,11 @@ export default function BookingPreviewScreen() {
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2 shadow-[0_-2px_12px_rgba(0,0,0,0.06)]">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider block leading-none mb-0.5">
+            <span className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider block leading-none mb-0.5">
               Total Payable
             </span>
             <div className="flex items-baseline gap-1">
-              <span className="text-base font-bold text-gray-900 leading-tight">
+              <span className="text-base font-semibold text-gray-900 leading-tight">
                 {formatRupee(finalPayableTotal)}
               </span>
             </div>
@@ -1578,7 +1578,7 @@ export default function BookingPreviewScreen() {
           <Button
             onClick={handlePayClick}
             disabled={loadingg}
-            className="flex-1 max-w-[150px] h-9 rounded-lg bg-gradient-to-r from-[#ff6900] to-[#ff8533] hover:from-[#e05d00] hover:to-[#ff6900] text-white font-semibold text-xs shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 px-3 cursor-pointer"
+            className="flex-1 max-w-[150px] h-9 rounded-lg bg-gradient-to-r from-[#1E293B] to-[#334155] hover:from-[#0F172A] hover:to-[#1E293B] text-white font-semibold text-xs shadow-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 px-3 cursor-pointer"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Proceed to Pay</span>
@@ -1601,7 +1601,7 @@ export default function BookingPreviewScreen() {
         onOpenChange={() => setopenmodal(!openmodel)}
       >
         <ModalContent>
-          <ModalHeader className="flex flex-col gap-1 text-center font-bold">
+          <ModalHeader className="flex flex-col gap-1 text-center font-semibold">
             Dates Not Selected
           </ModalHeader>
           <ModalBody>
@@ -1612,7 +1612,7 @@ export default function BookingPreviewScreen() {
           <ModalFooter className="flex justify-center items-center">
             <Button
               onClick={() => router.back()}
-              className="px-8 py-2 rounded-xl w-44 bg-black text-white hover:bg-neutral-800 text-xs font-semibold uppercase tracking-wider"
+              className="px-8 py-2 rounded-xl w-44 bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold uppercase tracking-wider"
             >
               Go Back
             </Button>

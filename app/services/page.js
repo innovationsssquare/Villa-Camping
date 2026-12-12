@@ -40,7 +40,7 @@ const UPCOMING_SERVICES = [
     tagline: "Restaurant-grade culinary art in your private villa",
     icon: Utensils,
     status: "In Beta Testing",
-    badgeColor: "bg-orange-100 text-[#ff6900]",
+    badgeColor: "bg-slate-100 text-[#1E293B]",
     image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80",
     features: [
       "Custom multi-course menus tailored to your dietary preferences",
@@ -55,7 +55,7 @@ const UPCOMING_SERVICES = [
     tagline: "Intimate fireside melodies under unpolluted skies",
     icon: Flame,
     status: "Launching Soon",
-    badgeColor: "bg-amber-100 text-amber-800",
+    badgeColor: "bg-slate-100 text-[#1E293B] border border-slate-200",
     image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=800&auto=format&fit=crop&q=80",
     features: [
       "Wood-fired safe outdoor firepit with cozy seating",
@@ -173,12 +173,12 @@ export default function ServicesPage() {
           {/* Center: Bold White Headline & Translucent Tag */}
           <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pt-14 pb-14">
             <div className="flex flex-col items-center max-w-sm">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-[1.22] drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-[1.22] drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
                 Bespoke In-Villa Services
               </h1>
 
               <div className="mt-3.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-white/70 bg-black/30 backdrop-blur-md text-white text-xs font-semibold tracking-wide shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+                <Sparkles className="w-3.5 h-3.5 text-white" />
                 <span>Villa Concierge • Coming Soon</span>
               </div>
             </div>
@@ -195,10 +195,10 @@ export default function ServicesPage() {
               className="w-full bg-[#f8f9fc] hover:bg-[#ebf0f7] border border-neutral-200/60 rounded-2xl px-3.5 py-3 flex items-center justify-between cursor-pointer transition-all active:scale-[0.99] shadow-2xs text-left"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <Sparkles className="w-4 h-4 text-[#ff6900] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#1E293B] shrink-0" />
                 <div className="flex flex-col min-w-0">
                   <span className="text-[10px] text-neutral-500 font-medium">Interested Service</span>
-                  <span className="text-xs sm:text-sm font-bold text-neutral-800 truncate">
+                  <span className="text-xs sm:text-sm font-semibold text-neutral-800 truncate">
                     {formData.selectedService}
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export default function ServicesPage() {
               type="button"
               onClick={handleMobileSubmit}
               disabled={isSubmitted}
-              className="mt-3.5 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ff6900] via-[#ff7a1a] to-[#ea580c] hover:from-[#f97316] hover:to-[#c2410c] active:scale-[0.98] text-white font-bold text-sm shadow-[0_8px_24px_rgba(255,105,0,0.36)] flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-85"
+              className="mt-3.5 w-full py-3.5 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.98] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all disabled:opacity-85"
             >
               {isSubmitted ? (
                 <>
@@ -261,8 +261,8 @@ export default function ServicesPage() {
             <DrawerHeader className="text-left px-5 pt-2 pb-3 border-b border-neutral-150">
               <div className="flex items-center justify-between">
                 <div>
-                  <DrawerTitle className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-[#ff6900]" />
+                  <DrawerTitle className="text-lg font-semibold text-neutral-900 flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-[#1E293B]" />
                     <span>Select In-Villa Service</span>
                   </DrawerTitle>
                   <div className="text-xs text-neutral-500 font-medium mt-0.5">
@@ -288,20 +288,20 @@ export default function ServicesPage() {
                       setFormData({ ...formData, selectedService: srv.title });
                       setIsServiceDrawerOpen(false);
                     }}
-                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#ff6900]"
+                    className="w-full flex items-center justify-between py-3.5 text-left transition-colors hover:text-[#1E293B]"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-orange-50 text-[#ff6900] flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-slate-50 text-[#1E293B] flex items-center justify-center shrink-0">
                         <IconComponent className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className={cn("text-sm block", isSelected ? "font-bold text-[#ff6900]" : "font-medium text-neutral-800")}>
+                        <span className={cn("text-sm block", isSelected ? "font-semibold text-[#1E293B]" : "font-medium text-neutral-800")}>
                           {srv.title}
                         </span>
                         <span className="text-[11px] text-neutral-400 block">{srv.tagline}</span>
                       </div>
                     </div>
-                    {isSelected && <Check className="w-4 h-4 text-[#ff6900] shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#1E293B] shrink-0" />}
                   </button>
                 );
               })}
@@ -324,7 +324,7 @@ export default function ServicesPage() {
           {/* Gradients matching homepage hero for rich contrast */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/75 pointer-events-none z-[1]" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent pointer-events-none z-[1]" />
-          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#ff6900]/15 rounded-full blur-3xl pointer-events-none z-[1]" />
+          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-slate-400/15 rounded-full blur-3xl pointer-events-none z-[1]" />
         </div>
 
         {/* Content Container (pt-28 md:pt-32 accounts for transparent header) */}
@@ -332,14 +332,14 @@ export default function ServicesPage() {
           <div className="max-w-3xl flex flex-col">
             {/* Transparent Blur Badge */}
             <div className="inline-flex items-center self-start gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white text-xs font-semibold mb-4 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff6900] animate-pulse shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-white animate-pulse shrink-0" />
               <span>Villa Concierge &amp; On-Demand Services</span>
               <span className="w-1 h-1 rounded-full bg-white/60 mx-0.5" />
               <span className="text-white/80 font-normal">Coming Soon</span>
             </div>
 
             {/* Main Headline: Bold White Text with Editorial Proportions */}
-            <h1 className="text-2xl md:text-4xl lg:text-[44px] font-black text-white tracking-tight leading-[1.18] drop-shadow-lg">
+            <h1 className="text-2xl md:text-4xl lg:text-[44px] font-semibold text-white tracking-tight leading-[1.18] drop-shadow-lg">
               Elevate Your Getaway with Bespoke Services
             </h1>
 
@@ -356,7 +356,7 @@ export default function ServicesPage() {
                   const el = document.getElementById("waitlist-section");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#ff6900] to-[#ea580c] hover:from-[#f97316] hover:to-[#c2410c] text-white font-semibold text-sm shadow-[0_6px_20px_rgba(255,105,0,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-sm border border-white/20 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>Request VIP Early Access</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -366,7 +366,7 @@ export default function ServicesPage() {
                 href="/category/all"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-medium text-sm shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
-                <Utensils className="w-3.5 h-3.5 text-[#ff6900]" />
+                <Utensils className="w-3.5 h-3.5 text-white" />
                 <span>Explore Available Villas</span>
               </Link>
             </div>
@@ -380,25 +380,25 @@ export default function ServicesPage() {
                   <ShieldCheck className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">Verified Premium Partners</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Verified Premium Partners</div>
                   <div className="text-white/60 text-[10px]">Trained chefs &amp; artists</div>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center text-yellow-400 shrink-0">
+                <div className="w-7 h-7 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white shrink-0">
                   <Star className="w-3.5 h-3.5 fill-yellow-400" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">Handcrafted For Stays</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Handcrafted For Stays</div>
                   <div className="text-white/60 text-[10px]">Custom multi-course menus</div>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#ff6900]/20 border border-ff6900]/40 flex items-center justify-center text-[#ff6900] shrink-0">
+                <div className="w-7 h-7 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white shrink-0">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">Dedicated Concierge</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Dedicated Concierge</div>
                   <div className="text-white/60 text-[10px]">Pre-arrival coordination</div>
                 </div>
               </div>
@@ -407,7 +407,7 @@ export default function ServicesPage() {
                   <Clock className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-bold leading-tight">Launching In Next Phase</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Launching In Next Phase</div>
                   <div className="text-white/60 text-[10px]">Exclusive guest perks</div>
                 </div>
               </div>
@@ -420,11 +420,11 @@ export default function ServicesPage() {
         {/* VIP Early Access Waitlist Banner */}
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-neutral-200/90 shadow-sm mb-16 relative overflow-hidden">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#ff6900]">
+            <div className="w-12 h-12 mx-auto rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-[#1E293B]">
               <BellRing className="w-6 h-6" />
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-neutral-900">
               Get VIP Early Access & Exclusive Inaugural Offers
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto">
@@ -434,7 +434,7 @@ export default function ServicesPage() {
             {isSubmitted ? (
               <div className="mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-col items-center justify-center space-y-2 animate-in fade-in zoom-in-95">
                 <CheckCircle2 className="w-8 h-8 text-emerald-600" />
-                <h4 className="font-bold text-sm">You are on the VIP Priority List!</h4>
+                <h4 className="font-semibold text-sm">You are on the VIP Priority List!</h4>
                 <p className="text-xs text-emerald-700 text-center max-w-md">
                   Thank you, {formData.name}. Our concierge team will reach out at {formData.contact} as soon as service bookings open.
                 </p>
@@ -448,7 +448,7 @@ export default function ServicesPage() {
                     placeholder="Your Full Name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30 focus:border-[#ff6900]"
+                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30 focus:border-[#1E293B]"
                   />
                   <input
                     type="text"
@@ -456,7 +456,7 @@ export default function ServicesPage() {
                     placeholder="Email or WhatsApp Number"
                     value={formData.contact}
                     onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30 focus:border-[#ff6900]"
+                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30 focus:border-[#1E293B]"
                   />
                 </div>
 
@@ -464,7 +464,7 @@ export default function ServicesPage() {
                   <select
                     value={formData.selectedService}
                     onChange={(e) => setFormData({ ...formData, selectedService: e.target.value })}
-                    className="flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6900]/30 focus:border-[#ff6900]"
+                    className="flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E293B]/30 focus:border-[#1E293B]"
                   >
                     {UPCOMING_SERVICES.map((s) => (
                       <option key={s.id} value={s.title}>
@@ -475,7 +475,7 @@ export default function ServicesPage() {
 
                   <Button
                     type="submit"
-                    className="bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-semibold px-6 py-2.5 rounded-xl shadow-xs transition-all shrink-0"
+                    className="bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold px-6 py-2.5 rounded-xl shadow-xs transition-all shrink-0"
                   >
                     <Send className="w-3.5 h-3.5 mr-1.5" /> Notify Me
                   </Button>
@@ -491,10 +491,10 @@ export default function ServicesPage() {
 
         {/* Section Heading */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ff6900] mb-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#1E293B] mb-1">
             <Sparkles className="w-3.5 h-3.5" /> Upcoming Offerings
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-neutral-900">
             Preview of Services Coming to Your Villa
           </h2>
         </div>
@@ -507,7 +507,7 @@ export default function ServicesPage() {
             return (
               <div
                 key={service.id}
-                className="group flex flex-col bg-white rounded-3xl border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-orange-200 transition-all duration-300"
+                className="group flex flex-col bg-white rounded-3xl border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-200 transition-all duration-300"
               >
                 {/* Visual Header */}
                 <div className="relative h-52 w-full overflow-hidden bg-neutral-100">
@@ -520,14 +520,14 @@ export default function ServicesPage() {
 
                   {/* Status Badge */}
                   <div className="absolute top-3.5 left-3.5">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 text-neutral-900 backdrop-blur-md shadow-xs">
-                      <Icon className="w-3.5 h-3.5 text-[#ff6900]" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-neutral-900 backdrop-blur-md shadow-xs">
+                      <Icon className="w-3.5 h-3.5 text-[#1E293B]" />
                       {service.status}
                     </span>
                   </div>
 
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                    <h3 className="text-lg font-bold leading-snug drop-shadow-sm">
+                    <h3 className="text-lg font-semibold leading-snug drop-shadow-sm">
                       {service.title}
                     </h3>
                     <p className="text-xs text-neutral-200 line-clamp-1">
@@ -539,7 +539,7 @@ export default function ServicesPage() {
                 {/* Body Content */}
                 <div className="flex-1 p-5 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
                       What's Included
                     </p>
                     <ul className="space-y-2">
@@ -560,7 +560,7 @@ export default function ServicesPage() {
                       <span className="text-[11px] font-semibold text-neutral-400">
                         Status:
                       </span>
-                      <span className="text-xs font-bold text-[#ff6900] bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-100">
+                      <span className="text-xs font-semibold text-[#1E293B] bg-slate-50 px-2.5 py-0.5 rounded-full border border-slate-200">
                         Coming Soon
                       </span>
                     </div>
@@ -572,15 +572,15 @@ export default function ServicesPage() {
         </div>
 
         {/* Partner with us CTA */}
-        <section className="mt-16 rounded-3xl bg-neutral-900 text-white p-8 md:p-12 border border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="mt-16 rounded-3xl bg-slate-50 text-slate-900 p-8 md:p-12 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl text-center md:text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
               For Chefs, Artists & Partners
             </span>
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-2xl font-semibold text-slate-900">
               Are you a local chef, musician or service vendor?
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-300">
+            <p className="text-xs sm:text-sm text-slate-600">
               Partner with ThevillaCamp to offer your premium services to verified guests staying in high-end villas across Lonavala, Khandala & Alibaug.
             </p>
           </div>
@@ -588,13 +588,13 @@ export default function ServicesPage() {
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link
               href="/become-host"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs sm:text-sm font-semibold shadow-md transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
             >
               <HeartHandshake className="w-4 h-4" /> Partner With Us
             </Link>
             <Link
               href="/account/support"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/20 backdrop-blur-md transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-300 transition-all"
             >
               Contact Team
             </Link>

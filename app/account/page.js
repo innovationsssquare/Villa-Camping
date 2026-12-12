@@ -127,8 +127,8 @@ export default function AccountPage() {
         <div className="flex items-center gap-2.5">
           <UserSidebar />
           <div className="flex items-center gap-1.5">
-            <User className="w-4 h-4 text-[#ff6900]" />
-            <span className="text-sm font-bold text-neutral-900">My Account</span>
+            <User className="w-4 h-4 text-[#1E293B]" />
+            <span className="text-sm font-semibold text-neutral-900">My Account</span>
           </div>
         </div>
         <NotificationSheet />
@@ -139,20 +139,20 @@ export default function AccountPage() {
         <div className="p-6 rounded-3xl bg-white border border-neutral-200/90 shadow-2xs">
           {isLoggedIn ? (
             <div className="flex items-center gap-4">
-              <Avatar className="h-16 w-16 ring-2 ring-[#ff6900]/25 shadow-xs">
+              <Avatar className="h-16 w-16 ring-2 ring-[#1E293B]/25 shadow-xs">
                 {currentUser?.profilePic ? (
                   <AvatarImage src={currentUser.profilePic} alt={currentUser.fullName} />
                 ) : null}
-                <AvatarFallback className="bg-gradient-to-br from-[#ff6900] to-[#e05d00] text-lg font-bold text-white">
+                <AvatarFallback className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-lg font-semibold text-white">
                   {getUserInitials(currentUser?.fullName)}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-bold text-neutral-900 truncate">
+                  <h2 className="text-lg font-semibold text-neutral-900 truncate">
                     {currentUser?.fullName || "Member"}
                   </h2>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <ShieldCheck className="w-3 h-3 mr-0.5" /> Verified
                   </span>
                 </div>
@@ -161,22 +161,22 @@ export default function AccountPage() {
                 </p>
                 <div className="flex items-center gap-4 mt-2.5 text-xs text-neutral-600">
                   <span>
-                    <strong className="text-neutral-900 font-bold">{bookings.length}</strong> Bookings
+                    <strong className="text-neutral-900 font-semibold">{bookings.length}</strong> Bookings
                   </span>
                   <span>•</span>
                   <span>
-                    <strong className="text-neutral-900 font-bold">{wishlistCount}</strong> Saved
+                    <strong className="text-neutral-900 font-semibold">{wishlistCount}</strong> Saved
                   </span>
                 </div>
               </div>
             </div>
           ) : (
             <div className="text-center py-4 space-y-3">
-              <div className="w-12 h-12 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-[#ff6900] mx-auto">
+              <div className="w-12 h-12 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-[#1E293B] mx-auto">
                 <User className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-neutral-900">
+                <h3 className="text-lg font-semibold text-neutral-900">
                   Sign In to Access Your Profile
                 </h3>
                 <p className="text-xs text-neutral-500 max-w-sm mx-auto mt-1">
@@ -185,7 +185,7 @@ export default function AccountPage() {
               </div>
               <Button
                 onClick={() => openAuthModal()}
-                className="bg-[#ff6900] hover:bg-[#e05d00] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer"
+                className="bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-semibold px-6 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer"
               >
                 <LogIn className="w-4 h-4 mr-1.5" /> Sign In / Register
               </Button>
@@ -200,10 +200,10 @@ export default function AccountPage() {
             className="p-4 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm transition-all group"
           >
             <div className="flex items-center justify-between mb-2">
-              <CalendarCheck className="w-5 h-5 text-[#ff6900]" />
+              <CalendarCheck className="w-5 h-5 text-[#1E293B]" />
               <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-neutral-700 transition-transform group-hover:translate-x-0.5" />
             </div>
-            <h4 className="text-sm font-bold text-neutral-900">My Bookings</h4>
+            <h4 className="text-sm font-semibold text-neutral-900">My Bookings</h4>
             <p className="text-xs text-neutral-500 mt-0.5">Upcoming, completed & invoices</p>
           </Link>
 
@@ -212,17 +212,17 @@ export default function AccountPage() {
             className="p-4 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm transition-all group"
           >
             <div className="flex items-center justify-between mb-2">
-              <Heart className="w-5 h-5 text-[#ff6900]" />
+              <Heart className="w-5 h-5 text-[#1E293B]" />
               <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-neutral-700 transition-transform group-hover:translate-x-0.5" />
             </div>
-            <h4 className="text-sm font-bold text-neutral-900">Wishlist</h4>
+            <h4 className="text-sm font-semibold text-neutral-900">Wishlist</h4>
             <p className="text-xs text-neutral-500 mt-0.5">Saved villas & cottages</p>
           </Link>
         </div>
 
         {/* Account Menu Items */}
         <div className="bg-white rounded-3xl p-3 sm:p-4 border border-neutral-200/90 shadow-2xs space-y-1">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 px-3 py-1 mb-1">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 px-3 py-1 mb-1">
             Support & Policies
           </p>
 
@@ -231,7 +231,7 @@ export default function AccountPage() {
             className="flex items-center justify-between p-3 rounded-xl hover:bg-neutral-50 transition-colors group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-orange-50 text-[#ff6900] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-slate-50 text-[#1E293B] flex items-center justify-center">
                 <HelpCircle className="w-4 h-4" />
               </div>
               <span className="text-xs sm:text-sm font-semibold text-neutral-800">

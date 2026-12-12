@@ -29,7 +29,7 @@ const SignOutDialog = ({ open, onOpenChange, onConfirm }) => {
                 <LogOut className="w-6 h-6 text-red-500" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-neutral-900">Sign out?</h3>
+                <h3 className="text-lg font-semibold text-neutral-900">Sign out?</h3>
               </div>
             </ModalHeader>
             <ModalBody className="py-2 text-sm text-neutral-600 leading-relaxed">

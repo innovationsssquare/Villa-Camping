@@ -49,7 +49,7 @@ export function MobileFrame() {
                 transition: 'all 0.8s ease-out 0.2s',
               }}
             >
-              <h2 className="text-2xl font-bold text-center text-foreground mb-2">
+              <h2 className="text-2xl font-semibold text-center text-foreground mb-2">
                 Thevillacamp
               </h2>
               <p className="text-xs text-center text-muted-foreground mb-6">
@@ -67,19 +67,19 @@ export function MobileFrame() {
               }}
             >
               <div className="flex flex-col items-center gap-2">
-                <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
                   <Home className="w-6 h-6 text-black" />
                 </div>
                 <span className="text-xs text-muted-foreground">Browse</span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
                   <Plus className="w-6 h-6 text-black" />
                 </div>
                 <span className="text-xs text-muted-foreground">List</span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
                   <User className="w-6 h-6 text-black" />
                 </div>
                 <span className="text-xs text-muted-foreground">Manage</span>

@@ -244,7 +244,7 @@ export default function SearchStayPage() {
             <ChevronLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-base font-bold text-neutral-900 leading-tight">
+            <h1 className="text-base font-semibold text-neutral-900 leading-tight">
               Search your Stay
             </h1>
             <p className="text-[11px] text-neutral-500">
@@ -256,7 +256,7 @@ export default function SearchStayPage() {
         <button
           type="button"
           onClick={handleResetAll}
-          className="text-xs font-bold text-neutral-500 hover:text-[#ff6900] active:scale-95 transition-all cursor-pointer px-2.5 py-1.5 rounded-lg flex items-center gap-1"
+          className="text-xs font-semibold text-neutral-500 hover:text-[#1E293B] active:scale-95 transition-all cursor-pointer px-2.5 py-1.5 rounded-lg flex items-center gap-1"
         >
           <RotateCcw className="w-3 h-3" />
           <span>Reset</span>
@@ -269,7 +269,7 @@ export default function SearchStayPage() {
         <SearchInputCard
           icon={
             selectedCategoryImage ? (
-              <div className="w-10 h-10 rounded-full p-[1.5px] bg-white border-2 border-[#ff6900]/70 overflow-hidden relative shadow-2xs shrink-0 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full p-[1.5px] bg-white border-2 border-[#1E293B]/70 overflow-hidden relative shadow-2xs shrink-0 flex items-center justify-center">
                 <div className="w-full h-full rounded-full overflow-hidden relative">
                   <Image
                     src={selectedCategoryImage}
@@ -281,7 +281,7 @@ export default function SearchStayPage() {
                 </div>
               </div>
             ) : (
-              <FaHome className="w-5 h-5 text-[#ff6900]" />
+              <FaHome className="w-5 h-5 text-[#1E293B]" />
             )
           }
           label="Stay Type"
@@ -293,7 +293,7 @@ export default function SearchStayPage() {
         {/* Card 2: Check-in & Check-out Dates */}
         <Link href="/date-selection" passHref className="block">
           <SearchInputCard
-            icon={<FaCalendarCheck className="w-5 h-5 text-[#ff6900]" />}
+            icon={<FaCalendarCheck className="w-5 h-5 text-[#1E293B]" />}
             label="Dates"
             value={dateDisplay}
             subtitle={
@@ -307,13 +307,13 @@ export default function SearchStayPage() {
 
         {/* Upcoming Indian Long Weekends & Holidays Strip (Invisible Scrollbar) */}
         {upcomingHolidayCards.length > 0 && (
-          <div className="bg-gradient-to-br from-amber-50/70 to-orange-50/40 border border-amber-200/80 rounded-2xl p-3.5 shadow-2xs">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 shadow-2xs">
             <div className="flex items-center justify-between mb-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-950">
-                <Sparkles className="w-4 h-4 text-amber-600" />
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                <Sparkles className="w-4 h-4 text-[#1E293B]" />
                 <span>Upcoming Indian Holidays & Long Weekends</span>
               </div>
-              <span className="text-[10px] font-bold text-amber-700 bg-amber-100/90 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold text-[#1E293B] bg-white border border-slate-200 px-2 py-0.5 rounded-full">
                 Tap to select
               </span>
             </div>
@@ -345,7 +345,7 @@ export default function SearchStayPage() {
 
         {/* Card 3: Guests & Capacity */}
         <SearchInputCard
-          icon={<MdPeopleAlt className="w-5 h-5 text-[#ff6900]" />}
+          icon={<MdPeopleAlt className="w-5 h-5 text-[#1E293B]" />}
           label="Total Guests"
           value={guestSummary}
           subtitle="Adults, children, infants & pets"
@@ -377,7 +377,7 @@ export default function SearchStayPage() {
           <Button
             onPress={handleSearch}
             disabled={isSearching}
-            className="w-full h-13 text-sm font-bold bg-gradient-to-r from-[#ff6900] to-[#e05d00] hover:from-[#e05d00] hover:to-[#c84d00] text-white rounded-2xl shadow-md hover:shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full h-13 text-sm font-semibold bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-[#0F172A] hover:to-[#0F172A] text-white rounded-2xl shadow-md hover:shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
           >
             {isSearching ? (
               <ButtonLoader />
@@ -398,7 +398,7 @@ export default function SearchStayPage() {
         </p>
         <a
           href="tel:+918669186483"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 text-[#ff6900] hover:bg-orange-100 font-bold text-xs border border-orange-200/80 transition-colors shadow-2xs"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-[#1E293B] hover:bg-slate-200 font-semibold text-xs border border-slate-200 transition-colors shadow-2xs"
         >
           <Phone className="h-3.5 w-3.5" />
           <span>Talk to Booking Concierge</span>

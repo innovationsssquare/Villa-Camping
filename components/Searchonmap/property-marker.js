@@ -78,7 +78,7 @@ export function PropertyMarker({ property, isSelected, onSelect }) {
                   <span className="text-sm font-medium">{property.rating}</span>
                   <span className="text-sm text-muted-foreground">({property.reviews})</span>
                 </div>
-                <div className="text-lg font-bold text-primary">₹{property.price.toLocaleString()}/night</div>
+                <div className="text-lg font-semibold text-primary">₹{property.price.toLocaleString()}/night</div>
               </div>
 
               <div className="flex flex-wrap gap-1">

@@ -78,7 +78,7 @@ export function MapContainer({
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
 
         const priceK = Math.max(0, Math.round(Number(property?.price || 0) / 1000));
-        const fillColor = property.isHot ? "#f97316" : "#164e63";
+        const fillColor = property.isHot ? "#0F172A" : "#475569";
 
         const marker = new window.google.maps.Marker({
           position: { lat, lng },

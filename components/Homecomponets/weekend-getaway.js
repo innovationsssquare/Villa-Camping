@@ -73,7 +73,7 @@ export default function WeekendGetaway() {
         className="w-full md:w-1/2"
         classNames={{
           tabList: "w-full   bg-gray-200  rounded-md p-0 mb-2",
-          cursor: "w-full bg-black border border-black",
+          cursor: "w-full bg-slate-900 border border-slate-900",
           tab: " px-0 md:h-10 ",
           tabContent:
             "group-data-[selected=true]:text-white w-full flex justify-center items-center md:font-semibold",
@@ -110,7 +110,7 @@ export default function WeekendGetaway() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                       </div>
                       <div className="md:p-4 p-2">
-                        <h3 className="font-bold md:text-lg text-sm text-black mb-1">
+                        <h3 className="font-semibold md:text-lg text-sm text-black mb-1">
                           {destination.name}
                         </h3>
                         <p className="md:text-sm text-xs text-gray-600 mb-3 leading-relaxed truncate">
@@ -158,7 +158,7 @@ export default function WeekendGetaway() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                       </div>
                       <div className="md:p-4 p-2">
-                        <h3 className="font-bold md:text-lg text-sm text-black mb-1">
+                        <h3 className="font-semibold md:text-lg text-sm text-black mb-1">
                           {destination.name}
                         </h3>
                         <p className="md:text-sm text-xs text-gray-600 mb-3 leading-relaxed truncate">

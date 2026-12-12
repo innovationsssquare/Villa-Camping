@@ -65,7 +65,7 @@ export default function BookingConfirmationScreen({
       particleCount: 85,
       spread: 70,
       origin: { y: 0.6 },
-      colors: ["#EA580C", "#F97316", "#FBBF24", "#10B981", "#3B82F6", "#8B5CF6"],
+      colors: ["#1E293B", "#0F172A", "#FBBF24", "#10B981", "#3B82F6", "#8B5CF6"],
     });
 
     // Stage 2: Staggered side fireworks
@@ -75,7 +75,7 @@ export default function BookingConfirmationScreen({
         angle: 60,
         spread: 55,
         origin: { x: 0.1, y: 0.65 },
-        colors: ["#EA580C", "#F97316", "#FBBF24", "#10B981"],
+        colors: ["#1E293B", "#0F172A", "#FBBF24", "#10B981"],
       });
     }, 250);
 
@@ -85,7 +85,7 @@ export default function BookingConfirmationScreen({
         angle: 120,
         spread: 55,
         origin: { x: 0.9, y: 0.65 },
-        colors: ["#EA580C", "#F97316", "#3B82F6", "#EC4899"],
+        colors: ["#1E293B", "#0F172A", "#3B82F6", "#EC4899"],
       });
     }, 450);
 
@@ -358,23 +358,23 @@ export default function BookingConfirmationScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FF] text-[#121C2A] flex flex-col antialiased selection:bg-[#EA580C] selection:text-white">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col antialiased selection:bg-[#1E293B] selection:text-white">
       {/* 1. Fixed / Sticky Top Header (Mobile Only, Hidden on Desktop) */}
       <header className="md:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/[0.06] shadow-2xs">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <button
             onClick={handleClose}
-            className="w-10 h-10 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#121C2A] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <h1 className="text-base sm:text-lg font-bold text-[#121C2A]">
+          <h1 className="text-base sm:text-lg font-semibold text-[#0F172A]">
             Booking Confirmed
           </h1>
 
-          <div className="w-10 h-10 rounded-full bg-[#EA580C] text-white flex items-center justify-center shadow-sm">
+          <div className="w-10 h-10 rounded-full bg-[#1E293B] text-white flex items-center justify-center shadow-sm">
             <User className="w-5 h-5" />
           </div>
         </div>
@@ -386,31 +386,31 @@ export default function BookingConfirmationScreen({
         <div className="flex flex-col items-center text-center py-2 sm:py-4">
           {/* Status Emblem with Glow */}
           <div className="relative mb-4">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#EA580C] to-[#F97316] text-white flex items-center justify-center shadow-xl shadow-[#EA580C]/30 animate-in zoom-in-75 duration-300">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#1E293B] to-[#0F172A] text-white flex items-center justify-center shadow-xl shadow-[#1E293B]/30 animate-in zoom-in-75 duration-300">
               <Check className="w-10 h-10 stroke-[3]" />
             </div>
-            <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white shadow-md flex items-center justify-center text-[#EA580C]">
-              <Sparkles className="w-3.5 h-3.5 fill-[#EA580C]" />
+            <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white shadow-md flex items-center justify-center text-[#1E293B]">
+              <Sparkles className="w-3.5 h-3.5 fill-[#1E293B]" />
             </div>
           </div>
 
           {/* Verification Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDD5] border border-[#FED7AA] text-xs font-semibold text-[#121C2A] mb-3 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#EA580C] animate-ping" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F1F5F9] border border-[#FED7AA] text-xs font-semibold text-[#0F172A] mb-3 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#1E293B] animate-ping" />
             <span>Reservation #{bookingCode}</span>
             <span className="text-[#8E7166]">•</span>
-            <span className="inline-flex items-center gap-1 text-[#EA580C] font-bold">
+            <span className="inline-flex items-center gap-1 text-[#1E293B] font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
               Confirmed
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121C2A] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-tight">
             Booking Confirmed!
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#5A4138] max-w-md leading-relaxed">
             Pack your bags! Your peaceful escape to{" "}
-            <span className="font-bold text-[#121C2A]">
+            <span className="font-semibold text-[#0F172A]">
               {displayPropertyName}
             </span>{" "}
             in {displayLocation} is locked in.
@@ -430,17 +430,17 @@ export default function BookingConfirmationScreen({
                     alt={displayPropertyName}
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                   />
-                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-[#27313F]/85 backdrop-blur-xs text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-[#0F172A]/85 backdrop-blur-xs text-white text-[10px] font-semibold px-1.5 py-0.5 rounded">
                     <Star className="w-3 h-3 fill-[#FFB800] text-[#FFB800]" />
                     <span>4.94</span>
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0 space-y-1">
-                  <span className="text-[10px] font-extrabold tracking-wider text-[#EA580C] uppercase">
+                  <span className="text-[10px] font-semibold tracking-wider text-[#1E293B] uppercase">
                     {displayCategoryTag}
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#121C2A] truncate">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#0F172A] truncate">
                     {displayPropertyName}
                   </h3>
                   <div className="flex items-center gap-1 text-xs text-slate-500 truncate">
@@ -449,13 +449,13 @@ export default function BookingConfirmationScreen({
                   </div>
 
                   <div className="flex items-center gap-2 pt-1">
-                    <div className="w-5 h-5 rounded-full bg-[#FFDBCA] text-[#783200] font-extrabold text-[10px] flex items-center justify-center shrink-0">
+                    <div className="w-5 h-5 rounded-full bg-[#F1F5F9] text-[#1E293B] font-semibold text-[10px] flex items-center justify-center shrink-0">
                       {hostName.charAt(0).toUpperCase()}
                     </div>
-                    <span className="text-xs text-[#121C2A] truncate font-medium">
+                    <span className="text-xs text-[#0F172A] truncate font-medium">
                       Hosted by {hostName}
                     </span>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F2E0C8] text-[#504534]">
+                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">
                       Superhost
                     </span>
                   </div>
@@ -470,9 +470,9 @@ export default function BookingConfirmationScreen({
                     return (
                       <div
                         key={chip.id}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F1F5F9] text-xs font-semibold text-[#121C2A]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F1F5F9] text-xs font-semibold text-[#0F172A]"
                       >
-                        <ChipIcon className="w-3.5 h-3.5 text-[#EA580C]" />
+                        <ChipIcon className="w-3.5 h-3.5 text-[#1E293B]" />
                         <span>{chip.label}</span>
                       </div>
                     );
@@ -484,42 +484,42 @@ export default function BookingConfirmationScreen({
             {/* Stay Schedule Card */}
             <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm sm:text-base font-bold text-[#121C2A]">
+                <h3 className="text-sm sm:text-base font-semibold text-[#0F172A]">
                   Stay Schedule
                 </h3>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFEDD5] text-[#EA580C]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F1F5F9] text-[#1E293B]">
                   {nights} {nights === 1 ? "Night" : "Nights"} • {adults} Guests
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3 bg-[#F8FAFC] p-3 rounded-xl border border-slate-100">
                 <div className="bg-white p-3 rounded-lg border border-slate-200">
-                  <div className="flex items-center gap-1 text-[10px] font-bold text-slate-500 tracking-wider">
-                    <LogIn className="w-3.5 h-3.5 text-[#EA580C]" />
+                  <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 tracking-wider">
+                    <LogIn className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span>CHECK-IN</span>
                   </div>
-                  <p className="text-sm font-bold text-[#121C2A] mt-1">
+                  <p className="text-sm font-semibold text-[#0F172A] mt-1">
                     {checkInFormatted}
                   </p>
                   <p className="text-xs text-slate-500 mt-0.5">From 02:00 PM</p>
                 </div>
 
                 <div className="bg-white p-3 rounded-lg border border-slate-200">
-                  <div className="flex items-center gap-1 text-[10px] font-bold text-slate-500 tracking-wider">
-                    <LogOut className="w-3.5 h-3.5 text-[#EA580C]" />
+                  <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 tracking-wider">
+                    <LogOut className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span>CHECK-OUT</span>
                   </div>
-                  <p className="text-sm font-bold text-[#121C2A] mt-1">
+                  <p className="text-sm font-semibold text-[#0F172A] mt-1">
                     {checkOutFormatted}
                   </p>
                   <p className="text-xs text-slate-500 mt-0.5">Until 11:00 AM</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 pt-1 text-xs text-[#121C2A]">
-                <Clock className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2 pt-1 text-xs text-[#0F172A]">
+                <Clock className="w-4 h-4 text-[#1E293B] shrink-0 mt-0.5" />
                 <p>
-                  <span className="font-bold">Early Check-in</span> subject to availability upon arrival at the property.
+                  <span className="font-semibold">Early Check-in</span> subject to availability upon arrival at the property.
                 </p>
               </div>
             </div>
@@ -527,7 +527,7 @@ export default function BookingConfirmationScreen({
             {/* Guest Details Card */}
             <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm sm:text-base font-bold text-[#121C2A]">
+                <h3 className="text-sm sm:text-base font-semibold text-[#0F172A]">
                   Guest Details
                 </h3>
                 <User className="w-5 h-5 text-[#8E7166]" />
@@ -535,7 +535,7 @@ export default function BookingConfirmationScreen({
 
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-bold text-[#121C2A]">
+                  <p className="text-sm font-semibold text-[#0F172A]">
                     {customerName}
                   </p>
                   {customerPhone && (
@@ -544,7 +544,7 @@ export default function BookingConfirmationScreen({
                     </p>
                   )}
                 </div>
-                <span className="text-[10px] font-bold px-2 py-1 rounded bg-[#EFF4FF] text-[#1D4ED8]">
+                <span className="text-[10px] font-semibold px-2 py-1 rounded bg-[#F1F5F9] text-[#1E293B]">
                   Primary Guest
                 </span>
               </div>
@@ -553,17 +553,17 @@ export default function BookingConfirmationScreen({
                 {hostPhoneClean ? (
                   <a
                     href={`tel:+91${hostPhoneClean}`}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#121C2A] hover:bg-slate-100 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-semibold text-[#0F172A] hover:bg-slate-100 transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#EA580C]" />
+                    <Phone className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span>Call Host Directly</span>
                   </a>
                 ) : (
                   <Link
                     href="/contact"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#121C2A] hover:bg-slate-100 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-semibold text-[#0F172A] hover:bg-slate-100 transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#EA580C]" />
+                    <Phone className="w-3.5 h-3.5 text-[#1E293B]" />
                     <span>Contact Concierge</span>
                   </Link>
                 )}
@@ -578,10 +578,10 @@ export default function BookingConfirmationScreen({
               {/* Ticket Top Section */}
               <div className="p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-[#121C2A]">
+                  <h3 className="text-base font-semibold text-[#0F172A]">
                     Payment Summary
                   </h3>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#FFEDD5] text-[#EA580C]">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#F1F5F9] text-[#1E293B]">
                     All Inclusive
                   </span>
                 </div>
@@ -589,20 +589,20 @@ export default function BookingConfirmationScreen({
                 <div className="space-y-2 text-xs sm:text-sm pt-1">
                   <div className="flex justify-between text-[#5A4138]">
                     <span>₹{pricePerNight.toLocaleString("en-IN")} × {nights} {nights === 1 ? "night" : "nights"}</span>
-                    <span className="font-semibold text-[#121C2A]">₹{subtotal.toLocaleString("en-IN")}</span>
+                    <span className="font-semibold text-[#0F172A]">₹{subtotal.toLocaleString("en-IN")}</span>
                   </div>
                   {cleaningFee > 0 && (
                     <div className="flex justify-between text-[#5A4138]">
                       <span>Cleaning &amp; Hospitality Fee</span>
-                      <span className="font-semibold text-[#121C2A]">₹{cleaningFee.toLocaleString("en-IN")}</span>
+                      <span className="font-semibold text-[#0F172A]">₹{cleaningFee.toLocaleString("en-IN")}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-[#5A4138]">
                     <span>Taxes &amp; GST (18%)</span>
-                    <span className="font-semibold text-[#121C2A]">₹{taxes.toLocaleString("en-IN")}</span>
+                    <span className="font-semibold text-[#0F172A]">₹{taxes.toLocaleString("en-IN")}</span>
                   </div>
                   {discount > 0 && (
-                    <div className="flex justify-between text-[#EA580C] font-semibold">
+                    <div className="flex justify-between text-[#1E293B] font-semibold">
                       <span>Promo Discount</span>
                       <span>-₹{discount.toLocaleString("en-IN")}</span>
                     </div>
@@ -613,20 +613,20 @@ export default function BookingConfirmationScreen({
               {/* Scalloped / Dashed Tear-Off Ticket Divider */}
               <div className="relative flex items-center justify-center h-6 my-1">
                 {/* Left Scalloped Cutout */}
-                <div className="absolute -left-3 w-6 h-6 rounded-full bg-[#F8F9FF] border border-slate-200/80 z-10" />
+                <div className="absolute -left-3 w-6 h-6 rounded-full bg-[#F8FAFC] border border-slate-200/80 z-10" />
                 {/* Dashed Center Cut Line */}
                 <div className="w-full border-b-[1.5px] border-dashed border-[#E2BFB2] mx-4" />
                 {/* Right Scalloped Cutout */}
-                <div className="absolute -right-3 w-6 h-6 rounded-full bg-[#F8F9FF] border border-slate-200/80 z-10" />
+                <div className="absolute -right-3 w-6 h-6 rounded-full bg-[#F8FAFC] border border-slate-200/80 z-10" />
               </div>
 
               {/* Ticket Bottom Section */}
               <div className="p-5 bg-slate-50/50 space-y-4">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-base font-bold text-[#121C2A]">
+                  <span className="text-base font-semibold text-[#0F172A]">
                     Total Paid
                   </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#EA580C]">
+                  <span className="text-2xl sm:text-3xl font-semibold text-[#1E293B]">
                     {formattedTotal}
                   </span>
                 </div>
@@ -634,11 +634,11 @@ export default function BookingConfirmationScreen({
                 {/* Payment Method Container */}
                 <div className="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#FFF7ED] flex items-center justify-center text-[#EA580C] shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-[#F8FAFC] flex items-center justify-center text-[#1E293B] shrink-0">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#121C2A]">
+                      <p className="text-xs font-semibold text-[#0F172A]">
                         UPI / Razorpay Verified
                       </p>
                       <p className="text-[10px] text-slate-500">
@@ -646,7 +646,7 @@ export default function BookingConfirmationScreen({
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFDBCA] text-[#9D4300]">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#334155]">
                     Paid
                   </span>
                 </div>
@@ -654,11 +654,11 @@ export default function BookingConfirmationScreen({
                 {/* Txn ID with Copy Action */}
                 <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
                   <span className="truncate pr-2">
-                    Txn ID: <code className="font-mono text-[#121C2A] font-semibold">{transactionId}</code>
+                    Txn ID: <code className="font-mono text-[#0F172A] font-semibold">{transactionId}</code>
                   </span>
                   <button
                     onClick={handleCopyTxn}
-                    className="inline-flex items-center gap-1 text-[#EA580C] font-bold hover:underline cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 text-[#1E293B] font-semibold hover:underline cursor-pointer shrink-0"
                   >
                     {copied ? (
                       <>
@@ -680,7 +680,7 @@ export default function BookingConfirmationScreen({
             <div className="space-y-3 pt-2">
               <Link
                 href="/booking"
-                className="w-full h-12 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[#EA580C]/25 hover:opacity-95 transition-all cursor-pointer"
+                className="w-full h-12 rounded-xl bg-gradient-to-r from-[#1E293B] to-[#0F172A] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[#1E293B]/25 hover:opacity-95 transition-all cursor-pointer"
               >
                 <span>Go to Reservation Details</span>
                 <ArrowRight className="w-4 h-4" />

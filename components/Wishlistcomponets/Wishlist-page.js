@@ -76,7 +76,7 @@ export default function WishlistPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Heart className="w-6 h-6 text-red-500 fill-red-500" />
-              <h1 className="text-2xl font-bold text-gray-900">My Wishlist</h1>
+              <h1 className="text-2xl font-semibold text-gray-900">My Wishlist</h1>
               <span className="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-sm">
                 {wishlistProperties.length} properties
               </span>

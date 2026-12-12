@@ -133,10 +133,10 @@ export function DatePicker({
           className={[
             "w-8 h-8 md:w-10 md:h-10 rounded-full text-xs md:text-sm font-medium transition-colors flex items-center justify-center",
             isSelected
-              ? "bg-black text-white"
+              ? "bg-slate-900 text-white"
               : isDisabled
               ? "text-gray-300 cursor-not-allowed"
-              : "hover:bg-black text-gray-700 hover:text-white",
+              : "hover:bg-slate-900 text-slate-700 hover:text-white",
             !isSelected && !isDisabled && isToday ? "border border-black" : "",
           ].join(" ")}
         >

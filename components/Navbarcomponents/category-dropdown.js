@@ -89,7 +89,7 @@ export function CategorySearch({ onCategorySelect, isMobile = false }) {
 
       {/* Categories Grid (Airbnb Style Destination Cards) */}
       <div>
-        <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">
+        <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
           Explore by Stay Type
         </div>
 
@@ -119,7 +119,7 @@ export function CategorySearch({ onCategorySelect, isMobile = false }) {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs md:text-sm font-bold text-neutral-900 line-clamp-1">
+                    <div className="text-xs md:text-sm font-semibold text-slate-900 line-clamp-1">
                       {item.name}
                     </div>
                     <div className="text-[11px] text-neutral-500 line-clamp-1">

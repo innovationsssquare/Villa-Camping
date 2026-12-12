@@ -140,12 +140,12 @@ export default function AboutPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
         {/* Hero Section */}
         <section className="text-center max-w-3xl mx-auto space-y-5 pt-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 text-[#ff6900] text-xs font-bold tracking-wide">
-            <Sparkles className="w-3.5 h-3.5 text-[#ff6900]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#1E293B] text-xs font-semibold tracking-wide">
+            <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
             <span>The ThevillaCamp Story</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-neutral-900 tracking-tight leading-[1.15]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold text-neutral-900 tracking-tight leading-[1.15]">
             Redefining Luxury Escapes &amp; Lakeside Stays
           </h1>
 
@@ -160,10 +160,10 @@ export default function AboutPage() {
                 key={i}
                 className="p-4 sm:p-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs text-center"
               >
-                <div className="text-2xl sm:text-3xl font-extrabold text-neutral-950">
+                <div className="text-2xl sm:text-3xl font-semibold text-neutral-950">
                   {stat.value}
                 </div>
-                <div className="text-xs font-bold text-neutral-800 mt-1">{stat.label}</div>
+                <div className="text-xs font-semibold text-neutral-800 mt-1">{stat.label}</div>
                 <div className="text-[10px] sm:text-[11px] text-neutral-400 mt-0.5">{stat.subtext}</div>
               </div>
             ))}
@@ -175,10 +175,10 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Story Text */}
             <div className="lg:col-span-7 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
                 Our Philosophy
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-semibold text-neutral-900 tracking-tight leading-tight">
                 Born to Bridge the Gap Between Impersonal Hotels &amp; Chaotic Rentals
               </h2>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
@@ -213,10 +213,10 @@ export default function AboutPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6 text-white">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-orange-300">
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-200">
                     Curated Signature Stay
                   </span>
-                  <p className="text-lg font-bold mt-0.5">Private Pool Estates Across Lonavala</p>
+                  <p className="text-lg font-semibold mt-0.5">Private Pool Estates Across Lonavala</p>
                 </div>
               </div>
             </div>
@@ -226,10 +226,10 @@ export default function AboutPage() {
         {/* Curated Categories Showcase */}
         <section className="space-y-8">
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
               Our Collection
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-neutral-900 tracking-tight">
               Stays Tailored to Every Mood
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500">
@@ -254,18 +254,18 @@ export default function AboutPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                     <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-bold text-neutral-900 shadow-xs">
+                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-neutral-900 shadow-xs">
                         {cat.tag}
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-4 right-4 text-white">
                       <div className="flex items-center gap-2 mb-1">
-                        <div className="w-7 h-7 rounded-lg bg-white/20 backdrop-blur-xs flex items-center justify-center text-orange-300">
+                        <div className="w-7 h-7 rounded-lg bg-white/20 backdrop-blur-xs flex items-center justify-center text-white">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <span className="text-xs font-medium text-orange-200">{cat.subtitle}</span>
+                        <span className="text-xs font-medium text-slate-200">{cat.subtitle}</span>
                       </div>
-                      <h3 className="text-xl font-bold">{cat.title}</h3>
+                      <h3 className="text-xl font-semibold">{cat.title}</h3>
                     </div>
                   </div>
 
@@ -276,7 +276,7 @@ export default function AboutPage() {
                     <div>
                       <Link
                         href={cat.link}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 group-hover:text-[#ff6900] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-950 group-hover:text-[#1E293B] transition-colors"
                       >
                         <span>Explore {cat.title}</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -290,18 +290,16 @@ export default function AboutPage() {
         </section>
 
         {/* The ThevillaCamp Difference (Core Pillars) */}
-        <section className="bg-neutral-950 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-2xl border border-neutral-800">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ff6900]/15 rounded-full blur-3xl pointer-events-none" />
-
+        <section className="bg-slate-50 text-slate-900 rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-xs border border-slate-200">
           <div className="relative z-10 space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
                 Why Choose Us
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                 The ThevillaCamp Promise
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-400">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Setting gold standards for leisure getaways across Western Ghats.
               </p>
             </div>
@@ -312,13 +310,13 @@ export default function AboutPage() {
                 return (
                   <div
                     key={idx}
-                    className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all space-y-3 backdrop-blur-xs"
+                    className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 transition-all space-y-3 shadow-2xs"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[#ff6900]/20 text-[#ff6900] flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-slate-100 text-[#1E293B] border border-slate-200 flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-white">{pillar.title}</h3>
-                    <p className="text-xs text-neutral-300 leading-relaxed">
+                    <h3 className="text-base font-semibold text-slate-900">{pillar.title}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
@@ -331,10 +329,10 @@ export default function AboutPage() {
         {/* Guest Reviews & Social Proof */}
         <section className="space-y-8">
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff6900]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
               Guest Experiences
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-neutral-900 tracking-tight">
               Loved by Discerning Travelers
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500">
@@ -359,7 +357,7 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="pt-2 border-t border-neutral-100">
-                  <div className="font-bold text-xs text-neutral-900">{t.name}</div>
+                  <div className="font-semibold text-xs text-neutral-900">{t.name}</div>
                   <div className="text-[11px] text-neutral-400">{t.city} • <span className="text-neutral-600 font-medium">{t.stay}</span></div>
                 </div>
               </div>
@@ -368,25 +366,25 @@ export default function AboutPage() {
         </section>
 
         {/* Ready to Escape CTA */}
-        <section className="rounded-3xl bg-gradient-to-br from-neutral-900 via-neutral-950 to-black text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-xl border border-neutral-800">
+        <section className="rounded-3xl bg-slate-50 text-slate-900 p-8 sm:p-12 text-center relative overflow-hidden shadow-xs border border-slate-200">
           <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
               Ready for Your Next Unforgettable Getaway?
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Explore our handpicked collection of luxury pool villas and lakeside tents, or talk to our 24/7 concierge for personalized recommendations.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-4">
               <Link
                 href="/category/all"
-                className="w-full sm:w-auto h-12 px-7 rounded-xl bg-[#ff6900] hover:bg-[#e05d00] active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all"
+                className="w-full sm:w-auto h-12 px-7 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
               >
                 <span>Browse All Properties</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/contact"
-                className="w-full sm:w-auto h-12 px-7 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 border border-white/20 transition-all backdrop-blur-xs"
+                className="w-full sm:w-auto h-12 px-7 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 font-semibold text-sm flex items-center justify-center gap-2 border border-slate-300 transition-all"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>Contact Concierge Desk</span>
