@@ -36,10 +36,57 @@ import { addToast } from "@heroui/react";
 import {
   GetBookingCheckInPassAPI,
   RequestCancellationAPI,
-  SendBookingCheckInPassAPI,
 } from "@/lib/API/Booking/Booking";
 
 const PASS_CACHE_PREFIX = "tvc_checkin_pass_v1_";
+
+function dataUrlToBlob(dataUrl) {
+  const parts = String(dataUrl || "").split(",");
+  if (parts.length < 2) return null;
+  const mimeMatch = parts[0].match(/:(.*?);/);
+  const mime = mimeMatch ? mimeMatch[1] : "image/png";
+  const binary = atob(parts[1]);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: mime });
+}
+
+function createPngDataUrlFromMatrix(qrMatrix) {
+  if (
+    typeof document === "undefined" ||
+    !qrMatrix?.size ||
+    !Array.isArray(qrMatrix?.rows)
+  ) {
+    return "";
+  }
+  const quietZone = 4;
+  const scale = 12;
+  const totalModules = qrMatrix.size + quietZone * 2;
+  const pxSize = totalModules * scale;
+  const canvas = document.createElement("canvas");
+  canvas.width = pxSize;
+  canvas.height = pxSize;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, pxSize, pxSize);
+  ctx.fillStyle = "#0F172A";
+  qrMatrix.rows.forEach((row, rIdx) => {
+    for (let cIdx = 0; cIdx < row.length; cIdx += 1) {
+      if (row[cIdx] === "1") {
+        ctx.fillRect(
+          (cIdx + quietZone) * scale,
+          (rIdx + quietZone) * scale,
+          scale,
+          scale
+        );
+      }
+    }
+  });
+  return canvas.toDataURL("image/png");
+}
 
 function readCachedPass(bookingId) {
   if (typeof window === "undefined" || !bookingId) return null;
@@ -85,10 +132,8 @@ export function ReservationPassModal({
   const [passResult, setPassResult] = useState(null);
   const [passRefreshTick, setPassRefreshTick] = useState(0);
   const [copiedPin, setCopiedPin] = useState(false);
-  const [sendingWhatsApp, setSendingWhatsApp] = useState(false);
-  const [showPhoneEditor, setShowPhoneEditor] = useState(false);
-  const [customPhone, setCustomPhone] = useState("");
-  const [deliveryStatus, setDeliveryStatus] = useState(null);
+  const [downloadingQr, setDownloadingQr] = useState(false);
+  const [downloadStatus, setDownloadStatus] = useState(null);
 
   const modalStatusStr = (localStatus || booking?.status || booking?.bookingStatus || "confirmed").toLowerCase();
   const modalCancelledFlag =
@@ -371,70 +416,66 @@ export function ReservationPassModal({
     booking.userId?.city ||
     "";
 
-  const handleSendWhatsAppPass = async (overridePhone) => {
-    if (!bookingIdStr || sendingWhatsApp) return;
-    const target = (overridePhone !== undefined ? overridePhone : guestPhone).trim();
-
-    if (!target) {
-      setShowPhoneEditor(true);
-      setCustomPhone("");
-      setDeliveryStatus({
-        bookingId: bookingIdStr,
-        type: "info",
-        text: "Enter a WhatsApp phone number to receive your QR pass image.",
-      });
-      return;
-    }
-
-    setSendingWhatsApp(true);
-    setDeliveryStatus(null);
+  const handleDownloadQrPass = async () => {
+    if (!bookingIdStr || !passData || downloadingQr) return;
+    setDownloadingQr(true);
+    setDownloadStatus(null);
     try {
-      const res = await SendBookingCheckInPassAPI(bookingIdStr, {
-        channels: ["whatsapp"],
-        phone: target,
-      });
-      const waRes = res?.data?.whatsapp;
-      const ok = Boolean(res?.success || waRes?.success);
-      const msg =
-        waRes?.message ||
-        res?.message ||
-        (ok
-          ? `QR pass sent on WhatsApp to ${target}`
-          : "Could not send QR pass right now. Offline copy remains saved in your browser.");
-
-      if (ok) {
-        setShowPhoneEditor(false);
-        setCustomPhone("");
-        setDeliveryStatus({ bookingId: bookingIdStr, type: "success", text: msg });
-        addToast({
-          title: "WhatsApp Pass Sent",
-          description: msg,
-          color: "success",
-        });
-      } else {
-        const isWindowBlock = waRes?.code === "OUTSIDE_24H_WINDOW";
-        setDeliveryStatus({
-          bookingId: bookingIdStr,
-          type: isWindowBlock ? "info" : "error",
-          text: msg,
-        });
-        addToast({
-          title: isWindowBlock ? "WhatsApp Window" : "Delivery Failed",
-          description: msg,
-          color: isWindowBlock ? "warning" : "danger",
-        });
+      const pngSource =
+        passData.qrDataUrl || createPngDataUrlFromMatrix(passData.qrMatrix);
+      if (!pngSource) {
+        throw new Error("QR pass image is still loading. Try again in a moment.");
       }
+
+      const safeCode =
+        (passData.checkInCode || bookingCode || "pass").replace(/[^a-zA-Z0-9_-]/g, "") ||
+        "pass";
+      const fileName = `villacamp-qr-${safeCode}.png`;
+
+      let blob = pngSource.startsWith("data:") ? dataUrlToBlob(pngSource) : null;
+      if (!blob && !pngSource.startsWith("data:")) {
+        const res = await fetch(pngSource);
+        if (!res.ok) {
+          throw new Error("Failed to fetch QR pass image.");
+        }
+        blob = await res.blob();
+      }
+
+      const link = document.createElement("a");
+      let objectUrl = "";
+      if (blob) {
+        objectUrl = URL.createObjectURL(blob);
+        link.href = objectUrl;
+      } else {
+        link.href = pngSource;
+      }
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (objectUrl) {
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+      }
+
+      const msg = `Saved ${fileName} to your device downloads / gallery.`;
+      setDownloadStatus({ bookingId: bookingIdStr, type: "success", text: msg });
+      addToast({
+        title: "QR Pass Downloaded",
+        description: msg,
+        color: "success",
+      });
     } catch (err) {
       const msg =
-        err?.message || "Could not send QR pass right now. Offline copy remains saved in your browser.";
-      setDeliveryStatus({ bookingId: bookingIdStr, type: "error", text: msg });
+        err?.message ||
+        "Could not download QR image. Offline pass remains cached in your browser.";
+      setDownloadStatus({ bookingId: bookingIdStr, type: "error", text: msg });
       addToast({
-        title: "Delivery Failed",
+        title: "Download Failed",
         description: msg,
         color: "danger",
       });
     } finally {
-      setSendingWhatsApp(false);
+      setDownloadingQr(false);
     }
   };
 
@@ -746,16 +787,6 @@ export function ReservationPassModal({
                       )}
                       <span>{copiedPin ? "Copied" : "Copy"}</span>
                     </button>
-                    {passData.qrDataUrl && (
-                      <a
-                        href={passData.qrDataUrl}
-                        download={`villacamp-pass-${bookingCode}.png`}
-                        className="px-2.5 py-1.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold inline-flex items-center gap-1"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Save</span>
-                      </a>
-                    )}
                   </div>
                 </div>
 
@@ -765,85 +796,41 @@ export function ReservationPassModal({
                   </div>
                 )}
 
-                {/* Offline backup notice & WhatsApp PNG delivery */}
+                {/* Offline backup notice & PNG gallery download */}
                 <div className="w-full space-y-2 pt-1 border-t border-neutral-100">
                   <p className="text-[11px] text-neutral-500 text-center">
                     {isOfflineCached
                       ? "Showing saved offline pass. Reconnect to refresh verification status."
-                      : "Saved in browser for offline arrival. Save PNG or send a copy on WhatsApp before travel."}
+                      : "Saved in browser for offline arrival. Download PNG to your gallery before travel."}
                   </p>
 
                   <button
                     type="button"
-                    disabled={sendingWhatsApp}
-                    onClick={() => handleSendWhatsAppPass()}
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors ${
-                      showPhoneEditor
-                        ? "bg-slate-100 border-[#0F172A] text-[#0F172A]"
-                        : "bg-white hover:bg-neutral-50 border-neutral-200 text-[#0F172A]"
-                    } disabled:opacity-60`}
+                    disabled={downloadingQr}
+                    onClick={handleDownloadQrPass}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
                   >
-                    {sendingWhatsApp ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
+                    {downloadingQr ? (
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
                     ) : (
-                      <WhatsAppIcon className="w-4 h-4 text-emerald-600" />
+                      <Download className="w-4 h-4 text-white" />
                     )}
-                    <span>Send QR Pass on WhatsApp</span>
+                    <span>
+                      {downloadingQr ? "Downloading QR..." : "Download QR to Gallery"}
+                    </span>
                   </button>
 
-                  <div className="flex items-center justify-center text-[11px] text-neutral-500">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (showPhoneEditor) {
-                          setShowPhoneEditor(false);
-                        } else {
-                          setShowPhoneEditor(true);
-                          setCustomPhone(guestPhone);
-                          setDeliveryStatus(null);
-                        }
-                      }}
-                      className="underline hover:text-[#0F172A] cursor-pointer"
-                    >
-                      {showPhoneEditor ? "Hide WhatsApp number field" : "Change WhatsApp number"}
-                    </button>
-                  </div>
-
-                  {showPhoneEditor && (
-                    <div className="flex items-center gap-2 pt-0.5">
-                      <input
-                        type="tel"
-                        value={customPhone}
-                        onChange={(e) => setCustomPhone(e.target.value)}
-                        placeholder="+91 9876543210"
-                        className="flex-1 h-9 px-3 rounded-xl border border-neutral-300 text-xs text-[#0F172A] bg-white focus:outline-none focus:border-[#0F172A]"
-                      />
-                      <button
-                        type="button"
-                        disabled={sendingWhatsApp}
-                        onClick={() => handleSendWhatsAppPass(customPhone)}
-                        className="h-9 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold cursor-pointer disabled:opacity-60 inline-flex items-center gap-1"
-                      >
-                        {sendingWhatsApp ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        ) : (
-                          "Send"
-                        )}
-                      </button>
-                    </div>
-                  )}
-
-                  {deliveryStatus && deliveryStatus.bookingId === bookingIdStr && (
+                  {downloadStatus && downloadStatus.bookingId === bookingIdStr && (
                     <div
                       className={`rounded-xl px-3 py-2 text-[11.5px] font-medium border ${
-                        deliveryStatus.type === "success"
+                        downloadStatus.type === "success"
                           ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                          : deliveryStatus.type === "error"
+                          : downloadStatus.type === "error"
                             ? "bg-rose-50 border-rose-200 text-rose-800"
                             : "bg-slate-50 border-slate-200 text-slate-700"
                       }`}
                     >
-                      {deliveryStatus.text}
+                      {downloadStatus.text}
                     </div>
                   )}
                 </div>
