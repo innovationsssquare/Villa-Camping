@@ -16,6 +16,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { CardReveal, SectionReveal } from "@/components/ui/HomeReveal";
 import { fetchAllCategories } from "@/Redux/Slices/categorySlice";
 import {
   setSelectedCategory,
@@ -102,11 +103,8 @@ const CategoryImage = ({
   sizes,
   fill = true,
 }) => {
-  const [imgSrc, setImgSrc] = useState(src || fallback);
-
-  useEffect(() => {
-    setImgSrc(src || fallback);
-  }, [src, fallback]);
+  const [failedSrc, setFailedSrc] = useState(null);
+  const imgSrc = src && src !== failedSrc ? src : fallback;
 
   return (
     <Image
@@ -116,8 +114,8 @@ const CategoryImage = ({
       sizes={sizes}
       className={className}
       onError={() => {
-        if (imgSrc !== fallback) {
-          setImgSrc(fallback);
+        if (src && failedSrc !== src) {
+          setFailedSrc(src);
         }
       }}
     />
@@ -220,7 +218,7 @@ const ShopbyCategory = () => {
 
   return (
     <section className="w-full relative -mt-5 sm:-mt-4 md:-mt-9 z-20 rounded-t-[1.75rem] sm:rounded-t-[2.5rem] md:rounded-t-[1.5rem] bg-white py-5 sm:py-8 md:py-12 overflow-hidden shadow-[0_-10px_40px_rgba(0,0,0,0.06)]">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <SectionReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Mobile Sheet Handle Indicator (App-like UX) */}
         <div className="w-10 h-1 rounded-full bg-neutral-200 mx-auto mb-2.5 sm:hidden" />
 
@@ -287,18 +285,22 @@ const ShopbyCategory = () => {
             </div>
           ) : (
             <div className="flex items-start justify-around gap-1.5 px-1 py-1 overflow-x-auto no-scrollbar">
-              {displayCategories.map((category) => {
+              {displayCategories.map((category, idx) => {
                 const meta = getMeta(category.name);
                 const selected = isSelected(category.name);
 
                 return (
-                  <div
+                  <CardReveal
                     key={category._id || category.name}
-                    onClick={() =>
-                      handleSelectCategory(category._id, category.name)
-                    }
-                    className="flex flex-col items-center shrink-0 w-[78px] cursor-pointer select-none active:scale-95 transition-transform"
+                    index={idx}
+                    className="shrink-0"
                   >
+                    <div
+                      onClick={() =>
+                        handleSelectCategory(category._id, category.name)
+                      }
+                      className="flex flex-col items-center shrink-0 w-[78px] cursor-pointer select-none active:scale-95 transition-transform"
+                    >
                     {/* Outer Ring Border */}
                     <div
                       className={`w-[74px] h-[74px] rounded-full p-[3px] bg-white border-[2.2px] transition-all flex items-center justify-center relative shadow-xs ${
@@ -341,7 +343,8 @@ const ShopbyCategory = () => {
                     >
                       {meta.displayName || category.name}
                     </span>
-                  </div>
+                    </div>
+                  </CardReveal>
                 );
               })}
             </div>
@@ -373,7 +376,7 @@ const ShopbyCategory = () => {
                 className="w-full max-w-6xl mx-auto"
               >
                 <CarouselContent className="-ml-2.5 sm:-ml-4 md:justify-center">
-                  {displayCategories.map((category) => {
+                  {displayCategories.map((category, idx) => {
                     const meta = getMeta(category.name);
                     const selected = isSelected(category.name);
 
@@ -382,6 +385,7 @@ const ShopbyCategory = () => {
                         key={category._id || category.name}
                         className="pl-2.5 sm:pl-4 basis-[30%] md:basis-1/4 lg:basis-1/4 max-w-[280px] md:max-w-none"
                       >
+                        <CardReveal index={idx} className="h-full">
                         <motion.div
                           whileHover={{ y: -3 }}
                           whileTap={{ scale: 0.98 }}
@@ -435,6 +439,7 @@ const ShopbyCategory = () => {
                             <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
                           </div>
                         </motion.div>
+                        </CardReveal>
                       </CarouselItem>
                     );
                   })}
@@ -443,7 +448,7 @@ const ShopbyCategory = () => {
             </div>
           )}
         </div>
-      </div>
+      </SectionReveal>
     </section>
   );
 };

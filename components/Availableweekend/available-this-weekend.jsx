@@ -20,6 +20,7 @@ import {
   setSelectedCategoryname,
 } from "@/Redux/Slices/bookingSlice";
 import { PropertySkeleton } from "./Property-skeleton";
+import { CardReveal, SectionReveal } from "@/components/ui/HomeReveal";
 
 const BASE_WEEKEND_SECTIONS = [
   {
@@ -62,7 +63,7 @@ function CategoryWeekendCarousel({
   onExploreCategory,
 }) {
   return (
-    <div className="w-full">
+    <SectionReveal className="w-full">
       {/* Left-aligned Category Heading + Right Circular Arrow (Airbnb style) */}
       <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
         <button
@@ -100,9 +101,11 @@ function CategoryWeekendCarousel({
         <div className="relative py-1">
           <Carousel className="w-full" opts={{ align: "start", dragFree: true }}>
             <CarouselContent className="-ml-3 sm:-ml-4">
-              {items.map((property) => (
+              {items.map((property, idx) => (
                 <CarouselItem key={property._id} className={CARD_ITEM_CLASSES}>
-                  <Weekendcard property={property} />
+                  <CardReveal index={idx}>
+                    <Weekendcard property={property} />
+                  </CardReveal>
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -125,7 +128,7 @@ function CategoryWeekendCarousel({
           </button>
         </div>
       )}
-    </div>
+    </SectionReveal>
   );
 }
 

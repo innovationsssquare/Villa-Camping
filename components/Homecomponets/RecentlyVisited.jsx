@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/carousel";
 import Weekendcard from "../Availableweekend/Weekendcard";
 import { CarouselIndicator } from "../Availableweekend/carousel-indicators";
+import { CardReveal, SectionReveal } from "@/components/ui/HomeReveal";
 import {
   getRecentlyVisited,
   validateAndPruneRecentlyVisited,
@@ -26,10 +27,13 @@ export default function RecentlyVisited() {
 
   // Load from localStorage and validate with live database
   useEffect(() => {
-    setMounted(true);
     let isCancelled = false;
 
     const loadAndValidate = async () => {
+      if (!isCancelled) {
+        setMounted(true);
+      }
+
       // 1. Initial immediate snapshot from cache
       const initial = getRecentlyVisited();
       if (!isCancelled && initial.length > 0) {
@@ -85,7 +89,7 @@ export default function RecentlyVisited() {
 
   return (
     <section className="w-full py-4 sm:py-8 md:py-6 bg-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <SectionReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Section Header - Centered with AvailableThisWeekend Styling */}
         <div className="relative text-center max-w-2xl mx-auto mb-4 sm:mb-6 px-2">
           {/* Eyebrow Badge */}
@@ -116,12 +120,14 @@ export default function RecentlyVisited() {
             opts={{ align: "start", dragFree: true }}
           >
             <CarouselContent className="-ml-3 sm:-ml-3.5">
-              {visitedProperties.map((property) => (
+              {visitedProperties.map((property, idx) => (
                 <CarouselItem
                   key={property._id || property.id}
                   className="pl-3 sm:pl-3.5 basis-[42%] sm:basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
                 >
-                  <Weekendcard property={property} />
+                  <CardReveal index={idx}>
+                    <Weekendcard property={property} />
+                  </CardReveal>
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -140,7 +146,7 @@ export default function RecentlyVisited() {
             />
           )}
         </div>
-      </div>
+      </SectionReveal>
     </section>
   );
 }

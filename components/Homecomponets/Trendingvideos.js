@@ -21,6 +21,7 @@ import {
 import { TrendingVideoSkeleton } from "./TrendingVideoSkeleton";
 import { fetchTrendingReels } from "@/Redux/Slices/propertiesSlice";
 import VideoModal from "./VideoModel";
+import { CardReveal, SectionReveal } from "@/components/ui/HomeReveal";
 
 function VideoCard({ video, onPlay }) {
   const authorInitial = video.author ? video.author.trim().charAt(0).toUpperCase() : "V";
@@ -127,7 +128,7 @@ export default function TrendingVideos() {
 
   return (
     <section className="w-full py-4 sm:py-6 md:py-8 bg-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <SectionReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Airbnb-style Section Header: Left Title + Right View Shorts CTA */}
         <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
           <h2 className="text-[17px] sm:text-xl md:text-[22px] font-semibold text-neutral-900 tracking-tight leading-snug">
@@ -187,12 +188,14 @@ export default function TrendingVideos() {
               className="w-full"
             >
               <CarouselContent className="-ml-2.5 sm:-ml-3.5">
-                {personalizedReels.map((video) => (
+                {personalizedReels.map((video, idx) => (
                   <CarouselItem
                     key={video.id || video._id || video.videoUrl}
                     className="pl-2.5 sm:pl-3.5 basis-[42%] sm:basis-[28%] md:basis-[22%] lg:basis-[18%] xl:basis-[15.5%]"
                   >
-                    <VideoCard video={video} onPlay={(v) => setActiveVideo(v)} />
+                    <CardReveal index={idx}>
+                      <VideoCard video={video} onPlay={(v) => setActiveVideo(v)} />
+                    </CardReveal>
                   </CarouselItem>
                 ))}
               </CarouselContent>
@@ -201,7 +204,7 @@ export default function TrendingVideos() {
             </Carousel>
           </div>
         )}
-      </div>
+      </SectionReveal>
 
       {/* Controlled Video Player Modal */}
       {activeVideo && (

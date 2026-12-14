@@ -18,6 +18,7 @@ import {
 } from "@/Redux/Slices/propertiesSlice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { serializeJsonLd } from "@/lib/lonavalaSeo";
+import { CardReveal, SectionReveal } from "@/components/ui/HomeReveal";
 
 // Curated Airbnb-style punchy taglines for destinations
 const CURATED_TAGLINES = {
@@ -380,7 +381,7 @@ export function DestinationHighlights() {
         </p>
       </div>
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <SectionReveal className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Airbnb-style Section Header: Left Title + Right View Map CTA */}
         <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
           <h2
@@ -431,10 +432,12 @@ export function DestinationHighlights() {
                       key={destination._id || `m-dest-${index}`}
                       className="pl-2.5 basis-auto shrink-0"
                     >
-                      <MobileDestinationCircle
-                        destination={destination}
-                        defaultImage={fallbackImg}
-                      />
+                      <CardReveal index={index}>
+                        <MobileDestinationCircle
+                          destination={destination}
+                          defaultImage={fallbackImg}
+                        />
+                      </CardReveal>
                     </CarouselItem>
                   );
                 })}
@@ -476,11 +479,13 @@ export function DestinationHighlights() {
                         key={destination._id || `dest-${index}`}
                         className="pl-3.5 basis-[185px] md:basis-[205px] lg:basis-[225px] shrink-0"
                       >
-                        <DestinationCard
-                          destination={destination}
-                          defaultImage={fallbackImg}
-                          priority={index < 2}
-                        />
+                        <CardReveal index={index}>
+                          <DestinationCard
+                            destination={destination}
+                            defaultImage={fallbackImg}
+                            priority={index < 2}
+                          />
+                        </CardReveal>
                       </CarouselItem>
                     );
                   })}
@@ -498,7 +503,7 @@ export function DestinationHighlights() {
             </div>
           )}
         </div>
-      </div>
+      </SectionReveal>
     </section>
   );
 }

@@ -18,6 +18,8 @@ import {
   ShieldAlert,
   XCircle,
   Loader2,
+  QrCode,
+  Download,
 } from "lucide-react";
 import {
   Dialog,
@@ -31,7 +33,32 @@ import {
 } from "@/components/ui/drawer";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { addToast } from "@heroui/react";
-import { RequestCancellationAPI } from "@/lib/API/Booking/Booking";
+import {
+  GetBookingCheckInPassAPI,
+  RequestCancellationAPI,
+  SendBookingCheckInPassAPI,
+} from "@/lib/API/Booking/Booking";
+
+const PASS_CACHE_PREFIX = "tvc_checkin_pass_v1_";
+
+function readCachedPass(bookingId) {
+  if (typeof window === "undefined" || !bookingId) return null;
+  try {
+    const raw = window.localStorage.getItem(`${PASS_CACHE_PREFIX}${bookingId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed?.qrDataUrl || parsed?.checkInCode ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedPass(bookingId, data) {
+  if (typeof window === "undefined" || !bookingId || !data) return;
+  try {
+    window.localStorage.setItem(`${PASS_CACHE_PREFIX}${bookingId}`, JSON.stringify(data));
+  } catch {}
+}
 
 function WhatsAppIcon({ className = "w-4 h-4" }) {
   return (
@@ -55,6 +82,42 @@ export function ReservationPassModal({
   const [showCancelForm, setShowCancelForm] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [isSubmittingCancel, setIsSubmittingCancel] = useState(false);
+  const [passResult, setPassResult] = useState(null);
+  const [passRefreshTick, setPassRefreshTick] = useState(0);
+  const [copiedPin, setCopiedPin] = useState(false);
+  const [sendingWhatsApp, setSendingWhatsApp] = useState(false);
+  const [showPhoneEditor, setShowPhoneEditor] = useState(false);
+  const [customPhone, setCustomPhone] = useState("");
+  const [deliveryStatus, setDeliveryStatus] = useState(null);
+
+  const modalStatusStr = (localStatus || booking?.status || booking?.bookingStatus || "confirmed").toLowerCase();
+  const modalCancelledFlag =
+    modalStatusStr === "cancelled" || Boolean(localCancellation?.cancelled);
+  const modalCancellationRequestedFlag =
+    modalStatusStr === "cancellation_requested" || Boolean(localCancellation?.requested);
+  const modalCompletedFlag = modalStatusStr === "completed";
+  const modalPendingFlag =
+    !modalCancelledFlag &&
+    !modalCancellationRequestedFlag &&
+    !modalCompletedFlag &&
+    (modalStatusStr === "pending" || (booking?.paymentStatus || "").toLowerCase() === "unpaid");
+  const bookingIdStr = booking?._id ? String(booking._id) : "";
+
+  const shouldFetchPass = Boolean(
+    isOpen && bookingIdStr && !modalCancelledFlag && !modalPendingFlag
+  );
+  const currentPassEntry =
+    passResult && passResult.bookingId === bookingIdStr ? passResult : null;
+  const passData = shouldFetchPass ? currentPassEntry?.data || null : null;
+  const passError = shouldFetchPass ? currentPassEntry?.error || "" : "";
+  const isOfflineCached = Boolean(shouldFetchPass && currentPassEntry?.offlineCached);
+  const passLoading = shouldFetchPass && !currentPassEntry;
+
+  const loadCheckInPass = () => {
+    if (!bookingIdStr || modalCancelledFlag || modalPendingFlag) return;
+    setPassResult(null);
+    setPassRefreshTick((t) => t + 1);
+  };
 
   useEffect(() => {
     if (booking) {
@@ -65,7 +128,84 @@ export function ReservationPassModal({
     }
   }, [booking]);
 
+  useEffect(() => {
+    if (!shouldFetchPass) return;
+
+    let cancelled = false;
+    let liveResolved = false;
+    const cachedPass = readCachedPass(bookingIdStr);
+
+    if (cachedPass) {
+      Promise.resolve().then(() => {
+        if (cancelled || liveResolved) return;
+        setPassResult({
+          bookingId: bookingIdStr,
+          data: cachedPass,
+          offlineCached: true,
+          error: "",
+        });
+      });
+    }
+
+    GetBookingCheckInPassAPI(bookingIdStr).then((res) => {
+      if (cancelled) return;
+      if (res?.success && res?.data) {
+        liveResolved = true;
+        writeCachedPass(bookingIdStr, res.data);
+        setPassResult({
+          bookingId: bookingIdStr,
+          data: res.data,
+          offlineCached: false,
+          error: "",
+        });
+      } else if (cachedPass) {
+        setPassResult({
+          bookingId: bookingIdStr,
+          data: cachedPass,
+          offlineCached: true,
+          error: "",
+        });
+      } else {
+        setPassResult({
+          bookingId: bookingIdStr,
+          data: null,
+          offlineCached: false,
+          error: res?.message || "Unable to load QR check-in pass",
+        });
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [shouldFetchPass, bookingIdStr, passRefreshTick]);
+
   if (!booking) return null;
+
+  const liveCheckInVerification =
+    passData?.checkInVerification || booking.checkInVerification;
+  const isCheckedIn = liveCheckInVerification?.status === "checked_in";
+  const checkedInAtFmt = liveCheckInVerification?.checkedInAt
+    ? new Date(liveCheckInVerification.checkedInAt).toLocaleString("en-IN", {
+        day: "numeric",
+        month: "short",
+        hour: "numeric",
+        minute: "2-digit",
+      })
+    : "";
+
+  const handleCopyCheckInPin = () => {
+    const pin = passData?.checkInCode || booking.checkInVerification?.checkInCode || "";
+    if (!pin || typeof navigator === "undefined" || !navigator.clipboard) return;
+    navigator.clipboard.writeText(pin);
+    setCopiedPin(true);
+    addToast({
+      title: "Check-In PIN Copied",
+      description: `Backup PIN ${pin} copied to clipboard`,
+      color: "success",
+    });
+    setTimeout(() => setCopiedPin(false), 1800);
+  };
 
   const prop = booking.propertyId || booking.property;
   const propName =
@@ -230,6 +370,73 @@ export function ReservationPassModal({
     booking.city ||
     booking.userId?.city ||
     "";
+
+  const handleSendWhatsAppPass = async (overridePhone) => {
+    if (!bookingIdStr || sendingWhatsApp) return;
+    const target = (overridePhone !== undefined ? overridePhone : guestPhone).trim();
+
+    if (!target) {
+      setShowPhoneEditor(true);
+      setCustomPhone("");
+      setDeliveryStatus({
+        bookingId: bookingIdStr,
+        type: "info",
+        text: "Enter a WhatsApp phone number to receive your QR pass image.",
+      });
+      return;
+    }
+
+    setSendingWhatsApp(true);
+    setDeliveryStatus(null);
+    try {
+      const res = await SendBookingCheckInPassAPI(bookingIdStr, {
+        channels: ["whatsapp"],
+        phone: target,
+      });
+      const waRes = res?.data?.whatsapp;
+      const ok = Boolean(res?.success || waRes?.success);
+      const msg =
+        waRes?.message ||
+        res?.message ||
+        (ok
+          ? `QR pass sent on WhatsApp to ${target}`
+          : "Could not send QR pass right now. Offline copy remains saved in your browser.");
+
+      if (ok) {
+        setShowPhoneEditor(false);
+        setCustomPhone("");
+        setDeliveryStatus({ bookingId: bookingIdStr, type: "success", text: msg });
+        addToast({
+          title: "WhatsApp Pass Sent",
+          description: msg,
+          color: "success",
+        });
+      } else {
+        const isWindowBlock = waRes?.code === "OUTSIDE_24H_WINDOW";
+        setDeliveryStatus({
+          bookingId: bookingIdStr,
+          type: isWindowBlock ? "info" : "error",
+          text: msg,
+        });
+        addToast({
+          title: isWindowBlock ? "WhatsApp Window" : "Delivery Failed",
+          description: msg,
+          color: isWindowBlock ? "warning" : "danger",
+        });
+      }
+    } catch (err) {
+      const msg =
+        err?.message || "Could not send QR pass right now. Offline copy remains saved in your browser.";
+      setDeliveryStatus({ bookingId: bookingIdStr, type: "error", text: msg });
+      addToast({
+        title: "Delivery Failed",
+        description: msg,
+        color: "danger",
+      });
+    } finally {
+      setSendingWhatsApp(false);
+    }
+  };
 
   // Payments & Balance Calculation
   const successfulPayments = (booking.payments || []).filter(
@@ -428,6 +635,234 @@ export function ReservationPassModal({
             )}
           </div>
         )}
+        {/* 0.5 Digital QR Check-In Pass Card */}
+        {!isCancelled && !isPending && (
+          <div className="bg-white rounded-2xl p-4 border border-neutral-200/80 shadow-2xs space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                {isCheckedIn ? (
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                ) : (
+                  <QrCode className="w-4 h-4 text-[#0F172A]" />
+                )}
+                <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider">
+                  {isCheckedIn ? "Arrival Verified" : "Digital Check-In Pass"}
+                </span>
+              </div>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
+                  isCheckedIn
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-slate-50 text-[#0F172A] border-slate-200"
+                }`}
+              >
+                {isCheckedIn ? "Checked In" : isOfflineCached ? "Offline Saved" : "Ready at Gate"}
+              </span>
+            </div>
+
+            {isCheckedIn ? (
+              <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-white border border-emerald-200 flex items-center justify-center shrink-0">
+                  <Check className="w-4 h-4 text-emerald-700" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-semibold text-emerald-900">
+                    Guest Check-In Verified
+                  </div>
+                  <div className="text-[11px] text-emerald-700 mt-0.5">
+                    {checkedInAtFmt
+                      ? `Verified at arrival on ${checkedInAtFmt}`
+                      : "Your host has confirmed your check-in."}
+                  </div>
+                </div>
+              </div>
+            ) : passLoading ? (
+              <div className="py-6 flex flex-col items-center justify-center gap-2 text-xs text-neutral-500">
+                <Loader2 className="w-5 h-5 animate-spin text-[#0F172A]" />
+                <span>Preparing your secure QR pass...</span>
+              </div>
+            ) : passData ? (
+              <div className="flex flex-col items-center gap-3">
+                <div className="p-2.5 rounded-2xl bg-white border border-neutral-200 shadow-2xs">
+                  {passData.qrMatrix?.size && Array.isArray(passData.qrMatrix?.rows) ? (
+                    <svg
+                      viewBox={`0 0 ${passData.qrMatrix.size + 4} ${passData.qrMatrix.size + 4}`}
+                      className="w-40 h-40 block"
+                      shapeRendering="crispEdges"
+                      aria-label="Digital check-in QR pass"
+                    >
+                      <rect
+                        width={passData.qrMatrix.size + 4}
+                        height={passData.qrMatrix.size + 4}
+                        fill="#FFFFFF"
+                      />
+                      {passData.qrMatrix.rows.map((row, rIdx) =>
+                        row.split("").map((cell, cIdx) =>
+                          cell === "1" ? (
+                            <rect
+                              key={`${rIdx}-${cIdx}`}
+                              x={cIdx + 2}
+                              y={rIdx + 2}
+                              width={1}
+                              height={1}
+                              fill="#0F172A"
+                            />
+                          ) : null
+                        )
+                      )}
+                    </svg>
+                  ) : (
+                    <img
+                      src={passData.qrDataUrl}
+                      alt="Check-in QR Pass"
+                      className="w-40 h-40 object-contain"
+                    />
+                  )}
+                </div>
+
+                <p className="text-[11.5px] text-neutral-500 text-center">
+                  Show this QR pass or backup PIN to your host at arrival.
+                </p>
+
+                <div className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div>
+                    <span className="text-[9.5px] font-semibold uppercase tracking-wider text-neutral-500 block">
+                      Backup PIN
+                    </span>
+                    <span className="text-base font-bold font-mono tracking-[0.22em] text-[#0F172A]">
+                      {passData.checkInCode}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleCopyCheckInPin}
+                      className="px-2.5 py-1.5 rounded-full bg-white hover:bg-neutral-100 border border-neutral-200 text-xs font-semibold text-[#0F172A] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      {copiedPin ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5 text-neutral-600" />
+                      )}
+                      <span>{copiedPin ? "Copied" : "Copy"}</span>
+                    </button>
+                    {passData.qrDataUrl && (
+                      <a
+                        href={passData.qrDataUrl}
+                        download={`villacamp-pass-${bookingCode}.png`}
+                        className="px-2.5 py-1.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold inline-flex items-center gap-1"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Save</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {balanceDue > 0 && (
+                  <div className="w-full rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11.5px] font-semibold text-amber-900 text-center">
+                    Remaining balance ₹{balanceDue.toLocaleString("en-IN")} payable at check-in
+                  </div>
+                )}
+
+                {/* Offline backup notice & WhatsApp PNG delivery */}
+                <div className="w-full space-y-2 pt-1 border-t border-neutral-100">
+                  <p className="text-[11px] text-neutral-500 text-center">
+                    {isOfflineCached
+                      ? "Showing saved offline pass. Reconnect to refresh verification status."
+                      : "Saved in browser for offline arrival. Save PNG or send a copy on WhatsApp before travel."}
+                  </p>
+
+                  <button
+                    type="button"
+                    disabled={sendingWhatsApp}
+                    onClick={() => handleSendWhatsAppPass()}
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                      showPhoneEditor
+                        ? "bg-slate-100 border-[#0F172A] text-[#0F172A]"
+                        : "bg-white hover:bg-neutral-50 border-neutral-200 text-[#0F172A]"
+                    } disabled:opacity-60`}
+                  >
+                    {sendingWhatsApp ? (
+                      <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
+                    ) : (
+                      <WhatsAppIcon className="w-4 h-4 text-emerald-600" />
+                    )}
+                    <span>Send QR Pass on WhatsApp</span>
+                  </button>
+
+                  <div className="flex items-center justify-center text-[11px] text-neutral-500">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (showPhoneEditor) {
+                          setShowPhoneEditor(false);
+                        } else {
+                          setShowPhoneEditor(true);
+                          setCustomPhone(guestPhone);
+                          setDeliveryStatus(null);
+                        }
+                      }}
+                      className="underline hover:text-[#0F172A] cursor-pointer"
+                    >
+                      {showPhoneEditor ? "Hide WhatsApp number field" : "Change WhatsApp number"}
+                    </button>
+                  </div>
+
+                  {showPhoneEditor && (
+                    <div className="flex items-center gap-2 pt-0.5">
+                      <input
+                        type="tel"
+                        value={customPhone}
+                        onChange={(e) => setCustomPhone(e.target.value)}
+                        placeholder="+91 9876543210"
+                        className="flex-1 h-9 px-3 rounded-xl border border-neutral-300 text-xs text-[#0F172A] bg-white focus:outline-none focus:border-[#0F172A]"
+                      />
+                      <button
+                        type="button"
+                        disabled={sendingWhatsApp}
+                        onClick={() => handleSendWhatsAppPass(customPhone)}
+                        className="h-9 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold cursor-pointer disabled:opacity-60 inline-flex items-center gap-1"
+                      >
+                        {sendingWhatsApp ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          "Send"
+                        )}
+                      </button>
+                    </div>
+                  )}
+
+                  {deliveryStatus && deliveryStatus.bookingId === bookingIdStr && (
+                    <div
+                      className={`rounded-xl px-3 py-2 text-[11.5px] font-medium border ${
+                        deliveryStatus.type === "success"
+                          ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                          : deliveryStatus.type === "error"
+                            ? "bg-rose-50 border-rose-200 text-rose-800"
+                            : "bg-slate-50 border-slate-200 text-slate-700"
+                      }`}
+                    >
+                      {deliveryStatus.text}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : passError ? (
+              <div className="py-4 flex flex-col items-center gap-2 text-center">
+                <span className="text-xs text-rose-600">{passError}</span>
+                <button
+                  type="button"
+                  onClick={loadCheckInPass}
+                  className="px-3.5 py-1.5 rounded-full bg-[#0F172A] text-white text-xs font-semibold cursor-pointer"
+                >
+                  Retry Pass
+                </button>
+              </div>
+            ) : null}
+          </div>
+        )}
+
         {/* 1. Property Card */}
         <div className="bg-white rounded-2xl p-3 border border-neutral-200/80 shadow-2xs flex items-center gap-3.5">
           <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-neutral-100">

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ArrowRight, Sparkles, ShieldCheck } from "lucide-react";
+import { SectionReveal } from "@/components/ui/HomeReveal";
 
 const features = [
   {
@@ -37,7 +38,7 @@ export default function ListYourProperty() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 xl:gap-16 items-center">
           {/* Left Column: Luxury Villa Image */}
-          <div className="lg:col-span-6 w-full">
+          <SectionReveal className="lg:col-span-6 w-full">
             <div className="relative aspect-[4/3] w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-neutral-200/80 group">
               <Image
                 src="/Homeasset/list-your-property.jpg"
@@ -56,10 +57,10 @@ export default function ListYourProperty() {
                 <span>Verified Host Program</span>
               </div>
             </div>
-          </div>
+          </SectionReveal>
 
           {/* Right Column: Content & Features */}
-          <div className="lg:col-span-6 w-full flex flex-col justify-center">
+          <SectionReveal delay={0.08} className="lg:col-span-6 w-full flex flex-col justify-center">
             {/* Eyebrow Badge - Matching WhyChooseUs & ShopbyCategory */}
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-100 border border-slate-200 text-[#1E293B] text-[10px] sm:text-xs font-semibold mb-2 sm:mb-2.5 shadow-2xs self-start">
               <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#1E293B]" />
@@ -113,7 +114,7 @@ export default function ListYourProperty() {
                 <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
             </div>
-          </div>
+          </SectionReveal>
         </div>
       </div>
     </section>
