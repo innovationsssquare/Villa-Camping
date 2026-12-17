@@ -102,9 +102,9 @@ export default function Footer() {
   return (
     <footer className="w-full">
       {/* =========================================================================
-          MOBILE VIEW (< md): Minimal Dark Grey Slate Aesthetic
+          MOBILE VIEW (< md): Light Clean Editorial Footer
          ========================================================================= */}
-      <div className="block md:hidden w-full bg-[#1E293B] border-t border-slate-700/80 pt-8 pb-28 text-slate-100 transition-colors">
+      <div className="block md:hidden w-full bg-[#F8FAFC] border-t border-slate-200 pt-8 pb-28 text-slate-700 transition-colors">
         <div className="max-w-4xl mx-auto px-4 flex flex-col items-center justify-center text-center">
           {/* Header Logo */}
           <Link
@@ -117,13 +117,13 @@ export default function Footer() {
               width={145}
               height={36}
               priority
-              className="h-8 w-auto object-contain brightness-0 invert"
+              className="h-8 w-auto object-contain"
             />
           </Link>
 
           {/* Connect With Us */}
           <div className="flex flex-col items-center justify-center my-2">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-[0.6px] mb-3">
+            <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-[0.6px] mb-3">
               Connect With Us
             </span>
 
@@ -137,7 +137,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${item.name}`}
-                    className="w-[42px] h-[42px] rounded-full bg-white border border-slate-200 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 shadow-xs cursor-pointer"
+                    className="w-[42px] h-[42px] rounded-full bg-white border border-slate-200 flex items-center justify-center transition-all duration-200 hover:scale-110 hover:border-slate-300 active:scale-95 shadow-xs cursor-pointer"
                   >
                     <IconComponent
                       className="w-5 h-5 transition-transform duration-200"
@@ -151,8 +151,8 @@ export default function Footer() {
 
           {/* One-Line Short Description with Government of India MSME / UDYAM Register */}
           <div className="my-3 px-3">
-            <p className="text-[11px] text-slate-300 font-medium leading-relaxed max-w-2xl flex items-center justify-center flex-wrap gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0 inline" />
+            <p className="text-[11px] text-slate-600 font-medium leading-relaxed max-w-2xl flex items-center justify-center flex-wrap gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 inline" />
               <span>
                 Govt. of India MSME (UDYAM) Registered Enterprise • Verified Luxury Stays & Certified Caretakers across Maharashtra.
               </span>
@@ -160,141 +160,141 @@ export default function Footer() {
           </div>
 
           {/* Minimal Quick Navigation & Legal Links */}
-          <div className="flex items-center justify-center flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-300 my-2">
+          <div className="flex items-center justify-center flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-600 my-2">
             <Link
               href="/villas-in-lonavala"
-              className="hover:text-white font-medium transition-colors"
+              className="text-slate-800 hover:text-[#1E293B] font-medium transition-colors"
             >
               Villas in Lonavala
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/villas-in-lonavala/under-5k"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Under ₹5K
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/villas-in-lonavala/under-10k"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Under ₹10K
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/villas-in-lonavala/under-15k"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Under ₹15K
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/experiences"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Experiences
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/services"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Services
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/become-host"
-              className="hover:text-white font-medium transition-colors"
+              className="text-slate-800 hover:text-[#1E293B] font-medium transition-colors"
             >
               Become a Host
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <a
               href={GUEST_APP_PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white font-medium transition-colors"
+              className="text-slate-800 hover:text-[#1E293B] font-medium transition-colors"
             >
               Guest App
             </a>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <a
               href={HOST_APP_PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white font-medium transition-colors"
+              className="text-slate-800 hover:text-[#1E293B] font-medium transition-colors"
             >
               Host App
             </a>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <a
               href="tel:+918669186483"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               +91 86691 86483
             </a>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <a
               href="tel:+917588166017"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               +91 75881 66017
             </a>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <a
               href="https://wa.me/917588166017?text=Hi%20The%20Villa%20Camp%2C%20I%20have%20an%20inquiry"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               WhatsApp
             </a>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/privacy-policy"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Privacy
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/terms-of-service"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Terms
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/cancellation-policy"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Cancellations
             </Link>
-            <span className="text-slate-500" aria-hidden="true">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <Link
               href="/delete-account"
-              className="hover:text-white transition-colors"
+              className="hover:text-slate-900 transition-colors"
             >
               Delete Account
             </Link>
           </div>
 
           {/* Domain Button & Copyright */}
-          <div className="mt-3 pt-3 border-t border-slate-700/80 w-full flex flex-col items-center justify-center gap-1.5">
+          <div className="mt-3 pt-3 border-t border-slate-200 w-full flex flex-col items-center justify-center gap-1.5">
             <a
               href="https://thevillacamp.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 py-1 px-2 rounded-lg text-white hover:text-slate-200 transition-colors active:scale-95"
+              className="inline-flex items-center gap-1.5 py-1 px-2 rounded-lg text-slate-900 hover:text-[#1E293B] transition-colors active:scale-95"
             >
-              <Globe className="w-3.5 h-3.5 text-white" />
+              <Globe className="w-3.5 h-3.5 text-[#1E293B]" />
               <span className="text-[13px] font-semibold tracking-[0.3px]">
                 thevillacamp.in
               </span>
             </a>
 
-            <p className="text-[11px] text-slate-400 font-normal">
+            <p className="text-[11px] text-slate-600 font-normal">
               © {new Date().getFullYear()} The Villa Camp. All rights reserved.
             </p>
           </div>
