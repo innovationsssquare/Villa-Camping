@@ -1126,7 +1126,7 @@ export default function BecomeHostPage() {
               </div>
 
               {/* Direct Hotline with Call & WhatsApp Links */}
-              <div className="pt-4 flex flex-wrap items-center gap-4 text-xs text-neutral-700">
+              <div className="pt-4 flex flex-wrap items-center gap-3 text-xs text-neutral-700">
                 <a
                   href="tel:+918669186483"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-900 font-semibold shadow-xs transition-colors cursor-pointer"
@@ -1136,7 +1136,15 @@ export default function BecomeHostPage() {
                 </a>
 
                 <a
-                  href="https://wa.me/918669186483?text=Hi%2C%20I%20am%20interested%20in%20listing%20my%20property%20with%20The%20Villa%20Camp"
+                  href="tel:+917588166017"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-900 font-semibold shadow-xs transition-colors cursor-pointer"
+                >
+                  <Phone className="w-4 h-4 text-[#1E293B]" />
+                  <span>Support Desk: +91 75881 66017</span>
+                </a>
+
+                <a
+                  href="https://wa.me/917588166017?text=Hi%2C%20I%20am%20interested%20in%20listing%20my%20property%20with%20The%20Villa%20Camp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors text-emerald-800 font-semibold shadow-xs cursor-pointer"
@@ -1231,7 +1239,7 @@ export default function BecomeHostPage() {
                     <input
                       type="tel"
                       required
-                      placeholder="+91 8669186483"
+                      placeholder="+91 75881 66017"
                       value={formData.phone}
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })

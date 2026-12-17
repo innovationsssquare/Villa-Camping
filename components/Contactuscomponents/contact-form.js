@@ -183,27 +183,36 @@ export default function ContactForm() {
           {/* Quick Contact Cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
             {/* Phone Call */}
-            <a
-              href="tel:+918669186483"
-              className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-neutral-200 hover:border-neutral-900 transition-all group shadow-2xs"
-            >
+            <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-neutral-200 hover:border-neutral-900 transition-all group shadow-2xs">
               <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#1E293B] group-hover:bg-[#1E293B] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-xs text-neutral-500 font-medium">Direct Helpline</p>
-                <p className="text-sm font-semibold text-neutral-900 mt-0.5 group-hover:text-[#1E293B] transition-colors">
-                  +91 8669186483
-                </p>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-0.5">
+                  <a
+                    href="tel:+918669186483"
+                    className="text-sm font-semibold text-neutral-900 hover:text-[#1E293B] hover:underline transition-colors"
+                  >
+                    +91 86691 86483
+                  </a>
+                  <span className="text-neutral-300" aria-hidden="true">•</span>
+                  <a
+                    href="tel:+917588166017"
+                    className="text-sm font-semibold text-neutral-900 hover:text-[#1E293B] hover:underline transition-colors"
+                  >
+                    +91 75881 66017
+                  </a>
+                </div>
                 <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Available 24/7
                 </span>
               </div>
-            </a>
+            </div>
 
             {/* WhatsApp Chat */}
             <a
-              href="https://wa.me/918669186483?text=Hi%20ThevillaCamp%20Team%2C%20I%20have%20an%20inquiry%20regarding%20a%20stay"
+              href="https://wa.me/917588166017?text=Hi%20ThevillaCamp%20Team%2C%20I%20have%20an%20inquiry%20regarding%20a%20stay"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-neutral-200 hover:border-emerald-600 transition-all group shadow-2xs"
@@ -212,12 +221,12 @@ export default function ContactForm() {
                 <MessageCircle className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-neutral-500 font-medium">Instant WhatsApp</p>
+                <p className="text-xs text-neutral-500 font-medium">Official WhatsApp</p>
                 <p className="text-sm font-semibold text-neutral-900 mt-0.5 group-hover:text-emerald-600 transition-colors">
-                  Chat on WhatsApp
+                  +91 75881 66017
                 </p>
                 <span className="text-[11px] text-neutral-500 font-medium flex items-center gap-1 mt-0.5">
-                  Fastest for photos &amp; quotes
+                  Chat on WhatsApp • Photos &amp; quotes
                 </span>
               </div>
             </a>
@@ -500,7 +509,7 @@ export default function ContactForm() {
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 max-w-md mx-auto">
                 <a
-                  href={`https://wa.me/918669186483?text=Hi%20ThevillaCamp%20Team%2C%20I%20just%20submitted%20support%20ticket%20${submittedTicket.ticketId}%20regarding%20${encodeURIComponent(formData.subject)}`}
+                  href={`https://wa.me/917588166017?text=Hi%20ThevillaCamp%20Team%2C%20I%20just%20submitted%20support%20ticket%20${submittedTicket.ticketId}%20regarding%20${encodeURIComponent(formData.subject)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto flex-1 h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"

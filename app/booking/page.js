@@ -43,6 +43,7 @@ import { clearMyBookings, fetchMyBookings } from "@/Redux/Slices/myBookingSlice"
 import { ReviewDrawer } from "./Review-drawer";
 import { DisputeDrawer } from "./Dispute-drawer";
 import { DisputeTrackerModal } from "./Dispute-tracker-modal";
+import { RAZORPAY_LOGO_URL } from "@/lib/socialLinks";
 import { ReservationPassModal } from "./Reservation-pass-modal";
 import { GetCustomerDisputesAPI } from "@/lib/API/Dispute/Dispute";
 import { addToast } from "@heroui/react";
@@ -510,6 +511,7 @@ export default function BookingScreen() {
           currency: "INR",
           name: "THE VILLA CAMP",
           description: `Complete Booking for ${propTitle}`,
+          image: RAZORPAY_LOGO_URL,
           order_id: order.id,
           handler: async function (resp) {
             try {
@@ -1437,12 +1439,9 @@ export default function BookingScreen() {
 
               <div className="space-y-2">
                 {/* Action 1: Call Concierge */}
-                <a
-                  href="tel:+918669186483"
-                  className="flex items-center justify-between p-2.5 rounded-2xl bg-neutral-50 hover:bg-slate-50/70 border border-neutral-200/60 hover:border-slate-200 transition-all group cursor-pointer"
-                >
+                <div className="p-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/60 space-y-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-slate-100/70 text-[#1E293B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-xl bg-slate-100/70 text-[#1E293B] flex items-center justify-center shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -1450,18 +1449,29 @@ export default function BookingScreen() {
                         Call Concierge Support
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
-                        +91 86691 86483 • 24/7 Helpline
+                        24/7 Guest Support Helplines
                       </div>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold text-[#1E293B] border border-slate-200 shrink-0 shadow-2xs">
-                    Call
-                  </span>
-                </a>
+                  <div className="flex flex-wrap gap-1.5 pl-10">
+                    <a
+                      href="tel:+918669186483"
+                      className="px-2.5 py-1 rounded-full bg-white hover:bg-slate-100 text-[10px] font-semibold text-[#1E293B] border border-slate-200 shadow-2xs transition-colors"
+                    >
+                      +91 86691 86483
+                    </a>
+                    <a
+                      href="tel:+917588166017"
+                      className="px-2.5 py-1 rounded-full bg-white hover:bg-slate-100 text-[10px] font-semibold text-[#1E293B] border border-slate-200 shadow-2xs transition-colors"
+                    >
+                      +91 75881 66017
+                    </a>
+                  </div>
+                </div>
 
                 {/* Action 2: WhatsApp VIP Support */}
                 <a
-                  href="https://wa.me/918669186483?text=Hi%20Thevillacamp%2C%20I%20need%20assistance%20with%20my%20reservation"
+                  href="https://wa.me/917588166017?text=Hi%20Thevillacamp%2C%20I%20need%20assistance%20with%20my%20reservation"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-2.5 rounded-2xl bg-neutral-50 hover:bg-emerald-50/70 border border-neutral-200/60 hover:border-emerald-200 transition-all group cursor-pointer"
@@ -1475,7 +1485,7 @@ export default function BookingScreen() {
                         WhatsApp VIP Support
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
-                        Instant chat for stays & help
+                        +91 75881 66017 • Instant chat
                       </div>
                     </div>
                   </div>

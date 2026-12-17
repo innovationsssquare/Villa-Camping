@@ -167,7 +167,7 @@ export default function RootLayout({ children }) {
                   ],
                   "contactPoint": {
                     "@type": "ContactPoint",
-                    "telephone": "+91-8669186483",
+                    "telephone": ["+91-8669186483", "+91-7588166017"],
                     "contactType": "customer service",
                     "areaServed": "IN",
                     "availableLanguage": ["English", "Hindi", "Marathi"],

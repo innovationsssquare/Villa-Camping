@@ -39,6 +39,7 @@ import {
   setAcceptedTerms,
 } from "@/Redux/Slices/bookingSlice";
 import confetti from "canvas-confetti";
+import { RAZORPAY_LOGO_URL } from "@/lib/socialLinks";
 import {
   calculateBasePriceForRange,
   useHolidayDates,
@@ -521,8 +522,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
           //   paymentOption: selectedOption,
           //   // amountSummary: `${selectedOption === "advance" ? `Advance: ₹${paymentAmount}` : `Full Payment: ₹${paymentAmount}`}`,
           // },
-          image:
-            "https://res.cloudinary.com/db60uwvhk/image/upload/v1755287276/My%20Brand/Logo2_wkqqgs.png",
+          image: RAZORPAY_LOGO_URL,
           order_id: orderData?.id,
           handler: async function (response) {
             try {

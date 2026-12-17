@@ -108,7 +108,7 @@ export default function SupportPage() {
         {/* 3 Direct Support Channels */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <a
-            href="https://wa.me/918669186483?text=Hi%20ThevillaCamp%20Support%2C%20I%20need%20assistance%20with%20my%20stay"
+            href="https://wa.me/917588166017?text=Hi%20ThevillaCamp%20Support%2C%20I%20need%20assistance%20with%20my%20stay"
             target="_blank"
             rel="noreferrer"
             className="p-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between group cursor-pointer"
@@ -119,7 +119,7 @@ export default function SupportPage() {
               </div>
               <h3 className="text-sm font-semibold text-neutral-900">WhatsApp Live Chat</h3>
               <p className="text-xs text-neutral-500 mt-1">
-                Fastest response for active bookings & caretaker coordination.
+                Fastest response for active bookings & caretaker coordination (+91 75881 66017).
               </p>
             </div>
             <span className="text-xs font-semibold text-emerald-600 mt-3 flex items-center gap-1">
@@ -127,10 +127,7 @@ export default function SupportPage() {
             </span>
           </a>
 
-          <a
-            href="tel:+918669186483"
-            className="p-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between group cursor-pointer"
-          >
+          <div className="p-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between group">
             <div>
               <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-[#1E293B] mb-3 group-hover:scale-105 transition-transform">
                 <Phone className="w-5 h-5" />
@@ -140,10 +137,21 @@ export default function SupportPage() {
                 Speak directly with an on-ground stay coordinator.
               </p>
             </div>
-            <span className="text-xs font-semibold text-[#1E293B] mt-3 flex items-center gap-1">
-              Call Hotline <ChevronRight className="w-3.5 h-3.5" />
-            </span>
-          </a>
+            <div className="mt-3 flex flex-col gap-1.5">
+              <a
+                href="tel:+918669186483"
+                className="text-xs font-semibold text-[#1E293B] hover:underline flex items-center gap-1"
+              >
+                +91 86691 86483 <ChevronRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="tel:+917588166017"
+                className="text-xs font-semibold text-[#1E293B] hover:underline flex items-center gap-1"
+              >
+                +91 75881 66017 <ChevronRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
 
           <a
             href="mailto:support@thevillacamp.com"

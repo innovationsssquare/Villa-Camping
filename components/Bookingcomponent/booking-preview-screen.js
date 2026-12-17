@@ -39,6 +39,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchproperty } from "@/Redux/Slices/propertiesSlice";
 import Image from "next/image";
 import Link from "next/link";
+import { RAZORPAY_LOGO_URL } from "@/lib/socialLinks";
 import {
   setAppliedCoupon,
   removeCoupon,
@@ -741,8 +742,7 @@ export default function BookingPreviewScreen() {
           currency: "INR",
           name: "THE VILLA CAMP",
           description: `Booking for ${property?.name || "THE VILLA CAMP"}`,
-          image:
-            "https://res.cloudinary.com/db60uwvhk/image/upload/v1755287276/My%20Brand/Logo2_wkqqgs.png",
+          image: RAZORPAY_LOGO_URL,
           order_id: orderData?.id,
           handler: async function (res) {
             try {

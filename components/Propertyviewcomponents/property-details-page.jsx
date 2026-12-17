@@ -1,7 +1,10 @@
 "use client"
 
 import { MessageCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import {
+  WHATSAPP_BUSINESS_DISPLAY,
+  buildWhatsAppUrl,
+} from "@/lib/socialLinks"
 import PremiumPropertyHero from "./premium-property-hero"
 import StickyTabsNavigation from "./sticky-tabs-navigation"
 import StickyBookingWidget from "./sticky-booking-widget"
@@ -46,12 +49,22 @@ export default function PropertyDetailsPage() {
 
       {/* WhatsApp Floating Button */}
       <div className="fixed bottom-6 left-6 z-50">
-        <Button
-          size="icon"
-          className="w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+        <a
+          href={buildWhatsAppUrl(
+            "Hi The Villa Camp, I am interested in booking a luxury stay!"
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Chat on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})`}
+          title={`WhatsApp Business: ${WHATSAPP_BUSINESS_DISPLAY}`}
+          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
         >
           <MessageCircle className="w-6 h-6" />
-        </Button>
+          <span className="hidden sm:group-hover:flex absolute left-full ml-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#25D366]" />
+            <span>WhatsApp • {WHATSAPP_BUSINESS_DISPLAY}</span>
+          </span>
+        </a>
       </div>
     </div>
   )

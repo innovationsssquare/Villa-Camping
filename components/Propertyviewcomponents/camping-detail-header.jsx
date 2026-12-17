@@ -358,25 +358,27 @@ export default function CampingDetailHeader() {
                     </p>
                   </div>
 
-                  <a
-                    href="tel:+918669186483"
-                    className="flex items-center gap-3 p-2.5 rounded-xl border border-neutral-150 hover:border-[#1E293B] hover:bg-slate-100 transition-all group"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-slate-100 text-[#1E293B] flex items-center justify-center shrink-0 group-hover:bg-[#1E293B] group-hover:text-white transition-colors">
+                  <div className="flex items-start gap-3 p-2.5 rounded-xl border border-neutral-150 hover:border-[#1E293B] hover:bg-slate-100 transition-all group">
+                    <div className="w-8 h-8 rounded-full bg-slate-100 text-[#1E293B] flex items-center justify-center shrink-0 group-hover:bg-[#1E293B] group-hover:text-white transition-colors mt-0.5">
                       <Phone className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-xs font-semibold text-neutral-900 group-hover:text-[#1E293B]">
                         Call Concierge
                       </div>
-                      <div className="text-[11px] text-neutral-500 font-medium">
-                        +91 8669186483
+                      <div className="flex flex-col gap-0.5 mt-0.5 text-[11px] text-neutral-500 font-medium">
+                        <a href="tel:+918669186483" className="hover:text-[#1E293B] hover:underline">
+                          +91 86691 86483
+                        </a>
+                        <a href="tel:+917588166017" className="hover:text-[#1E293B] hover:underline">
+                          +91 75881 66017
+                        </a>
                       </div>
                     </div>
-                  </a>
+                  </div>
 
                   <a
-                    href="https://wa.me/918669186483?text=Hi%2C%20I%20am%20interested%20in%20booking%20this%20camping"
+                    href="https://wa.me/917588166017?text=Hi%2C%20I%20am%20interested%20in%20booking%20this%20camping"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 p-2.5 rounded-xl border border-neutral-150 hover:border-green-500 hover:bg-green-50/40 transition-all group"
@@ -389,7 +391,7 @@ export default function CampingDetailHeader() {
                         Chat on WhatsApp
                       </div>
                       <div className="text-[11px] text-neutral-500 font-medium">
-                        Instant responses
+                        +91 75881 66017 • Instant responses
                       </div>
                     </div>
                   </a>

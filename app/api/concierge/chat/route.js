@@ -6,6 +6,7 @@ import {
   normalizeConciergeLanguage,
   sanitizeConciergeInput,
 } from "@/lib/conciergeSecurity";
+import { WHATSAPP_BUSINESS_DISPLAY } from "@/lib/socialLinks";
 
 function getGeminiApiKey() {
   if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().length > 0) {
@@ -546,8 +547,8 @@ Instructions:
    - If "greeting": Respond with a warm, polite hospitality greeting welcoming them to The Villa Camp. DO NOT recommend specific properties yet.
    - If "unrelated": Politely and charmingly respond in ${language}, keeping strictly in character as The Villa Camp's stay concierge, and courteously guide the guest back to planning their getaway. DO NOT recommend specific properties.
    - If "stay_search":
-     * If properties are listed as "ALREADY BOOKED / UNAVAILABLE" for the guest's requested dates: Politely inform the guest that the property is already booked for those dates. Suggest alternative dates or invite them to connect with our concierge team on WhatsApp (+91 86691 86483). DO NOT claim or pretend the property is available for those dates.
-     * If the database catalog has 0 properties or NO matching properties exist: Politely inform the guest that no properties are currently available in the database for those criteria, and invite them to check back soon or connect with our concierge team on WhatsApp (+91 86691 86483). DO NOT fabricate, invent, or name deleted properties.
+     * If properties are listed as "ALREADY BOOKED / UNAVAILABLE" for the guest's requested dates: Politely inform the guest that the property is already booked for those dates. Suggest alternative dates or invite them to connect with our concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY}). DO NOT claim or pretend the property is available for those dates.
+     * If the database catalog has 0 properties or NO matching properties exist: Politely inform the guest that no properties are currently available in the database for those criteria, and invite them to check back soon or connect with our concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY}). DO NOT fabricate, invent, or name deleted properties.
      * If matching properties exist and are CONFIRMED AVAILABLE: Acknowledge their criteria and warmly introduce the options in 1-2 sentences.
 
 3. Extract parameters (for "stay_search" only, otherwise return null):
@@ -798,14 +799,14 @@ Live Availability:
     if (categoryProperties.length === 0) {
       let emptyMessage = "";
       if (allCatalogProperties.length === 0) {
-        emptyMessage = `We currently do not have any verified stays available in our database at the moment. Our collection is regularly updated with new exclusive properties — please check back shortly, or connect directly with our 24/7 concierge team on WhatsApp (+91 86691 86483) for customized bookings!`;
+        emptyMessage = `We currently do not have any verified stays available in our database at the moment. Our collection is regularly updated with new exclusive properties — please check back shortly, or connect directly with our 24/7 concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY}) for customized bookings!`;
       } else if (targetCategory) {
         const availableCategories = Array.from(
           new Set(allCatalogProperties.map((p) => p.propertyCategory || "Villa"))
         );
-        emptyMessage = `We currently do not have any active ${targetCategory.toLowerCase()} listings in our database. However, we do have verified ${availableCategories.join(" and ")} available! Would you like to explore those, or connect with our concierge team on WhatsApp (+91 86691 86483)?`;
+        emptyMessage = `We currently do not have any active ${targetCategory.toLowerCase()} listings in our database. However, we do have verified ${availableCategories.join(" and ")} available! Would you like to explore those, or connect with our concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})?`;
       } else {
-        emptyMessage = `We couldn't find any stays in our database at the moment. Feel free to connect directly with our concierge team on WhatsApp (+91 86691 86483) for personal assistance!`;
+        emptyMessage = `We couldn't find any stays in our database at the moment. Feel free to connect directly with our concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY}) for personal assistance!`;
       }
 
       return NextResponse.json({
@@ -894,7 +895,7 @@ Live Availability:
         const maxCapacity = Math.max(
           ...categoryProperties.map((p) => p.capacity?.maxGuests || p.maxGuests || 0)
         );
-        replyText = `None of our current listings can accommodate ${targetGuests} guests in a single property (our maximum capacity is ${maxCapacity} guests). However, our concierge team can arrange adjacent stays or split reservations. Feel free to contact our concierge team on WhatsApp (+91 86691 86483)!`;
+        replyText = `None of our current listings can accommodate ${targetGuests} guests in a single property (our maximum capacity is ${maxCapacity} guests). However, our concierge team can arrange adjacent stays or split reservations. Feel free to contact our concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})!`;
         fallbackProperties = [];
       } else {
         replyText = `I couldn't find exact matches for those criteria in our current database, but here are our available verified stays you can explore:`;
@@ -929,9 +930,9 @@ Live Availability:
         let replyText = "";
         if (bookedForDates.length > 0) {
           const bookedNames = bookedForDates.map((p) => p.name).join(", ");
-          replyText = `I checked our live reservation system for ${dateStr}, and unfortunately ${bookedNames} is already booked for those dates.\n\nWould you like to explore alternative dates (such as next weekend or mid-week), or connect directly with our 24/7 concierge team on WhatsApp (+91 86691 86483) for customized arrangements?`;
+          replyText = `I checked our live reservation system for ${dateStr}, and unfortunately ${bookedNames} is already booked for those dates.\n\nWould you like to explore alternative dates (such as next weekend or mid-week), or connect directly with our 24/7 concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY}) for customized arrangements?`;
         } else {
-          replyText = `We don't have any verified ${targetCategory ? targetCategory.toLowerCase() + "s" : "stays"} available for ${dateStr}. Please consider checking alternative dates, or message our concierge team on WhatsApp (+91 86691 86483)!`;
+          replyText = `We don't have any verified ${targetCategory ? targetCategory.toLowerCase() + "s" : "stays"} available for ${dateStr}. Please consider checking alternative dates, or message our concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})!`;
         }
 
         return NextResponse.json({
@@ -1019,7 +1020,7 @@ Live Availability:
       {
         success: false,
         replyText:
-          "I ran into a quick hiccup searching our live catalog. Please feel free to explore our collection or connect with our concierge team on WhatsApp (+91 86691 86483)!",
+          "I ran into a quick hiccup searching our live catalog. Please feel free to explore our collection or connect with our concierge team on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})!",
         properties: [],
       },
       { status: 500 }

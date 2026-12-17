@@ -1334,8 +1334,8 @@ export default function StickyBookingWidget() {
             </div>
           )}
           {availabilityError && (
-            <div className="mb-2.5 p-2 bg-slate-50 border border-slate-200 rounded-xl flex items-center space-x-2 text-[#1E293B] text-xs">
-              <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-[#1E293B]" />
+            <div className="mb-2.5 p-2 bg-red-50 border border-red-200 rounded-xl flex items-center space-x-2 text-red-700 text-xs font-medium">
+              <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-red-600" />
               <span className="text-[11px] leading-tight">{availabilityError}</span>
             </div>
           )}

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { ChevronLeft, Calendar, Users, Phone, Sparkles, Search, RotateCcw } from "lucide-react";
+import { ChevronLeft, Calendar, Users, Phone, MessageCircle, Sparkles, Search, RotateCcw } from "lucide-react";
 import { FaHome, FaCalendarCheck } from "react-icons/fa";
 import { MdPeopleAlt } from "react-icons/md";
 import { Button, addToast } from "@heroui/react";
@@ -396,13 +396,31 @@ export default function SearchStayPage() {
         <p className="text-xs text-neutral-500 mb-2.5">
           Finding your ideal vacation spot should be easy, we're here to help!
         </p>
-        <a
-          href="tel:+918669186483"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-[#1E293B] hover:bg-slate-200 font-semibold text-xs border border-slate-200 transition-colors shadow-2xs"
-        >
-          <Phone className="h-3.5 w-3.5" />
-          <span>Talk to Booking Concierge</span>
-        </a>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <a
+            href="tel:+918669186483"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-[#1E293B] hover:bg-slate-200 font-semibold text-xs border border-slate-200 transition-colors shadow-2xs"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>+91 86691 86483</span>
+          </a>
+          <a
+            href="tel:+917588166017"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-[#1E293B] hover:bg-slate-200 font-semibold text-xs border border-slate-200 transition-colors shadow-2xs"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>+91 75881 66017</span>
+          </a>
+          <a
+            href="https://wa.me/917588166017?text=Hi%20The%20Villa%20Camp%2C%20I%20need%20help%20finding%20a%20stay"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-xs border border-emerald-200 transition-colors shadow-2xs"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>WhatsApp Concierge</span>
+          </a>
+        </div>
         <div className="text-center text-[11px] text-neutral-400 mt-2.5 font-medium">
           www.thevillacamp.com
         </div>

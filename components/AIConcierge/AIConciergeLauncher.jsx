@@ -3,6 +3,10 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Sparkles } from "lucide-react";
+import {
+  WHATSAPP_BUSINESS_DISPLAY,
+  buildWhatsAppUrl,
+} from "@/lib/socialLinks";
 
 // Lazy-load the heavy AI Concierge Chatbot component ONLY when the user clicks the launcher
 const AIConciergeModal = dynamic(() => import("./AIConciergeBot"), {
@@ -77,11 +81,14 @@ export default function AIConciergeLauncher() {
         >
           {/* WhatsApp Floating Widget Button */}
           <a
-            href="https://wa.me/918669186483?text=Hi%20The%20Villa%20Camp%2C%20I%20am%20interested%20in%20booking%20a%20luxury%20stay!"
+            href={buildWhatsAppUrl(
+              "Hi The Villa Camp, I am interested in booking a luxury stay!"
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="flex relative group items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-            aria-label="Chat with Concierge on WhatsApp"
+            aria-label={`Chat with Concierge on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})`}
+            title={`WhatsApp Business: ${WHATSAPP_BUSINESS_DISPLAY}`}
           >
             {/* Subtle Static Ambient Glow Ring */}
             <span className="absolute -inset-0.5 rounded-full bg-emerald-500/25 blur-sm group-hover:blur-md transition-all" />
@@ -102,7 +109,7 @@ export default function AIConciergeLauncher() {
             {/* Hover Tooltip (Desktop - Anchored to Left) */}
             <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
               <span className="w-2 h-2 rounded-full bg-[#25D366]" />
-              Chat on WhatsApp • 24/7 Support
+              <span>Chat on WhatsApp • {WHATSAPP_BUSINESS_DISPLAY}</span>
             </span>
           </a>
 

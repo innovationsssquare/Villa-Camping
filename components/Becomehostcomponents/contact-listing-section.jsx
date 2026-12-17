@@ -72,7 +72,15 @@ export function ContactListingSection() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Call us</h3>
-                    <p className="text-muted-foreground">+91 8669186483</p>
+                    <div className="flex flex-wrap items-center gap-x-2 text-muted-foreground">
+                      <a href="tel:+918669186483" className="hover:text-foreground transition-colors">
+                        +91 86691 86483
+                      </a>
+                      <span aria-hidden="true">/</span>
+                      <a href="tel:+917588166017" className="hover:text-foreground transition-colors">
+                        +91 75881 66017
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -156,7 +164,7 @@ export function ContactListingSection() {
                   value={formData.phone}
                   onChange={handleChange}
                   className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-black"
-                  placeholder="+91 8669186483"
+                  placeholder="+91 75881 66017"
                 />
               </div>
 

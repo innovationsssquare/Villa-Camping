@@ -42,6 +42,10 @@ import {
 } from "lucide-react";
 import { format, isBefore, isSameDay, addMonths, subMonths, startOfMonth, endOfMonth, eachDayOfInterval, getDay, isWithinInterval } from "date-fns";
 import { useIndianHolidays } from "@/hooks/useIndianHolidays";
+import {
+  WHATSAPP_BUSINESS_DISPLAY,
+  buildWhatsAppUrl,
+} from "@/lib/socialLinks";
 
 // Supported Indian languages matching the StayVista reference
 const LANGUAGES = [
@@ -1007,11 +1011,14 @@ export default function AIConciergeBot({
         >
           {/* WhatsApp Floating Widget Button (Desktop Only) */}
           <a
-            href="https://wa.me/918669186483?text=Hi%20The%20Villa%20Camp%2C%20I%20am%20interested%20in%20booking%20a%20luxury%20stay!"
+            href={buildWhatsAppUrl(
+              "Hi The Villa Camp, I am interested in booking a luxury stay!"
+            )}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:flex relative group items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-              aria-label="Chat with Concierge on WhatsApp"
+              aria-label={`Chat with Concierge on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})`}
+              title={`WhatsApp Business: ${WHATSAPP_BUSINESS_DISPLAY}`}
             >
               {/* Subtle Static Ambient Glow Ring */}
               <span className="absolute -inset-0.5 rounded-full bg-emerald-500/25 blur-sm group-hover:blur-md transition-all" />
@@ -1032,7 +1039,7 @@ export default function AIConciergeBot({
               {/* Hover Tooltip (Desktop - Anchored to Left) */}
               <span className="hidden sm:group-hover:flex absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium whitespace-nowrap shadow-xl items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200">
                 <span className="w-2 h-2 rounded-full bg-[#25D366]" />
-                Chat on WhatsApp • 24/7 Support
+                <span>Chat on WhatsApp • {WHATSAPP_BUSINESS_DISPLAY}</span>
               </span>
             </a>
 
@@ -1769,13 +1776,15 @@ export default function AIConciergeBot({
                         {!isPropertyPage && (!msg.properties || msg.properties.length === 0) && (
                           <div className="mt-3 pt-2 border-t border-neutral-100">
                             <a
-                              href="https://wa.me/918669186483?text=Hi%2C%20I%20am%20looking%20for%20villa%20recommendations%20on%20TheVillaCamp!"
+                              href={buildWhatsAppUrl(
+                                "Hi, I am looking for villa recommendations on TheVillaCamp!"
+                              )}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#25d366] hover:bg-[#20ba59] text-white text-xs font-semibold shadow-2xs transition-colors"
                             >
                               <MessageCircle className="w-3.5 h-3.5" />
-                              <span>Chat with Concierge on WhatsApp</span>
+                              <span>Chat on WhatsApp ({WHATSAPP_BUSINESS_DISPLAY})</span>
                             </a>
                           </div>
                         )}

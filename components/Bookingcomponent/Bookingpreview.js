@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import confetti from "canvas-confetti";
+import { RAZORPAY_LOGO_URL } from "@/lib/socialLinks";
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -696,8 +697,7 @@ const PropertyBooking = () => {
           currency: "INR",
           name: "THE VILLA CAMP",
           description: `Booking for ${property?.name || "TheVillaCamp"}`,
-          image:
-            "https://res.cloudinary.com/db60uwvhk/image/upload/v1755287276/My%20Brand/Logo2_wkqqgs.png",
+          image: RAZORPAY_LOGO_URL,
           order_id: orderData?.id,
           handler: async function (resp) {
             try {
@@ -912,7 +912,15 @@ const PropertyBooking = () => {
               </div>
               <div>
                 <span className="text-neutral-400 block text-[10px] uppercase font-semibold tracking-wider">Assistance</span>
-                <span className="font-semibold text-neutral-800">+91 8669186483</span>
+                <div className="flex items-center gap-1.5 font-semibold text-neutral-800">
+                  <a href="tel:+918669186483" className="hover:text-[#1E293B] hover:underline">
+                    +91 86691 86483
+                  </a>
+                  <span className="text-neutral-300" aria-hidden="true">•</span>
+                  <a href="tel:+917588166017" className="hover:text-[#1E293B] hover:underline">
+                    +91 75881 66017
+                  </a>
+                </div>
               </div>
             </div>
           </div>
