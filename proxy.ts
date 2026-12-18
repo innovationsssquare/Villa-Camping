@@ -45,6 +45,27 @@ async function tryServerSideRefresh(request: NextRequest, refreshToken: string) 
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Normalize case-insensitive /view-* URLs to canonical App Router casing without redirect loops
+  const viewMatch = /^\/view-(villa|camping|cottage|hotel)(\/.*)$/i.exec(pathname);
+  if (viewMatch) {
+    const lower = viewMatch[1].toLowerCase();
+    const canonical =
+      lower === "camping"
+        ? "Camping"
+        : lower === "cottage"
+        ? "Cottage"
+        : lower === "hotel"
+        ? "Hotel"
+        : "Villa";
+    const targetPath = `/view-${canonical}${viewMatch[2]}`;
+    if (pathname !== targetPath) {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = targetPath;
+      return NextResponse.redirect(redirectUrl, 308);
+    }
+  }
+
   const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
 
   let token = pickValidCustomerCookieToken(

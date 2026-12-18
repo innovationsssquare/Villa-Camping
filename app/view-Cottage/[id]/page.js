@@ -3,7 +3,7 @@ import CottageDetails from "@/components/Propertyviewcomponents/cottage-details"
 import JsonLd from "@/components/Propertyviewcomponents/JsonLd";
 import PropertySeoSummary from "@/components/Propertyviewcomponents/PropertySeoSummary";
 import TrackPropertyVisit from "@/components/Propertyviewcomponents/TrackPropertyVisit";
-import { BaseUrl } from "@/lib/API/Baseurl";
+import { fetchServerPropertyDetail } from "@/lib/serverPropertyFetch";
 import { buildPropertyRouteMetadata } from "@/lib/lonavalaSeo";
 import { notFound } from "next/navigation";
 
@@ -12,14 +12,14 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  try {
-    const res = await fetch(`${BaseUrl}/Cottage/get/cottage/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (!res.ok) throw new Error("Failed to fetch");
-    const result = await res.json();
+  const { property, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Cottage/get/cottage/${id}`,
+    [`/cottage/get/cottage/${id}`]
+  );
+
+  if (confirmedNotFound) {
     return buildPropertyRouteMetadata({
-      property: result?.data,
+      property,
       id,
       routePrefix: "view-Cottage",
       categoryLabel: "Cottage",
@@ -27,42 +27,39 @@ export async function generateMetadata({ params }) {
         "Book cozy cottages, chalets, and farm stays in Lonavala and Pawna Lake on ThevillaCamp.",
       includeLanguages: true,
     });
-  } catch (err) {
-    return buildPropertyRouteMetadata({
-      property: { _id: id, name: `Cottage ${id}`, isapproved: "approved", isLive: true },
-      id,
-      routePrefix: "view-Cottage",
-      categoryLabel: "Cottage",
-      includeLanguages: true,
-    });
   }
+
+  return buildPropertyRouteMetadata({
+    property:
+      property || { _id: id, name: `Cottage ${id}`, isapproved: "approved", isLive: true },
+    id,
+    routePrefix: "view-Cottage",
+    categoryLabel: "Cottage",
+    fallbackDescription:
+      "Book cozy cottages, chalets, and farm stays in Lonavala and Pawna Lake on ThevillaCamp.",
+    includeLanguages: true,
+  });
 }
 
 export default async function Home({ params }) {
   const { id } = await params;
-  let cottage = null;
-  try {
-    const res = await fetch(`${BaseUrl}/Cottage/get/cottage/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (res.ok) {
-      const result = await res.json();
-      cottage = result?.data;
-    }
-  } catch (e) {}
+  const { property: cottage, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Cottage/get/cottage/${id}`,
+    [`/cottage/get/cottage/${id}`]
+  );
 
-  // Do not publish or display unapproved or inactive stays on villa-web
-  if (!cottage || cottage.isapproved !== "approved" || cottage.isLive === false) {
+  // Only return 404 when confirmed missing, deleted, unapproved, or inactive
+  if (confirmedNotFound) {
     notFound();
   }
 
   return (
     <div className="min-h-screen">
-      <JsonLd villa={cottage} category="Cottage" />
-      <TrackPropertyVisit property={cottage} category="Cottage" />
+      {cottage && <JsonLd villa={cottage} category="Cottage" />}
+      {cottage && <TrackPropertyVisit property={cottage} category="Cottage" />}
       <Cottageview initialCottage={cottage} />
       <CottageDetails initialCottage={cottage} />
-      <PropertySeoSummary property={cottage} categoryLabel="Cottage" />
+      {cottage && <PropertySeoSummary property={cottage} categoryLabel="Cottage" />}
     </div>
   );
 }

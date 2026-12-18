@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { BaseUrl } from "@/lib/API/Baseurl";
+import { getCategoryRouteName } from "@/lib/categoryUtils";
 import {
   Sparkles,
   Flame,
@@ -110,10 +111,13 @@ export default function OffersCarousel() {
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {items.map((item) => {
+            const routeCat = item.propertyType
+              ? getCategoryRouteName({ category: { name: item.propertyType } })
+              : "Villa";
             const propertyLink =
               item.ctaLink ||
               (item.propertyType && item.propertyId
-                ? `/view-${item.propertyType.toLowerCase()}/${item.propertyId}`
+                ? `/view-${routeCat}/${item.propertyId}`
                 : "/category/all");
 
             return (

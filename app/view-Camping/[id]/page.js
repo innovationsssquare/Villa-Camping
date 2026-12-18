@@ -3,7 +3,7 @@ import Tentview from "@/components/Tentscreen/Tentview";
 import JsonLd from "@/components/Propertyviewcomponents/JsonLd";
 import PropertySeoSummary from "@/components/Propertyviewcomponents/PropertySeoSummary";
 import TrackPropertyVisit from "@/components/Propertyviewcomponents/TrackPropertyVisit";
-import { BaseUrl } from "@/lib/API/Baseurl";
+import { fetchServerPropertyDetail } from "@/lib/serverPropertyFetch";
 import { buildPropertyRouteMetadata } from "@/lib/lonavalaSeo";
 import { notFound } from "next/navigation";
 
@@ -12,14 +12,14 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  try {
-    const res = await fetch(`${BaseUrl}/Camping/get/camping/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (!res.ok) throw new Error("Failed to fetch");
-    const result = await res.json();
+  const { property, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Camping/get/camping/${id}`,
+    [`/camping/get/camping/${id}`]
+  );
+
+  if (confirmedNotFound) {
     return buildPropertyRouteMetadata({
-      property: result?.data,
+      property,
       id,
       routePrefix: "view-Camping",
       categoryLabel: "Camping",
@@ -27,42 +27,39 @@ export async function generateMetadata({ params }) {
         "Book Pawna Lake camping and waterfront glamping tents with live BBQ & bonfire on ThevillaCamp.",
       includeLanguages: true,
     });
-  } catch (err) {
-    return buildPropertyRouteMetadata({
-      property: { _id: id, name: `Camping ${id}`, isapproved: "approved", isLive: true },
-      id,
-      routePrefix: "view-Camping",
-      categoryLabel: "Camping",
-      includeLanguages: true,
-    });
   }
+
+  return buildPropertyRouteMetadata({
+    property:
+      property || { _id: id, name: `Camping ${id}`, isapproved: "approved", isLive: true },
+    id,
+    routePrefix: "view-Camping",
+    categoryLabel: "Camping",
+    fallbackDescription:
+      "Book Pawna Lake camping and waterfront glamping tents with live BBQ & bonfire on ThevillaCamp.",
+    includeLanguages: true,
+  });
 }
 
 export default async function Home({ params }) {
   const { id } = await params;
-  let camping = null;
-  try {
-    const res = await fetch(`${BaseUrl}/Camping/get/camping/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (res.ok) {
-      const result = await res.json();
-      camping = result?.data;
-    }
-  } catch (e) {}
+  const { property: camping, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Camping/get/camping/${id}`,
+    [`/camping/get/camping/${id}`]
+  );
 
-  // Do not publish or display unapproved or inactive stays on villa-web
-  if (!camping || camping.isapproved !== "approved" || camping.isLive === false) {
+  // Only return 404 when confirmed missing, deleted, unapproved, or inactive
+  if (confirmedNotFound) {
     notFound();
   }
 
   return (
     <div className="min-h-screen">
-      <JsonLd villa={camping} category="Camping" />
-      <TrackPropertyVisit property={camping} category="Camping" />
+      {camping && <JsonLd villa={camping} category="Camping" />}
+      {camping && <TrackPropertyVisit property={camping} category="Camping" />}
       <Tentview initialCamping={camping} />
       <CampingDetails initialCamping={camping} />
-      <PropertySeoSummary property={camping} categoryLabel="Camping" />
+      {camping && <PropertySeoSummary property={camping} categoryLabel="Camping" />}
     </div>
   );
 }

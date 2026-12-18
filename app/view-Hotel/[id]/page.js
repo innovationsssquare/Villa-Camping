@@ -3,7 +3,7 @@ import HotelDetails from "@/components/Propertyviewcomponents/hotel-details";
 import JsonLd from "@/components/Propertyviewcomponents/JsonLd";
 import PropertySeoSummary from "@/components/Propertyviewcomponents/PropertySeoSummary";
 import TrackPropertyVisit from "@/components/Propertyviewcomponents/TrackPropertyVisit";
-import { BaseUrl } from "@/lib/API/Baseurl";
+import { fetchServerPropertyDetail } from "@/lib/serverPropertyFetch";
 import { buildPropertyRouteMetadata } from "@/lib/lonavalaSeo";
 import { notFound } from "next/navigation";
 
@@ -12,14 +12,14 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  try {
-    const res = await fetch(`${BaseUrl}/Hotel/get/hotel/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (!res.ok) throw new Error("Failed to fetch");
-    const result = await res.json();
+  const { property, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Hotel/get/hotel/${id}`,
+    [`/hotel/get/hotel/${id}`]
+  );
+
+  if (confirmedNotFound) {
     return buildPropertyRouteMetadata({
-      property: result?.data,
+      property,
       id,
       routePrefix: "view-Hotel",
       categoryLabel: "Hotel",
@@ -27,42 +27,39 @@ export async function generateMetadata({ params }) {
         "Book boutique hotels, suites, and pool resorts in Lonavala and Khandala on ThevillaCamp.",
       includeLanguages: true,
     });
-  } catch (err) {
-    return buildPropertyRouteMetadata({
-      property: { _id: id, name: `Hotel ${id}`, isapproved: "approved", isLive: true },
-      id,
-      routePrefix: "view-Hotel",
-      categoryLabel: "Hotel",
-      includeLanguages: true,
-    });
   }
+
+  return buildPropertyRouteMetadata({
+    property:
+      property || { _id: id, name: `Hotel ${id}`, isapproved: "approved", isLive: true },
+    id,
+    routePrefix: "view-Hotel",
+    categoryLabel: "Hotel",
+    fallbackDescription:
+      "Book boutique hotels, suites, and pool resorts in Lonavala and Khandala on ThevillaCamp.",
+    includeLanguages: true,
+  });
 }
 
 export default async function Home({ params }) {
   const { id } = await params;
-  let hotel = null;
-  try {
-    const res = await fetch(`${BaseUrl}/Hotel/get/hotel/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (res.ok) {
-      const result = await res.json();
-      hotel = result?.data;
-    }
-  } catch (e) {}
+  const { property: hotel, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Hotel/get/hotel/${id}`,
+    [`/hotel/get/hotel/${id}`]
+  );
 
-  // Do not publish or display unapproved or inactive stays on villa-web
-  if (!hotel || hotel.isapproved !== "approved" || hotel.isLive === false) {
+  // Only return 404 when confirmed missing, deleted, unapproved, or inactive
+  if (confirmedNotFound) {
     notFound();
   }
 
   return (
     <div className="min-h-screen">
-      <JsonLd villa={hotel} category="Hotel" />
-      <TrackPropertyVisit property={hotel} category="Hotel" />
+      {hotel && <JsonLd villa={hotel} category="Hotel" />}
+      {hotel && <TrackPropertyVisit property={hotel} category="Hotel" />}
       <Viewhotel initialHotel={hotel} />
       <HotelDetails initialHotel={hotel} />
-      <PropertySeoSummary property={hotel} categoryLabel="Hotel" />
+      {hotel && <PropertySeoSummary property={hotel} categoryLabel="Hotel" />}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import Villaview from "@/components/Villascreen/Villaview";
 import JsonLd from "@/components/Propertyviewcomponents/JsonLd";
 import PropertySeoSummary from "@/components/Propertyviewcomponents/PropertySeoSummary";
 import TrackPropertyVisit from "@/components/Propertyviewcomponents/TrackPropertyVisit";
-import { BaseUrl } from "@/lib/API/Baseurl";
+import { fetchServerPropertyDetail } from "@/lib/serverPropertyFetch";
 import { buildPropertyRouteMetadata } from "@/lib/lonavalaSeo";
 import { notFound } from "next/navigation";
 
@@ -13,56 +13,53 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  try {
-    const res = await fetch(`${BaseUrl}/Villa/get/villa/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (!res.ok) throw new Error("Failed to fetch");
-    const result = await res.json();
+  const { property, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Villa/get/villa/${id}`,
+    [`/villa/get/villa/${id}`]
+  );
+
+  if (confirmedNotFound) {
     return buildPropertyRouteMetadata({
-      property: result?.data,
+      property,
       id,
       routePrefix: "view-Villa",
       categoryLabel: "Villa",
       fallbackDescription:
         "Book verified private pool villas and holiday homes in Lonavala on ThevillaCamp.",
     });
-  } catch (err) {
-    return buildPropertyRouteMetadata({
-      property: { _id: id, name: `Villa ${id}`, isapproved: "approved", isLive: true },
-      id,
-      routePrefix: "view-Villa",
-      categoryLabel: "Villa",
-    });
   }
+
+  return buildPropertyRouteMetadata({
+    property:
+      property || { _id: id, name: `Villa ${id}`, isapproved: "approved", isLive: true },
+    id,
+    routePrefix: "view-Villa",
+    categoryLabel: "Villa",
+    fallbackDescription:
+      "Book verified private pool villas and holiday homes in Lonavala on ThevillaCamp.",
+  });
 }
 
 export default async function Home({ params }) {
   const { id } = await params;
-  let villa = null;
-  try {
-    const res = await fetch(`${BaseUrl}/Villa/get/villa/${id}`, {
-      next: { revalidate: 120 },
-    });
-    if (res.ok) {
-      const result = await res.json();
-      villa = result?.data;
-    }
-  } catch (e) {}
+  const { property: villa, confirmedNotFound } = await fetchServerPropertyDetail(
+    `/Villa/get/villa/${id}`,
+    [`/villa/get/villa/${id}`]
+  );
 
-  // Do not publish or display unapproved or inactive stays on villa-web
-  if (!villa || villa.isapproved !== "approved" || villa.isLive === false) {
+  // Only return 404 when confirmed missing, deleted, unapproved, or inactive
+  if (confirmedNotFound) {
     notFound();
   }
 
   return (
     <div className="min-h-screen">
       {/* Structured data for SEO */}
-      <JsonLd villa={villa} category="Villa" />
-      <TrackPropertyVisit property={villa} category="Villa" />
+      {villa && <JsonLd villa={villa} category="Villa" />}
+      {villa && <TrackPropertyVisit property={villa} category="Villa" />}
       <Villaview initialVilla={villa} />
       <PropertyDetails initialVilla={villa} />
-      <PropertySeoSummary property={villa} categoryLabel="Villa" />
+      {villa && <PropertySeoSummary property={villa} categoryLabel="Villa" />}
     </div>
   );
 }
