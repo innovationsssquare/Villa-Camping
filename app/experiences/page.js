@@ -532,7 +532,7 @@ export default function ExperiencesPage() {
                   const el = document.getElementById("all-experiences");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-sm border border-white/20 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-slate-100 text-[#0F172A] font-semibold text-sm border border-white/80 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all cursor-pointer"
               >
                 <span>Explore All Experiences</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
