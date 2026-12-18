@@ -57,7 +57,7 @@ export async function GET(req) {
       )}&lon=${encodeURIComponent(lon)}`,
       {
         headers: {
-          "User-Agent": "ThevillaCamp/1.0 (https://thevillacamp.com)",
+          "User-Agent": "ThevillaCamp/1.0 (https://thevillacamp.in)",
           "Accept-Language": "en",
         },
         signal: AbortSignal.timeout(5000),

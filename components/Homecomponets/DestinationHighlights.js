@@ -115,7 +115,9 @@ function getSubtitle(dest) {
  * Builds dynamic Schema.org JSON-LD structured data for search engine bots
  */
 function buildDestinationJsonLd(destinations) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thevillacamp.com";
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://thevillacamp.in")
+    .replace(/\/+$/, "")
+    .replace(/^https?:\/\/(www\.)?thevillacamp\.com$/i, "https://thevillacamp.in");
 
   return {
     "@context": "https://schema.org",

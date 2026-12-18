@@ -394,7 +394,7 @@ export default function SearchStayPage() {
       {/* Footer Support Section */}
       <footer className="p-4 text-center border-t border-neutral-200/80 bg-white mt-auto">
         <p className="text-xs text-neutral-500 mb-2.5">
-          Finding your ideal vacation spot should be easy, we're here to help!
+          Finding your ideal vacation spot should be easy, we&apos;re here to help!
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <a
@@ -422,7 +422,7 @@ export default function SearchStayPage() {
           </a>
         </div>
         <div className="text-center text-[11px] text-neutral-400 mt-2.5 font-medium">
-          www.thevillacamp.com
+          thevillacamp.in
         </div>
       </footer>
 
