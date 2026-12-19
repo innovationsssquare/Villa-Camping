@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateStayGst, getSelectedUnitCount, formatGstLabel } from "@/lib/gstUtils";
+
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
@@ -325,10 +327,27 @@ const PropertyBooking = () => {
   const totalMealCharge = ((adultMealPrice * adultsCount) + (childMealPrice * childrenCount)) * mealNights;
   const mealExtraCharge = isMealPackageSelected && isPaidMealPackage ? totalMealCharge : 0;
 
-  // Total taxable base & 18% GST calculation (matching backend calculatePricing)
-  const taxableAmount = Math.max(0, (basePrice - discountAmount) + eventExtraCharge + mealExtraCharge);
-  const taxAmount = Math.round(taxableAmount * 0.18);
-  const finalPayableTotal = taxableAmount + taxAmount;
+  // Total taxable base & Sept 2025 slab GST calculation (matching backend calculatePricing)
+  const selectedUnitQty =
+    normalizedType === "camping"
+      ? getSelectedUnitCount(reduxSelectedTents) || 1
+      : normalizedType === "cottage"
+      ? getSelectedUnitCount(reduxSelectedCottages) || 1
+      : normalizedType === "hotel"
+      ? getSelectedUnitCount(reduxSelectedRooms) || 1
+      : 1;
+  const {
+    taxRate: dynamicTaxRate,
+    taxableAmount,
+    taxAmount,
+    totalAmount: finalPayableTotal,
+  } = calculateStayGst({
+    baseAmount: basePrice || 0,
+    discountAmount: discountAmount || 0,
+    extraCharges: eventExtraCharge + mealExtraCharge,
+    nights: nights || 1,
+    quantity: selectedUnitQty,
+  });
 
   const formatRupee = (num) => {
     return `₹${Math.round(Number(num) || 0).toLocaleString("en-IN")}`;
@@ -632,7 +651,7 @@ const PropertyBooking = () => {
       couponCode: couponCode,
       paymentType: "full",
       partialPercentage: 30,
-      taxRate: 18,
+      taxRate: dynamicTaxRate,
       deviceId,
       couponId,
       specialRequests: specialRequests || "",
@@ -1475,7 +1494,7 @@ const PropertyBooking = () => {
 
                 <div className="flex justify-between items-center text-neutral-700">
                   <span className="flex items-center gap-1 text-xs text-neutral-500">
-                    GST & Hospitality Tax (18%)
+                    {formatGstLabel(dynamicTaxRate, "GST & Hospitality Tax")}
                   </span>
                   <span className="font-semibold text-neutral-900">{formatRupee(taxAmount)}</span>
                 </div>

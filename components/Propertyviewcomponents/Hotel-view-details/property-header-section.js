@@ -13,6 +13,7 @@ import { useState } from "react";
 import { useHotel } from "@/lib/context/HotelContext";
 import CustomAmenityIcon from "@/components/ui/CustomAmenityIcon";
 import { Heart } from "lucide-react";
+import { getAccommodationGstRate } from "@/lib/gstUtils";
 import { useWishlist } from "@/hooks/useWishlist";
 
 export default function PropertyHeaderSection() {
@@ -27,7 +28,8 @@ export default function PropertyHeaderSection() {
     Number(hotel?.pricing?.weekdayPrice) ||
     Number(hotel?.pricing?.weekendPrice) ||
     0;
-  const taxes = Math.round(basePrice * 0.18);
+  const gstRate = getAccommodationGstRate(basePrice);
+  const taxes = Math.round((basePrice * gstRate) / 100);
   const totalPerNight = basePrice + taxes;
 
   const allAmenities = hotel?.amenities || [];

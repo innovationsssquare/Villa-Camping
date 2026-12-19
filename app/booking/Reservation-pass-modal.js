@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateStayGst, formatGstLabel } from "@/lib/gstUtils";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -373,13 +375,24 @@ export function ReservationPassModal({
       : 1;
 
   const fallbackSubtotal = Number(booking.totalPrice || 0);
+  const fallbackGst = calculateStayGst({
+    baseAmount: fallbackSubtotal,
+    nights: nights || 1,
+    quantity: Math.max(
+      1,
+      Array.isArray(booking.items)
+        ? booking.items.reduce((sum, it) => sum + Math.max(0, Number(it?.quantity) || 0), 0)
+        : 1
+    ),
+  });
   const pricing = booking.pricing || {
     subtotal: fallbackSubtotal,
     eventExtraCharge: 0,
     mealExtraCharge: 0,
     discountAmount: 0,
-    taxAmount: Math.round(fallbackSubtotal * 0.18),
-    totalAmount: Math.round(fallbackSubtotal * 1.18),
+    taxRate: fallbackGst.taxRate,
+    taxAmount: fallbackGst.taxAmount,
+    totalAmount: fallbackGst.totalAmount,
     currency: "INR",
   };
 
@@ -1017,16 +1030,16 @@ export function ReservationPassModal({
           )}
 
           <div className="flex items-center justify-between text-xs text-neutral-600">
-            <span>GST & Hospitality Taxes (18%)</span>
+            <span>{formatGstLabel(pricing, "GST & Hospitality Taxes")}</span>
             <span className="font-semibold text-neutral-900">
-              ₹{(pricing.taxAmount || 288).toLocaleString("en-IN")}
+              ₹{(pricing.taxAmount || 0).toLocaleString("en-IN")}
             </span>
           </div>
 
           <div className="flex items-center justify-between pt-2.5 border-t border-neutral-100 text-xs sm:text-sm">
             <span className="font-semibold text-neutral-900">Total Reservation Amount</span>
             <span className="font-semibold text-neutral-900">
-              ₹{(pricing.totalAmount || 1888).toLocaleString("en-IN")}
+              ₹{(pricing.totalAmount || 0).toLocaleString("en-IN")}
             </span>
           </div>
 

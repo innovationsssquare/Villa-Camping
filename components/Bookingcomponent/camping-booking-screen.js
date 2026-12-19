@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateStayGst, getSelectedUnitCount, formatGstLabel } from "@/lib/gstUtils";
+
 import { useEffect, useState } from "react";
 import {
   FaArrowLeft,
@@ -213,10 +215,19 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     selectedEvent && !selectedEvent.isIncludedInStay
       ? (Number(selectedEvent.pricePerPerson) || 0) * (Number(eventAttendees) || 1)
       : 0;
-  const baseAmountWithDiscount = Math.max(0, (basePrice || 0) - (discountAmount || 0));
-  const taxableAmount = baseAmountWithDiscount + eventExtraCharge;
-  const dynamicTaxAmount = Math.round(taxableAmount * 0.18);
-  const finalPayableTotal = taxableAmount + dynamicTaxAmount;
+  const selectedTentQty = getSelectedUnitCount(reduxSelectedTents) || 1;
+  const {
+    taxRate: dynamicTaxRate,
+    taxableAmount,
+    taxAmount: dynamicTaxAmount,
+    totalAmount: finalPayableTotal,
+  } = calculateStayGst({
+    baseAmount: basePrice || 0,
+    discountAmount: discountAmount || 0,
+    extraCharges: eventExtraCharge,
+    nights: nights || 1,
+    quantity: selectedTentQty,
+  });
 
   function formatRupee(amount) {
     if (amount == null || Number.isNaN(Number(amount))) return "₹0";
@@ -399,7 +410,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       couponCode: couponCode,
       paymentType: "full",
       partialPercentage: 30,
-      taxRate: 18,
+      taxRate: dynamicTaxRate,
       deviceId,
       couponId,
       hasEvent: !!selectedEvent,
@@ -909,7 +920,7 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
             <div>
               <span className="text-slate-900">GST</span>
               <span className="text-xs text-gray-500 ml-1">
-                (18% as per government guidelines)
+                ({dynamicTaxRate}% as per government guidelines)
               </span>
             </div>
             <span className="font-medium text-slate-900">{formatRupee(dynamicTaxAmount)}</span>

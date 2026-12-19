@@ -1,5 +1,7 @@
 "use client";
 
+import { formatGstLabel, getSelectedUnitCount } from "@/lib/gstUtils";
+
 import { useState, useEffect, useRef } from "react";
 import {
   CalendarIcon,
@@ -163,10 +165,14 @@ export default function StickyBookingWidget() {
     baseAmount = perNight * nights;
   }
 
-  const { discountAmount, finalTotal, taxAmount } = calculateBookingPrice(
+  const { discountAmount, finalTotal, taxAmount, taxRate } = calculateBookingPrice(
     baseAmount,
     1,
-    appliedCoupon
+    appliedCoupon,
+    {
+      nights: nights || 1,
+      quantity: getSelectedUnitCount(reduxSelectedTents) || 1,
+    }
   );
 
   // Coupon handlers (validated against backend /Coupon/ApplyCoupon)
@@ -569,7 +575,7 @@ export default function StickyBookingWidget() {
               )}
 
               <div className="flex items-center justify-between text-gray-600">
-                <span>Taxes & GST (18%)</span>
+                <span>{formatGstLabel(taxRate, "Taxes & GST")}</span>
                 <span className="font-semibold text-gray-900">
                   ₹{taxAmount.toLocaleString()}
                 </span>

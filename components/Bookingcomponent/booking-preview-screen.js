@@ -1,5 +1,7 @@
 "use client";
 
+import { calculateStayGst, getSelectedUnitCount, formatGstLabel } from "@/lib/gstUtils";
+
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -331,11 +333,27 @@ export default function BookingPreviewScreen() {
       ? ((adultMealPrice * adultsCount) + (childMealPrice * childrenCount)) * mealNights
       : 0;
 
-  // Dynamic tax & payable total including event & meal charges
-  const baseAmountWithDiscount = Math.max(0, (basePrice || 0) - (discountAmount || 0));
-  const taxableAmount = baseAmountWithDiscount + eventExtraCharge + totalMealCharge;
-  const dynamicTaxAmount = Math.round(taxableAmount * 0.18);
-  const finalPayableTotal = taxableAmount + dynamicTaxAmount;
+  // Dynamic slab-based GST & payable total including event & meal charges (matching backend 2026 slabs)
+  const selectedUnitQty =
+    normalizedType === "camping"
+      ? getSelectedUnitCount(reduxSelectedTents) || 1
+      : normalizedType === "cottage"
+      ? getSelectedUnitCount(reduxSelectedCottages) || 1
+      : normalizedType === "hotel"
+      ? getSelectedUnitCount(reduxSelectedRooms) || 1
+      : 1;
+  const {
+    taxRate: dynamicTaxRate,
+    taxableAmount,
+    taxAmount: dynamicTaxAmount,
+    totalAmount: finalPayableTotal,
+  } = calculateStayGst({
+    baseAmount: basePrice || 0,
+    discountAmount: discountAmount || 0,
+    extraCharges: eventExtraCharge + totalMealCharge,
+    nights: nights || 1,
+    quantity: selectedUnitQty,
+  });
 
   // Count weekday vs weekend vs holiday nights for the villa price breakdown label
   const villaNightBreakdown =
@@ -684,7 +702,7 @@ export default function BookingPreviewScreen() {
       couponCode: couponCode,
       paymentType: "full",
       partialPercentage: 30,
-      taxRate: 18,
+      taxRate: dynamicTaxRate,
       deviceId,
       couponId,
       specialRequests: specialRequests || "",
@@ -1442,7 +1460,7 @@ export default function BookingPreviewScreen() {
             {/* GST */}
             <div className="flex justify-between items-center">
               <div>
-                <span className="font-medium text-gray-800">GST (18%)</span>
+                <span className="font-medium text-gray-800">{formatGstLabel(dynamicTaxRate, "GST")}</span>
                 <p className="text-[10px] text-gray-400">Government taxes</p>
               </div>
               <span className="font-semibold text-gray-900">

@@ -114,43 +114,45 @@ test("calculateHotelTotal correctly calculates mixed room rates", () => {
 });
 
 // ----------------------------------------------------
-// Test 6: calculateBookingPrice (coupon discount & 18% GST tax calculation)
+// Test 6: calculateBookingPrice (coupon discount & Sept 2025 GST slab calculation)
 // ----------------------------------------------------
-test("calculateBookingPrice computes coupon code discounts and 18% GST accurately", () => {
-  // Case A: 1 night of a Villa at ₹10,000, no coupon.
-  // Base: 10,000
-  // Discount: 0
-  // Tax (18% of 10,000): 1800
-  // Final Total: 11,800
+test("calculateBookingPrice computes coupon code discounts and GST slabs (0% / 5% / 18%) accurately", () => {
+  // Case A: 1 night of a Villa at ₹10,000 (> ₹7,500 -> 18%)
   const priceNoCoupon = calculateBookingPrice(10000, 1, null);
   assert.strictEqual(priceNoCoupon.basePrice, 10000);
   assert.strictEqual(priceNoCoupon.discountAmount, 0);
+  assert.strictEqual(priceNoCoupon.taxRate, 18);
   assert.strictEqual(priceNoCoupon.taxAmount, 1800);
   assert.strictEqual(priceNoCoupon.finalTotal, 11800);
 
-  // Case B: 1 night of a Villa at ₹10,000, with a fixed discount coupon of ₹2,000.
-  // Base: 10,000
-  // Discount: 2,000
-  // Tax (18% of 8,000): 1440
-  // Final Total: 9,440
+  // Case B: 1 night of a Villa at ₹10,000, fixed discount ₹2,000 -> ₹8,000 (> ₹7,500 -> 18%)
   const couponFixed = { discountType: "fixed", discountValue: 2000 };
   const priceFixedCoupon = calculateBookingPrice(10000, 1, couponFixed);
   assert.strictEqual(priceFixedCoupon.basePrice, 10000);
   assert.strictEqual(priceFixedCoupon.discountAmount, 2000);
+  assert.strictEqual(priceFixedCoupon.taxRate, 18);
   assert.strictEqual(priceFixedCoupon.taxAmount, 1440);
   assert.strictEqual(priceFixedCoupon.finalTotal, 9440);
 
-  // Case C: 1 night of a Villa at ₹10,000, with a percentage coupon of 15% (max discount ₹1000).
-  // Base: 10,000
-  // Raw Discount: 1,500 -> capped at max discount of 1,000
-  // Tax (18% of 9,000): 1620
-  // Final Total: 10,620
-  const couponPercentage = { discountType: "percentage", discountValue: 15, maxDiscount: 1000 };
-  const pricePercentageCoupon = calculateBookingPrice(10000, 1, couponPercentage);
-  assert.strictEqual(pricePercentageCoupon.basePrice, 10000);
-  assert.strictEqual(pricePercentageCoupon.discountAmount, 1000);
-  assert.strictEqual(pricePercentageCoupon.taxAmount, 1620);
-  assert.strictEqual(pricePercentageCoupon.finalTotal, 10620);
+  // Case C: 1 night at ₹8,000 with ₹1,000 coupon -> ₹7,000 (<= ₹7,500 -> 5%)
+  const couponDropSlab = { discountType: "percentage", discountValue: 15, maxDiscount: 1000 };
+  const priceDropSlab = calculateBookingPrice(8000, 1, couponDropSlab);
+  assert.strictEqual(priceDropSlab.discountAmount, 1000);
+  assert.strictEqual(priceDropSlab.taxRate, 5);
+  assert.strictEqual(priceDropSlab.taxAmount, 350);
+  assert.strictEqual(priceDropSlab.finalTotal, 7350);
+
+  // Case D: 2 tents x 1 night @ ₹4,000 each (total ₹8,000, per unit ₹4,000 -> 5%)
+  const priceMultiUnit = calculateBookingPrice(8000, 1, null, { nights: 1, quantity: 2 });
+  assert.strictEqual(priceMultiUnit.taxRate, 5);
+  assert.strictEqual(priceMultiUnit.taxAmount, 400);
+  assert.strictEqual(priceMultiUnit.finalTotal, 8400);
+
+  // Case E: Budget bed <= ₹1,000/night -> 0% exempt
+  const priceBudget = calculateBookingPrice(900, 1, null);
+  assert.strictEqual(priceBudget.taxRate, 0);
+  assert.strictEqual(priceBudget.taxAmount, 0);
+  assert.strictEqual(priceBudget.finalTotal, 900);
 });
 
 // ----------------------------------------------------

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatGstLabel, getSelectedUnitCount } from "@/lib/gstUtils";
+
 import { useState, useEffect, useRef, useMemo } from "react";
 import TentSelectionModal from "./tent-selection-modal";
 import CottageSelectionModal from "./cottage-selection-modal";
@@ -609,10 +611,21 @@ export default function StickyBookingWidget() {
     : [];
 
   // Pass base=1 night multiplier since baseAmount already totals all nights
-  const { discountAmount, finalTotal, taxAmount } = calculateBookingPrice(
+  const selectedWidgetUnitQty = isCamping
+    ? getSelectedUnitCount(reduxSelectedTents) || 1
+    : isCottage
+    ? getSelectedUnitCount(reduxSelectedCottages) || 1
+    : isHotel
+    ? getSelectedUnitCount(reduxSelectedRooms) || 1
+    : 1;
+  const { discountAmount, finalTotal, taxAmount, taxRate } = calculateBookingPrice(
     baseAmount,
     1,
-    appliedCoupon
+    appliedCoupon,
+    {
+      nights: nights || 1,
+      quantity: selectedWidgetUnitQty,
+    }
   );
 
   const totalGuests = (selectedGuest?.adults || 1) + (selectedGuest?.childrenn || 0);
@@ -1256,7 +1269,7 @@ export default function StickyBookingWidget() {
               </div>
             )}
             <div className="flex justify-between items-center text-gray-600">
-              <span className="font-medium">Taxes & GST (18%)</span>
+              <span className="font-medium">{formatGstLabel(taxRate, "Taxes & GST")}</span>
               <span className="font-semibold text-gray-900">₹{taxAmount.toLocaleString("en-IN")}</span>
             </div>
           </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { formatGstLabel } from "@/lib/gstUtils";
+
 import React, { useEffect, useState, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -598,7 +600,7 @@ export default function BookingConfirmationScreen({
                     </div>
                   )}
                   <div className="flex justify-between text-[#5A4138]">
-                    <span>Taxes &amp; GST (18%)</span>
+                    <span>{formatGstLabel(pricing, "Taxes & GST")}</span>
                     <span className="font-semibold text-[#0F172A]">₹{taxes.toLocaleString("en-IN")}</span>
                   </div>
                   {discount > 0 && (

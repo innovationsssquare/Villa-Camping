@@ -1,5 +1,7 @@
 "use client";
 
+import { formatGstLabel, getSelectedUnitCount } from "@/lib/gstUtils";
+
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
   Drawer,
@@ -660,10 +662,22 @@ export default function BookingDialog({
       )
     : [];
 
-  const { discountAmount, finalTotal, taxAmount } = calculateBookingPrice(
+  const dialogUnitQty =
+    propertyType === "Camping"
+      ? getSelectedUnitCount(reduxSelectedTents) || 1
+      : propertyType === "Cottage"
+      ? getSelectedUnitCount(reduxSelectedCottages) || 1
+      : propertyType === "Hotel"
+      ? getSelectedUnitCount(reduxSelectedRooms) || 1
+      : 1;
+  const { discountAmount, finalTotal, taxAmount, taxRate } = calculateBookingPrice(
     baseAmount,
     nightsForCoupon,
-    appliedCoupon
+    appliedCoupon,
+    {
+      nights: areDatesSelected ? (nights || 1) : 1,
+      quantity: dialogUnitQty,
+    }
   );
 
   // Load available coupons
@@ -2150,7 +2164,7 @@ export default function BookingDialog({
 
                 {/* Taxes & GST */}
                 <div className="flex items-center justify-between text-xs text-neutral-600">
-                  <span>Taxes & GST (18%)</span>
+                  <span>{formatGstLabel(taxRate, "Taxes & GST")}</span>
                   <span className="font-semibold text-neutral-900">₹{taxAmount.toLocaleString()}</span>
                 </div>
 

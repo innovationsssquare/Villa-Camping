@@ -105,7 +105,7 @@ const FAQ_LIST = [
   },
   {
     q: "When and how do hosts receive rental payouts?",
-    a: "Payouts are automated directly into your registered bank account within 24 hours of guest check-in via RazorpayX. You can review detailed transaction breakdowns, taxes, and monthly reports instantly in the Owner App.",
+    a: "Payouts are automated directly into your registered bank account 1 day (T+1) after guest check-out via RazorpayX. You can review detailed transaction breakdowns, taxes, and monthly reports instantly in the Owner App.",
   },
   {
     q: "Who handles property marketing and professional photography?",
