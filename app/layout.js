@@ -135,6 +135,10 @@ export default function RootLayout({ children }) {
           name="facebook-domain-verification"
           content="q89x1g0ggkospch09m8qefrsq4hs37"
         />
+        <meta
+          name="business-profile-verification"
+          content="xuhUiCBod8x-pacLkNcpTZsVGTuURTPPhQ6uMoF3fwc"
+        />
         {process.env.GOOGLE_SITE_VERIFICATION ? (
           <meta
             name="google-site-verification"
