@@ -116,7 +116,7 @@ test("calculateHotelTotal correctly calculates mixed room rates", () => {
 // ----------------------------------------------------
 // Test 6: calculateBookingPrice (coupon discount & Sept 2025 GST slab calculation)
 // ----------------------------------------------------
-test("calculateBookingPrice computes coupon code discounts and GST slabs (0% / 5% / 18%) accurately", () => {
+test("calculateBookingPrice computes coupon code discounts and GST slabs (5% / 18%) accurately", () => {
   // Case A: 1 night of a Villa at ₹10,000 (> ₹7,500 -> 18%)
   const priceNoCoupon = calculateBookingPrice(10000, 1, null);
   assert.strictEqual(priceNoCoupon.basePrice, 10000);
@@ -148,11 +148,17 @@ test("calculateBookingPrice computes coupon code discounts and GST slabs (0% / 5
   assert.strictEqual(priceMultiUnit.taxAmount, 400);
   assert.strictEqual(priceMultiUnit.finalTotal, 8400);
 
-  // Case E: Budget bed <= ₹1,000/night -> 0% exempt
+  // Case E: Budget bed <= ₹1,000/night -> 5% GST (0% exemption withdrawn under Notif. 15/2025-CT (Rate))
   const priceBudget = calculateBookingPrice(900, 1, null);
-  assert.strictEqual(priceBudget.taxRate, 0);
-  assert.strictEqual(priceBudget.taxAmount, 0);
-  assert.strictEqual(priceBudget.finalTotal, 900);
+  assert.strictEqual(priceBudget.taxRate, 5);
+  assert.strictEqual(priceBudget.taxAmount, 45);
+  assert.strictEqual(priceBudget.finalTotal, 945);
+
+  // Case F: Exactly ₹1,000/night -> 5% GST (₹50)
+  const priceThousand = calculateBookingPrice(1000, 1, null);
+  assert.strictEqual(priceThousand.taxRate, 5);
+  assert.strictEqual(priceThousand.taxAmount, 50);
+  assert.strictEqual(priceThousand.finalTotal, 1050);
 });
 
 // ----------------------------------------------------

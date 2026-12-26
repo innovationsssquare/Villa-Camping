@@ -146,7 +146,7 @@ export const SearchBar = ({
         <div className="absolute top-full left-0 right-0 mt-2 z-50 max-h-80 overflow-y-auto bg-white/98 backdrop-blur-md border border-neutral-200/90 shadow-[0_20px_45px_rgba(0,0,0,0.16)] rounded-2xl animate-in fade-in slide-in-from-top-2 duration-150 p-2">
           <div className="flex items-center justify-between px-3 py-2 border-b border-neutral-100 mb-1">
             <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
-              {searchQuery.trim() ? "Search Results" : "Destinations in Maharashtra"}
+              {searchQuery.trim() ? "Search Results" : "Explore Lonavala"}
             </span>
 
             <button

@@ -581,7 +581,7 @@ export default function ServicesPage() {
               Are you a local chef, musician or service vendor?
             </h3>
             <p className="text-xs sm:text-sm text-slate-600">
-              Partner with ThevillaCamp to offer your premium services to verified guests staying in high-end villas across Lonavala, Khandala & Alibaug.
+              Partner with ThevillaCamp to offer your premium services to verified guests staying in high-end villas across Lonavala, Khandala &amp; Pawna Lake.
             </p>
           </div>
 

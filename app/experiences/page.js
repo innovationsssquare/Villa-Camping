@@ -18,7 +18,6 @@ import {
   CheckCircle2,
   PhoneCall,
   Search,
-  Palmtree,
   X,
   ChevronDown,
   ChevronRight,
@@ -183,27 +182,6 @@ const EXPERIENCES_DATA = [
     ],
     stayLink: "/category/all?location=lonavala",
   },
-  {
-    id: "alibaug-beach",
-    title: "Alibaug Beaches & Kolaba Sea Fort",
-    category: "Coastal Getaway",
-    categoryIcon: Palmtree,
-    location: "Alibaug Coastal Belt",
-    distance: "Coastal Raigad (Ferry from Mumbai)",
-    bestTime: "Nov – May (Pleasant coastal breezes)",
-    duration: "Half / Full Day",
-    rating: "4.8",
-    image: "/experiences/alibaug-beach.jpg",
-    description:
-      "Golden sand beaches fringed by towering coconut palms along the Arabian Sea. Enjoy thrilling water sports, beachside coconut groves, and walking across to the historic 17th-century island fort of Kolaba at low tide.",
-    highlights: [
-      "Jet-skiing, banana rides & coastal water sports",
-      "Walk to historic Kolaba Sea Fort during low tide",
-      "Tranquil coconut palm groves and golden sunset walks",
-      "Short scenic catamaran ride from Gateway of India",
-    ],
-    stayLink: "/category/all?location=alibaug",
-  },
 ];
 
 const CATEGORIES = [
@@ -213,15 +191,13 @@ const CATEGORIES = [
   "Heritage & Hillforts",
   "Monsoon Waterfalls",
   "Adventure & Treks",
-  "Coastal Getaway",
 ];
 
 const POPULAR_LOCATIONS = [
-  { name: "All Destinations", count: 8 },
+  { name: "All Destinations", count: 7 },
   { name: "Lonavala", count: 4 },
   { name: "Pawana Lake", count: 1 },
   { name: "Khandala", count: 2 },
-  { name: "Alibaug", count: 1 },
 ];
 
 export default function ExperiencesPage() {

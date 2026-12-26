@@ -20,26 +20,20 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { serializeJsonLd } from "@/lib/lonavalaSeo";
 import { CardReveal, SectionReveal } from "@/components/ui/HomeReveal";
 
-// Curated Airbnb-style punchy taglines for destinations
+// Curated Airbnb-style punchy taglines for Lonavala-area destinations
 const CURATED_TAGLINES = {
   lonavala: "Misty hills & waterfalls",
-  alibaug: "Pristine beach escapes",
-  goa: "Tropical beaches & nightlife",
-  mahabaleshwar: "Strawberry farms & valleys",
-  karjat: "Riverfront retreats & trails",
   "pawna lake": "Scenic lakeside camping",
-  igatpuri: "Foggy valleys & waterfalls",
   khandala: "Lush cliffs & viewpoints",
-  panchgani: "Tableland & scenic views",
-  mulshi: "Lakeside serenity & dams",
-  kashid: "White sand shores",
-  daman: "Quiet beaches & colonial charm",
-  dubai: "Prime beach spot",
-  "kuala lumpur": "For the Petronas Towers",
-  bangkok: "Vibrant nightlife",
+  malavli: "Quiet green nature & valleys",
+  "karla-lonavala": "Heritage caves & hill retreats",
+  karla: "Heritage caves & hill retreats",
+  tungarli: "Hilltop pool villas & views",
+  "gold vally": "Gated luxury pool villas",
+  "gold valley": "Gated luxury pool villas",
 };
 
-// Fallback destinations when API is empty or loading
+// Fallback destinations when API is empty or loading (Lonavala focus)
 const FALLBACK_DESTINATIONS = [
   {
     _id: "dest-1",
@@ -50,45 +44,31 @@ const FALLBACK_DESTINATIONS = [
   },
   {
     _id: "dest-2",
-    name: "Alibaug",
-    description: "Pristine beach escapes",
-    coverImage:
-      "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875525/villas/e4ab61e9-ac3c-4c5f-a7fc-c2f5211014ad_c3y9cj.jpg",
-  },
-  {
-    _id: "dest-3",
-    name: "Goa",
-    description: "Tropical beaches & nightlife",
-    coverImage:
-      "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875530/villas/8a570db4-22b1-4d16-ae65-06aec4745c2c_etvwiw.jpg",
-  },
-  {
-    _id: "dest-4",
-    name: "Mahabaleshwar",
-    description: "Strawberry farms & valleys",
-    coverImage:
-      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80",
-  },
-  {
-    _id: "dest-5",
     name: "Pawna Lake",
     description: "Scenic lakeside camping",
     coverImage:
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
   },
   {
-    _id: "dest-6",
-    name: "Karjat",
-    description: "Riverfront retreats & trails",
+    _id: "dest-3",
+    name: "Khandala",
+    description: "Lush cliffs & viewpoints",
     coverImage:
-      "https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=800&q=80",
+      "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875525/villas/e4ab61e9-ac3c-4c5f-a7fc-c2f5211014ad_c3y9cj.jpg",
   },
   {
-    _id: "dest-7",
-    name: "Igatpuri",
-    description: "Foggy valleys & waterfalls",
+    _id: "dest-4",
+    name: "Malavli",
+    description: "Quiet green nature & valleys",
     coverImage:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+      "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875530/villas/8a570db4-22b1-4d16-ae65-06aec4745c2c_etvwiw.jpg",
+  },
+  {
+    _id: "dest-5",
+    name: "Tungarli",
+    description: "Hilltop pool villas & views",
+    coverImage:
+      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80",
   },
 ];
 
@@ -122,9 +102,9 @@ function buildDestinationJsonLd(destinations) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Top Holiday Destinations & Weekend Getaways in Maharashtra",
+    "name": "Top Stays & Getaway Spots in Lonavala",
     "description":
-      "Browse handpicked vacation destinations featuring luxury private pool villas, lakeside camping, wooden cottages, and boutique resorts in Maharashtra.",
+      "Browse handpicked Lonavala stays featuring luxury private pool villas, Pawna Lake camping, wooden cottages, and boutique resorts.",
     "numberOfItems": destinations.length,
     "itemListElement": destinations.map((dest, index) => {
       const subtitle = getSubtitle(dest);

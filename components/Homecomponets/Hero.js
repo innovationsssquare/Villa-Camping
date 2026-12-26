@@ -66,7 +66,7 @@ const DEFAULT_SLIDES = [
 const POPULAR_DESTINATIONS = [
   { name: "Lonavala", emoji: "📍", slug: "villa" },
   { name: "Pawna Lake", emoji: "🌊", slug: "camp" },
-  { name: "Alibaug", emoji: "🏖️", slug: "villa" },
+  { name: "Khandala", emoji: "⛰️", slug: "villa" },
   { name: "Cottages", emoji: "🏡", slug: "cottage" },
   { name: "Private Pool", emoji: "🏊", slug: "villa" },
   { name: "Hotels", emoji: "🏨", slug: "hotel" },
@@ -291,8 +291,8 @@ export default function Hero() {
                 <MapPin className="w-5 h-5 text-[#1E293B] shrink-0" />
                 <span className="text-xs sm:text-sm font-semibold text-neutral-800 truncate">
                   {selectedCategoryName
-                    ? `${selectedCategoryName} in Lonavala & nearby`
-                    : "Where are you going?"}
+                    ? `${selectedCategoryName} in Lonavala`
+                    : "Explore Lonavala"}
                 </span>
               </div>
               <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { calculateStayGst, getSelectedUnitCount, formatGstLabel } from "@/lib/gstUtils";
+import { calculateStayGst, getSelectedUnitCount, buildSelectedStayItems, formatGstLabel } from "@/lib/gstUtils";
 
 import { useEffect, useState } from "react";
 import {
@@ -216,6 +216,12 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
       ? (Number(selectedEvent.pricePerPerson) || 0) * (Number(eventAttendees) || 1)
       : 0;
   const selectedTentQty = getSelectedUnitCount(reduxSelectedTents) || 1;
+  const selectedStayItems = buildSelectedStayItems(reduxSelectedTents, nights || 1, basePrice || 0, {
+    dayUnits: dayTents,
+    unitTypeKey: "tentType",
+    checkInISO: checkInDate?.toISOString(),
+    checkOutISO: checkOutDate?.toISOString(),
+  });
   const {
     taxRate: dynamicTaxRate,
     taxableAmount,
@@ -223,8 +229,17 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     totalAmount: finalPayableTotal,
   } = calculateStayGst({
     baseAmount: basePrice || 0,
+    items: selectedStayItems,
     discountAmount: discountAmount || 0,
-    extraCharges: eventExtraCharge,
+    mealExtraCharge: 0,
+    eventExtraCharge,
+    mealBillingMode: property?.mealBillingMode || "bundled",
+    isSpecifiedPremises: Boolean(property?.isSpecifiedPremises),
+    mealGstRate: property?.mealGstRate ?? null,
+    eventGstRate: property?.eventGstRate ?? 18,
+    mealIsCompositeAccommodationCharge: property?.mealIsCompositeAccommodationCharge ?? null,
+    eventIsCompositeAccommodationCharge: Boolean(property?.eventIsCompositeAccommodationCharge),
+    isCompositeAccommodationCharge: Boolean(property?.isCompositeAccommodationCharge),
     nights: nights || 1,
     quantity: selectedTentQty,
   });

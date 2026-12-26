@@ -1,6 +1,6 @@
 "use client";
 
-import { calculateStayGst, getSelectedUnitCount, formatGstLabel } from "@/lib/gstUtils";
+import { calculateStayGst, getSelectedUnitCount, buildSelectedStayItems, formatGstLabel } from "@/lib/gstUtils";
 
 import { useEffect, useState } from "react";
 import {
@@ -334,14 +334,37 @@ export default function BookingPreviewScreen() {
       : 0;
 
   // Dynamic slab-based GST & payable total including event & meal charges (matching backend 2026 slabs)
-  const selectedUnitQty =
+  const selectedUnitMap =
     normalizedType === "camping"
-      ? getSelectedUnitCount(reduxSelectedTents) || 1
+      ? reduxSelectedTents
       : normalizedType === "cottage"
-      ? getSelectedUnitCount(reduxSelectedCottages) || 1
+      ? reduxSelectedCottages
       : normalizedType === "hotel"
-      ? getSelectedUnitCount(reduxSelectedRooms) || 1
-      : 1;
+      ? reduxSelectedRooms
+      : null;
+  const selectedUnitQty = selectedUnitMap ? getSelectedUnitCount(selectedUnitMap) || 1 : 1;
+  const selectedDayUnits =
+    normalizedType === "camping"
+      ? dayTents
+      : normalizedType === "cottage"
+      ? dayCottages
+      : normalizedType === "hotel"
+      ? dayRooms
+      : null;
+  const selectedUnitTypeKey =
+    normalizedType === "camping"
+      ? "tentType"
+      : normalizedType === "cottage"
+      ? "cottageType"
+      : normalizedType === "hotel"
+      ? "roomType"
+      : null;
+  const selectedStayItems = buildSelectedStayItems(selectedUnitMap, nights || 1, basePrice || 0, {
+    dayUnits: selectedDayUnits,
+    unitTypeKey: selectedUnitTypeKey,
+    checkInISO: checkin,
+    checkOutISO: checkout,
+  });
   const {
     taxRate: dynamicTaxRate,
     taxableAmount,
@@ -349,8 +372,17 @@ export default function BookingPreviewScreen() {
     totalAmount: finalPayableTotal,
   } = calculateStayGst({
     baseAmount: basePrice || 0,
+    items: selectedStayItems,
     discountAmount: discountAmount || 0,
-    extraCharges: eventExtraCharge + totalMealCharge,
+    mealExtraCharge: totalMealCharge,
+    eventExtraCharge,
+    mealBillingMode: property?.mealBillingMode || "bundled",
+    isSpecifiedPremises: Boolean(property?.isSpecifiedPremises),
+    mealGstRate: property?.mealGstRate ?? null,
+    eventGstRate: property?.eventGstRate ?? 18,
+    mealIsCompositeAccommodationCharge: property?.mealIsCompositeAccommodationCharge ?? null,
+    eventIsCompositeAccommodationCharge: Boolean(property?.eventIsCompositeAccommodationCharge),
+    isCompositeAccommodationCharge: Boolean(property?.isCompositeAccommodationCharge),
     nights: nights || 1,
     quantity: selectedUnitQty,
   });

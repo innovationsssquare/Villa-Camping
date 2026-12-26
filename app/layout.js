@@ -27,7 +27,7 @@ export const metadata = {
     template: "%s | ThevillaCamp",
   },
   description:
-    "Book verified holiday homes, private pool villas, homestays, and bungalows on rent in Lonavala, Khandala, Malavli, Karjat & Alibaug. Compare villas in Lonavala under ₹5K, ₹10K & ₹15K per night plus Pawna Lake camping with direct host rates.",
+    "Book verified holiday homes, private pool villas, homestays, and bungalows on rent in Lonavala, Khandala, Malavli & Pawna Lake. Compare villas in Lonavala under ₹5K, ₹10K & ₹15K per night plus Pawna Lake camping with direct host rates.",
   keywords: LONAVALA_CORE_KEYWORDS,
   authors: [{ name: "ThevillaCamp", url: SITE_URL }],
   creator: "ThevillaCamp",
@@ -41,7 +41,7 @@ export const metadata = {
   openGraph: {
     title: "Villas in Lonavala | Holiday Homes & Pool Villas Under ₹5K–₹15K | ThevillaCamp",
     description:
-      "Find and book 150+ verified holiday homes, private pool villas & bungalows in Lonavala (under ₹5K, ₹10K & ₹15K), Pawna Lake camping tents, and mountain cottages across Maharashtra with direct host rates.",
+      "Find and book 150+ verified holiday homes, private pool villas & bungalows in Lonavala (under ₹5K, ₹10K & ₹15K), Pawna Lake camping tents, and mountain cottages with direct host rates.",
     url: SITE_URL,
     siteName: "ThevillaCamp",
     images: [

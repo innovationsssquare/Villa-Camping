@@ -14,8 +14,8 @@ import { Search, MapPin, Clock, TrendingUp, Filter, X } from 'lucide-react';
 const SAMPLE_LOCATIONS = [
   { id: '1', name: 'Lonavala', type: 'city', coordinates: [73.4062, 18.7537], propertyCount: 45 },
   { id: '2', name: 'Khandala', type: 'area', coordinates: [73.3931, 18.7322], propertyCount: 23 },
-  { id: '3', name: 'Pune Hills', type: 'area', coordinates: [73.8567, 18.5204], propertyCount: 67 },
-  { id: '4', name: 'Karjat', type: 'city', coordinates: [73.3228, 18.9109], propertyCount: 34 },
+  { id: '3', name: 'Pawna Lake', type: 'area', coordinates: [73.4956, 18.6687], propertyCount: 15 },
+  { id: '4', name: 'Malavli', type: 'area', coordinates: [73.4793, 18.7495], propertyCount: 12 },
   { id: '5', name: 'Tiger Point', type: 'landmark', coordinates: [73.4170, 18.7480], propertyCount: 12 },
   { id: '6', name: 'Rajmachi Point', type: 'landmark', coordinates: [73.4500, 18.7200], propertyCount: 8 },
 ];
@@ -41,7 +41,7 @@ const SAMPLE_SEARCH_PROPERTIES = [
     id: '2',
     price: 332000,
     title: 'Cozy Retreat Villa',
-    address: 'Pune Hills, Maharashtra 411057',
+    address: 'Malavli, Lonavala, Maharashtra 410405',
     beds: 3,
     baths: 2,
     sqft: 1850,
@@ -56,7 +56,7 @@ const SAMPLE_SEARCH_PROPERTIES = [
 
 const RECENT_SEARCHES = [
   'Luxury Villa Lonavala',
-  'Beach House Khandala', 
+  'Valley Villa Khandala', 
   'Mountain View Properties'
 ];
 

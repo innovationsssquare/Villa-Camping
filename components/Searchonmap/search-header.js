@@ -30,7 +30,7 @@ export function SearchHeader({ searchQuery, onSearchChange, propertyCount }) {
           >
             <Search className="text-muted-foreground w-4 h-4 flex-shrink-0" />
             <span className={`text-base ${searchQuery ? "text-foreground" : "text-muted-foreground"}`}>
-              {searchQuery || "Search Lonavala, Pune, Khandala..."}
+              {searchQuery || "Search Lonavala, Pawna Lake, Khandala..."}
             </span>
           </button>
           <Button

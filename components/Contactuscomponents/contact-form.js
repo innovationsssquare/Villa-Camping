@@ -261,7 +261,7 @@ export default function ContactForm() {
                   Apti, Pavananagar, Mawal, Lonavala, Maharashtra 410401
                 </p>
                 <span className="text-[11px] text-neutral-400 mt-1 block">
-                  Operational across Lonavala, Pawna Lake, Kamshet &amp; Alibaug
+                  Operational across Lonavala, Pawna Lake &amp; Khandala
                 </span>
               </div>
             </div>

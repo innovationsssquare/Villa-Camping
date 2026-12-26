@@ -151,12 +151,12 @@ export default function ContactPage() {
               <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-3">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-semibold text-neutral-900">Alibaug &amp; Coastal</h3>
+              <h3 className="text-base font-semibold text-neutral-900">Tungarli &amp; Gold Valley</h3>
               <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-                Beachside tropical villas, sprawling coconut groves, and private lawns.
+                Gated luxury pool villas, manicured lawns, and scenic hilltop estates.
               </p>
               <div className="mt-3 text-[11px] font-semibold text-neutral-700 flex items-center gap-1">
-                <Car className="w-3.5 h-3.5 text-neutral-500" /> ~1 hr via Ro-Ro Ferry
+                <Car className="w-3.5 h-3.5 text-neutral-500" /> ~10 mins from Lonavala Station
               </div>
             </div>
           </div>

@@ -14,17 +14,17 @@ import Image from "next/image";
 const weekendDestinations = [
   {
     id: 1,
-    name: "Goa",
-    description: "Popular for beaches and nightlife",
-    distance: "451 km from Mumbai",
+    name: "Lonavala",
+    description: "Misty hills, waterfalls & private pool villas",
+    distance: "83 km from Mumbai",
     image:
       "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875530/villas/1bbfc3f9-181b-4015-858c-4f650f6b453f_qd0fep.jpg",
   },
   {
     id: 2,
-    name: "Ahmedabad",
-    description: "The Commercial Capital of Gujarat",
-    distance: "423 km from Mumbai",
+    name: "Pawna Lake",
+    description: "Lakeside glamping tents & bonfire nights",
+    distance: "18 km from Lonavala",
     image:
       "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875525/villas/e4ab61e9-ac3c-4c5f-a7fc-c2f5211014ad_c3y9cj.jpg",
   },
@@ -33,17 +33,17 @@ const weekendDestinations = [
 const staycationDestinations = [
   {
     id: 1,
-    name: "Mumbai",
-    description: "Luxury hotels and city experiences",
-    distance: "0 km from Mumbai",
+    name: "Khandala",
+    description: "Scenic cliff viewpoints & luxury hill estates",
+    distance: "4 km from Lonavala",
     image:
       "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875530/villas/8a570db4-22b1-4d16-ae65-06aec4745c2c_etvwiw.jpg",
   },
   {
     id: 2,
-    name: "Pune",
-    description: "Hill stations and resorts nearby",
-    distance: "150 km from Mumbai",
+    name: "Malavli",
+    description: "Quiet valley cottages near Karla & Lohagad",
+    distance: "11 km from Lonavala",
     image:
       "https://res.cloudinary.com/db60uwvhk/image/upload/v1753875525/villas/e4ab61e9-ac3c-4c5f-a7fc-c2f5211014ad_c3y9cj.jpg",
   },

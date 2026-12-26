@@ -453,7 +453,7 @@ export default function Footer() {
 
               {/* Brand Summary */}
               <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed mb-4 max-w-sm">
-                Maharashtra’s premier luxury staycation platform. Discover handpicked private pool villas, lakeside glamping tents, and secluded mountain chalets across Lonavala, Pawna Lake, Alibaug, and Karjat.
+                Lonavala’s premier luxury staycation platform. Discover handpicked private pool villas, lakeside glamping tents, and secluded mountain chalets across Lonavala, Pawna Lake, and Khandala.
               </p>
 
               {/* Contact Information */}

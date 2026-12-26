@@ -1326,7 +1326,7 @@ export default function AIConciergeBot({
                       type="text"
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
-                      placeholder="Goa, Lonavala, Udaipur..."
+                      placeholder="Lonavala, Pawna Lake, Khandala..."
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-200 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-neutral-900 shadow-2xs"
                     />
                     {/* Autocomplete quick chips */}
