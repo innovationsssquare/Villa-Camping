@@ -246,7 +246,8 @@ const PropertyBooking = () => {
         reduxSelectedTents,
         dayTents,
         checkin,
-        checkout
+        checkout,
+        holidayDates
       );
     } else {
       baseAmountForCoupon = (Number(property?.basePricePerNight) || 1200) * nights;
@@ -258,7 +259,8 @@ const PropertyBooking = () => {
         reduxSelectedCottages,
         dayCottages,
         checkin,
-        checkout
+        checkout,
+        holidayDates
       );
     } else {
       baseAmountForCoupon = (Number(property?.basePricePerNight) || 2500) * nights;
@@ -270,7 +272,8 @@ const PropertyBooking = () => {
         reduxSelectedRooms,
         dayRooms,
         checkin,
-        checkout
+        checkout,
+        holidayDates
       );
     } else {
       baseAmountForCoupon = (Number(property?.basePricePerNight) || 2000) * nights;
@@ -358,6 +361,8 @@ const PropertyBooking = () => {
     unitTypeKey: selectedUnitTypeKey,
     checkInISO: checkin,
     checkOutISO: checkout,
+    holidayDates,
+    includeHolidays: true,
   });
   const {
     taxRate: dynamicTaxRate,

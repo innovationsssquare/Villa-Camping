@@ -185,7 +185,8 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
         reduxSelectedTents,
         dayTents,
         checkInDate?.toISOString(),
-        checkOutDate?.toISOString()
+        checkOutDate?.toISOString(),
+        holidayDates
       )
     : calculateBasePriceForRange(
         checkInDate?.toISOString(),
@@ -221,6 +222,8 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
     unitTypeKey: "tentType",
     checkInISO: checkInDate?.toISOString(),
     checkOutISO: checkOutDate?.toISOString(),
+    holidayDates,
+    includeHolidays: true,
   });
   const {
     taxRate: dynamicTaxRate,

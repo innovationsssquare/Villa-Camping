@@ -138,6 +138,7 @@ export default function CottageSelectionDrawer({
         weekdayPrice: cottage.pricing?.weekdayPrice || 0,
         weekendPrice:
           cottage.pricing?.weekendPrice || cottage.pricing?.weekdayPrice || 0,
+        holidayPrice: cottage.pricing?.holidayPrice || 0,
       };
     }
 
@@ -160,6 +161,7 @@ export default function CottageSelectionDrawer({
         cottage.pricing?.weekendPrice ??
         summary.price?.weekday ??
         0,
+      holidayPrice: summary.price?.holiday ?? cottage.pricing?.holidayPrice ?? 0,
     };
   };
 
@@ -188,6 +190,7 @@ export default function CottageSelectionDrawer({
         price: {
           weekday: avail.weekdayPrice,
           weekend: avail.weekendPrice,
+          holiday: avail.holidayPrice,
         },
       };
     });
@@ -296,6 +299,7 @@ export default function CottageSelectionDrawer({
         quantity: qty,
         weekdayPrice: day?.price?.weekday || cfg?.pricing?.weekdayPrice || 0,
         weekendPrice: day?.price?.weekend || cfg?.pricing?.weekendPrice || 0,
+        holidayPrice: day?.price?.holiday ?? cfg?.pricing?.holidayPrice ?? 0,
         maxCapacity: cfg?.maxCapacity || 0,
       };
     });

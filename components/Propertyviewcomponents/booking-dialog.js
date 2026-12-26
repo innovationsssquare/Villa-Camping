@@ -341,6 +341,7 @@ export default function BookingDialog({
         weekdayPrice: tent.pricing?.weekdayPrice || 0,
         weekendPrice:
           tent.pricing?.weekendPrice || tent.pricing?.weekdayPrice || 0,
+        holidayPrice: tent.pricing?.holidayPrice || 0,
       };
     }
     const availableCount =
@@ -356,6 +357,7 @@ export default function BookingDialog({
         tent.pricing?.weekendPrice ??
         summary.price?.weekday ??
         0,
+      holidayPrice: summary.price?.holiday ?? tent.pricing?.holidayPrice ?? 0,
     };
   };
 
@@ -373,6 +375,7 @@ export default function BookingDialog({
         weekdayPrice: cot.pricing?.weekdayPrice || cot.price || 0,
         weekendPrice:
           cot.pricing?.weekendPrice || cot.price || cot.pricing?.weekdayPrice || 0,
+        holidayPrice: cot.pricing?.holidayPrice || 0,
       };
     }
     const availableCount =
@@ -389,6 +392,7 @@ export default function BookingDialog({
         summary.price?.weekday ??
         cot.price ??
         0,
+      holidayPrice: summary.price?.holiday ?? cot.pricing?.holidayPrice ?? 0,
     };
   };
 
@@ -406,6 +410,7 @@ export default function BookingDialog({
         weekdayPrice: room.pricing?.weekdayPrice || room.price || 0,
         weekendPrice:
           room.pricing?.weekendPrice || room.price || room.pricing?.weekdayPrice || 0,
+        holidayPrice: room.pricing?.holidayPrice || 0,
       };
     }
     const availableCount =
@@ -422,6 +427,7 @@ export default function BookingDialog({
         summary.price?.weekday ??
         room.price ??
         0,
+      holidayPrice: summary.price?.holiday ?? room.pricing?.holidayPrice ?? 0,
     };
   };
 
@@ -444,6 +450,7 @@ export default function BookingDialog({
         quantity: nextQty,
         weekdayPrice: avail.weekdayPrice,
         weekendPrice: avail.weekendPrice,
+        holidayPrice: avail.holidayPrice || 0,
         maxCapacity: tent.maxCapacity || 2,
       };
     }
@@ -469,6 +476,7 @@ export default function BookingDialog({
         quantity: nextQty,
         weekdayPrice: avail.weekdayPrice,
         weekendPrice: avail.weekendPrice,
+        holidayPrice: avail.holidayPrice || 0,
         maxCapacity: cot.maxCapacity || 2,
       };
     }
@@ -494,6 +502,7 @@ export default function BookingDialog({
         quantity: nextQty,
         weekdayPrice: avail.weekdayPrice,
         weekendPrice: avail.weekendPrice,
+        holidayPrice: avail.holidayPrice || 0,
         maxCapacity: room.maxCapacity || 2,
       };
     }

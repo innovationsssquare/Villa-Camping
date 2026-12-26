@@ -127,6 +127,7 @@ export default function RoomSelectionDrawer({
         weekdayPrice: tent.pricing?.weekdayPrice || 0,
         weekendPrice:
           tent.pricing?.weekendPrice || tent.pricing?.weekdayPrice || 0,
+        holidayPrice: tent.pricing?.holidayPrice || 0,
       };
     }
 
@@ -136,6 +137,7 @@ export default function RoomSelectionDrawer({
       available: summary.available ?? tent.totalRooms ?? 1,
       weekdayPrice: summary.price?.weekday ?? tent.pricing?.weekdayPrice ?? 0,
       weekendPrice: summary.price?.weekend ?? tent.pricing?.weekendPrice ?? 0,
+      holidayPrice: summary.price?.holiday ?? tent.pricing?.holidayPrice ?? 0,
     };
   };
 
@@ -164,6 +166,7 @@ export default function RoomSelectionDrawer({
         price: {
           weekday: avail.weekdayPrice,
           weekend: avail.weekendPrice,
+          holiday: avail.holidayPrice,
         },
       };
     });
@@ -268,6 +271,7 @@ export default function RoomSelectionDrawer({
         quantity: qty,
         weekdayPrice: day?.price?.weekday || cfg?.pricing?.weekdayPrice || 0,
         weekendPrice: day?.price?.weekend || cfg?.pricing?.weekendPrice || 0,
+        holidayPrice: day?.price?.holiday ?? cfg?.pricing?.holidayPrice ?? 0,
         maxCapacity: cfg?.maxCapacity || 0,
       };
     });
