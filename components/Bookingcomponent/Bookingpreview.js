@@ -1531,7 +1531,7 @@ const PropertyBooking = () => {
 
                 <div className="flex justify-between items-center text-neutral-700">
                   <span className="flex items-center gap-1 text-xs text-neutral-500">
-                    {formatGstLabel(dynamicTaxRate, "GST & Hospitality Tax")}
+                    {formatGstLabel(dynamicTaxRate, "Taxes & fees")}
                   </span>
                   <span className="font-semibold text-neutral-900">{formatRupee(taxAmount)}</span>
                 </div>

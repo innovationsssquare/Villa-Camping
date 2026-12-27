@@ -600,7 +600,7 @@ export default function BookingConfirmationScreen({
                     </div>
                   )}
                   <div className="flex justify-between text-[#5A4138]">
-                    <span>{formatGstLabel(pricing, "Taxes & GST")}</span>
+                    <span>{formatGstLabel(pricing, "Taxes & fees")}</span>
                     <span className="font-semibold text-[#0F172A]">₹{taxes.toLocaleString("en-IN")}</span>
                   </div>
                   {discount > 0 && (

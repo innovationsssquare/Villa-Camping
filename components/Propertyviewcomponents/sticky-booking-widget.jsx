@@ -1269,7 +1269,7 @@ export default function StickyBookingWidget() {
               </div>
             )}
             <div className="flex justify-between items-center text-gray-600">
-              <span className="font-medium">{formatGstLabel(taxRate, "Taxes & GST")}</span>
+              <span className="font-medium">{formatGstLabel(taxRate, "Taxes & fees")}</span>
               <span className="font-semibold text-gray-900">₹{taxAmount.toLocaleString("en-IN")}</span>
             </div>
           </div>

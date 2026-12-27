@@ -1494,11 +1494,11 @@ export default function BookingPreviewScreen() {
               </div>
             )}
 
-            {/* GST */}
+            {/* Taxes & fees */}
             <div className="flex justify-between items-center">
               <div>
-                <span className="font-medium text-gray-800">{formatGstLabel(dynamicTaxRate, "GST")}</span>
-                <p className="text-[10px] text-gray-400">Government taxes</p>
+                <span className="font-medium text-gray-800">{formatGstLabel(dynamicTaxRate, "Taxes & fees")}</span>
+                <p className="text-[10px] text-gray-400">Inclusive of applicable taxes</p>
               </div>
               <span className="font-semibold text-gray-900">
                 {formatRupee(dynamicTaxAmount)}

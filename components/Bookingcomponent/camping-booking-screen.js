@@ -936,9 +936,9 @@ export default function CampingBookingPreviewScreen({ isOpen, onClose }) {
 
           <div className="flex justify-between items-center">
             <div>
-              <span className="text-slate-900">GST</span>
+              <span className="text-slate-900">{formatGstLabel(dynamicTaxRate, "Taxes & fees")}</span>
               <span className="text-xs text-gray-500 ml-1">
-                ({dynamicTaxRate}% as per government guidelines)
+                (Inclusive of applicable taxes)
               </span>
             </div>
             <span className="font-medium text-slate-900">{formatRupee(dynamicTaxAmount)}</span>

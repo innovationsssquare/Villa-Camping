@@ -2171,9 +2171,9 @@ export default function BookingDialog({
                   </div>
                 )}
 
-                {/* Taxes & GST */}
+                {/* Taxes & fees */}
                 <div className="flex items-center justify-between text-xs text-neutral-600">
-                  <span>{formatGstLabel(taxRate, "Taxes & GST")}</span>
+                  <span>{formatGstLabel(taxRate, "Taxes & fees")}</span>
                   <span className="font-semibold text-neutral-900">₹{taxAmount.toLocaleString()}</span>
                 </div>
 

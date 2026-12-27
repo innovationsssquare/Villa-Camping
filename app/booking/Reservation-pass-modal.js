@@ -1030,7 +1030,7 @@ export function ReservationPassModal({
           )}
 
           <div className="flex items-center justify-between text-xs text-neutral-600">
-            <span>{formatGstLabel(pricing, "GST & Hospitality Taxes")}</span>
+            <span>{formatGstLabel(pricing, "Taxes & fees (Incl. taxes)")}</span>
             <span className="font-semibold text-neutral-900">
               ₹{(pricing.taxAmount || 0).toLocaleString("en-IN")}
             </span>
