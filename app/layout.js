@@ -118,7 +118,7 @@ export default function RootLayout({ children }) {
       <Suspense
         fallback={
           <div className="min-h-screen bg-white w-full flex items-center justify-center">
-            <VillaCampLoader size={120} logoColor="#0F172A" accentColor="#1E293B" />
+            <VillaCampLoader size={120} logoColor="#FE5B30" accentColor="#FE5B30" />
           </div>
         }
       >
