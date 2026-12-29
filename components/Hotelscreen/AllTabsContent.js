@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
+import { extractPropertyCoordinates, buildDirectionsUrl } from "@/lib/coordinates";
 import CustomAmenityIcon from "@/components/ui/CustomAmenityIcon";
 import {
   Accordion,
@@ -672,14 +673,37 @@ const AllTabsContent = ({ refs = {} }) => {
 
           <div className="bg-white rounded-2xl overflow-hidden border border-neutral-200/90 shadow-2xs">
             <div className="h-48 w-full">
-              <GoogleMap coordinates={hotel?.coordinates} />
+              <GoogleMap
+                coordinates={extractPropertyCoordinates(hotel) || hotel?.location?.coordinates}
+                location={typeof hotel?.location === "object" ? hotel.location : null}
+                propertyName={hotel?.name || "Hotel Location"}
+                className="w-full h-full"
+              />
             </div>
             <div className="p-3.5 space-y-2.5">
-              <div>
-                <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider block">Address</span>
-                <p className="text-xs font-semibold text-gray-800 mt-0.5">
-                  {hotel?.address?.addressLine}, {hotel?.address?.area}, {hotel?.address?.city}
-                </p>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider block">Address</span>
+                  <p className="text-xs font-semibold text-gray-800 mt-0.5">
+                    {[hotel?.address?.addressLine, hotel?.address?.area, hotel?.address?.city].filter(Boolean).join(", ")}
+                  </p>
+                </div>
+                {(() => {
+                  const dirUrl = buildDirectionsUrl(
+                    extractPropertyCoordinates(hotel),
+                    [hotel?.name, hotel?.address?.area, hotel?.address?.city].filter(Boolean).join(", ")
+                  );
+                  return dirUrl ? (
+                    <a
+                      href={dirUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-semibold text-rose-600 hover:underline shrink-0"
+                    >
+                      Directions
+                    </a>
+                  ) : null;
+                })()}
               </div>
 
               {hotel?.nearbyattractions && hotel.nearbyattractions.length > 0 && (

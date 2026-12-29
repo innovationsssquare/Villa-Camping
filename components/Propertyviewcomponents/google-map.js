@@ -1,76 +1,93 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { parseCoordinates, renderDottedBoundaryOnGoogleMap } from "@/lib/coordinates";
 
 export default function GoogleMap({
-  center = { lat: 18.7645, lng: 73.4084 },
-  zoom = 12,
+  center = { lat: 18.7557, lng: 73.4091 },
+  zoom = 14,
   className = "w-full h-64 rounded-lg",
   coordinates,
+  location = null,
   propertyName = "Property Location",
 }) {
   const mapRef = useRef(null);
-  const [isLoaded, setIsLoaded] = useState(false);
   const [loadError, setLoadError] = useState(null);
 
-  const rawLat = Array.isArray(coordinates)
-    ? coordinates[0]
-    : coordinates?.lat ?? coordinates?.latitude ?? center?.lat;
-  const rawLng = Array.isArray(coordinates)
-    ? coordinates[1]
-    : coordinates?.lng ?? coordinates?.longitude ?? center?.lng;
-  const parsedLat = Number(rawLat);
-  const parsedLng = Number(rawLng);
-  const hasValidCoords = Number.isFinite(parsedLat) && Number.isFinite(parsedLng);
-
+  const parsed = parseCoordinates(coordinates) || parseCoordinates(location?.coordinates);
+  const hasValidCoords = Boolean(parsed);
   const mapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+
   const error = !hasValidCoords
-    ? "Location coordinates are not available for this property."
+    ? "Exact map coordinates are not available for this property."
     : !mapsApiKey
-    ? "Google Maps API key not found. Please add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to your environment variables."
-    : loadError;
+      ? "Map preview is currently unavailable."
+      : loadError;
 
   useEffect(() => {
-    if (!hasValidCoords || !mapsApiKey) return;
-
-    const initializeMap = () => {
-      if (!mapRef.current || !window.google) return;
-
-      const position = { lat: parsedLat, lng: parsedLng };
-      const map = new window.google.maps.Map(mapRef.current, {
-        center: position,
-        zoom,
-      });
-
-      new window.google.maps.Marker({
-        position,
-        map,
-        title: propertyName || "Property Location",
-      });
-    };
+    if (!hasValidCoords || !mapsApiKey || !parsed) return;
+    let cancelled = false;
+    let marker = null;
+    let overlays = [];
 
     import("@/lib/googleMapsLoader").then(({ loadGoogleMaps }) => {
       loadGoogleMaps(mapsApiKey)
         .then(() => {
+          if (cancelled || !mapRef.current || !window.google?.maps) return;
           setLoadError(null);
-          setIsLoaded(true);
-          initializeMap();
+          const position = { lat: parsed.lat, lng: parsed.lng };
+          const map = new window.google.maps.Map(mapRef.current, {
+            center: position,
+            zoom,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: true,
+            gestureHandling: "cooperative",
+          });
+
+          marker = new window.google.maps.Marker({
+            position,
+            map,
+            title: propertyName || "Property Location",
+          });
+
+          if (location?.boundary || location?.radiusKm) {
+            const res = renderDottedBoundaryOnGoogleMap(map, {
+              boundary: location.boundary,
+              center: parseCoordinates(location.coordinates) || position,
+              radiusKm: location.radiusKm,
+            });
+            overlays = res.overlays;
+          }
         })
-        .catch(() => setLoadError("Failed to load Google Maps"));
+        .catch(() => {
+          if (!cancelled) setLoadError("Unable to load the map right now.");
+        });
     });
-  }, [hasValidCoords, mapsApiKey, parsedLat, parsedLng, zoom, propertyName]);
+
+    return () => {
+      cancelled = true;
+      overlays.forEach((o) => {
+        try {
+          o.setMap(null);
+        } catch {}
+      });
+      if (marker) {
+        try {
+          marker.setMap(null);
+        } catch {}
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasValidCoords, mapsApiKey, parsed?.lat, parsed?.lng, zoom, propertyName]);
 
   if (error) {
     return (
       <div
-        className={`${className} bg-gray-200 border border-gray-300 flex items-center justify-center`}
+        className={`${className} bg-neutral-100 border border-neutral-200 flex items-center justify-center`}
       >
         <div className="text-center p-4">
-          <div className="text-gray-500 mb-2">⚠️</div>
-          <p className="text-sm text-gray-600">{error}</p>
-          <p className="text-xs text-gray-500 mt-2">
-            Add your Google Maps API key to environment variables
-          </p>
+          <p className="text-sm font-medium text-neutral-600">{error}</p>
         </div>
       </div>
     );
@@ -78,7 +95,7 @@ export default function GoogleMap({
 
   return (
     <div className={className}>
-      <div ref={mapRef} className="w-full h-full  rounded-lg" />
+      <div ref={mapRef} className="w-full h-full rounded-lg" />
     </div>
   );
 }

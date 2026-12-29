@@ -69,6 +69,7 @@ const Mappropertyview = () => {
   const {
     mapLoading,
     mapData,
+    mapLocation,
     locationData,
     selectedLocationId,
   } = useSelector((state) => state.properties);
@@ -321,7 +322,22 @@ const Mappropertyview = () => {
     mapData?.[0]?.location ||
     "Destination";
 
-  const currentLocationCoordinates = currentLocation?.coordinates || [18.7537, 73.4062];
+  const currentLocationCoordinates =
+    mapLocation?.coordinates || currentLocation?.coordinates || [18.7557, 73.4091];
+  const currentLocationBoundary =
+    mapLocation?.boundary || currentLocation?.boundary || null;
+  const currentLocationRadiusKm =
+    mapLocation?.radiusKm || currentLocation?.radiusKm || null;
+
+  const handleSearchBounds = (bounds) => {
+    setActivePropertyId(null);
+    dispatch(
+      fetchPropertiesBymap({
+        ...bounds,
+        categoryId: selectedType !== "all" ? selectedType : null,
+      })
+    );
+  };
 
   // Automatically clear active property ID when 0 properties are found
   useEffect(() => {
@@ -376,18 +392,23 @@ const Mappropertyview = () => {
           </div>
         </div>
 
-        {/* Full-Screen Interactive Google Map */}
-        <div className="h-full w-full">
-          <MapView
-            googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
-            selectedLocation={currentLocationName}
-            centerCoordinates={currentLocationCoordinates}
-            properties={filteredAndSortedProperties}
-            loading={mapLoading}
-            activePropertyId={activePropertyId}
-            onPropertySelect={handleMarkerSelect}
-          />
-        </div>
+        {/* Full-Screen Interactive Google Map (mounted only on mobile) */}
+        {!isDesktop && (
+          <div className="h-full w-full">
+            <MapView
+              googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
+              selectedLocation={currentLocationName}
+              locationBoundary={currentLocationBoundary}
+              locationRadiusKm={currentLocationRadiusKm}
+              centerCoordinates={currentLocationCoordinates}
+              properties={filteredAndSortedProperties}
+              loading={mapLoading}
+              activePropertyId={activePropertyId}
+              onPropertySelect={handleMarkerSelect}
+              onSearchBounds={handleSearchBounds}
+            />
+          </div>
+        )}
 
         {/* Mobile Bottom Peek Bar (Smoothly hides when a property card is selected on the map) */}
         <div
@@ -694,18 +715,23 @@ const Mappropertyview = () => {
               </ScrollArea>
             </div>
 
-            {/* RIGHT SIDE: Framed Rounded Google Map */}
-            <div className="flex-1 h-full p-4 lg:p-6 bg-neutral-50/40 relative overflow-hidden flex flex-col">
-              <MapView
-                googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
-                selectedLocation={currentLocationName}
-                centerCoordinates={currentLocationCoordinates}
-                properties={filteredAndSortedProperties}
-                loading={mapLoading}
-                activePropertyId={activePropertyId}
-                onPropertySelect={handleMarkerSelect}
-              />
-            </div>
+            {/* RIGHT SIDE: Framed Rounded Google Map (mounted only on desktop) */}
+            {isDesktop && (
+              <div className="flex-1 h-full p-4 lg:p-6 bg-neutral-50/40 relative overflow-hidden flex flex-col">
+                <MapView
+                  googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
+                  selectedLocation={currentLocationName}
+                  locationBoundary={currentLocationBoundary}
+                  locationRadiusKm={currentLocationRadiusKm}
+                  centerCoordinates={currentLocationCoordinates}
+                  properties={filteredAndSortedProperties}
+                  loading={mapLoading}
+                  activePropertyId={activePropertyId}
+                  onPropertySelect={handleMarkerSelect}
+                  onSearchBounds={handleSearchBounds}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

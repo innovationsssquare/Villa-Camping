@@ -34,7 +34,7 @@ import {
   clearPropertyType,
   setCurrentPage,
 } from "@/Redux/Slices/propertyFilterSlice";
-import { fetchAllProperties } from "@/Redux/Slices/propertiesSlice";
+import { fetchAllProperties, fetchPropertylocation } from "@/Redux/Slices/propertiesSlice";
 import {
   setSelectedCategory,
   setSelectedCategoryname,
@@ -137,8 +137,13 @@ export default function PropertyFilterListing({
   const paramAdults = searchParams?.get("adults");
   const paramChildren = searchParams?.get("children");
   const paramSearch = searchParams?.get("search");
+  const paramLocation = searchParams?.get("location");
+  const paramLocationId = searchParams?.get("locationId");
   const paramMinPrice = searchParams?.get("minPrice");
   const paramMaxPrice = searchParams?.get("maxPrice");
+  const [selectedLocationFilter, setSelectedLocationFilter] = useState(
+    paramLocationId || paramLocation || "all"
+  );
 
   const hasRouteDefaults =
     initialSearch !== undefined ||
@@ -228,9 +233,43 @@ export default function PropertyFilterListing({
   const { categories, isLoaded: categoriesLoaded, loading: categoriesLoading } = useSelector((state) => state.category);
   const { selectedCategoryId, selectedCategoryName, checkin, checkout } =
     useSelector((state) => state.booking);
-  const { dataloading, data, pagination } = useSelector(
+  const { dataloading, data, pagination, locationData } = useSelector(
     (state) => state.properties
   );
+
+  // Ensure locations are loaded for location filter dropdown
+  useEffect(() => {
+    if (!locationData?.length) {
+      dispatch(fetchPropertylocation());
+    }
+  }, [locationData?.length, dispatch]);
+
+  useEffect(() => {
+    if (paramLocationId) setSelectedLocationFilter(paramLocationId);
+    else if (paramLocation) setSelectedLocationFilter(paramLocation);
+  }, [paramLocationId, paramLocation]);
+
+  const buildMapViewHref = () => {
+    const params = new URLSearchParams();
+    if (selectedLocationFilter && selectedLocationFilter !== "all") {
+      const match = locationData?.find(
+        (l) =>
+          l._id === selectedLocationFilter ||
+          l.name?.toLowerCase() === String(selectedLocationFilter).toLowerCase()
+      );
+      if (match) {
+        params.set("location", match.name);
+        params.set("locationId", match._id);
+      } else {
+        params.set("location", String(selectedLocationFilter));
+      }
+    }
+    if (categorySlug && categorySlug !== "all") {
+      params.set("type", categorySlug.toLowerCase());
+    }
+    const qs = params.toString();
+    return `/search-your-gateway${qs ? `?${qs}` : ""}`;
+  };
 
   // 1. Ensure categories are loaded once
   useEffect(() => {
@@ -307,6 +346,7 @@ export default function PropertyFilterListing({
     const effectiveCheckOut = paramCheckout || checkout || "";
 
     if (effectiveCategory) {
+      const isObjId = /^[a-f\d]{24}$/i.test(String(selectedLocationFilter || ""));
       dispatch(
         fetchAllProperties({
           categoryId: effectiveCategory,
@@ -317,6 +357,8 @@ export default function PropertyFilterListing({
           priceMax: priceMax,
           sortBy: sortBy,
           search: searchQuery,
+          locationId: selectedLocationFilter !== "all" && isObjId ? selectedLocationFilter : undefined,
+          location: selectedLocationFilter !== "all" && !isObjId ? selectedLocationFilter : undefined,
           page: currentPage || 1,
           limit: 6,
         })
@@ -336,6 +378,7 @@ export default function PropertyFilterListing({
     priceMax,
     sortBy,
     searchQuery,
+    selectedLocationFilter,
     currentPage,
   ]);
 
@@ -544,13 +587,43 @@ export default function PropertyFilterListing({
                 </SelectContent>
               </Select>
 
+              {/* Location Filter */}
+              {locationData?.length > 0 && (
+                <Select
+                  value={selectedLocationFilter}
+                  onValueChange={(val) => {
+                    setSelectedLocationFilter(val);
+                    dispatch(setCurrentPage(1));
+                  }}
+                >
+                  <SelectTrigger className="w-[155px] h-10 text-xs font-semibold bg-white border-neutral-200/90 hover:border-neutral-400 rounded-xl text-neutral-800 shadow-2xs">
+                    <MapPin className="w-3.5 h-3.5 text-rose-500 mr-1 shrink-0" />
+                    <SelectValue placeholder="All Locations" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-neutral-200 rounded-xl shadow-lg">
+                    <SelectItem value="all" className="text-xs font-medium cursor-pointer">
+                      All Locations
+                    </SelectItem>
+                    {locationData.map((loc) => (
+                      <SelectItem
+                        key={loc._id}
+                        value={loc._id}
+                        className="text-xs font-medium cursor-pointer"
+                      >
+                        {loc.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+
               {/* Map Button */}
               <button
                 type="button"
-                onClick={() => router.push("/search-your-gateway")}
+                onClick={() => router.push(buildMapViewHref())}
                 className="h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
               >
-                <FaMapMarkedAlt className="w-3.5 h-3.5 text-[#1E293B]" />
+                <FaMapMarkedAlt className="w-3.5 h-3.5 text-white" />
                 <span>Map View</span>
               </button>
             </div>
@@ -937,7 +1010,7 @@ export default function PropertyFilterListing({
 
             <button
               type="button"
-              onClick={() => router.push("/search-your-gateway")}
+              onClick={() => router.push(buildMapViewHref())}
               className="h-8 px-4 rounded-full hover:bg-white/10 active:bg-white/20 transition-colors text-xs font-semibold flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0"
             >
               <FaMapMarkedAlt className="w-3.5 h-3.5 text-white shrink-0" />

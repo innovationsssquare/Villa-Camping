@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
+import { extractPropertyCoordinates, buildDirectionsUrl } from "@/lib/coordinates";
 import CustomAmenityIcon from "@/components/ui/CustomAmenityIcon";
 import {
   Accordion,
@@ -665,14 +666,37 @@ const AllTabsContent = ({ refs = {} }) => {
 
           <div className="bg-white rounded-2xl overflow-hidden border border-neutral-200/90 shadow-2xs">
             <div className="h-48 w-full">
-              <GoogleMap coordinates={camping?.coordinates} />
+              <GoogleMap
+                coordinates={extractPropertyCoordinates(camping) || camping?.location?.coordinates}
+                location={typeof camping?.location === "object" ? camping.location : null}
+                propertyName={camping?.name || "Camping Location"}
+                className="w-full h-full"
+              />
             </div>
             <div className="p-3.5 space-y-2.5">
-              <div>
-                <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider block">Address</span>
-                <p className="text-xs font-semibold text-gray-800 mt-0.5">
-                  {camping?.address?.addressLine}, {camping?.address?.area}, {camping?.address?.city}
-                </p>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider block">Address</span>
+                  <p className="text-xs font-semibold text-gray-800 mt-0.5">
+                    {[camping?.address?.addressLine, camping?.address?.area, camping?.address?.city].filter(Boolean).join(", ")}
+                  </p>
+                </div>
+                {(() => {
+                  const dirUrl = buildDirectionsUrl(
+                    extractPropertyCoordinates(camping),
+                    [camping?.name, camping?.address?.area, camping?.address?.city].filter(Boolean).join(", ")
+                  );
+                  return dirUrl ? (
+                    <a
+                      href={dirUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-semibold text-rose-600 hover:underline shrink-0"
+                    >
+                      Directions
+                    </a>
+                  ) : null;
+                })()}
               </div>
 
               {camping?.nearbyattractions && camping.nearbyattractions.length > 0 && (

@@ -165,8 +165,8 @@ export default function Hero() {
     totalGuests === 1 ? "Guest" : "Guests"
   }${selectedGuest?.pets ? `, ${selectedGuest.pets} Pet${selectedGuest.pets > 1 ? "s" : ""}` : ""}`;
 
-  // Quick navigation handler
-  const handleExplore = (slug = "all") => {
+  // Quick navigation handler (preserves destination search when chip specifies a place)
+  const handleExplore = (slug = "all", destinationName = null) => {
     if (slug !== "all" && categories && categories.length > 0) {
       const match = categories.find(
         (c) =>
@@ -187,6 +187,9 @@ export default function Hero() {
       params.set("adults", selectedGuest.adults.toString());
     if (selectedGuest?.childrenn)
       params.set("children", selectedGuest.childrenn.toString());
+    if (destinationName) {
+      params.set("location", destinationName);
+    }
     const queryStr = params.toString();
 
     router.push(`/category/${slug.toLowerCase()}${queryStr ? `?${queryStr}` : ""}`);
@@ -494,7 +497,7 @@ export default function Hero() {
                   <button
                     key={dest.name}
                     type="button"
-                    onClick={() => handleExplore(dest.slug)}
+                    onClick={() => handleExplore(dest.slug, dest.name)}
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white text-xs font-medium transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-xs"
                   >
                     <span className="text-xs leading-none">{dest.emoji}</span>

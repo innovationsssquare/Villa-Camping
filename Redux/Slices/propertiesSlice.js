@@ -31,6 +31,8 @@ export const fetchAllProperties = createAsyncThunk(
       priceMin,
       priceMax,
       search,
+      locationId,
+      location,
     },
     { rejectWithValue }
   ) => {
@@ -44,6 +46,8 @@ export const fetchAllProperties = createAsyncThunk(
         priceMax,
         priceMin,
         sortBy,
+        locationId,
+        location,
         page,
         limit,
       });
@@ -103,16 +107,13 @@ export const fetchPropertiesByWeekend = createAsyncThunk(
 );
 export const fetchPropertiesBymap = createAsyncThunk(
   "properties/fetchBymap",
-  async ({ locationId, categoryId }, { rejectWithValue }) => {
+  async (params = {}, { rejectWithValue }) => {
     try {
-      const response = await Getropertiesbymap({
-        locationId,
-        categoryId,
-      });
+      const response = await Getropertiesbymap(params);
 
       if (response?.success === false) {
         return rejectWithValue(
-          response.message || "Failed to fetch weekend properties"
+          response.message || "Failed to fetch map properties"
         );
       }
 
@@ -239,6 +240,7 @@ const propertiesSlice = createSlice({
 
     mapLoading: false,
     mapData: [],
+    mapLocation: null,
     mapError: null,
 
     locationLoading: false,
@@ -336,6 +338,9 @@ const propertiesSlice = createSlice({
       .addCase(fetchPropertiesBymap.fulfilled, (state, action) => {
         state.mapLoading = false;
         state.mapData = action.payload?.data || [];
+        if (action.payload?.location !== undefined) {
+          state.mapLocation = action.payload.location;
+        }
       })
       .addCase(fetchPropertiesBymap.rejected, (state, action) => {
         state.mapLoading = false;

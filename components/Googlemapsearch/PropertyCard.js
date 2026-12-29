@@ -283,12 +283,12 @@ export const PropertyCard = ({
               {property.title}
             </p>
 
-            {/* Row 3: Dates */}
-            <p className="text-neutral-600 text-[10.5px] sm:text-[11px] font-medium mt-0.5">
-              {checkin && checkout
-                ? `${new Date(checkin).toLocaleDateString("en-US", { month: "short", day: "numeric" })}–${new Date(checkout).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`
-                : "16–18 Oct"}
-            </p>
+            {/* Row 3: Dates (shown only when selected) */}
+            {checkin && checkout && (
+              <p className="text-neutral-600 text-[10.5px] sm:text-[11px] font-medium mt-0.5">
+                {`${new Date(checkin).toLocaleDateString("en-US", { month: "short", day: "numeric" })}–${new Date(checkout).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`}
+              </p>
+            )}
           </div>
 
           <div>
@@ -383,9 +383,11 @@ export const PropertyCard = ({
               <div className="flex items-center gap-1 shrink-0 text-neutral-900 font-semibold text-xs">
                 <Star className="w-3.5 h-3.5 fill-black text-black" />
                 <span>
-                  {property.rating?.average
-                    ? `${property.rating.average} (${property.rating.count || 118})`
-                    : "4.88 (118)"}
+                  {property.averageRating > 0
+                    ? `${Number(property.averageRating).toFixed(1)}${property.totalReviews ? ` (${property.totalReviews})` : ""}`
+                    : property.rating?.average
+                      ? `${property.rating.average}${property.rating.count ? ` (${property.rating.count})` : ""}`
+                      : "New"}
                 </span>
               </div>
             </div>
@@ -403,10 +405,12 @@ export const PropertyCard = ({
               {property.baths ? ` · ${property.baths} private bathroom${property.baths > 1 ? "s" : ""}` : " · 1 private bathroom"}
             </p>
 
-            {/* Dates */}
-            <p className="text-neutral-500 text-xs mb-2">
-              6–8 Nov
-            </p>
+            {/* Dates (remove hardcoded fake dates) */}
+            {checkin && checkout && (
+              <p className="text-neutral-500 text-xs mb-2">
+                {`${new Date(checkin).toLocaleDateString("en-US", { month: "short", day: "numeric" })}–${new Date(checkout).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`}
+              </p>
+            )}
           </div>
 
           {/* Price */}

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { extractPropertyCoordinates, buildDirectionsUrl } from "@/lib/coordinates";
 import CustomAmenityIcon from "@/components/ui/CustomAmenityIcon";
 import {
   Accordion,
@@ -948,14 +949,37 @@ const AllTabsContent = ({ refs }) => {
           </h3>
 
           <div className="bg-white border border-neutral-200/80 p-2 rounded-2xl shadow-2xs mb-4">
-            <GoogleMap coordinates={villa?.coordinates} className="w-full h-52 rounded-xl" />
+            <GoogleMap
+              coordinates={extractPropertyCoordinates(villa) || villa?.location?.coordinates}
+              location={typeof villa?.location === "object" ? villa.location : null}
+              propertyName={villa?.name || "Property Location"}
+              className="w-full h-52 rounded-xl"
+            />
           </div>
 
           <div className="space-y-3">
-            <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-900">
-                <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#1E293B]" />
-                <span>Full Property Address</span>
+            <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-900">
+                  <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#1E293B]" />
+                  <span>Full Property Address</span>
+                </div>
+                {(() => {
+                  const dirUrl = buildDirectionsUrl(
+                    extractPropertyCoordinates(villa),
+                    [villa?.name, villa?.address?.area, villa?.address?.city].filter(Boolean).join(", ")
+                  );
+                  return dirUrl ? (
+                    <a
+                      href={dirUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-semibold text-rose-600 hover:underline shrink-0"
+                    >
+                      Get Directions
+                    </a>
+                  ) : null;
+                })()}
               </div>
               <p className="text-xs text-gray-600 pl-5">
                 {villa?.address?.addressLine ? `${villa.address.addressLine}, ` : ""}

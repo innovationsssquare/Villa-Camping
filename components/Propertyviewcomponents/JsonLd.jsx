@@ -1,6 +1,7 @@
 import { KNOWN_CATEGORY_IDS } from "@/lib/categoryUtils";
 import { getPropertyRating } from "@/lib/ratingUtils";
 import { buildPropertySeoMeta, getSiteUrl, serializeJsonLd } from "@/lib/lonavalaSeo";
+import { extractPropertyCoordinates } from "@/lib/coordinates";
 
 export default function JsonLd({ villa, category = "Villa" }) {
   if (!villa) return null;
@@ -79,16 +80,9 @@ export default function JsonLd({ villa, category = "Villa" }) {
           )
       : [`${siteUrl}/og-default.jpg`];
 
-  const lat =
-    villa?.address?.coordinates?.latitude ??
-    (Array.isArray(villa?.address?.coordinates)
-      ? villa.address.coordinates[1]
-      : null);
-  const lng =
-    villa?.address?.coordinates?.longitude ??
-    (Array.isArray(villa?.address?.coordinates)
-      ? villa.address.coordinates[0]
-      : null);
+  const parsedGeo = extractPropertyCoordinates(villa);
+  const lat = parsedGeo?.lat ?? null;
+  const lng = parsedGeo?.lng ?? null;
 
   const lodgingSchema = {
     "@context": "https://schema.org",

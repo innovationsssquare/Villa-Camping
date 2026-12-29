@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { parseCoordinates } from "@/lib/coordinates";
 import { ArrowRight, MapPin, Sparkles } from "lucide-react";
 import {
   Carousel,
@@ -130,11 +131,12 @@ function buildDestinationJsonLd(destinations) {
         item.image = dest.coverImage;
       }
 
-      if (Array.isArray(dest.coordinates) && dest.coordinates.length >= 2) {
+      const parsedDestCoords = parseCoordinates(dest.coordinates);
+      if (parsedDestCoords) {
         item.geo = {
           "@type": "GeoCoordinates",
-          "longitude": dest.coordinates[0],
-          "latitude": dest.coordinates[1],
+          "longitude": parsedDestCoords.lng,
+          "latitude": parsedDestCoords.lat,
         };
       }
 

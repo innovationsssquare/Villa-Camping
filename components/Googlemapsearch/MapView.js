@@ -5,11 +5,21 @@ import { createRoot } from "react-dom/client";
 import { PropertyMarker } from "./PropertyMarker";
 import { PropertyCard } from "./PropertyCard";
 import { getDisplayPrice } from "./getDisplayPrice";
+import {
+  DEFAULT_CENTER,
+  BOUNDARY_COLOR,
+  parseCoordinates,
+  renderDottedBoundaryOnGoogleMap,
+} from "@/lib/coordinates";
+import { RefreshCw, Layers, Compass } from "lucide-react";
 
 const MapView = ({
   googleMapsApiKey,
   onPropertySelect,
+  onSearchBounds,
   selectedLocation,
+  locationBoundary = null,
+  locationRadiusKm = null,
   centerCoordinates,
   properties,
   loading,
@@ -19,40 +29,101 @@ const MapView = ({
   const mapContainer = useRef(null);
   const map = useRef(null);
   const overlaysRef = useRef([]);
+  const rootsRef = useRef([]);
+  const boundaryOverlaysRef = useRef([]);
+  const userMovedRef = useRef(false);
+  const programmaticMoveRef = useRef(false);
+
   const [internalSelectedProperty, setInternalSelectedProperty] = useState(null);
   const [isScriptLoaded, setIsScriptLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(null);
+  const [mapType, setMapType] = useState("roadmap");
+  const [showSearchAreaBtn, setShowSearchAreaBtn] = useState(false);
+
+  const missingKeyError = !googleMapsApiKey ? "Map view is currently unavailable." : null;
+  const effectiveError = missingKeyError || loadError;
 
   const selectedProperty =
     controlledSelectedProperty !== undefined
       ? controlledSelectedProperty
       : internalSelectedProperty;
 
+  const handleSelectPropertyRef = useRef(null);
   const handleSelectProperty = (property) => {
     setInternalSelectedProperty(property);
     onPropertySelect?.(property);
   };
+  useEffect(() => {
+    handleSelectPropertyRef.current = handleSelectProperty;
+  });
+
+  const clearMarkerOverlays = () => {
+    overlaysRef.current.forEach((ov) => {
+      try {
+        ov.setMap(null);
+      } catch {}
+    });
+    overlaysRef.current = [];
+    const oldRoots = rootsRef.current;
+    rootsRef.current = [];
+    if (oldRoots.length > 0) {
+      // Defer unmount so React isn't unmounting synchronously inside an effect commit
+      queueMicrotask(() => {
+        oldRoots.forEach((r) => {
+          try {
+            r.unmount();
+          } catch {}
+        });
+      });
+    }
+  };
+
+  const clearBoundaryOverlays = () => {
+    boundaryOverlaysRef.current.forEach((ov) => {
+      try {
+        ov.setMap(null);
+      } catch {}
+    });
+    boundaryOverlaysRef.current = [];
+  };
 
   useEffect(() => {
     if (!googleMapsApiKey) return;
+    let active = true;
+    const onAuthFailure = () => {
+      if (active) setLoadError("Map authentication failed. Please try again later.");
+    };
+    window.addEventListener("google-maps-auth-failure", onAuthFailure);
+
     import("@/lib/googleMapsLoader").then(({ loadGoogleMaps }) => {
       loadGoogleMaps(googleMapsApiKey)
-        .then(() => setIsScriptLoaded(true))
-        .catch(() => console.error("Failed to load Google Maps"));
+        .then(() => {
+          if (active) {
+            setLoadError(null);
+            setIsScriptLoaded(true);
+          }
+        })
+        .catch(() => {
+          if (active) setLoadError("Unable to load Google Maps right now.");
+        });
     });
+
+    return () => {
+      active = false;
+      window.removeEventListener("google-maps-auth-failure", onAuthFailure);
+    };
   }, [googleMapsApiKey]);
 
-  // 1. Initialize Google Map once with rounded framing & clean controls
+  // 1. Initialize Google Map once
   useEffect(() => {
-    if (!mapContainer.current || !isScriptLoaded || !window.google) return;
+    if (!mapContainer.current || !isScriptLoaded || !window.google?.maps) return;
 
-    const initialCenter =
-      centerCoordinates && centerCoordinates.length >= 2
-        ? { lat: centerCoordinates[0], lng: centerCoordinates[1] }
-        : { lat: 18.7537, lng: 73.4062 };
+    const initialCenter = parseCoordinates(centerCoordinates) || DEFAULT_CENTER;
 
-    map.current = new window.google.maps.Map(mapContainer.current, {
+    const instance = new window.google.maps.Map(mapContainer.current, {
       center: initialCenter,
       zoom: 11,
+      mapTypeId: mapType,
       mapTypeControl: false,
       streetViewControl: false,
       fullscreenControl: false,
@@ -60,11 +131,45 @@ const MapView = ({
       gestureHandling: "greedy",
     });
 
-    // Dismiss open popup card when clicking on map background
-    map.current.addListener("click", () => {
-      handleSelectProperty(null);
+    instance.addListener("click", () => {
+      handleSelectPropertyRef.current?.(null);
     });
+
+    instance.addListener("dragstart", () => {
+      userMovedRef.current = true;
+    });
+
+    instance.addListener("idle", () => {
+      if (programmaticMoveRef.current) {
+        programmaticMoveRef.current = false;
+        return;
+      }
+      if (userMovedRef.current && typeof onSearchBounds === "function") {
+        setShowSearchAreaBtn(true);
+      }
+    });
+
+    map.current = instance;
+
+    return () => {
+      clearMarkerOverlays();
+      clearBoundaryOverlays();
+      if (window.google?.maps?.event) {
+        try {
+          window.google.maps.event.clearInstanceListeners(instance);
+        } catch {}
+      }
+      map.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isScriptLoaded]);
+
+  // Sync map layer (Map / Satellite)
+  useEffect(() => {
+    if (map.current) {
+      map.current.setMapTypeId(mapType);
+    }
+  }, [mapType]);
 
   // 2. Clear open popup card whenever loading starts or location changes
   useEffect(() => {
@@ -72,29 +177,54 @@ const MapView = ({
       setInternalSelectedProperty(null);
       onPropertySelect?.(null);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading]);
 
   useEffect(() => {
     setInternalSelectedProperty(null);
     onPropertySelect?.(null);
+    setShowSearchAreaBtn(false);
+    userMovedRef.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLocation]);
 
-  // Clear popup card if 0 properties are found and pan to centerCoordinates
+  // 3. Draw Borgoan-style pink/coral dotted border for selected location
   useEffect(() => {
-    if (!properties || properties.length === 0) {
+    if (!map.current || !isScriptLoaded || !window.google?.maps) return;
+    clearBoundaryOverlays();
+
+    const parsedCenter = parseCoordinates(centerCoordinates);
+    const { overlays, bounds } = renderDottedBoundaryOnGoogleMap(map.current, {
+      boundary: locationBoundary,
+      center: parsedCenter,
+      radiusKm: locationRadiusKm,
+      color: BOUNDARY_COLOR,
+    });
+    boundaryOverlaysRef.current = overlays;
+
+    if (bounds && (!properties || properties.length === 0)) {
+      programmaticMoveRef.current = true;
+      map.current.fitBounds(bounds, 40);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locationBoundary, locationRadiusKm, centerCoordinates, isScriptLoaded]);
+
+  // Pan to center when 0 properties and no boundary
+  useEffect(() => {
+    if ((!properties || properties.length === 0) && !locationBoundary && !locationRadiusKm) {
       setInternalSelectedProperty(null);
       onPropertySelect?.(null);
-      if (map.current && centerCoordinates && centerCoordinates.length >= 2) {
-        map.current.panTo({
-          lat: centerCoordinates[0],
-          lng: centerCoordinates[1],
-        });
+      const parsedCenter = parseCoordinates(centerCoordinates);
+      if (map.current && parsedCenter) {
+        programmaticMoveRef.current = true;
+        map.current.panTo(parsedCenter);
         map.current.setZoom(12);
       }
     }
-  }, [properties, centerCoordinates]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [properties, centerCoordinates, locationBoundary, locationRadiusKm]);
 
-  // 3. Sync activePropertyId from parent (card click, marker click, or filter reset)
+  // 4. Sync activePropertyId from parent
   useEffect(() => {
     if (!activePropertyId) {
       setInternalSelectedProperty(null);
@@ -103,29 +233,32 @@ const MapView = ({
     const target = properties?.find((p) => p.id === activePropertyId);
     if (target) {
       setInternalSelectedProperty(target);
-      if (map.current && target.coordinates?.length >= 2) {
-        map.current.panTo({
-          lat: target.coordinates[0],
-          lng: target.coordinates[1],
-        });
+      const parsedTarget = parseCoordinates(target.coordinates);
+      if (map.current && parsedTarget) {
+        programmaticMoveRef.current = true;
+        map.current.panTo(parsedTarget);
       }
     } else {
       setInternalSelectedProperty(null);
     }
   }, [activePropertyId, properties]);
 
-  // 4. Draw and update markers dynamically when properties change
-  useEffect(() => {
-    if (!map.current || !window.google) return;
+  // 5. Draw and update property pill markers cleanly (with proper React root unmount)
+  const currentActiveId = selectedProperty?.id || activePropertyId;
 
-    // Clear existing overlays
-    overlaysRef.current.forEach((overlay) => {
-      overlay.setMap(null);
-    });
-    overlaysRef.current = [];
+  useEffect(() => {
+    if (!map.current || !isScriptLoaded || !window.google?.maps) return;
+    clearMarkerOverlays();
+
+    const bounds = new window.google.maps.LatLngBounds();
+    let hasValidCoords = false;
 
     properties?.forEach((property) => {
-      if (!property.coordinates || property.coordinates.length < 2) return;
+      const parsed = parseCoordinates(property.coordinates);
+      if (!parsed) return;
+
+      bounds.extend(parsed);
+      hasValidCoords = true;
 
       const overlay = new window.google.maps.OverlayView();
       overlay._div = null;
@@ -135,7 +268,7 @@ const MapView = ({
         div.style.position = "absolute";
         div.style.transform = "translate(-50%, -100%)";
         div.style.pointerEvents = "auto";
-        div.id = `map-marker-${property.id}`;
+        div.dataset.markerId = String(property.id);
         this._div = div;
 
         if (window.google?.maps?.OverlayView?.preventMapHitsFrom) {
@@ -151,17 +284,17 @@ const MapView = ({
         div.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
 
         const root = createRoot(div);
+        rootsRef.current.push(root);
+        overlay._root = root;
         root.render(
           <PropertyMarker
             price={getDisplayPrice(property.price)}
             onClick={(e) => {
               e?.stopPropagation?.();
-              handleSelectProperty(property);
-              if (map.current && property.coordinates?.length >= 2) {
-                map.current.panTo({
-                  lat: property.coordinates[0],
-                  lng: property.coordinates[1],
-                });
+              handleSelectPropertyRef.current?.(property);
+              if (map.current) {
+                programmaticMoveRef.current = true;
+                map.current.panTo(parsed);
               }
             }}
             onMouseEnter={() => {
@@ -169,7 +302,7 @@ const MapView = ({
                 typeof window !== "undefined" &&
                 window.matchMedia("(hover: hover)").matches
               ) {
-                handleSelectProperty(property);
+                handleSelectPropertyRef.current?.(property);
               }
             }}
             image={property.images?.[0] || property.image}
@@ -184,11 +317,9 @@ const MapView = ({
       overlay.draw = function () {
         const projection = this.getProjection();
         if (!projection) return;
-        const latLng = new window.google.maps.LatLng(
-          property.coordinates[0],
-          property.coordinates[1]
+        const pos = projection.fromLatLngToDivPixel(
+          new window.google.maps.LatLng(parsed.lat, parsed.lng)
         );
-        const pos = projection.fromLatLngToDivPixel(latLng);
         const div = this._div;
         if (div && pos) {
           div.style.left = pos.x + "px";
@@ -201,74 +332,98 @@ const MapView = ({
         if (div && div.parentNode) {
           div.parentNode.removeChild(div);
         }
+        this._div = null;
       };
 
       overlay.setMap(map.current);
       overlaysRef.current.push(overlay);
     });
 
-    // Fit map bounds to encompass active markers
-    if (properties && properties.length > 0) {
-      const bounds = new window.google.maps.LatLngBounds();
-      let hasValidCoords = false;
-      properties.forEach((property) => {
-        if (property.coordinates && property.coordinates.length === 2) {
-          bounds.extend(
-            new window.google.maps.LatLng(
-              property.coordinates[0],
-              property.coordinates[1]
-            )
-          );
-          hasValidCoords = true;
-        }
-      });
-
-      if (hasValidCoords) {
-        map.current.fitBounds(bounds);
-
-        const listener = window.google.maps.event.addListener(
-          map.current,
-          "bounds_changed",
-          function () {
-            if (this.getZoom() > 14) {
-              this.setZoom(14);
-            }
-            window.google.maps.event.removeListener(listener);
+    if (hasValidCoords && !userMovedRef.current) {
+      programmaticMoveRef.current = true;
+      map.current.fitBounds(bounds, 56);
+      const listener = window.google.maps.event.addListenerOnce(
+        map.current,
+        "bounds_changed",
+        function () {
+          if (this.getZoom() > 14) {
+            this.setZoom(14);
           }
-        );
-      }
+        }
+      );
+      void listener;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [properties, isScriptLoaded]);
 
-  // 5. Highlight active marker on the map
-  const currentActiveId = selectedProperty?.id || activePropertyId;
-
+  // 6. Scoped marker highlight (no global document.getElementById collisions!)
   useEffect(() => {
-    properties?.forEach((property) => {
-      const el = document.getElementById(`map-marker-${property.id}`);
-      if (el) {
-        const innerMarker = el.querySelector(".villa-marker");
-        if (innerMarker) {
-          if (property.id === currentActiveId) {
-            innerMarker.classList.add("marker-active");
-            el.style.zIndex = "1000";
-          } else {
-            innerMarker.classList.remove("marker-active");
-            el.style.zIndex = "";
-          }
-        }
+    const container = mapContainer.current;
+    if (!container) return;
+    const nodes = container.querySelectorAll("[data-marker-id]");
+    nodes.forEach((el) => {
+      const innerMarker = el.querySelector(".villa-marker");
+      const isMatch = String(el.dataset.markerId) === String(currentActiveId || "");
+      if (innerMarker) {
+        innerMarker.classList.toggle("marker-active", isMatch);
       }
+      el.style.zIndex = isMatch ? "1000" : "";
     });
-  }, [currentActiveId, properties]);
+  }, [currentActiveId, properties, isScriptLoaded]);
 
-  if (!googleMapsApiKey) {
+  const handleSearchThisArea = () => {
+    if (!map.current || typeof onSearchBounds !== "function") return;
+    const bounds = map.current.getBounds();
+    if (!bounds) return;
+    const ne = bounds.getNorthEast();
+    const sw = bounds.getSouthWest();
+    setShowSearchAreaBtn(false);
+    userMovedRef.current = true;
+    onSearchBounds({
+      swLat: sw.lat(),
+      swLng: sw.lng(),
+      neLat: ne.lat(),
+      neLng: ne.lng(),
+    });
+  };
+
+  if (effectiveError) {
     return (
-      <div className="flex items-center justify-center h-full bg-neutral-100 rounded-3xl"></div>
+      <div className="flex flex-col items-center justify-center h-full bg-neutral-100 rounded-3xl border border-neutral-200 p-6 text-center gap-2">
+        <Compass className="w-8 h-8 text-neutral-400" />
+        <p className="text-sm font-semibold text-neutral-700">{effectiveError}</p>
+        <p className="text-xs text-neutral-500 max-w-xs">
+          You can still browse all available stays in the list panel.
+        </p>
+      </div>
     );
   }
 
   return (
     <div className="relative w-full h-full rounded-3xl overflow-hidden border border-neutral-200/90 shadow-sm bg-neutral-100">
+      {/* Top Center: "Search this area" button when user pans/zooms */}
+      {showSearchAreaBtn && !loading && typeof onSearchBounds === "function" && (
+        <button
+          type="button"
+          onClick={handleSearchThisArea}
+          className="absolute top-3 left-1/2 -translate-x-1/2 z-40 px-3.5 py-1.5 rounded-full bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-200 shadow-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-transform active:scale-95"
+        >
+          <RefreshCw className="w-3.5 h-3.5 text-rose-500" />
+          Search this area
+        </button>
+      )}
+
+      {/* Map / Satellite Layer Switcher */}
+      <button
+        type="button"
+        onClick={() => setMapType((prev) => (prev === "roadmap" ? "hybrid" : "roadmap"))}
+        aria-label={mapType === "roadmap" ? "Switch to satellite view" : "Switch to map view"}
+        className="absolute bottom-24 lg:bottom-5 right-3.5 z-30 px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-white text-neutral-800 border border-neutral-200 shadow-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+      >
+        <Layers className="w-3.5 h-3.5" />
+        <span>{mapType === "roadmap" ? "Satellite" : "Map"}</span>
+      </button>
+
       {/* Loading Spinner Overlay */}
       {loading && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-white/40 backdrop-blur-xs rounded-3xl">
@@ -281,14 +436,12 @@ const MapView = ({
         </div>
       )}
 
-      {/* Google Maps Canvas with Rounded Corners */}
       <div
         ref={mapContainer}
         className="w-full h-full rounded-3xl overflow-hidden"
         style={{ borderRadius: "24px" }}
       />
 
-      {/* Redesigned Airbnb Map Popup Card (Positioned at bottom on mobile, top-left on desktop) */}
       {!loading && properties?.length > 0 && selectedProperty && (
         <div
           onClick={(e) => e.stopPropagation()}
