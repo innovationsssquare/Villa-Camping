@@ -149,13 +149,16 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* One-Line Short Description with Government of India MSME / UDYAM Register */}
-          <div className="my-3 px-3">
+          {/* One-Line Short Description with Government of India MSME / UDYAM & GSTIN */}
+          <div className="my-3 px-3 space-y-1">
             <p className="text-[11px] text-slate-600 font-medium leading-relaxed max-w-2xl flex items-center justify-center flex-wrap gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 inline" />
               <span>
                 Govt. of India MSME (UDYAM) Registered Enterprise • Verified Luxury Stays & Certified Caretakers across Maharashtra.
               </span>
+            </p>
+            <p className="text-[10px] text-slate-500 font-medium tracking-[0.2px]">
+              THEVILLACAMP • GSTIN: 27DHWPA0576F1Z5 • UDYAM-MH-26-0980458
             </p>
           </div>
 
@@ -858,6 +861,9 @@ export default function Footer() {
             <p>© {new Date().getFullYear()} The Villa Camp. All rights reserved.</p>
             <p className="text-[10px] text-slate-400 mt-0.5">
               Handcrafted for unforgettable weekend retreats across Maharashtra.
+            </p>
+            <p className="text-[10px] text-slate-400 mt-1">
+              THEVILLACAMP • GSTIN: 27DHWPA0576F1Z5 • UDYAM-MH-26-0980458
             </p>
           </div>
 
