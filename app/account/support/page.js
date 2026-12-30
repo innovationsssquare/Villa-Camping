@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "Can I request early check-in or late check-out?",
-    a: "Early check-in and late check-out are subject to villa availability and prior cleaning schedules. You can coordinate directly with the host or message our Concierge team 24 hours prior to arrival.",
+    a: "Early check-in and late check-out are subject to villa availability and prior cleaning schedules. You can coordinate directly with the host or message our Support team 24 hours prior to arrival.",
   },
   {
     q: "Are private chefs and meals provided?",
@@ -81,7 +81,7 @@ export default function SupportPage() {
           <div className="relative z-10 space-y-4 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#1E293B] text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
-              <span>24/7 Dedicated Concierge Care</span>
+              <span>24/7 Dedicated Support</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-semibold text-slate-900">

@@ -775,18 +775,18 @@ export default function ExperiencesPage() {
           </div>
         )}
 
-        {/* Local Concierge Assistance Callout */}
+        {/* Local Support Assistance Callout */}
         <section className="mt-12 md:mt-16 rounded-2xl md:rounded-3xl bg-slate-50 text-slate-900 p-6 sm:p-10 relative overflow-hidden border border-slate-200 shadow-2xs">
           <div className="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#1E293B] text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Villa Concierge & Local Guides</span>
+              <span>Villa Support & Local Guides</span>
             </div>
             <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight leading-snug">
               Need custom guided treks or private transfers?
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              Our local Villa Concierge team can organize certified guides for Lohagad & Rajmachi fort hikes, private SUV transfers between Mumbai or Pune, and sunset boat rentals at Pawana Lake for your stay.
+              Our local Support team can organize certified guides for Lohagad & Rajmachi fort hikes, private SUV transfers between Mumbai or Pune, and sunset boat rentals at Pawana Lake for your stay.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
@@ -800,7 +800,7 @@ export default function ExperiencesPage() {
                 className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-300 transition-all"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                Contact Concierge
+                Contact Support
               </Link>
             </div>
           </div>

@@ -1,5 +1,7 @@
+import { getSiteUrl } from "@/lib/lonavalaSeo";
+
 export default function robots() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thevillacamp.in";
+  const siteUrl = getSiteUrl();
 
   return {
     rules: [

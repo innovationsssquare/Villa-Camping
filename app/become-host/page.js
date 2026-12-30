@@ -632,7 +632,7 @@ export default function BecomeHostPage() {
               <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 text-xs text-neutral-700">
                 <ShieldCheck className="w-4 h-4 text-[#1E293B] shrink-0" />
                 <span>
-                  Includes professional housekeeping supervision, dynamic pricing algorithms, and 24/7 guest concierge.
+                  Includes professional housekeeping supervision, dynamic pricing algorithms, and 24/7 guest support.
                 </span>
               </div>
             </div>
@@ -1150,7 +1150,7 @@ export default function BecomeHostPage() {
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors text-emerald-800 font-semibold shadow-xs cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4 text-emerald-600" />
-                  <span>WhatsApp Concierge</span>
+                  <span>WhatsApp Support</span>
                 </a>
               </div>
             </div>

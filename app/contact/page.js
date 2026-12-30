@@ -16,22 +16,25 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
-import { serializeJsonLd } from "@/lib/lonavalaSeo";
+import { getSiteUrl, serializeJsonLd } from "@/lib/lonavalaSeo";
 
 export const metadata = {
-  title: "Contact Us & Concierge Support | ThevillaCamp",
+  title: "Contact Us & Support",
   description:
-    "Get in touch with ThevillaCamp's 24/7 Concierge team. Inquire about private pool villa bookings, Pawna Lake camping, group retreats, or host partnerships.",
+    "Get in touch with ThevillaCamp's 24/7 Support team. Inquire about private pool villa bookings, Pawna Lake camping, group retreats, or host partnerships.",
+  alternates: {
+    canonical: `${getSiteUrl()}/contact`,
+  },
 };
 
 const FAQS = [
   {
-    q: "How fast will our concierge respond to an inquiry?",
-    a: "Our customer support and on-ground concierge team operates 24/7. When you submit a ticket through this form, our team typically responds via WhatsApp or phone call within 15 to 30 minutes during standard hours.",
+    q: "How fast will our support team respond to an inquiry?",
+    a: "Our customer support team operates 24/7. When you submit a ticket through this form, our team typically responds via WhatsApp or phone call within 15 to 30 minutes during standard hours.",
   },
   {
     q: "Can I request early check-in or late check-out?",
-    a: "Early check-in and late check-out depend on villa availability and prior guest cleaning protocols. Please include your requested hours in the inquiry message, and our concierge will coordinate directly with the property caretaker.",
+    a: "Early check-in and late check-out depend on villa availability and prior guest cleaning protocols. Please include your requested hours in the inquiry message, and our support team will coordinate directly with the property caretaker.",
   },
   {
     q: "Are private chefs and meals provided at the villas?",
@@ -79,7 +82,7 @@ export default function ContactPage() {
             <span>24/7 Guest Care &amp; Support Desk</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-neutral-900 tracking-tight">
-            Contact Concierge
+            Contact Support
           </h1>
           <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
             Have questions about your upcoming getaway, corporate celebrations, or listing a property? Our dedicated helpdesk is at your service.
@@ -205,7 +208,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="font-semibold text-[#1E293B] hover:underline"
               >
-                Chat with our Concierge directly on WhatsApp &rarr;
+                Chat with our Support team directly on WhatsApp &rarr;
               </a>
             </p>
           </div>

@@ -98,7 +98,7 @@ export default function TermsOfServicePage() {
             <div>
               <h3 className="text-sm font-semibold text-neutral-900">24/7 Guest Assistance</h3>
               <p className="text-xs text-neutral-500 mt-0.5">
-                Dedicated on-call concierge support before, during, and after your stay.
+                Dedicated on-call support before, during, and after your stay.
               </p>
             </div>
           </div>

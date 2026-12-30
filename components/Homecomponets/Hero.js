@@ -32,7 +32,7 @@ const DEFAULT_SLIDES = [
     tag: "Luxury Private Stays",
     title: "Private Pool Villas in Lonavala",
     description:
-      "Indulge in secluded luxury with panoramic valley views, private pools, and bespoke concierge service.",
+      "Indulge in secluded luxury with panoramic valley views, private pools, and dedicated guest support.",
     categorySlug: "villa",
     categoryName: "Villa",
     highlight: "Villas with Pool",
@@ -110,7 +110,7 @@ export default function Hero() {
               title: b.title || "Private Pool Villas in Lonavala",
               description:
                 b.description ||
-                "Indulge in secluded luxury with panoramic valley views, private pools, and bespoke concierge service.",
+                "Indulge in secluded luxury with panoramic valley views, private pools, and dedicated guest support.",
               categorySlug: b.categorySlug || "villa",
               categoryName: b.categorySlug ? b.categorySlug.toUpperCase() : "Villa",
               highlight: b.badgeText || "Festive Escape",
@@ -458,7 +458,7 @@ export default function Hero() {
                     </h1>
                     <p className="text-white/90 text-sm md:text-base max-w-xl mt-4 font-normal leading-relaxed line-clamp-2 drop-shadow-md">
                       {currentSlide?.description ||
-                        "Indulge in secluded luxury with panoramic valley views, private pools, and bespoke concierge service."}
+                        "Indulge in secluded luxury with panoramic valley views, private pools, and dedicated guest support."}
                     </p>
                   </motion.div>
                 </AnimatePresence>

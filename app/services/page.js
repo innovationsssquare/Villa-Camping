@@ -179,7 +179,7 @@ export default function ServicesPage() {
 
               <div className="mt-3.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-white/70 bg-black/30 backdrop-blur-md text-white text-xs font-semibold tracking-wide shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
-                <span>Villa Concierge • Coming Soon</span>
+                <span>Villa Support • Coming Soon</span>
               </div>
             </div>
           </div>
@@ -249,7 +249,7 @@ export default function ServicesPage() {
             </button>
 
             <p className="text-[10px] text-neutral-400 text-center mt-2.5 font-normal">
-              No spam ever. We only notify you when concierge reservations open.
+              No spam ever. We only notify you when service reservations open.
             </p>
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function ServicesPage() {
         <div className="absolute inset-0 w-full h-full">
           <img
             src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80"
-            alt="Villa Concierge & Bespoke Services"
+            alt="Villa Support & Bespoke Services"
             className="w-full h-full object-cover object-center brightness-[0.88] contrast-[1.03]"
           />
           {/* Gradients matching homepage hero for rich contrast */}
@@ -333,7 +333,7 @@ export default function ServicesPage() {
             {/* Transparent Blur Badge */}
             <div className="inline-flex items-center self-start gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white text-xs font-semibold mb-4 shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-white animate-pulse shrink-0" />
-              <span>Villa Concierge &amp; On-Demand Services</span>
+              <span>Villa Support &amp; On-Demand Services</span>
               <span className="w-1 h-1 rounded-full bg-white/60 mx-0.5" />
               <span className="text-white/80 font-normal">Coming Soon</span>
             </div>
@@ -345,7 +345,7 @@ export default function ServicesPage() {
 
             {/* Shortened Subtitle */}
             <p className="text-white/90 text-sm md:text-base max-w-2xl mt-3.5 font-normal leading-relaxed drop-shadow-md">
-              Signature in-villa chef dining, starlit acoustic bonfires, and bespoke concierge experiences handcrafted for your stay.
+              Signature in-villa chef dining, starlit acoustic bonfires, and bespoke guest support handcrafted for your stay.
             </p>
 
             {/* Action Buttons */}
@@ -398,7 +398,7 @@ export default function ServicesPage() {
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-semibold leading-tight">Dedicated Concierge</div>
+                  <div className="text-white text-xs font-semibold leading-tight">Dedicated Support</div>
                   <div className="text-white/60 text-[10px]">Pre-arrival coordination</div>
                 </div>
               </div>
@@ -436,7 +436,7 @@ export default function ServicesPage() {
                 <CheckCircle2 className="w-8 h-8 text-emerald-600" />
                 <h4 className="font-semibold text-sm">You are on the VIP Priority List!</h4>
                 <p className="text-xs text-emerald-700 text-center max-w-md">
-                  Thank you, {formData.name}. Our concierge team will reach out at {formData.contact} as soon as service bookings open.
+                  Thank you, {formData.name}. Our support team will reach out at {formData.contact} as soon as service bookings open.
                 </p>
               </div>
             ) : (
@@ -482,7 +482,7 @@ export default function ServicesPage() {
                 </div>
 
                 <p className="text-[11px] text-neutral-400">
-                  No spam ever. We only notify you when concierge reservations open.
+                  No spam ever. We only notify you when service reservations open.
                 </p>
               </form>
             )}

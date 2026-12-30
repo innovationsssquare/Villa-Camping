@@ -4,7 +4,7 @@ import {
   LonavalaBudgetNav,
 } from "@/components/Seo/LonavalaSeoSection";
 import { KNOWN_CATEGORY_IDS } from "@/lib/categoryUtils";
-import { CATEGORY_SEO_CONFIG, getSiteUrl } from "@/lib/lonavalaSeo";
+import { CATEGORY_SEO_CONFIG, getSiteUrl, serializeJsonLd } from "@/lib/lonavalaSeo";
 import React, { Suspense } from "react";
 
 // Incremental Static Regeneration: revalidate category pages once every 60 seconds
@@ -94,7 +94,7 @@ const page = async ({ params }) => {
     <div className="pt-22 md:pt-36 bg-neutral-50/60 min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       <Suspense fallback={null}>
         <DynamicCollectionSchema

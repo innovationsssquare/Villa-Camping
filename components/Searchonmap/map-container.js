@@ -26,7 +26,12 @@ export function MapContainer({
   }, [mapsApiKey]);
 
   useEffect(() => {
-    if (isMapLoaded && mapRef.current && !map) {
+    if (
+      isMapLoaded &&
+      mapRef.current &&
+      !map &&
+      typeof window.google?.maps?.Map === "function"
+    ) {
       const newMap = new window.google.maps.Map(mapRef.current, {
         center: { lat: 18.7537, lng: 73.4135 }, // Lonavala center
         zoom: 11,

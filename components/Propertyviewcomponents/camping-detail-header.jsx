@@ -354,7 +354,7 @@ export default function CampingDetailHeader() {
                       Need help booking this camping?
                     </div>
                     <p className="text-[11px] text-neutral-500 mt-0.5">
-                      Our camping concierge is available 24/7 to assist with inquiries.
+                      Our camping support team is available 24/7 to assist with inquiries.
                     </p>
                   </div>
 
@@ -364,7 +364,7 @@ export default function CampingDetailHeader() {
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-neutral-900 group-hover:text-[#1E293B]">
-                        Call Concierge
+                        Call Support
                       </div>
                       <div className="flex flex-col gap-0.5 mt-0.5 text-[11px] text-neutral-500 font-medium">
                         <a href="tel:+918669186483" className="hover:text-[#1E293B] hover:underline">

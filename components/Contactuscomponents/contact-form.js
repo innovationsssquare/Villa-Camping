@@ -126,7 +126,7 @@ export default function ContactForm() {
       setSubmittedTicket(ticket);
       addToast({
         title: "Inquiry Submitted!",
-        description: `Your ticket ${ticket.ticketId} has been logged with our Concierge team.`,
+        description: `Your ticket ${ticket.ticketId} has been logged with our Support team.`,
         color: "success",
       });
     } catch (err) {
@@ -162,7 +162,7 @@ export default function ContactForm() {
             <div className="relative z-10 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#1E293B] text-xs font-semibold tracking-wide shadow-2xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
-                <span>24/7 Dedicated Concierge Desk</span>
+                <span>24/7 Dedicated Support Desk</span>
               </div>
 
               <h3 className="text-xl sm:text-2xl font-semibold leading-tight">
@@ -457,7 +457,7 @@ export default function ContactForm() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Submit Inquiry to Concierge</span>
+                      <span>Submit Inquiry to Support</span>
                     </>
                   )}
                 </button>
@@ -482,7 +482,7 @@ export default function ContactForm() {
                   Inquiry Logged Successfully!
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{formData.name}</strong>. Your request has been dispatched to our <strong>Villa-Admin Support Console</strong>. A dedicated concierge specialist has been assigned.
+                  Thank you, <strong>{formData.name}</strong>. Your request has been dispatched to our <strong>Villa-Admin Support Console</strong>. A dedicated support specialist has been assigned.
                 </p>
               </div>
 

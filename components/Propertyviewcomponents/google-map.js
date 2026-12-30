@@ -33,7 +33,13 @@ export default function GoogleMap({
     import("@/lib/googleMapsLoader").then(({ loadGoogleMaps }) => {
       loadGoogleMaps(mapsApiKey)
         .then(() => {
-          if (cancelled || !mapRef.current || !window.google?.maps) return;
+          if (
+            cancelled ||
+            !mapRef.current ||
+            typeof window.google?.maps?.Map !== "function"
+          ) {
+            return;
+          }
           setLoadError(null);
           const position = { lat: parsed.lat, lng: parsed.lng };
           const map = new window.google.maps.Map(mapRef.current, {

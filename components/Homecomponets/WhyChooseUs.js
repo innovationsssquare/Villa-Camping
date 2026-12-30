@@ -89,8 +89,8 @@ const features = [
     index: "04",
     icon: Headphones,
     tag: "Always Connected",
-    shortLabel: "Concierge",
-    title: "24/7 Dedicated Concierge",
+    shortLabel: "Support",
+    title: "24/7 Dedicated Support",
     description:
       "From route guidance to private chefs and celebratory setups, our dedicated on-ground care team and travel experts are available around the clock via phone and WhatsApp.",
     highlights: [

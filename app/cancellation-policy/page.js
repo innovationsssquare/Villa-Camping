@@ -215,7 +215,7 @@ export default function CancellationPolicyPage() {
               • We work directly with the host to provide either a full stay credit voucher valid for 6 months or an expedited refund.
             </p>
             <p>
-              • Legitimate documentation (medical summary or highway authority advisory) must be shared with our Concierge team within 24 hours of the occurrence.
+              • Legitimate documentation (medical summary or highway authority advisory) must be shared with our Support team within 24 hours of the occurrence.
             </p>
           </div>
         </section>

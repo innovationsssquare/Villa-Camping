@@ -3,7 +3,7 @@ import { getSiteUrl } from "@/lib/lonavalaSeo";
 const SITE_URL = getSiteUrl();
 
 export const metadata = {
-  title: "Villa Concierge, BBQ, Private Chef & Group Event Services in Lonavala",
+  title: "Villa Support, BBQ, Private Chef & Group Event Services in Lonavala",
   description:
     "Upgrade your Lonavala holiday home or private pool villa stay with live barbecue chefs, caretaker home-cooked meals, birthday & pool party decor, bonfire setups, cab transfers, and corporate offsite support.",
   keywords: [
@@ -18,7 +18,7 @@ export const metadata = {
     "thevillacamp services",
   ],
   openGraph: {
-    title: "Stay Concierge & Guest Services | ThevillaCamp",
+    title: "Stay Support & Guest Services | ThevillaCamp",
     description:
       "On-demand hospitality experiences for your private villa stay: live barbecue, private chef, event styling, and local transfers.",
     url: `${SITE_URL}/services`,
@@ -28,7 +28,7 @@ export const metadata = {
         url: "/Aboutusasset/Villabanner.jpg",
         width: 1200,
         height: 630,
-        alt: "Stay Concierge Services - ThevillaCamp",
+        alt: "Stay Support Services - ThevillaCamp",
       },
     ],
     type: "website",
@@ -36,9 +36,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Stay Concierge & Guest Services | ThevillaCamp",
+    title: "Stay Support & Guest Services | ThevillaCamp",
     description:
-      "Elevate your stay with personal chefs, live barbecue, bonfire setups, and 24/7 concierge support.",
+      "Elevate your stay with personal chefs, live barbecue, bonfire setups, and 24/7 guest support.",
     images: ["/Aboutusasset/Villabanner.jpg"],
   },
   alternates: {

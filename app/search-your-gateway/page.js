@@ -194,6 +194,13 @@ const Mappropertyview = () => {
     if (filters?.priceRange) {
       setTempPriceRange(filters.priceRange);
     }
+    if (Array.isArray(filters?.selectedTypes)) {
+      if (filters.selectedTypes.length === 1) {
+        setSelectedType(filters.selectedTypes[0].toLowerCase());
+      } else {
+        setSelectedType("all");
+      }
+    }
   };
 
   const resetAllFilters = () => {
@@ -239,10 +246,14 @@ const Mappropertyview = () => {
       );
     }
 
-    // 2. Filter by drawer/popover filters (price range, rooms, types, amenities)
+    // 2. Filter by drawer/popover filters (price range, types, subtypes, guests, amenities)
+    const normalizeToken = (val) =>
+      String(val || "").toLowerCase().replace(/\s+/g, "");
+
     if (customFilters) {
       if (customFilters.priceRange?.length === 2) {
-        const [minPrice, maxPrice] = customFilters.priceRange;
+        const [minPrice, rawMaxPrice] = customFilters.priceRange;
+        const maxPrice = rawMaxPrice >= 60000 ? Infinity : rawMaxPrice;
         list = list.filter((p) => {
           const price = getEffectivePrice(p);
           return price >= minPrice && price <= maxPrice;
@@ -256,14 +267,42 @@ const Mappropertyview = () => {
         });
       }
 
+      if (customFilters.selectedSubtypes?.length > 0) {
+        const wantedSubtypes = customFilters.selectedSubtypes.map(normalizeToken);
+        list = list.filter((p) => {
+          const propTokens = new Set();
+          if (p.bhkType) propTokens.add(normalizeToken(p.bhkType));
+          if (p.subtype) propTokens.add(normalizeToken(p.subtype));
+          if (Array.isArray(p.unitTypes)) {
+            p.unitTypes.forEach((ut) => propTokens.add(normalizeToken(ut)));
+          }
+          return wantedSubtypes.some((wanted) =>
+            Array.from(propTokens).some(
+              (tok) => tok === wanted || tok.includes(wanted) || wanted.includes(tok)
+            )
+          );
+        });
+      }
+
+      if (customFilters.selectedGuests && customFilters.selectedGuests !== "any") {
+        const minGuests = parseInt(customFilters.selectedGuests, 10);
+        if (Number.isFinite(minGuests) && minGuests > 0) {
+          list = list.filter((p) => Number(p.maxCapacity || 0) >= minGuests);
+        }
+      }
+
       if (customFilters.selectedAmenities?.length > 0) {
         list = list.filter((p) => {
-          const pAmenities = (p.topamenities || []).map((a) =>
-            typeof a === "string" ? a.toLowerCase() : a.name?.toLowerCase() || ""
+          const merged = [
+            ...(Array.isArray(p.topamenities) ? p.topamenities : []),
+            ...(Array.isArray(p.amenities) ? p.amenities : []),
+          ].map((a) =>
+            typeof a === "string" ? a.toLowerCase() : a?.name?.toLowerCase() || ""
           );
-          return customFilters.selectedAmenities.every((amenity) =>
-            pAmenities.some((pa) => pa.includes(amenity.toLowerCase()))
-          );
+          return customFilters.selectedAmenities.every((amenity) => {
+            const needle = amenity.toLowerCase().split(" / ")[0].trim();
+            return merged.some((pa) => pa.includes(needle) || pa.includes(amenity.toLowerCase()));
+          });
         });
       }
 
@@ -738,9 +777,12 @@ const Mappropertyview = () => {
 
       {/* Responsive Filter Drawer */}
       <FilterDrawer
+        key={`${isFilterDrawerOpen ? "open" : "closed"}-${selectedType}`}
         isOpen={isFilterDrawerOpen}
         onOpenChange={setIsFilterDrawerOpen}
         side={isDesktop ? "right" : "bottom"}
+        activeType={selectedType}
+        initialFilters={customFilters}
         onApply={handleApplyDrawerFilters}
       />
     </div>

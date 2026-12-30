@@ -315,7 +315,7 @@ export function UserSidebar({ isTransparent = false }) {
               >
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
-                  <span>Concierge</span>
+                  <span>Support</span>
                 </div>
                 <span className="text-[8px] font-semibold bg-slate-100 text-[#1E293B] px-1 py-0.2 rounded-full">
                   Soon

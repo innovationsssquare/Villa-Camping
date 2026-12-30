@@ -974,7 +974,7 @@ export default function BookingScreen() {
                     Review Status
                   </span>
                   <span className="text-xs font-semibold text-amber-600">
-                    Under Admin Review
+                    Under Review
                   </span>
                 </div>
 
@@ -1258,7 +1258,7 @@ export default function BookingScreen() {
                   </span>
                 </div>
                 <p className="text-xs text-neutral-500 mt-0.5">
-                  Manage reservations, check-in passes, disputes & concierge assistance
+                  Manage reservations, check-in passes, disputes & support assistance
                 </p>
               </div>
             </div>
@@ -1423,7 +1423,7 @@ export default function BookingScreen() {
               </div>
             )}
 
-            {/* 3. Action Sidebar Card: Concierge, WhatsApp, Search & Policies */}
+            {/* 3. Action Sidebar Card: Support, WhatsApp, Search & Policies */}
             <div className="bg-white rounded-3xl p-4 sm:p-5 border border-neutral-200/80 shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -1434,11 +1434,11 @@ export default function BookingScreen() {
                     Trip Actions
                   </h4>
                 </div>
-                <span className="text-[10px] font-semibold text-neutral-400">Concierge Desk</span>
+                <span className="text-[10px] font-semibold text-neutral-400">Support Desk</span>
               </div>
 
               <div className="space-y-2">
-                {/* Action 1: Call Concierge */}
+                {/* Action 1: Call Support */}
                 <div className="p-2.5 rounded-2xl bg-neutral-50 border border-neutral-200/60 space-y-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-8 h-8 rounded-xl bg-slate-100/70 text-[#1E293B] flex items-center justify-center shrink-0">
@@ -1446,7 +1446,7 @@ export default function BookingScreen() {
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-neutral-900 truncate">
-                        Call Concierge Support
+                        Call Support
                       </div>
                       <div className="text-[10px] text-neutral-500 truncate">
                         24/7 Guest Support Helplines

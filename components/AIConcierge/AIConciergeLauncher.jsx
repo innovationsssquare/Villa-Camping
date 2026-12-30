@@ -15,7 +15,7 @@ const AIConciergeModal = dynamic(() => import("./AIConciergeBot"), {
     <div className="fixed bottom-3 sm:bottom-6 right-2 sm:right-6 z-[99999] w-[calc(100vw-1rem)] sm:w-[355px] h-[630px] max-h-[92vh] bg-[#fbfaf6] rounded-[28px] shadow-2xl border border-neutral-200/90 flex items-center justify-center p-6 text-center">
       <div className="flex flex-col items-center gap-3">
         <div className="w-9 h-9 border-3 border-[#1E293B] border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-semibold text-neutral-800">Starting AI Concierge...</p>
+        <p className="text-xs font-semibold text-neutral-800">Starting AI Support...</p>
         <p className="text-[11px] text-neutral-500">Preparing personalized stay recommendations</p>
       </div>
     </div>
@@ -87,7 +87,7 @@ export default function AIConciergeLauncher() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex relative group items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-            aria-label={`Chat with Concierge on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})`}
+            aria-label={`Chat with Support on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})`}
             title={`WhatsApp Business: ${WHATSAPP_BUSINESS_DISPLAY}`}
           >
             {/* Subtle Static Ambient Glow Ring */}
@@ -123,7 +123,7 @@ export default function AIConciergeLauncher() {
               setIsOpen(true);
             }}
             className="relative group flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-            aria-label="Open AI Concierge"
+            aria-label="Open AI Support"
           >
             {/* Outer Breathing Glow Ring */}
             <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-slate-300/40 to-slate-200/40 blur-md group-hover:blur-lg transition-all animate-pulse" />
@@ -132,7 +132,7 @@ export default function AIConciergeLauncher() {
             <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-slate-200 shadow-xl overflow-hidden p-0.5">
               <img
                 src="/assets/ai-concierge-mascot.png"
-                alt="VillaCamp AI Concierge"
+                alt="VillaCamp AI Support"
                 width={56}
                 height={56}
                 className="w-full h-full object-cover rounded-full"

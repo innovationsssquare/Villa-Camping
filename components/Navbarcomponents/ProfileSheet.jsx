@@ -340,7 +340,7 @@ export function ProfileSheet({ isTransparent = false }) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-neutral-800 group-hover:text-neutral-950">
-                    Concierge & Services
+                    Support & Services
                   </p>
                   <span className="text-[10px] font-semibold bg-slate-100 text-[#1E293B] px-1.5 py-0.2 rounded-full">
                     Coming Soon

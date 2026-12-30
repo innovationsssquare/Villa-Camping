@@ -712,7 +712,7 @@ export default function AIConciergeBot({
               id: "prop-welcome",
               propertyId: propertyId,
               sender: "bot",
-              text: `Welcome! I am your personal concierge for ${propTitle} in ${propLocation}. How can I assist you with this ${propertyCategory.toLowerCase()}? Ask me about the spaces, amenities, house rules, dining, or pricing!`,
+              text: `Welcome! I am your personal support assistant for ${propTitle} in ${propLocation}. How can I assist you with this ${propertyCategory.toLowerCase()}? Ask me about the spaces, amenities, house rules, dining, or pricing!`,
               time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
             },
           ];
@@ -941,8 +941,8 @@ export default function AIConciergeBot({
         id: Date.now() + 1,
         sender: "bot",
         text: isPropertyPage
-          ? `I ran into a quick issue fetching details for this ${propertyCategory.toLowerCase()}. Please explore the property highlights or contact our concierge directly!`
-          : "I ran into a quick hiccup searching the live catalog. You can explore all our stays or chat directly with our concierge on WhatsApp!",
+          ? `I ran into a quick issue fetching details for this ${propertyCategory.toLowerCase()}. Please explore the property highlights or contact our support team directly!`
+          : "I ran into a quick hiccup searching the live catalog. You can explore all our stays or chat directly with our support team on WhatsApp!",
         properties: [],
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       };
@@ -1017,7 +1017,7 @@ export default function AIConciergeBot({
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:flex relative group items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-              aria-label={`Chat with Concierge on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})`}
+              aria-label={`Chat with Support on WhatsApp (${WHATSAPP_BUSINESS_DISPLAY})`}
               title={`WhatsApp Business: ${WHATSAPP_BUSINESS_DISPLAY}`}
             >
               {/* Subtle Static Ambient Glow Ring */}
@@ -1052,7 +1052,7 @@ export default function AIConciergeBot({
               setIsOpen(true);
             }}
             className="relative group flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
-            aria-label="Open AI Concierge"
+            aria-label="Open AI Support"
           >
             {/* Outer Breathing Glow Ring */}
             <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-slate-300/35 to-slate-200/35 blur-md group-hover:blur-lg transition-all animate-pulse" />
@@ -1061,7 +1061,7 @@ export default function AIConciergeBot({
             <div className="relative w-14 h-14 rounded-full bg-white border-2 border-slate-200 shadow-xl overflow-hidden p-0.5">
               <Image
                 src="/assets/ai-concierge-mascot.png"
-                alt="VillaCamp AI Concierge"
+                alt="VillaCamp AI Support"
                 width={56}
                 height={56}
                 className="w-full h-full object-cover rounded-full"
@@ -1120,7 +1120,7 @@ export default function AIConciergeBot({
                     <Sparkles className="w-3.5 h-3.5 text-[#1E293B]" />
                   </h3>
                   <p className="text-[10px] text-neutral-500">
-                    {isPropertyPage ? `Your Personal ${propertyCategory} Concierge` : "Your Personal Stay Concierge"}
+                    {isPropertyPage ? `Your Personal ${propertyCategory} Support` : "Your Personal Stay Support"}
                   </p>
                 </div>
               </div>
@@ -1151,8 +1151,8 @@ export default function AIConciergeBot({
                     setIsCalendarOpen(false);
                   }}
                   className="w-8 h-8 rounded-full bg-white hover:bg-neutral-200 text-neutral-700 flex items-center justify-center transition-all shadow-2xs border border-neutral-200/60 cursor-pointer active:scale-95"
-                  title="Close concierge"
-                  aria-label="Close concierge"
+                  title="Close support"
+                  aria-label="Close support"
                 >
                   <X className="w-4 h-4 pointer-events-none" />
                 </button>

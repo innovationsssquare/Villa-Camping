@@ -31,10 +31,17 @@ import { normalizeCategoryStem } from "@/lib/categoryUtils";
 import { LONAVALA_PRICE_PRESETS } from "@/lib/lonavalaSeo";
 
 export const PROPERTY_TYPES_BY_SLUG = {
-  villa: ["2BHK", "3BHK", "4BHK", "5BHK", "6BHK"],
+  villa: ["1BHK", "2BHK", "3BHK", "4BHK", "5BHK", "6BHK"],
   camping: ["Single Tent", "Couple Tent", "Family Tent"],
   cottage: ["Single Cottage", "Couple Cottage", "Family Cottage"],
   hotel: ["Standard Room", "Deluxe Room", "Suite", "Presidential Suite"],
+};
+
+const SUBTYPE_HEADINGS = {
+  villa: "Villa Size (BHK)",
+  camping: "Tent Type",
+  cottage: "Cottage Type",
+  hotel: "Room Type",
 };
 
 const SORT_OPTIONS = [
@@ -213,7 +220,7 @@ export function SortDrawer({ trigger }) {
           {availableSubtypes.length > 0 && (
             <section className="mb-6">
               <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-2.5">
-                {activeCategory?.name || "Stay"} Type
+                {SUBTYPE_HEADINGS[activeCategory?.slug] || `${activeCategory?.name || "Stay"} Type`}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {availableSubtypes.map((type) => {

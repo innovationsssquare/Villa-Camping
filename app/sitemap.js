@@ -3,108 +3,97 @@ import { LONAVALA_STATIC_PATHS, getSiteUrl } from "@/lib/lonavalaSeo";
 
 export default async function sitemap() {
   const siteUrl = getSiteUrl();
+  const staticLastModified = new Date("2026-12-30");
 
   // Static core routes
   const staticRoutes = [
     {
       url: `${siteUrl}`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "daily",
       priority: 1.0,
     },
     ...LONAVALA_STATIC_PATHS.map((routePath) => ({
       url: `${siteUrl}${routePath}`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "daily",
       priority: routePath === "/villas-in-lonavala" ? 0.95 : 0.9,
     })),
     {
       url: `${siteUrl}/category/all`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${siteUrl}/category/villa`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${siteUrl}/category/camping`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${siteUrl}/category/cottage`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/category/hotel`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/experiences`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/services`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${siteUrl}/about`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${siteUrl}/contact`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${siteUrl}/become-host`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${siteUrl}/cancellation-policy`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${siteUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${siteUrl}/terms-and-conditions`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${siteUrl}/terms-of-service`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${siteUrl}/delete-account`,
-      lastModified: new Date(),
+      lastModified: staticLastModified,
       changeFrequency: "monthly",
       priority: 0.5,
     },

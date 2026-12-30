@@ -116,7 +116,13 @@ const MapView = ({
 
   // 1. Initialize Google Map once
   useEffect(() => {
-    if (!mapContainer.current || !isScriptLoaded || !window.google?.maps) return;
+    if (
+      !mapContainer.current ||
+      !isScriptLoaded ||
+      typeof window.google?.maps?.Map !== "function"
+    ) {
+      return;
+    }
 
     const initialCenter = parseCoordinates(centerCoordinates) || DEFAULT_CENTER;
 
@@ -190,7 +196,14 @@ const MapView = ({
 
   // 3. Draw Borgoan-style pink/coral dotted border for selected location
   useEffect(() => {
-    if (!map.current || !isScriptLoaded || !window.google?.maps) return;
+    if (
+      !map.current ||
+      !isScriptLoaded ||
+      typeof window.google?.maps?.LatLngBounds !== "function" ||
+      typeof window.google?.maps?.OverlayView !== "function"
+    ) {
+      return;
+    }
     clearBoundaryOverlays();
 
     const parsedCenter = parseCoordinates(centerCoordinates);
@@ -247,7 +260,14 @@ const MapView = ({
   const currentActiveId = selectedProperty?.id || activePropertyId;
 
   useEffect(() => {
-    if (!map.current || !isScriptLoaded || !window.google?.maps) return;
+    if (
+      !map.current ||
+      !isScriptLoaded ||
+      typeof window.google?.maps?.LatLngBounds !== "function" ||
+      typeof window.google?.maps?.OverlayView !== "function"
+    ) {
+      return;
+    }
     clearMarkerOverlays();
 
     const bounds = new window.google.maps.LatLngBounds();

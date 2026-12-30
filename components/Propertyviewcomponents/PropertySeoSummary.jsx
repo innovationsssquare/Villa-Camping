@@ -156,7 +156,7 @@ export default function PropertySeoSummary({ property, categoryLabel = "Villa" }
 
           <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 pt-1">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Audited property • Instant direct confirmation • 24/7 concierge support</span>
+            <span>Audited property • Instant direct confirmation • 24/7 support</span>
           </div>
         </div>
       </div>

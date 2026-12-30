@@ -17,11 +17,15 @@ import {
   TreePine,
   Hotel,
 } from "lucide-react";
+import { getSiteUrl } from "@/lib/lonavalaSeo";
 
 export const metadata = {
-  title: "About ThevillaCamp | Verified Holiday Homes, Villas in Lonavala & Pawna Stays",
+  title: "About Us | Villas in Lonavala & Pawna Stays",
   description:
-    "Discover ThevillaCamp — Maharashtra's curated direct-booking staycation platform for verified private pool villas, holiday homes, bungalows on rent in Lonavala (under ₹5K, ₹10K & ₹15K), Pawna Lake camping, and mountain cottages.",
+    "Curated private pool villas, holiday homes in Lonavala, Pawna Lake camping, and mountain cottages across Maharashtra with direct host rates.",
+  alternates: {
+    canonical: `${getSiteUrl()}/about`,
+  },
   keywords: [
     "about thevillacamp",
     "holiday homes in lonavala",
@@ -37,7 +41,7 @@ const STATS = [
   { value: "150+", label: "Handpicked Stays", subtext: "Audited & Verified" },
   { value: "50,000+", label: "Happy Guests", subtext: "Memorable Getaways" },
   { value: "4.9 ★", label: "Average Rating", subtext: "Consistent Excellence" },
-  { value: "24/7", label: "Concierge Care", subtext: "Dedicated Assistance" },
+  { value: "24/7", label: "Support Care", subtext: "Dedicated Assistance" },
 ];
 
 const CATEGORIES = [
@@ -372,7 +376,7 @@ export default function AboutPage() {
               Ready for Your Next Unforgettable Getaway?
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Explore our handpicked collection of luxury pool villas and lakeside tents, or talk to our 24/7 concierge for personalized recommendations.
+              Explore our handpicked collection of luxury pool villas and lakeside tents, or talk to our 24/7 support team for personalized recommendations.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-4">
               <Link
@@ -387,7 +391,7 @@ export default function AboutPage() {
                 className="w-full sm:w-auto h-12 px-7 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 font-semibold text-sm flex items-center justify-center gap-2 border border-slate-300 transition-all"
               >
                 <PhoneCall className="w-4 h-4" />
-                <span>Contact Concierge Desk</span>
+                <span>Contact Support</span>
               </Link>
             </div>
           </div>

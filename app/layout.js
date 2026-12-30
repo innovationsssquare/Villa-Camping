@@ -23,11 +23,11 @@ const SITE_URL = getSiteUrl();
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Villas in Lonavala | Holiday Homes, Bungalows & Pool Villas Under ₹5K–₹15K | ThevillaCamp",
+    default: "Villas in Lonavala & Pawna Lake Stays | ThevillaCamp",
     template: "%s | ThevillaCamp",
   },
   description:
-    "Book verified holiday homes, private pool villas, homestays, and bungalows on rent in Lonavala, Khandala, Malavli & Pawna Lake. Compare villas in Lonavala under ₹5K, ₹10K & ₹15K per night plus Pawna Lake camping with direct host rates.",
+    "Book verified private pool villas, holiday homes in Lonavala, Pawna Lake camping, and cottages with direct host rates.",
   keywords: LONAVALA_CORE_KEYWORDS,
   authors: [{ name: "ThevillaCamp", url: SITE_URL }],
   creator: "ThevillaCamp",
@@ -166,7 +166,7 @@ export default function RootLayout({ children }) {
                   "@id": `${SITE_URL}/#organization`,
                   "name": "ThevillaCamp",
                   "url": SITE_URL,
-                  "logo": `${SITE_URL}/og-default.jpg`,
+                  "logo": `${SITE_URL}/icons/icon-512x512.png`,
                   "sameAs": [
                     "https://www.instagram.com/thevillacamp/",
                     "https://www.youtube.com/@Thevillacamp",

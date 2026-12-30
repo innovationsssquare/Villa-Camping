@@ -418,7 +418,7 @@ export default function SearchStayPage() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-xs border border-emerald-200 transition-colors shadow-2xs"
           >
             <MessageCircle className="h-3.5 w-3.5" />
-            <span>WhatsApp Concierge</span>
+            <span>WhatsApp Support</span>
           </a>
         </div>
         <div className="text-center text-[11px] text-neutral-400 mt-2.5 font-medium">

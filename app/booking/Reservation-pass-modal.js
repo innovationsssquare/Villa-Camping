@@ -299,8 +299,21 @@ export function ReservationPassModal({
     ? Math.ceil((checkInDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24))
     : 0;
 
+  const bookingPaidAmount =
+    booking.totalPaid !== undefined
+      ? Number(booking.totalPaid) || 0
+      : (booking.payments || [])
+          .filter((p) => p.status === "successful")
+          .reduce((s, p) => s + (p.amount || 0), 0);
+  const isUnpaidPending =
+    isPending &&
+    bookingPaidAmount <= 0 &&
+    !["fully_paid", "partially_paid", "refunded", "paid_conflict_pending_refund"].includes(
+      booking.paymentStatus
+    );
+
   const handleRequestCancel = async () => {
-    if (!cancelReason.trim()) {
+    if (!isUnpaidPending && !cancelReason.trim()) {
       addToast({
         title: "Reason Required",
         description: "Please specify why you need to cancel this reservation.",
@@ -309,22 +322,48 @@ export function ReservationPassModal({
       return;
     }
 
+    const reasonToSend =
+      cancelReason.trim() ||
+      (isUnpaidPending ? "Cancelled by guest before payment" : "");
+
     setIsSubmittingCancel(true);
     try {
-      const res = await RequestCancellationAPI(booking._id, cancelReason.trim());
+      const res = await RequestCancellationAPI(booking._id, reasonToSend);
       if (res?.success) {
-        addToast({
-          title: "Cancellation Request Submitted 📋",
-          description: "An administrator will review your request. You will be notified once reviewed.",
-          color: "success",
-        });
-        setLocalStatus("cancellation_requested");
-        setLocalCancellation({
-          requested: true,
-          cancelled: false,
-          reason: cancelReason.trim(),
-          requestedAt: new Date(),
-        });
+        const cancelledDirectly =
+          Boolean(res?.cancelledDirectly) ||
+          Boolean(res?.data?.cancelledDirectly) ||
+          res?.data?.booking?.status === "cancelled";
+
+        if (cancelledDirectly) {
+          addToast({
+            title: "Reservation Cancelled",
+            description: "No payment was collected, so no refund applies.",
+            color: "success",
+          });
+          setLocalStatus("cancelled");
+          setLocalCancellation({
+            requested: false,
+            cancelled: true,
+            reason: reasonToSend,
+            cancelledAt: new Date(),
+            refundAmount: 0,
+            refundStatus: "non_refundable",
+          });
+        } else {
+          addToast({
+            title: "Cancellation Request Submitted 📋",
+            description: "Your request is under review. You will be notified once reviewed.",
+            color: "success",
+          });
+          setLocalStatus("cancellation_requested");
+          setLocalCancellation({
+            requested: true,
+            cancelled: false,
+            reason: reasonToSend,
+            requestedAt: new Date(),
+          });
+        }
         setShowCancelForm(false);
         if (onRefresh) onRefresh();
       } else {
@@ -377,7 +416,7 @@ export function ReservationPassModal({
   const fallbackSubtotal = Number(booking.totalPrice || 0);
   const fallbackGst = calculateStayGst({
     baseAmount: fallbackSubtotal,
-    nights: nights || 1,
+    nights: nightsCount,
     quantity: Math.max(
       1,
       Array.isArray(booking.items)
@@ -632,7 +671,7 @@ export function ReservationPassModal({
               </span>
             </div>
             <p className="text-xs text-amber-900 leading-relaxed">
-              Your cancellation request has been submitted and is currently being evaluated by our administrative desk in accordance with the cancellation policy. In order to protect your stay and prevent automated errors, your reserved dates are retained until admin review is complete.
+              Your cancellation request has been submitted and is currently under review in accordance with the cancellation policy. To protect your stay and prevent errors, your reserved dates are retained until the review is complete.
             </p>
             {localCancellation?.reason && (
               <div className="text-[11px] text-amber-800/90 pt-1.5 border-t border-amber-200/70">
@@ -684,7 +723,7 @@ export function ReservationPassModal({
             </div>
             {localCancellation?.adminNotes && (
               <p className="text-[11px] text-neutral-500 pt-1 border-t border-rose-100">
-                Admin Note: {localCancellation.adminNotes}
+                Note: {localCancellation.adminNotes}
               </p>
             )}
           </div>
@@ -1129,7 +1168,7 @@ export function ReservationPassModal({
           </div>
 
           <p className="text-xs text-neutral-600 leading-relaxed">
-            Need directions to {propName}, early check-in coordination, meal planning, or key handover? Connect directly with the villa host or our 24/7 guest concierge desk.
+            Need directions to {propName}, early check-in coordination, meal planning, or key handover? Connect directly with the villa host or our 24/7 guest support team.
           </p>
 
           {/* Action Buttons Row */}
@@ -1172,14 +1211,14 @@ export function ReservationPassModal({
           </div>
         </div>
 
-        {/* 7. Cancellation Request Section */}
+        {/* 7. Cancellation Section (direct cancel for unpaid pending; admin review for paid bookings) */}
         {!isCancelled && !isCancellationRequested && !isCompleted && (
           <div className="bg-white rounded-2xl p-3.5 border border-neutral-200/80 shadow-2xs space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4 text-neutral-500" />
                 <span className="text-xs font-semibold text-neutral-900 uppercase tracking-wider">
-                  Cancellation Policy & Options
+                  {isUnpaidPending ? "Pending Hold & Cancellation" : "Cancellation Policy & Options"}
                 </span>
               </div>
               <span className="text-[11px] font-semibold text-neutral-500">
@@ -1190,43 +1229,67 @@ export function ReservationPassModal({
             {!showCancelForm ? (
               <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-neutral-500 leading-relaxed">
-                  Need to cancel your stay? Cancellation requests are reviewed by an administrator prior to refund execution.
+                  {isUnpaidPending
+                    ? "No payment has been collected for this reservation yet. You can cancel it immediately with ₹0 refund."
+                    : "Need to cancel your stay? Cancellation requests are placed under review prior to refund processing."}
                 </p>
                 <button
                   type="button"
                   onClick={() => setShowCancelForm(true)}
                   className="px-3 py-1.5 rounded-xl bg-neutral-100 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-neutral-200 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                 >
-                  Request Cancellation
+                  {isUnpaidPending ? "Cancel Reservation" : "Request Cancellation"}
                 </button>
               </div>
             ) : (
               <div className="bg-neutral-50 rounded-xl p-3 border border-neutral-200 space-y-3 pt-2">
                 <div className="text-xs space-y-1">
-                  <p className="font-semibold text-neutral-800">
-                    Estimated Policy Tier:{" "}
-                    <span className="text-[#1E293B]">
-                      {daysUntilCheckIn > 7
-                        ? "Flexible Tier (~90% refund upon admin approval)"
-                        : daysUntilCheckIn > 3
-                        ? "Moderate Tier (~50% refund upon admin approval)"
-                        : "Strict Tier (Non-refundable proximity)"}
-                    </span>
-                  </p>
-                  <p className="text-[11px] text-neutral-500 leading-relaxed">
-                    To prevent automated errors and safeguard your booking, our admin team reviews each request before authorizing eligible refunds.
-                  </p>
+                  {isUnpaidPending ? (
+                    <>
+                      <p className="font-semibold text-neutral-800">
+                        Refund Amount: <span className="text-[#1E293B]">₹0 (No payment collected)</span>
+                      </p>
+                      <p className="text-[11px] text-neutral-500 leading-relaxed">
+                        Cancelling releases this unpaid pending reservation immediately without review.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-semibold text-neutral-800">
+                        Estimated Policy Tier:{" "}
+                        <span className="text-[#1E293B]">
+                          {daysUntilCheckIn > 7
+                            ? `Flexible Tier (~90% of ₹${paidAmount.toLocaleString("en-IN")} paid, subject to review)`
+                            : daysUntilCheckIn > 3
+                            ? `Moderate Tier (~50% of ₹${paidAmount.toLocaleString("en-IN")} paid, subject to review)`
+                            : "Strict Tier (Non-refundable proximity)"}
+                        </span>
+                      </p>
+                      <p className="text-[11px] text-neutral-500 leading-relaxed">
+                        To prevent errors and safeguard your booking, each request is placed under review before eligible refunds are processed.
+                      </p>
+                    </>
+                  )}
                 </div>
 
                 <div>
                   <label className="text-[11px] font-semibold text-neutral-700 block mb-1">
-                    Reason for Cancellation <span className="text-rose-500">*</span>
+                    Reason for Cancellation{" "}
+                    {isUnpaidPending ? (
+                      <span className="text-neutral-400 font-normal">(optional)</span>
+                    ) : (
+                      <span className="text-rose-500">*</span>
+                    )}
                   </label>
                   <textarea
                     rows={2}
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
-                    placeholder="Please explain why you need to cancel this booking..."
+                    placeholder={
+                      isUnpaidPending
+                        ? "Optional: tell us why you're cancelling..."
+                        : "Please explain why you need to cancel this booking..."
+                    }
                     className="w-full text-xs p-2.5 rounded-lg border border-neutral-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#1E293B]"
                   />
                 </div>
@@ -1243,7 +1306,9 @@ export function ReservationPassModal({
                     ) : (
                       <AlertTriangle className="w-3.5 h-3.5" />
                     )}
-                    <span>Submit Cancellation Request</span>
+                    <span>
+                      {isUnpaidPending ? "Confirm Cancellation" : "Submit Cancellation Request"}
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -1305,7 +1370,7 @@ export function ReservationPassModal({
             className="flex-1 h-11 sm:h-12 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 cursor-pointer"
           >
             <HelpCircle className="w-4 h-4" />
-            <span>Contact Concierge</span>
+            <span>Contact Support</span>
           </Link>
         )}
 

@@ -65,7 +65,7 @@ import {
 import { LONAVALA_PRICE_PRESETS } from "@/lib/lonavalaSeo";
 
 export const PROPERTY_TYPES_BY_SLUG = {
-  villa: ["2BHK", "3BHK", "4BHK", "5BHK", "6BHK"],
+  villa: ["1BHK", "2BHK", "3BHK", "4BHK", "5BHK", "6BHK"],
   camping: ["Single Tent", "Couple Tent", "Family Tent"],
   cottage: ["Single Cottage", "Couple Cottage", "Family Cottage"],
   hotel: ["Standard Room", "Deluxe Room", "Suite", "Presidential Suite"],

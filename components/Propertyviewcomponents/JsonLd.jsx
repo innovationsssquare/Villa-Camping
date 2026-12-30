@@ -1,5 +1,5 @@
 import { KNOWN_CATEGORY_IDS } from "@/lib/categoryUtils";
-import { getPropertyRating } from "@/lib/ratingUtils";
+import { getVerifiedPropertyRating } from "@/lib/ratingUtils";
 import { buildPropertySeoMeta, getSiteUrl, serializeJsonLd } from "@/lib/lonavalaSeo";
 import { extractPropertyCoordinates } from "@/lib/coordinates";
 
@@ -50,7 +50,7 @@ export default function JsonLd({ villa, category = "Villa" }) {
 
   const seoMeta = buildPropertySeoMeta(villa, categoryLabel);
   const { facts } = seoMeta;
-  const { ratingNumber, reviewCount } = getPropertyRating(villa);
+  const verifiedRating = getVerifiedPropertyRating(villa);
 
   const propertyUrl = `${siteUrl}/${routePrefix}/${villa._id}`;
   const categoryUrl = `${siteUrl}/category/${categorySlug}`;
@@ -61,13 +61,15 @@ export default function JsonLd({ villa, category = "Villa" }) {
     value: true,
   }));
 
-  const effectivePrice = facts.effectivePrice ?? 4999;
-  const priceBracket =
-    Number(effectivePrice) <= 5000
+  const rawEffectivePrice = Number(facts.effectivePrice);
+  const hasRealPrice = Number.isFinite(rawEffectivePrice) && rawEffectivePrice > 0;
+  const priceBracket = hasRealPrice
+    ? rawEffectivePrice <= 5000
       ? "₹"
-      : Number(effectivePrice) <= 15000
+      : rawEffectivePrice <= 15000
       ? "₹₹"
-      : "₹₹₹";
+      : "₹₹₹"
+    : null;
 
   const imagesList =
     Array.isArray(villa.images) && villa.images.length > 0
@@ -112,7 +114,7 @@ export default function JsonLd({ villa, category = "Villa" }) {
       }),
     checkinTime: "14:00",
     checkoutTime: "11:00",
-    priceRange: priceBracket,
+    ...(priceBracket && { priceRange: priceBracket }),
     currenciesAccepted: "INR",
     paymentAccepted: "Credit Card, Debit Card, UPI, Net Banking",
     petsAllowed: facts.isPetFriendly,
@@ -123,21 +125,25 @@ export default function JsonLd({ villa, category = "Villa" }) {
         maxValue: facts.capacity,
       },
     }),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: ratingNumber,
-      reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    offers: {
-      "@type": "Offer",
-      price: String(effectivePrice),
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      validFrom: new Date().toISOString().split("T")[0],
-      url: propertyUrl,
-    },
+    ...(verifiedRating && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: verifiedRating.ratingNumber,
+        reviewCount: verifiedRating.reviewCount,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    }),
+    ...(hasRealPrice && {
+      offers: {
+        "@type": "Offer",
+        price: String(rawEffectivePrice),
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        validFrom: new Date().toISOString().split("T")[0],
+        url: propertyUrl,
+      },
+    }),
     ...(amenityFeatures.length > 0 && { amenityFeature: amenityFeatures }),
   };
 

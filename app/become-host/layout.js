@@ -1,7 +1,9 @@
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://thevillacamp.in";
+import { getSiteUrl } from "@/lib/lonavalaSeo";
+
+const SITE_URL = getSiteUrl();
 
 export const metadata = {
-  title: "List Your Property | Earn High Monthly Rental Yield | ThevillaCamp Host",
+  title: "List Your Property | Earn Rental Income",
   description:
     "Partner with Maharashtra's leading luxury hospitality network. List your private pool villa, cottage, or campsite with zero upfront fees, verified guests, 24-hr payouts, and dedicated host support.",
   keywords: [
