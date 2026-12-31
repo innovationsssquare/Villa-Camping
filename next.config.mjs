@@ -24,6 +24,20 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   async headers() {
+    const cspReportOnly = [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://accounts.google.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://images.unsplash.com https://maps.googleapis.com https://maps.gstatic.com https://*.ggpht.com https://www.google-analytics.com https://www.googletagmanager.com",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "media-src 'self' data: blob: https://res.cloudinary.com",
+      "connect-src 'self' https://api.thevillacamp.in wss://api.thevillacamp.in https://api.razorpay.com https://lumberjack.razorpay.com https://*.razorpay.com https://maps.googleapis.com https://maps.gstatic.com https://nominatim.openstreetmap.org https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://accounts.google.com https://res.cloudinary.com",
+      "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://www.google.com",
+    ].join("; ");
+
     return [
       {
         source: "/:path*",
@@ -47,6 +61,14 @@ const nextConfig = {
           {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(self)",
+          },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: cspReportOnly,
           },
         ],
       },
