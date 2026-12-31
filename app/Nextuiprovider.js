@@ -11,6 +11,7 @@ import { ToastProvider } from "@heroui/toast";
 import { SocketProvider } from "@/lib/context/SocketProvider";
 import BookingParamsSync from "@/components/Bookingcomponent/BookingParamsSync";
 import { AuthModalProvider } from "@/context/AuthModalContext";
+import ServerStatusGuard from "@/components/System/ServerStatusGuard";
 
 const hideChrome = (pathname) => {
   const p = pathname?.toLowerCase() || "";
@@ -22,6 +23,7 @@ const hideChrome = (pathname) => {
     pathname === "/checkout" ||
     pathname === "/camping-checkout" ||
     pathname === "/search-your-gateway" ||
+    pathname === "/server-issue" ||
     p.startsWith("/booking/success") ||
     p.startsWith("/view-camping") ||
     p.startsWith("/view-cottage") ||
@@ -75,6 +77,7 @@ export function NextuiProviderWrapper({ children }) {
     <SocketProvider>
       <HeroUIProvider>
         <AuthModalProvider>
+          <ServerStatusGuard />
           <Suspense fallback={null}>
             <BookingParamsSync />
           </Suspense>
