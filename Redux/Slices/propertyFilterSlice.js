@@ -5,6 +5,8 @@ const initialState = {
   selectedPriceRanges: [],
   selectedCategories: [],
   selectedPropertyTypes:null,
+  poolFilter: "all",
+  poolType: null,
   selectedRating: "",
   searchQuery: "",
   sortBy: "popular",
@@ -68,6 +70,27 @@ const propertyFilterSlice = createSlice({
       state.selectedPropertyTypes = null;
     },
 
+    setPoolFilter(state, action) {
+      const next = action.payload || "all";
+      state.poolFilter = next;
+      if (next !== "with-pool") {
+        state.poolType = null;
+      }
+      state.currentPage = 1;
+    },
+    setPoolType(state, action) {
+      state.poolType = action.payload || null;
+      if (action.payload) {
+        state.poolFilter = "with-pool";
+      }
+      state.currentPage = 1;
+    },
+    clearPoolFilters(state) {
+      state.poolFilter = "all";
+      state.poolType = null;
+      state.currentPage = 1;
+    },
+
     setRating: (state, action) => {
       state.selectedRating = action.payload;
     },
@@ -118,6 +141,8 @@ const propertyFilterSlice = createSlice({
   state.selectedPriceRanges = [];
   state.selectedCategories = [];
   state.selectedPropertyTypes = null; // 🔑 single value now
+  state.poolFilter = "all";
+  state.poolType = null;
   state.selectedRating = "";
   state.searchQuery = "";
   state.sortBy = "popular"; // 🔑 reset sort
@@ -174,7 +199,10 @@ export const {
   setPriceMin,
   setPriceMax,
   setPropertyType,
-  clearPropertyType
+  clearPropertyType,
+  setPoolFilter,
+  setPoolType,
+  clearPoolFilters
 } = propertyFilterSlice.actions;
 
 export default propertyFilterSlice.reducer;

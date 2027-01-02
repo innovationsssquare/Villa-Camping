@@ -32,6 +32,9 @@ import {
   setPriceMax,
   setPropertyType,
   clearPropertyType,
+  setPoolFilter,
+  setPoolType,
+  clearPoolFilters,
   setCurrentPage,
 } from "@/Redux/Slices/propertyFilterSlice";
 import { fetchAllProperties, fetchPropertylocation } from "@/Redux/Slices/propertiesSlice";
@@ -63,13 +66,14 @@ import {
   normalizeCategoryStem,
 } from "@/lib/categoryUtils";
 import { LONAVALA_PRICE_PRESETS } from "@/lib/lonavalaSeo";
+import {
+  PROPERTY_TYPES_BY_SLUG,
+  POOL_FILTER_OPTIONS,
+  VILLA_POOL_TYPE_OPTIONS,
+  SUBTYPE_HEADINGS,
+} from "@/lib/propertyTypes";
 
-export const PROPERTY_TYPES_BY_SLUG = {
-  villa: ["1BHK", "2BHK", "3BHK", "4BHK", "5BHK", "6BHK"],
-  camping: ["Single Tent", "Couple Tent", "Family Tent"],
-  cottage: ["Single Cottage", "Couple Cottage", "Family Cottage"],
-  hotel: ["Standard Room", "Deluxe Room", "Suite", "Presidential Suite"],
-};
+export { PROPERTY_TYPES_BY_SLUG };
 
 const PRICE_RANGE_OPTIONS = LONAVALA_PRICE_PRESETS;
 
@@ -124,6 +128,8 @@ export default function PropertyFilterListing({
   const {
     selectedPriceRanges,
     selectedPropertyTypes,
+    poolFilter,
+    poolType,
     searchQuery,
     sortBy,
     currentPage,
@@ -300,6 +306,9 @@ export default function PropertyFilterListing({
         dispatch(setSelectedCategory(matchedCategory._id));
         dispatch(setSelectedCategoryname(matchedCategory.name));
         dispatch(clearPropertyType());
+        if (matchedCategory.slug !== "villa") {
+          dispatch(clearPoolFilters());
+        }
         dispatch(setCurrentPage(1));
       } else {
         const fallback = categories[0];
@@ -307,6 +316,9 @@ export default function PropertyFilterListing({
           dispatch(setSelectedCategory(fallback._id));
           dispatch(setSelectedCategoryname(fallback.name));
           dispatch(clearPropertyType());
+          if (fallback.slug !== "villa") {
+            dispatch(clearPoolFilters());
+          }
           dispatch(setCurrentPage(1));
         }
       }
@@ -317,6 +329,18 @@ export default function PropertyFilterListing({
   const propertyTypesKey = Array.isArray(selectedPropertyTypes)
     ? selectedPropertyTypes.join(",")
     : selectedPropertyTypes || "";
+
+  // Resolve Active Category Object
+  const activeCategory = useMemo(() => {
+    if (!selectedCategoryId || !categories?.length) return null;
+    return categories.find((c) => c._id === selectedCategoryId) || null;
+  }, [selectedCategoryId, categories]);
+
+  const activeCategorySlug = useMemo(() => {
+    if (activeCategory?.slug) return String(activeCategory.slug).toLowerCase();
+    if (categorySlug) return String(categorySlug).toLowerCase();
+    return "";
+  }, [activeCategory, categorySlug]);
 
   // 4. Fetch properties from backend with pagination & filters
   useEffect(() => {
@@ -344,6 +368,9 @@ export default function PropertyFilterListing({
 
     const effectiveCheckIn = paramCheckin || checkin || "";
     const effectiveCheckOut = paramCheckout || checkout || "";
+    const isVillaActive =
+      activeCategorySlug === "villa" ||
+      String(effectiveCategory) === KNOWN_CATEGORY_IDS.VILLA;
 
     if (effectiveCategory) {
       const isObjId = /^[a-f\d]{24}$/i.test(String(selectedLocationFilter || ""));
@@ -353,6 +380,11 @@ export default function PropertyFilterListing({
           checkIn: effectiveCheckIn,
           checkOut: effectiveCheckOut,
           subtype: selectedPropertyTypes,
+          pool: isVillaActive && poolFilter && poolFilter !== "all" ? poolFilter : undefined,
+          poolType:
+            isVillaActive && poolFilter === "with-pool" && poolType
+              ? poolType
+              : undefined,
           priceMin: priceMin,
           priceMax: priceMax,
           sortBy: sortBy,
@@ -368,12 +400,15 @@ export default function PropertyFilterListing({
     dispatch,
     isRoutePresetReady,
     selectedCategoryId,
+    activeCategorySlug,
     categorySlug,
     checkin,
     checkout,
     paramCheckin,
     paramCheckout,
     propertyTypesKey,
+    poolFilter,
+    poolType,
     priceMin,
     priceMax,
     sortBy,
@@ -382,27 +417,33 @@ export default function PropertyFilterListing({
     currentPage,
   ]);
 
-  // Resolve Active Category Object
-  const activeCategory = useMemo(() => {
-    if (!selectedCategoryId || !categories?.length) return null;
-    return categories.find((c) => c._id === selectedCategoryId) || null;
-  }, [selectedCategoryId, categories]);
-
   // Subtypes based on active category
   const availableSubtypes = useMemo(() => {
-    if (!activeCategory) return [];
-    return PROPERTY_TYPES_BY_SLUG[activeCategory.slug] || [];
-  }, [activeCategory]);
+    if (!activeCategorySlug) return [];
+    return PROPERTY_TYPES_BY_SLUG[activeCategorySlug] || [];
+  }, [activeCategorySlug]);
 
   const activeFiltersCount = useMemo(() => {
     let count = 0;
     if (selectedCategoryId) count++;
     if (selectedPropertyTypes) count++;
+    if (activeCategorySlug === "villa" && poolFilter && poolFilter !== "all") count++;
+    if (activeCategorySlug === "villa" && poolFilter === "with-pool" && poolType) count++;
     if (priceMin != null || priceMax != null) count++;
     if (searchQuery) count++;
     if (sortBy && sortBy !== "popular") count++;
     return count;
-  }, [selectedCategoryId, selectedPropertyTypes, priceMin, priceMax, searchQuery, sortBy]);
+  }, [
+    selectedCategoryId,
+    selectedPropertyTypes,
+    activeCategorySlug,
+    poolFilter,
+    poolType,
+    priceMin,
+    priceMax,
+    searchQuery,
+    sortBy,
+  ]);
 
   const handlePriceRangeChange = (rangeId) => {
     selectedPriceRanges.forEach((r) => dispatch(removePriceRange(r)));
@@ -425,6 +466,7 @@ export default function PropertyFilterListing({
   const clearAllFiltersHandler = () => {
     dispatch(clearAllFilters());
     dispatch(clearPropertyType());
+    dispatch(clearPoolFilters());
     dispatch(setCurrentPage(1));
   };
 
@@ -747,6 +789,9 @@ export default function PropertyFilterListing({
                                 dispatch(setSelectedCategory(cat._id));
                                 dispatch(setSelectedCategoryname(cat.name));
                                 dispatch(clearPropertyType());
+                                if (cat.slug !== "villa") {
+                                  dispatch(clearPoolFilters());
+                                }
                                 dispatch(setCurrentPage(1));
                                 const p = new URLSearchParams();
                                 const inD = paramCheckin || checkin;
@@ -779,20 +824,20 @@ export default function PropertyFilterListing({
                     {availableSubtypes.length > 0 && (
                       <div className="pt-3 border-t border-neutral-150">
                         <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-3">
-                          Property Type
+                          {SUBTYPE_HEADINGS[activeCategorySlug] || "Property Type"}
                         </h4>
-                        <div className="flex flex-wrap gap-1.5">
-                          {availableSubtypes.map((type) => {
-                            const isSelected = selectedPropertyTypes === type;
+                        <div className="flex flex-wrap gap-1.5 max-h-56 overflow-y-auto pr-1">
+                          {availableSubtypes.map((opt) => {
+                            const isSelected = selectedPropertyTypes === opt.value;
                             return (
                               <button
-                                key={type}
+                                key={opt.value}
                                 type="button"
                                 onClick={() => {
                                   if (isSelected) {
                                     dispatch(clearPropertyType());
                                   } else {
-                                    dispatch(setPropertyType(type));
+                                    dispatch(setPropertyType(opt.value));
                                   }
                                   dispatch(setCurrentPage(1));
                                 }}
@@ -801,11 +846,74 @@ export default function PropertyFilterListing({
                                     : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700"
                                   }`}
                               >
-                                {type}
+                                {opt.label}
                               </button>
                             );
                           })}
                         </div>
+                      </div>
+                    )}
+
+                    {/* Villa Pool Filter */}
+                    {activeCategorySlug === "villa" && (
+                      <div className="pt-3 border-t border-neutral-150 space-y-3">
+                        <div>
+                          <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-2.5">
+                            Pool Availability
+                          </h4>
+                          <div className="flex flex-wrap gap-1.5">
+                            {POOL_FILTER_OPTIONS.map((opt) => {
+                              const isSelected = (poolFilter || "all") === opt.value;
+                              return (
+                                <button
+                                  key={opt.value}
+                                  type="button"
+                                  onClick={() => {
+                                    dispatch(setPoolFilter(opt.value));
+                                    dispatch(setCurrentPage(1));
+                                  }}
+                                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                                    isSelected
+                                      ? "bg-slate-900 text-white shadow-xs"
+                                      : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {poolFilter === "with-pool" && (
+                          <div>
+                            <h5 className="text-[11px] font-semibold text-neutral-600 uppercase tracking-wider mb-2">
+                              Pool Type
+                            </h5>
+                            <div className="flex flex-wrap gap-1.5">
+                              {VILLA_POOL_TYPE_OPTIONS.map((opt) => {
+                                const isSelected = poolType === opt.value;
+                                return (
+                                  <button
+                                    key={opt.value}
+                                    type="button"
+                                    onClick={() => {
+                                      dispatch(setPoolType(isSelected ? null : opt.value));
+                                      dispatch(setCurrentPage(1));
+                                    }}
+                                    className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                                      isSelected
+                                        ? "bg-slate-900 text-white shadow-xs"
+                                        : "bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700"
+                                    }`}
+                                  >
+                                    {opt.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
 

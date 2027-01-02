@@ -20,6 +20,13 @@ import {
   RotateCcw,
 } from "lucide-react";
 
+import {
+  PROPERTY_TYPES_BY_SLUG,
+  POOL_FILTER_OPTIONS,
+  VILLA_POOL_TYPE_OPTIONS,
+  SUBTYPE_HEADINGS,
+} from "@/lib/propertyTypes";
+
 const DEFAULT_PRICE_RANGE = [1000, 60000];
 
 const PROPERTY_TYPES = [
@@ -29,24 +36,12 @@ const PROPERTY_TYPES = [
   { id: "hotel", label: "Hotel", icon: Bed },
 ];
 
-// Matches backend unit subtype names & Product-listing.js PROPERTY_TYPES_BY_SLUG
+// Uses shared canonical definitions from lib/propertyTypes.js
 const SUBTYPE_CONFIG = {
-  villa: {
-    heading: "Villa Size (BHK)",
-    options: ["1BHK", "2BHK", "3BHK", "4BHK", "5BHK", "6BHK"],
-  },
-  camping: {
-    heading: "Tent Type",
-    options: ["Single Tent", "Couple Tent", "Family Tent"],
-  },
-  cottage: {
-    heading: "Cottage Type",
-    options: ["Single Cottage", "Couple Cottage", "Family Cottage"],
-  },
-  hotel: {
-    heading: "Room Type",
-    options: ["Standard Room", "Deluxe Room", "Suite", "Presidential Suite"],
-  },
+  villa: { heading: SUBTYPE_HEADINGS.villa, options: PROPERTY_TYPES_BY_SLUG.villa },
+  camping: { heading: SUBTYPE_HEADINGS.camping, options: PROPERTY_TYPES_BY_SLUG.camping },
+  cottage: { heading: SUBTYPE_HEADINGS.cottage, options: PROPERTY_TYPES_BY_SLUG.cottage },
+  hotel: { heading: SUBTYPE_HEADINGS.hotel, options: PROPERTY_TYPES_BY_SLUG.hotel },
 };
 
 const AMENITIES_BY_TYPE = {
@@ -164,6 +159,10 @@ export const FilterDrawer = ({
   const [selectedGuests, setSelectedGuests] = useState(
     initialFilters?.selectedGuests || "any"
   );
+  const [poolFilter, setPoolFilter] = useState(
+    initialFilters?.poolFilter || "all"
+  );
+  const [poolType, setPoolType] = useState(initialFilters?.poolType || null);
 
   const toggleType = (type) => {
     setSelectedTypes((prev) => {
@@ -173,11 +172,15 @@ export const FilterDrawer = ({
 
       // Drop subtypes that no longer belong to any selected property type
       const allowedSubtypes = new Set(
-        next.flatMap((t) => SUBTYPE_CONFIG[t]?.options || [])
+        next.flatMap((t) => (SUBTYPE_CONFIG[t]?.options || []).map((o) => o.value))
       );
       setSelectedSubtypes((curr) =>
         next.length === 0 ? [] : curr.filter((s) => allowedSubtypes.has(s))
       );
+      if (!next.includes("villa")) {
+        setPoolFilter("all");
+        setPoolType(null);
+      }
 
       return next;
     });
@@ -205,6 +208,8 @@ export const FilterDrawer = ({
     setSelectedSubtypes([]);
     setSelectedAmenities([]);
     setSelectedGuests("any");
+    setPoolFilter("all");
+    setPoolType(null);
   };
 
   const applyFilters = () => {
@@ -214,6 +219,11 @@ export const FilterDrawer = ({
       selectedSubtypes,
       selectedAmenities,
       selectedGuests,
+      poolFilter: selectedTypes.includes("villa") ? poolFilter : "all",
+      poolType:
+        selectedTypes.includes("villa") && poolFilter === "with-pool"
+          ? poolType
+          : null,
       // Keep backward compatibility with legacy callers expecting selectedRooms
       selectedRooms: "any",
     });
@@ -383,12 +393,12 @@ export const FilterDrawer = ({
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {section.options.map((option) => {
-                          const isSelected = selectedSubtypes.includes(option);
+                          const isSelected = selectedSubtypes.includes(option.value);
                           return (
                             <button
-                              key={`${section.typeId}-${option}`}
+                              key={`${section.typeId}-${option.value}`}
                               type="button"
-                              onClick={() => toggleSubtype(option)}
+                              onClick={() => toggleSubtype(option.value)}
                               className={`h-9 px-3.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                                 isSelected
                                   ? "bg-[#1E293B] text-white shadow-xs"
@@ -396,7 +406,7 @@ export const FilterDrawer = ({
                               }`}
                             >
                               {isSelected && <Check className="w-3 h-3" />}
-                              <span>{option}</span>
+                              <span>{option.label}</span>
                             </button>
                           );
                         })}
@@ -411,6 +421,73 @@ export const FilterDrawer = ({
                 <p className="text-xs text-neutral-500 bg-neutral-50 border border-neutral-200/70 rounded-xl px-3.5 py-2.5">
                   Select a <strong>Property Type</strong> above to filter by Villa BHK, Tent Type, Cottage Type, or Hotel Room Type.
                 </p>
+              </>
+            )}
+
+            {/* Villa Pool Filter */}
+            {selectedTypes.includes("villa") && (
+              <>
+                <Separator className="bg-neutral-150" />
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="font-semibold text-sm text-neutral-900 mb-3">
+                      Pool Availability
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {POOL_FILTER_OPTIONS.map((opt) => {
+                        const isSelected = poolFilter === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => {
+                              setPoolFilter(opt.value);
+                              if (opt.value !== "with-pool") setPoolType(null);
+                            }}
+                            className={`h-9 px-3.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                              isSelected
+                                ? "bg-[#1E293B] text-white shadow-xs"
+                                : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200/80"
+                            }`}
+                          >
+                            {isSelected && <Check className="w-3 h-3" />}
+                            <span>{opt.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {poolFilter === "with-pool" && (
+                    <div>
+                      <h4 className="font-semibold text-xs text-neutral-700 uppercase tracking-wider mb-2.5">
+                        Pool Type
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {VILLA_POOL_TYPE_OPTIONS.map((opt) => {
+                          const isSelected = poolType === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              onClick={() =>
+                                setPoolType(isSelected ? null : opt.value)
+                              }
+                              className={`h-9 px-3.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                                isSelected
+                                  ? "bg-[#1E293B] text-white shadow-xs"
+                                  : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200/80"
+                              }`}
+                            >
+                              {isSelected && <Check className="w-3 h-3" />}
+                              <span>{opt.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </>
             )}
 

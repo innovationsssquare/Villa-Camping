@@ -22,6 +22,9 @@ import {
 import {
   clearAllFilters,
   clearPropertyType,
+  setPoolFilter,
+  setPoolType,
+  clearPoolFilters,
   setPriceMax,
   setPriceMin,
   setPropertyType,
@@ -29,20 +32,14 @@ import {
 } from "@/Redux/Slices/propertyFilterSlice";
 import { normalizeCategoryStem } from "@/lib/categoryUtils";
 import { LONAVALA_PRICE_PRESETS } from "@/lib/lonavalaSeo";
+import {
+  PROPERTY_TYPES_BY_SLUG,
+  POOL_FILTER_OPTIONS,
+  VILLA_POOL_TYPE_OPTIONS,
+  SUBTYPE_HEADINGS,
+} from "@/lib/propertyTypes";
 
-export const PROPERTY_TYPES_BY_SLUG = {
-  villa: ["1BHK", "2BHK", "3BHK", "4BHK", "5BHK", "6BHK"],
-  camping: ["Single Tent", "Couple Tent", "Family Tent"],
-  cottage: ["Single Cottage", "Couple Cottage", "Family Cottage"],
-  hotel: ["Standard Room", "Deluxe Room", "Suite", "Presidential Suite"],
-};
-
-const SUBTYPE_HEADINGS = {
-  villa: "Villa Size (BHK)",
-  camping: "Tent Type",
-  cottage: "Cottage Type",
-  hotel: "Room Type",
-};
+export { PROPERTY_TYPES_BY_SLUG };
 
 const SORT_OPTIONS = [
   { value: "popular", label: "Most Popular", desc: "Highest bookings & views" },
@@ -68,7 +65,7 @@ export function SortDrawer({ trigger }) {
   const { selectedCategoryId, selectedCategoryName } = useSelector(
     (state) => state.booking
   );
-  const { selectedPropertyTypes, sortBy, priceMin, priceMax } = useSelector(
+  const { selectedPropertyTypes, poolFilter, poolType, sortBy, priceMin, priceMax } = useSelector(
     (state) => state.propertyFilter
   );
 
@@ -203,6 +200,9 @@ export function SortDrawer({ trigger }) {
                       dispatch(setSelectedCategory(cat._id));
                       dispatch(setSelectedCategoryname(cat.name));
                       dispatch(clearPropertyType());
+                      if (cat.slug !== "villa") {
+                        dispatch(clearPoolFilters());
+                      }
                     }}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${isSelected
                         ? "bg-[#1E293B] text-white border-[#1E293B] shadow-xs"
@@ -222,18 +222,18 @@ export function SortDrawer({ trigger }) {
               <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-2.5">
                 {SUBTYPE_HEADINGS[activeCategory?.slug] || `${activeCategory?.name || "Stay"} Type`}
               </h4>
-              <div className="flex flex-wrap gap-2">
-                {availableSubtypes.map((type) => {
-                  const isSelected = selectedPropertyTypes === type;
+              <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto pr-1">
+                {availableSubtypes.map((opt) => {
+                  const isSelected = selectedPropertyTypes === opt.value;
                   return (
                     <button
-                      key={type}
+                      key={opt.value}
                       type="button"
                       onClick={() => {
                         if (isSelected) {
                           dispatch(clearPropertyType());
                         } else {
-                          dispatch(setPropertyType(type));
+                          dispatch(setPropertyType(opt.value));
                         }
                       }}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${isSelected
@@ -241,11 +241,70 @@ export function SortDrawer({ trigger }) {
                           : "bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200"
                         }`}
                     >
-                      {type}
+                      {opt.label}
                     </button>
                   );
                 })}
               </div>
+            </section>
+          )}
+
+          {/* 3b. VILLA POOL FILTER */}
+          {activeCategory?.slug === "villa" && (
+            <section className="mb-6 space-y-3">
+              <div>
+                <h4 className="text-xs font-semibold text-neutral-800 uppercase tracking-wider mb-2.5">
+                  Pool Availability
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {POOL_FILTER_OPTIONS.map((opt) => {
+                    const isSelected = (poolFilter || "all") === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => dispatch(setPoolFilter(opt.value))}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+                          isSelected
+                            ? "bg-slate-100 border-[#1E293B] text-[#1E293B] font-semibold"
+                            : "bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {poolFilter === "with-pool" && (
+                <div>
+                  <h5 className="text-[11px] font-semibold text-neutral-600 uppercase tracking-wider mb-2">
+                    Pool Type
+                  </h5>
+                  <div className="flex flex-wrap gap-2">
+                    {VILLA_POOL_TYPE_OPTIONS.map((opt) => {
+                      const isSelected = poolType === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() =>
+                            dispatch(setPoolType(isSelected ? null : opt.value))
+                          }
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+                            isSelected
+                              ? "bg-slate-100 border-[#1E293B] text-[#1E293B] font-semibold"
+                              : "bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </section>
           )}
 

@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { GetAllcategories } from "@/lib/API/category/Category";
+import { sortCategoriesByDisplayOrder } from "@/lib/categoryUtils";
 
 export const fetchAllCategories = createAsyncThunk(
   "master/fetchAllCategories",
@@ -50,7 +51,7 @@ const categorySlice = createSlice({
       .addCase(fetchAllCategories.fulfilled, (state, action) => {
         state.loading = false;
         state.isLoaded = true;
-        state.categories = Array.isArray(action.payload) ? action.payload : [];
+        state.categories = sortCategoriesByDisplayOrder(action.payload);
       })
       .addCase(fetchAllCategories.rejected, (state, action) => {
         state.loading = false;

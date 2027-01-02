@@ -40,6 +40,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { PropertyCard } from "@/components/Googlemapsearch/PropertyCard";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import PropertyCardSkeletonnew from "@/components/Availableweekend/PropertyCardSkeleton";
+import { matchesUnitSubtype, matchesPoolFilter } from "@/lib/propertyTypes";
 
 const Mappropertyview = () => {
   const router = useRouter();
@@ -181,11 +182,20 @@ const Mappropertyview = () => {
 
   const handleCategorySelect = (categoryId, category) => {
     setActivePropertyId(null);
-    if (!category) {
-      setSelectedType("all");
-    } else {
-      setSelectedType((category.slug || category.name).toLowerCase());
-    }
+    const nextType = !category
+      ? "all"
+      : (category.slug || category.name).toLowerCase();
+    setSelectedType(nextType);
+    setCustomFilters((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        selectedTypes: nextType === "all" ? [] : [nextType],
+        selectedSubtypes: [],
+        poolFilter: nextType === "villa" ? prev.poolFilter : "all",
+        poolType: nextType === "villa" ? prev.poolType : null,
+      };
+    });
   };
 
   const handleApplyDrawerFilters = (filters) => {
@@ -246,10 +256,7 @@ const Mappropertyview = () => {
       );
     }
 
-    // 2. Filter by drawer/popover filters (price range, types, subtypes, guests, amenities)
-    const normalizeToken = (val) =>
-      String(val || "").toLowerCase().replace(/\s+/g, "");
-
+    // 2. Filter by drawer/popover filters (price range, types, subtypes, pool, guests, amenities)
     if (customFilters) {
       if (customFilters.priceRange?.length === 2) {
         const [minPrice, rawMaxPrice] = customFilters.priceRange;
@@ -268,19 +275,22 @@ const Mappropertyview = () => {
       }
 
       if (customFilters.selectedSubtypes?.length > 0) {
-        const wantedSubtypes = customFilters.selectedSubtypes.map(normalizeToken);
+        list = list.filter((p) =>
+          customFilters.selectedSubtypes.some((wanted) =>
+            matchesUnitSubtype(p, wanted)
+          )
+        );
+      }
+
+      if (
+        selectedType === "villa" &&
+        ((customFilters.poolFilter && customFilters.poolFilter !== "all") ||
+          customFilters.poolType)
+      ) {
         list = list.filter((p) => {
-          const propTokens = new Set();
-          if (p.bhkType) propTokens.add(normalizeToken(p.bhkType));
-          if (p.subtype) propTokens.add(normalizeToken(p.subtype));
-          if (Array.isArray(p.unitTypes)) {
-            p.unitTypes.forEach((ut) => propTokens.add(normalizeToken(ut)));
-          }
-          return wantedSubtypes.some((wanted) =>
-            Array.from(propTokens).some(
-              (tok) => tok === wanted || tok.includes(wanted) || wanted.includes(tok)
-            )
-          );
+          const pType = (p.type || p.category || "").toLowerCase();
+          if (pType !== "villa") return false;
+          return matchesPoolFilter(p, customFilters.poolFilter, customFilters.poolType);
         });
       }
 
